@@ -790,8 +790,8 @@ dependencies = [
  "half",
  "image",
  "lensed-core",
- "lensed-library",
  "lensed-gpu",
+ "lensed-library",
  "lensed-pack",
  "serde_json",
 ]

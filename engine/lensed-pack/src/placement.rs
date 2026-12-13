@@ -51,6 +51,9 @@ pub struct PlacementMap {
     pub exact: Vec<bool>,
 }
 
+// The four weights and node indices of a cubic interpolation along one axis.
+type Taps = ([f64; 4], [usize; 4]);
+
 impl PlacementMap {
     // The pinhole slopes of sensor point (x, y): the slopes of the direction whose pinhole image at the image scale lies there.
     pub fn pinhole_slopes(&self, x: f64, y: f64) -> [f64; 2] {
@@ -67,7 +70,7 @@ impl PlacementMap {
         [x.clamp(-self.frame[0], self.frame[0]), y.clamp(-self.frame[1], self.frame[1])]
     }
 
-    fn stencil(&self, x: f64, y: f64) -> (([f64; 4], [usize; 4]), ([f64; 4], [usize; 4])) {
+    fn stencil(&self, x: f64, y: f64) -> (Taps, Taps) {
         (catmull_rom((x + self.half[0]) / (2.0 * self.half[0]), self.nodes[0]), catmull_rom((y + self.half[1]) / (2.0 * self.half[1]), self.nodes[1]))
     }
 
@@ -374,10 +377,16 @@ pub type PlacementKey = (Lens, [u64; 7]);
 // Most placements kept per map; the kept ones are dropped together when there are more.
 pub const PLACEMENT_KEPT: usize = 8192;
 
+// The key of a kept placement: the bits of the emitter's direction, distance, and angular radius, and its picture.
+type PlacedKey = ([u64; 5], Picture);
+
+// A kept placement: the placed emitter's direction, distance in mm, and angular radius.
+type Placed = ([f64; 3], Option<f64>, f64);
+
 // A chief ray map and the placements made with it, by the bits of the emitter's direction, distance, and angular radius and its picture.
 pub struct Kept {
     pub map: Arc<PlacementMap>,
-    placed: std::collections::HashMap<([u64; 5], Picture), ([f64; 3], Option<f64>, f64)>,
+    placed: std::collections::HashMap<PlacedKey, Placed>,
 }
 
 // The chief ray maps of the last rigs placed, with their placements.

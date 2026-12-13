@@ -208,8 +208,8 @@ fn the_pack_draws_a_light_s_starburst_on_its_picture_position() {
     let stages = lensed_pack::pack::pack_stages(&scene).unwrap();
     let starburst = stages.starburst.expect("the starburst is on");
     // Each billboard is 16 float32 values, its center in mm first.
-    let words: Vec<f32> = starburst.billboards.0.chunks_exact(4).map(|b| f32::from_le_bytes([b[0], b[1], b[2], b[3]])).collect();
-    let mut centers: Vec<[f64; 2]> = words.chunks_exact(16).take(starburst.count as usize).map(|w| sensor_to_pixel(&rig, w[0] as f64, w[1] as f64)).collect();
+    let words: Vec<f32> = starburst.billboards.0.as_chunks::<4>().0.iter().map(|b| f32::from_le_bytes(*b)).collect();
+    let mut centers: Vec<[f64; 2]> = words.as_chunks::<16>().0.iter().take(starburst.count as usize).map(|w| sensor_to_pixel(&rig, w[0] as f64, w[1] as f64)).collect();
     centers.sort_by(|a, b| a[0].total_cmp(&b[0]));
     for (got, want) in centers.iter().zip([[100.0, 540.0], [1900.0, 100.0]]) {
         let off = (got[0] - want[0]).hypot(got[1] - want[1]);
