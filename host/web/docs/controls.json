@@ -1,0 +1,4629 @@
+{
+ "top.new": {
+  "label": "New",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "top.open": {
+  "label": "Open",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "top.save": {
+  "label": "Save",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "top.saveAs": {
+  "label": "Save As",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "top.render": {
+  "label": "Render",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "top.library": {
+  "label": "Library",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "top.openLens": {
+  "label": "Open Lens",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "top.saveLens": {
+  "label": "Save Lens",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "top.saveLensAs": {
+  "label": "Save Lens As",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "top.undo": {
+  "label": "Undo",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "top.redo": {
+  "label": "Redo",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "top.docs": {
+  "label": "Docs",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "top.linkCancel": {
+  "label": "Cancel",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "top.linkAccept": {
+  "label": "Accept",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "top.sidecar": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "top.webNote": {
+  "label": "Web version",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "top.gpu": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "app.collapseLeft": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-lens",
+  "group": null
+ },
+ "lens.view.field": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-lens",
+  "group": null,
+  "min": -89,
+  "max": 89
+ },
+ "lens.view.rays": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-lens",
+  "group": null,
+  "min": 1,
+  "max": 101
+ },
+ "src.tab.quick": {
+  "label": "Quick",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "src.tab.sources": {
+  "label": "Sources",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "src.open": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "src.clear": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.collapse": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.lensPrev": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.lens": {
+  "label": "Singlet 50mm51 mm",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.lensNext": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.fNumber.slider": {
+  "label": "Open iris in the rig panel",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.fNumber": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null,
+  "min": 0.5,
+  "max": 64
+ },
+ "quick.zoom.slider": {
+  "label": "Open lens in the rig panel",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.zoom": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null,
+  "min": 1
+ },
+ "quick.focus.slider": {
+  "label": "Open depthOfField in the rig panel",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.focus": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null,
+  "min": 0.001
+ },
+ "quick.focusPick": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.build": {
+  "label": "Open imperfections in the rig panel",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.wear": {
+  "label": "Open imperfections in the rig panel",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.seed": {
+  "label": "Open imperfections in the rig panel",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.look.switch": {
+  "label": "Look",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.exposure.slider": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.exposure": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null,
+  "min": -10,
+  "max": 10
+ },
+ "quick.flareTint": {
+  "label": "Open render in the rig panel",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.flareTint.color": {
+  "label": "",
+  "kind": "color",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.flareTint.gain": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null,
+  "min": 0
+ },
+ "quick.sources.switch": {
+  "label": "Sources",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.threshold.slider": {
+  "label": "Open Detection in the Sources tab",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "sources.threshold": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null,
+  "min": 0.001,
+  "max": 1000000
+ },
+ "quick.plate": {
+  "label": "Plate sources",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.manual": {
+  "label": "Manual source",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.brightness.slider": {
+  "label": "Open Manual source in the Sources tab",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.brightness": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null,
+  "min": 0.001,
+  "max": 1000000000
+ },
+ "quick.layers.switch": {
+  "label": "Mix",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.layer.plate": {
+  "label": "Plate",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.layer.gainSlider": {
+  "label": "",
+  "kind": "slider",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null,
+  "min": 0,
+  "max": 1000
+ },
+ "quick.layer.gain": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null,
+  "min": 0.015625,
+  "max": 64
+ },
+ "quick.layer.lensBlur": {
+  "label": "slowLens blur",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.layer.depthOfField": {
+  "label": "Depth of field",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.layer.primary": {
+  "label": "Primary",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.layer.ghosts": {
+  "label": "Ghosts3/3",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.layer.barrel": {
+  "label": "Barrel",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.layer.starburst": {
+  "label": "Starburst",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.layer.glare": {
+  "label": "Glare",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.layer.contamination": {
+  "label": "Contamination",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.layer.edgeScatter": {
+  "label": "Edge scatter",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.layer.dust": {
+  "label": "Sensor dust",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.layer.bloom": {
+  "label": "Bloom",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.layer.halation": {
+  "label": "Halation",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.layer.noise": {
+  "label": "Noise",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.layer.grain": {
+  "label": "Grain",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "quick.layer.sensorResponse": {
+  "label": "Sensor response",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "group.src.host": {
+  "label": "From the host",
+  "kind": "group",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "src.host.sources": {
+  "label": "sources",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.host"
+ },
+ "src.host.camera": {
+  "label": "camera",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.host"
+ },
+ "src.host.lensFit": {
+  "label": "lens fit",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.host"
+ },
+ "sources.usd.includeDome": {
+  "label": "dome",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.host"
+ },
+ "group.src.input": {
+  "label": "Input",
+  "kind": "group",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "sources.mode": {
+  "label": "sources",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.input",
+  "options": [
+   "Plate",
+   "Position",
+   "3D",
+   "Plate + 3D"
+  ]
+ },
+ "sources.plateSqueeze": {
+  "label": "plate",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.input",
+  "options": [
+   "spherical or desqueezed",
+   "squeezed anamorphic"
+  ]
+ },
+ "src.input.path": {
+  "label": "source path",
+  "kind": "text",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.input"
+ },
+ "src.input.browse": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.input"
+ },
+ "src.input.load": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.input"
+ },
+ "src.input.videoSpace": {
+  "label": "",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.input",
+  "options": []
+ },
+ "src.input.engine": {
+  "label": "",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.input",
+  "options": [
+   "generic"
+  ]
+ },
+ "src.input.position": {
+  "label": "",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.input",
+  "options": []
+ },
+ "src.input.color": {
+  "label": "",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.input",
+  "options": []
+ },
+ "src.input.extract": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.input"
+ },
+ "src.input.cameraToWorld": {
+  "label": "camera to world",
+  "kind": "text",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.input"
+ },
+ "src.input.cameraFromUsd": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.input"
+ },
+ "sources.usd.path": {
+  "label": "USD path",
+  "kind": "text",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.input"
+ },
+ "src.input.usdBrowse": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.input"
+ },
+ "src.input.usdScan": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.input"
+ },
+ "src.input.usdExtract": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.input"
+ },
+ "sources.usd.camera": {
+  "label": "",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.input",
+  "options": [
+   "first camera"
+  ]
+ },
+ "src.input.lensFit": {
+  "label": "",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.input",
+  "options": [
+   "Fit to camera",
+   "Physical"
+  ]
+ },
+ "sources.usd.occlusion": {
+  "label": "Occlusion",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.input"
+ },
+ "sources.usd.occlusionIgnore": {
+  "label": "Ignore",
+  "kind": "text",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.input"
+ },
+ "sources.usd.frame": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.input"
+ },
+ "src.input.lightType": {
+  "label": "",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.input",
+  "options": [
+   "all types"
+  ]
+ },
+ "src.input.lightsOn": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.input"
+ },
+ "src.input.lightsOff": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.input"
+ },
+ "src.input.meshFilter": {
+  "label": "filter",
+  "kind": "text",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.input"
+ },
+ "group.src.depth": {
+  "label": "Depth layers",
+  "kind": "group",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "src.depth.fg": {
+  "label": "EXR path",
+  "kind": "text",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.depth"
+ },
+ "src.depth.depth": {
+  "label": "Z",
+  "kind": "text",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.depth"
+ },
+ "src.depth.browse": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.depth"
+ },
+ "src.depth.mg": {
+  "label": "EXR path",
+  "kind": "text",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.depth"
+ },
+ "src.depth.bg": {
+  "label": "EXR path",
+  "kind": "text",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.depth"
+ },
+ "src.depth.unit": {
+  "label": "depth unit",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.depth",
+  "options": [
+   "mm",
+   "cm",
+   "m",
+   "in",
+   "ft"
+  ]
+ },
+ "src.depth.inverse": {
+  "label": "inverse depth",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.depth"
+ },
+ "src.depth.channel": {
+  "label": "depth channel",
+  "kind": "text",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.depth"
+ },
+ "depthOfField.enabled": {
+  "label": "depth of field",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.depth"
+ },
+ "depthOfField.plateFocalMm": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.depth",
+  "min": 0,
+  "max": 2000
+ },
+ "src.depth.headerFocal": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.depth"
+ },
+ "sensor.width": {
+  "label": "sensor width (mm)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.depth",
+  "min": 0.1
+ },
+ "group.src.detect": {
+  "label": "Detection",
+  "kind": "group",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "sources.gain": {
+  "label": "gain",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.detect",
+  "min": 0,
+  "max": 1000000
+ },
+ "sources.minPixels": {
+  "label": "min pixels",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.detect",
+  "min": 1
+ },
+ "sources.maxEmitters": {
+  "label": "max emitters",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.detect",
+  "min": 1,
+  "max": 100000
+ },
+ "sources.assumedDistanceMm": {
+  "label": "distance (mm)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.detect",
+  "min": 1
+ },
+ "group.src.sequence": {
+  "label": "Sequence and tracking",
+  "kind": "group",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "src.sequence.first": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.sequence"
+ },
+ "src.sequence.prev": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.sequence"
+ },
+ "src.sequence.frame": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.sequence"
+ },
+ "src.sequence.next": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.sequence"
+ },
+ "src.sequence.last": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.sequence"
+ },
+ "src.sequence.track": {
+  "label": "Track",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.sequence"
+ },
+ "sources.track.enabled": {
+  "label": "track out of frame",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.sequence"
+ },
+ "sources.track.matchRadiusDeg": {
+  "label": "match (deg)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.sequence",
+  "min": 0.001,
+  "max": 90
+ },
+ "sources.track.maxCarryFrames": {
+  "label": "max carry (frames)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.sequence",
+  "min": 0,
+  "max": 100000
+ },
+ "sources.track.fadeStartFrames": {
+  "label": "fade after (frames)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.sequence",
+  "min": 0,
+  "max": 100000
+ },
+ "sources.track.damping": {
+  "label": "damping",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.sequence",
+  "min": 0,
+  "max": 1
+ },
+ "sources.track.cameraMotion": {
+  "label": "camera motion",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.sequence"
+ },
+ "sources.track.backward": {
+  "label": "backward",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.sequence"
+ },
+ "group.src.test": {
+  "label": "Manual source",
+  "kind": "group",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "src.test.emit": {
+  "label": "8, 4 deg",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.test"
+ },
+ "src.test.brightness": {
+  "label": "brightness",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.test",
+  "min": 0.0001
+ },
+ "src.test.radius": {
+  "label": "radius (deg)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.test",
+  "min": 0.001,
+  "max": 10
+ },
+ "src.test.spectrum": {
+  "label": "spectrum",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.test",
+  "options": [
+   "smooth",
+   "sodium",
+   "led",
+   "fluorescent"
+  ]
+ },
+ "group.flicker": {
+  "label": "Flicker",
+  "kind": "group",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "group.flicker.switch": {
+  "label": "Flicker",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "flicker"
+ },
+ "flicker.enabled": {
+  "label": "enabled",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "flicker"
+ },
+ "flicker.fps": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "flicker",
+  "min": 0.001,
+  "max": 1000
+ },
+ "flicker.fromSource": {
+  "label": "source",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "flicker"
+ },
+ "flicker.shutterAngle": {
+  "label": "shutter (deg)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "flicker",
+  "min": 0.1,
+  "max": 360
+ },
+ "flicker.variation": {
+  "label": "variation",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "flicker",
+  "min": 0,
+  "max": 1
+ },
+ "flicker.seed": {
+  "label": "seed",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "flicker",
+  "min": 0,
+  "max": 4294967295
+ },
+ "flicker.mains.amount": {
+  "label": "amount",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "flicker",
+  "min": 0,
+  "max": 1
+ },
+ "flicker.mains.lineHz": {
+  "label": "line (Hz)",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "flicker",
+  "options": [
+   "50",
+   "60"
+  ]
+ },
+ "flicker.organic.amount": {
+  "label": "amount",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "flicker",
+  "min": 0,
+  "max": 1
+ },
+ "flicker.organic.speedHz": {
+  "label": "speed (Hz)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "flicker",
+  "min": 0.01,
+  "max": 1000
+ },
+ "flicker.twinkle.amount": {
+  "label": "amount",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "flicker",
+  "min": 0,
+  "max": 1
+ },
+ "flicker.twinkle.speedHz": {
+  "label": "speed (Hz)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "flicker",
+  "min": 0.01,
+  "max": 1000
+ },
+ "group.src.frame": {
+  "label": "Frame",
+  "kind": "group",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": null
+ },
+ "sources.overscan": {
+  "label": "overscan",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.frame",
+  "min": 0,
+  "max": 4
+ },
+ "app.stripLeft": {
+  "label": "Lens and sources",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "viewport.draft": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-viewport",
+  "group": null
+ },
+ "viewport.desqueeze": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-viewport",
+  "group": null
+ },
+ "viewport.display": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-viewport",
+  "group": null
+ },
+ "viewport.hostView": {
+  "label": "host view",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-viewport",
+  "group": null
+ },
+ "viewport.fit": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-viewport",
+  "group": null
+ },
+ "viewport.oneToOne": {
+  "label": "1:1",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-viewport",
+  "group": null
+ },
+ "viewport.native": {
+  "label": "native",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-viewport",
+  "group": null
+ },
+ "viewport.progress": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-viewport",
+  "group": null
+ },
+ "transport.first": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-viewport",
+  "group": null
+ },
+ "transport.prev": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-viewport",
+  "group": null
+ },
+ "transport.play": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-viewport",
+  "group": null
+ },
+ "transport.next": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-viewport",
+  "group": null
+ },
+ "transport.last": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-viewport",
+  "group": null
+ },
+ "transport.loop": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-viewport",
+  "group": null
+ },
+ "transport.markIn": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-viewport",
+  "group": null
+ },
+ "transport.markOut": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-viewport",
+  "group": null
+ },
+ "transport.clearInOut": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-viewport",
+  "group": null
+ },
+ "transport.fps": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-viewport",
+  "group": null
+ },
+ "transport.settings": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-viewport",
+  "group": null
+ },
+ "rig.name": {
+  "label": "",
+  "kind": "text",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": null
+ },
+ "app.collapseRig": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": null
+ },
+ "group.lens": {
+  "label": "Lens",
+  "kind": "group",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": null
+ },
+ "rig.surfaces.add": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "lens"
+ },
+ "rig.surfaces.remove": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "lens"
+ },
+ "rig.surfaces.moveUp": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "lens"
+ },
+ "rig.surfaces.moveDown": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "lens"
+ },
+ "lens.surfaces[].type": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "lens"
+ },
+ "lens.surfaces[].radius": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "lens"
+ },
+ "lens.surfaces[].thickness": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "lens"
+ },
+ "lens.surfaces[].glass": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "lens"
+ },
+ "lens.surfaces[].semiDiameter": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "lens"
+ },
+ "lens.surfaces[].coating": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "lens"
+ },
+ "rig.coatAll": {
+  "label": "",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "lens",
+  "options": [
+   "none",
+   "QW",
+   "uncoated",
+   "single-mgf2",
+   "v-coat",
+   "qhq-broadband",
+   "multicoat-1970s",
+   "broadband-modern",
+   "vintage-amber-single",
+   "vintage-amber-double",
+   "vintage-magenta-single",
+   "vintage-magenta-double",
+   "nanostructure-graded"
+  ]
+ },
+ "rig.coatAll.apply": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "lens"
+ },
+ "group.iris": {
+  "label": "Iris",
+  "kind": "group",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": null
+ },
+ "iris.blades": {
+  "label": "blades",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "iris",
+  "min": 0,
+  "max": 32
+ },
+ "animation.iris.fNumber": {
+  "label": "",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "iris",
+  "options": [
+   "fixed",
+   "keys",
+   "camera"
+  ]
+ },
+ "iris.fNumber": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "iris",
+  "min": 0.5,
+  "max": 64
+ },
+ "iris.rotation": {
+  "label": "rotation (deg)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "iris"
+ },
+ "iris.roundness": {
+  "label": "roundness",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "iris",
+  "min": 0,
+  "max": 1
+ },
+ "iris.mechanism.enabled": {
+  "label": "mechanism",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "iris"
+ },
+ "iris.mechanism.pivotRadius": {
+  "label": "pivot radius",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "iris",
+  "min": 0.01
+ },
+ "iris.mechanism.armLength": {
+  "label": "arm length",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "iris",
+  "min": 0.01
+ },
+ "iris.mechanism.edgeRadius": {
+  "label": "edge radius",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "iris",
+  "min": 0.01
+ },
+ "iris.mechanism.rotation": {
+  "label": "pivot rotation (deg)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "iris"
+ },
+ "iris.faceReflectance": {
+  "label": "face reflectance",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "iris",
+  "min": 0,
+  "max": 1
+ },
+ "rig.iris.barrelAuto": {
+  "label": "auto",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "iris"
+ },
+ "iris.barrelRadius": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "iris"
+ },
+ "group.barrel": {
+  "label": "Barrel and hood",
+  "kind": "group",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": null
+ },
+ "group.barrel.switch": {
+  "label": "Barrel and hood",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "barrel"
+ },
+ "rig.barrel.preset": {
+  "label": "preset",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "barrel",
+  "options": [
+   "off",
+   "blackened modern",
+   "machined, anodized",
+   "bare turned bore",
+   "vintage, worn",
+   "rough cast",
+   "sweet spot",
+   "custom"
+  ]
+ },
+ "lens.barrel.enabled": {
+  "label": "barrel",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "barrel"
+ },
+ "lens.barrel.gain": {
+  "label": "gain",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "barrel",
+  "min": 0,
+  "max": 10000
+ },
+ "lens.barrel.clearanceMm": {
+  "label": "clearance (mm)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "barrel",
+  "min": 0.001
+ },
+ "lens.barrel.reflectance": {
+  "label": "reflectance",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "barrel",
+  "min": 0,
+  "max": 0.999
+ },
+ "lens.barrel.roughnessNm": {
+  "label": "roughness (nm)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "barrel",
+  "min": 0
+ },
+ "lens.barrel.wavinessRad": {
+  "label": "waviness (rad)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "barrel",
+  "min": 0,
+  "max": 0.5
+ },
+ "lens.barrel.wavinessMm": {
+  "label": "waviness size (mm)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "barrel",
+  "min": 0.01
+ },
+ "lens.barrel.grooveDepthUm": {
+  "label": "grooves (um)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "barrel",
+  "min": 0
+ },
+ "lens.barrel.grooveMm": {
+  "label": "groove pitch (mm)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "barrel",
+  "min": 0.001
+ },
+ "lens.barrel.grooveOrders": {
+  "label": "groove orders",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "barrel",
+  "min": 0,
+  "max": 64
+ },
+ "lens.barrel.seed": {
+  "label": "seed",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "barrel",
+  "min": 0
+ },
+ "lens.barrel.finish": {
+  "label": "finish",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "barrel",
+  "options": [
+   "none",
+   "ground",
+   "inked",
+   "anodized"
+  ]
+ },
+ "lens.barrel.throat.enabled": {
+  "label": "own throat",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "barrel"
+ },
+ "lens.barrel.throat.clearanceMm": {
+  "label": "throat clearance (mm)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "barrel",
+  "min": 0.001
+ },
+ "lens.barrel.throat.reflectance": {
+  "label": "throat reflectance",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "barrel",
+  "min": 0,
+  "max": 0.999
+ },
+ "lens.barrel.throat.roughnessNm": {
+  "label": "throat roughness (nm)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "barrel",
+  "min": 0
+ },
+ "lens.barrel.throat.wavinessRad": {
+  "label": "throat waviness (rad)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "barrel",
+  "min": 0,
+  "max": 0.5
+ },
+ "lens.barrel.throat.wavinessMm": {
+  "label": "throat waviness size (mm)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "barrel",
+  "min": 0.01
+ },
+ "lens.barrel.throat.grooveDepthUm": {
+  "label": "throat grooves (um)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "barrel",
+  "min": 0
+ },
+ "lens.barrel.throat.grooveMm": {
+  "label": "throat groove pitch (mm)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "barrel",
+  "min": 0.001
+ },
+ "lens.barrel.throat.grooveOrders": {
+  "label": "throat groove orders",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "barrel",
+  "min": 0,
+  "max": 64
+ },
+ "lens.barrel.throat.finish": {
+  "label": "throat finish",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "barrel",
+  "options": [
+   "none",
+   "ground",
+   "inked",
+   "anodized"
+  ]
+ },
+ "lens.hood.enabled": {
+  "label": "hood",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "barrel"
+ },
+ "lens.hood.lengthMm": {
+  "label": "hood length (mm)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "barrel",
+  "min": 0.1
+ },
+ "rig.hood.autoOpening": {
+  "label": "auto opening",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "barrel"
+ },
+ "lens.hood.openingRadiusMm": {
+  "label": "opening (mm)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "barrel",
+  "min": 0.1
+ },
+ "lens.hood.marginDeg": {
+  "label": "margin (deg)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "barrel",
+  "min": 0,
+  "max": 44
+ },
+ "rig.walls.list": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "barrel"
+ },
+ "rig.walls.add": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "barrel"
+ },
+ "group.imperfections": {
+  "label": "Condition",
+  "kind": "group",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": null
+ },
+ "rig.condition.build": {
+  "label": "build",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "imperfections",
+  "options": [
+   "perfect",
+   "precision",
+   "standard",
+   "commercial",
+   "economy",
+   "custom"
+  ]
+ },
+ "rig.condition.wear": {
+  "label": "wear",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "imperfections",
+  "options": [
+   "clean",
+   "used",
+   "worn",
+   "neglected",
+   "custom"
+  ]
+ },
+ "rig.condition.seed": {
+  "label": "seed",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "imperfections",
+  "min": 0,
+  "max": 4294966271
+ },
+ "rig.figure.surfaces": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "imperfections"
+ },
+ "lens.surfaces[].figure.ringsNm": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "imperfections"
+ },
+ "lens.surfaces[].figure.ringsPeriodMm": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "imperfections"
+ },
+ "lens.surfaces[].figure.irregularityNm": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "imperfections"
+ },
+ "lens.surfaces[].figure.irregularityMm": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "imperfections"
+ },
+ "lens.surfaces[].figure.seed": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "imperfections"
+ },
+ "rig.figure.allSeed": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "imperfections",
+  "min": 0,
+  "max": 4294967295
+ },
+ "rig.figure.resetAll": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "imperfections"
+ },
+ "rig.figure.reset": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "imperfections"
+ },
+ "group.edgeScatter": {
+  "label": "Edge scatter",
+  "kind": "group",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": null
+ },
+ "group.edgeScatter.switch": {
+  "label": "Edge scatter",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "edgeScatter"
+ },
+ "lens.edgeFinish": {
+  "label": "rim finish",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "edgeScatter",
+  "options": [
+   "none",
+   "ground",
+   "inked",
+   "anodized"
+  ]
+ },
+ "edgeScatter.gain": {
+  "label": "gain",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "edgeScatter",
+  "min": 0,
+  "max": 10000
+ },
+ "edgeScatter.pupilSamples": {
+  "label": "pupil samples",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "edgeScatter",
+  "min": 8,
+  "max": 512
+ },
+ "edgeScatter.maxSamples": {
+  "label": "max samples",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "edgeScatter",
+  "min": 1,
+  "max": 1000000
+ },
+ "edgeScatter.neighbors": {
+  "label": "neighbors",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "edgeScatter",
+  "min": 1,
+  "max": 64
+ },
+ "edgeScatter.splatPixels": {
+  "label": "min splat (px)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "edgeScatter",
+  "min": 0.01
+ },
+ "group.contamination": {
+  "label": "Contamination",
+  "kind": "group",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": null
+ },
+ "group.contamination.switch": {
+  "label": "Contamination",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination"
+ },
+ "contamination.preset": {
+  "label": "preset",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "options": [
+   "clean",
+   "light dust",
+   "dusty",
+   "fingerprint smudge",
+   "scratched",
+   "hazy",
+   "dirty",
+   "wet",
+   "custom"
+  ]
+ },
+ "contamination.gain": {
+  "label": "gain",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0,
+  "max": 10000
+ },
+ "contamination.minValue": {
+  "label": "min value",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0,
+  "max": 1
+ },
+ "contamination.elements[].dust.enabled": {
+  "label": "enabled",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination"
+ },
+ "contamination.elements[].dust.level": {
+  "label": "level",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 2,
+  "max": 5000
+ },
+ "contamination.elements[].dust.minSizeUm": {
+  "label": "min size (um)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 1,
+  "max": 1000
+ },
+ "contamination.elements[].dust.diffuse": {
+  "label": "diffuse",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0,
+  "max": 1
+ },
+ "contamination.elements[].dust.seed": {
+  "label": "seed",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0,
+  "max": 4294967295
+ },
+ "contamination.elements[].dust.texture": {
+  "label": "texture",
+  "kind": "text",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination"
+ },
+ "contamination.elements[].scratches.enabled": {
+  "label": "enabled",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination"
+ },
+ "contamination.elements[].scratches.count": {
+  "label": "count",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0,
+  "max": 256
+ },
+ "contamination.elements[].scratches.lengthMm": {
+  "label": "length (mm)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0.01,
+  "max": 200
+ },
+ "contamination.elements[].scratches.widthUm": {
+  "label": "width (um)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0.1,
+  "max": 1000
+ },
+ "contamination.elements[].scratches.angle": {
+  "label": "angle (deg)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination"
+ },
+ "contamination.elements[].scratches.angleSpread": {
+  "label": "spread (deg)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0,
+  "max": 180
+ },
+ "contamination.elements[].scratches.widthVariation": {
+  "label": "width variation",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0,
+  "max": 2
+ },
+ "contamination.elements[].scratches.arcRadiusMm": {
+  "label": "arc radius (mm)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0,
+  "max": 500
+ },
+ "contamination.elements[].scratches.strength": {
+  "label": "strength",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0,
+  "max": 1
+ },
+ "contamination.elements[].scratches.seed": {
+  "label": "seed",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0,
+  "max": 4294967295
+ },
+ "contamination.elements[].scratches.texture": {
+  "label": "texture",
+  "kind": "text",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination"
+ },
+ "contamination.elements[].smudge.enabled": {
+  "label": "enabled",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination"
+ },
+ "contamination.elements[].smudge.radiusMm": {
+  "label": "radius (mm)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0.1,
+  "max": 200
+ },
+ "contamination.elements[].smudge.thicknessNm": {
+  "label": "thickness (nm)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0,
+  "max": 10000
+ },
+ "contamination.elements[].smudge.rmsNm": {
+  "label": "rms (nm)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0,
+  "max": 1000
+ },
+ "contamination.elements[].smudge.streakWidthUm": {
+  "label": "streak width (um)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0.1,
+  "max": 1000
+ },
+ "contamination.elements[].smudge.streakLengthUm": {
+  "label": "streak length (um)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0.1,
+  "max": 100000
+ },
+ "contamination.elements[].smudge.wipeAngle": {
+  "label": "wipe angle (deg)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination"
+ },
+ "contamination.elements[].smudge.wipeRadiusMm": {
+  "label": "wipe radius (mm)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0,
+  "max": 500
+ },
+ "contamination.elements[].smudge.ridgeCount": {
+  "label": "ridges",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0,
+  "max": 400
+ },
+ "contamination.elements[].smudge.ridgeThicknessNm": {
+  "label": "ridge thickness (nm)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0,
+  "max": 5000
+ },
+ "contamination.elements[].smudge.ridgeWidthUm": {
+  "label": "ridge width (um)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 1,
+  "max": 1000
+ },
+ "contamination.elements[].smudge.tailExponent": {
+  "label": "tail exponent",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0,
+  "max": 8
+ },
+ "contamination.elements[].smudge.index": {
+  "label": "index",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 1,
+  "max": 3
+ },
+ "contamination.elements[].smudge.seed": {
+  "label": "seed",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0,
+  "max": 4294967295
+ },
+ "contamination.elements[].smudge.texture": {
+  "label": "texture",
+  "kind": "text",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination"
+ },
+ "contamination.elements[].haze.enabled": {
+  "label": "enabled",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination"
+ },
+ "contamination.elements[].haze.rmsNm": {
+  "label": "rms (nm)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0,
+  "max": 1000
+ },
+ "contamination.elements[].haze.correlationUm": {
+  "label": "correlation (um)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0.1,
+  "max": 1000
+ },
+ "contamination.elements[].haze.index": {
+  "label": "index",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 1,
+  "max": 3
+ },
+ "contamination.elements[].haze.texture": {
+  "label": "texture",
+  "kind": "text",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination"
+ },
+ "contamination.elements[].drops.enabled": {
+  "label": "enabled",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination"
+ },
+ "contamination.elements[].drops.coverage": {
+  "label": "coverage",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0,
+  "max": 0.9
+ },
+ "contamination.elements[].drops.radiusMinMm": {
+  "label": "min radius (mm)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0.01,
+  "max": 10
+ },
+ "contamination.elements[].drops.radiusMaxMm": {
+  "label": "max radius (mm)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0.01,
+  "max": 10
+ },
+ "contamination.elements[].drops.contactAngle": {
+  "label": "contact angle (deg)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 1,
+  "max": 90
+ },
+ "contamination.elements[].drops.seed": {
+  "label": "seed",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0,
+  "max": 4294967295
+ },
+ "contamination.pane.distanceMm": {
+  "label": "distance (mm)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 1,
+  "max": 10000
+ },
+ "contamination.pane.index": {
+  "label": "index",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 1,
+  "max": 3
+ },
+ "contamination.pane.drops.enabled": {
+  "label": "enabled",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination"
+ },
+ "contamination.pane.drops.coverage": {
+  "label": "coverage",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0,
+  "max": 0.9
+ },
+ "contamination.pane.drops.radiusMinMm": {
+  "label": "min radius (mm)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0.01,
+  "max": 10
+ },
+ "contamination.pane.drops.radiusMaxMm": {
+  "label": "max radius (mm)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0.01,
+  "max": 10
+ },
+ "contamination.pane.drops.contactAngle": {
+  "label": "contact angle (deg)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 1,
+  "max": 90
+ },
+ "contamination.pane.drops.seed": {
+  "label": "seed",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0,
+  "max": 4294967295
+ },
+ "contamination.pane.dust.enabled": {
+  "label": "enabled",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination"
+ },
+ "contamination.pane.dust.level": {
+  "label": "level",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 2,
+  "max": 5000
+ },
+ "contamination.pane.dust.minSizeUm": {
+  "label": "min size (um)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 1,
+  "max": 1000
+ },
+ "contamination.pane.dust.diffuse": {
+  "label": "diffuse",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0,
+  "max": 1
+ },
+ "contamination.pane.dust.seed": {
+  "label": "seed",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0,
+  "max": 4294967295
+ },
+ "contamination.inner.surface": {
+  "label": "surface",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 1,
+  "max": 200
+ },
+ "contamination.inner.dust.enabled": {
+  "label": "enabled",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination"
+ },
+ "contamination.inner.dust.level": {
+  "label": "level",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 2,
+  "max": 5000
+ },
+ "contamination.inner.dust.minSizeUm": {
+  "label": "min size (um)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 1,
+  "max": 1000
+ },
+ "contamination.inner.dust.diffuse": {
+  "label": "diffuse",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0,
+  "max": 1
+ },
+ "contamination.inner.dust.seed": {
+  "label": "seed",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "contamination",
+  "min": 0,
+  "max": 4294967295
+ },
+ "group.ghosts": {
+  "label": "Ghosts",
+  "kind": "group",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": null
+ },
+ "group.ghosts.switch": {
+  "label": "Ghosts",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "ghosts"
+ },
+ "ghosts.maxReflections": {
+  "label": "max reflections",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "ghosts",
+  "options": [
+   "0",
+   "2",
+   "4",
+   "6"
+  ]
+ },
+ "ghosts.minEnergy": {
+  "label": "min energy",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "ghosts",
+  "min": 1e-12
+ },
+ "ghosts.gridSize": {
+  "label": "grid size",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "ghosts",
+  "min": 2,
+  "max": 512
+ },
+ "ghosts.culledGridSize": {
+  "label": "culled grid size",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "ghosts",
+  "min": 0,
+  "max": 512
+ },
+ "ghosts.cullFadeStops": {
+  "label": "cull fade (stops)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "ghosts",
+  "min": 0,
+  "max": 8
+ },
+ "ghosts.cellPixels": {
+  "label": "cell pixels",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "ghosts",
+  "min": 0,
+  "max": 64
+ },
+ "ghosts.edgeDiffraction": {
+  "label": "edge diffraction",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "ghosts"
+ },
+ "ghosts.allOn": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "ghosts"
+ },
+ "ghosts.allOff": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "ghosts"
+ },
+ "ghosts.resetOverrides": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "ghosts"
+ },
+ "ghosts.list": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "ghosts"
+ },
+ "ghosts.group.enabled": {
+  "label": "surface 1 (sphere)",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "ghosts"
+ },
+ "ghosts.overrides[].enabled": {
+  "label": "",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "ghosts"
+ },
+ "ghosts.overrides[].gain": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "ghosts",
+  "min": 0
+ },
+ "ghosts.overrides[].tint[]": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "ghosts",
+  "min": 0
+ },
+ "group.starburst": {
+  "label": "Starburst",
+  "kind": "group",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": null
+ },
+ "group.starburst.switch": {
+  "label": "Starburst",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "starburst"
+ },
+ "starburst.enabled": {
+  "label": "enabled",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "starburst"
+ },
+ "starburst.gain": {
+  "label": "gain",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "starburst",
+  "min": 0
+ },
+ "starburst.size": {
+  "label": "size",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "starburst",
+  "min": 0.01,
+  "max": 100
+ },
+ "starburst.falloff": {
+  "label": "falloff",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "starburst",
+  "min": 0,
+  "max": 64
+ },
+ "starburst.fieldDependent": {
+  "label": "field dependent",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "starburst"
+ },
+ "group.glare": {
+  "label": "Glare",
+  "kind": "group",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": null
+ },
+ "group.glare.switch": {
+  "label": "Glare",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "glare"
+ },
+ "glare.enabled": {
+  "label": "enabled",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "glare"
+ },
+ "glare.gain": {
+  "label": "gain",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "glare",
+  "min": 0
+ },
+ "glare.fraction": {
+  "label": "fraction",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "glare",
+  "min": 0.00001,
+  "max": 1
+ },
+ "glare.exponent": {
+  "label": "exponent",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "glare",
+  "min": 0.1,
+  "max": 8
+ },
+ "glare.thetaZero": {
+  "label": "theta0 (deg)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "glare",
+  "min": 0.0001,
+  "max": 10
+ },
+ "glare.veil": {
+  "label": "veil",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "glare",
+  "min": 0,
+  "max": 1
+ },
+ "group.lensBlur": {
+  "label": "Lens blur",
+  "kind": "group",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": null
+ },
+ "group.lensBlur.switch": {
+  "label": "Lens blur",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "lensBlur"
+ },
+ "lensBlur.enabled": {
+  "label": "enabled",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "lensBlur"
+ },
+ "lensBlur.mix": {
+  "label": "mix",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "lensBlur",
+  "min": 0,
+  "max": 1
+ },
+ "lensBlur.fieldSamples[]": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "lensBlur",
+  "min": 2,
+  "max": 33
+ },
+ "lensBlur.pupilSamples": {
+  "label": "pupil samples",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "lensBlur",
+  "min": 8,
+  "max": 512
+ },
+ "lensBlur.maxRadiusPx": {
+  "label": "max radius (px)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "lensBlur",
+  "min": 0,
+  "max": 22
+ },
+ "lensBlur.diffraction": {
+  "label": "diffraction",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "lensBlur"
+ },
+ "lensBlur.edge": {
+  "label": "edge",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "lensBlur",
+  "options": [
+   "black",
+   "repeat"
+  ]
+ },
+ "group.depthOfField": {
+  "label": "Depth of field",
+  "kind": "group",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": null
+ },
+ "group.depthOfField.switch": {
+  "label": "Depth of field",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "depthOfField"
+ },
+ "animation.sensor.focusDistanceMm": {
+  "label": "",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "depthOfField",
+  "options": [
+   "fixed",
+   "keys",
+   "camera"
+  ]
+ },
+ "sensor.focusDistanceMm": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "depthOfField",
+  "min": 1
+ },
+ "depthOfField.useDepth": {
+  "label": "use depth",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "depthOfField"
+ },
+ "depthOfField.flatDepthMm": {
+  "label": "flat depth (mm)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "depthOfField",
+  "min": 1,
+  "max": 1000000
+ },
+ "depthOfField.quality": {
+  "label": "quality",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "depthOfField",
+  "options": [
+   "preview",
+   "low",
+   "medium",
+   "high",
+   "full",
+   "custom"
+  ]
+ },
+ "depthOfField.mode": {
+  "label": "mode",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "depthOfField",
+  "options": [
+   "draft",
+   "full"
+  ]
+ },
+ "depthOfField.bandPx": {
+  "label": "band (px)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "depthOfField",
+  "min": 0.05,
+  "max": 16
+ },
+ "depthOfField.nodePx": {
+  "label": "node spacing (px)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "depthOfField",
+  "min": 16,
+  "max": 1024
+ },
+ "depthOfField.pupilSamples": {
+  "label": "pupil samples",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "depthOfField",
+  "min": 16,
+  "max": 512
+ },
+ "depthOfField.maxConvRadiusPx": {
+  "label": "max conv radius (px)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "depthOfField",
+  "min": 16,
+  "max": 1024
+ },
+ "depthOfField.exactThreshold": {
+  "label": "exact threshold",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "depthOfField",
+  "min": 0.001,
+  "max": 1000
+ },
+ "depthOfField.exactBlurPx": {
+  "label": "exact blur (px)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "depthOfField",
+  "min": 0,
+  "max": 64
+ },
+ "depthOfField.plateOverscan": {
+  "label": "plate overscan",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "depthOfField",
+  "min": 0,
+  "max": 1
+ },
+ "depthOfField.extendEdges": {
+  "label": "extend edges",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "depthOfField"
+ },
+ "depthOfField.compensateVignetting": {
+  "label": "compensate vignetting",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "depthOfField"
+ },
+ "depthOfField.compensateDistortion": {
+  "label": "compensate distortion",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "depthOfField"
+ },
+ "depthOfField.fill": {
+  "label": "fill",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "depthOfField"
+ },
+ "group.camera": {
+  "label": "Camera",
+  "kind": "group",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": null
+ },
+ "camera.sceneUnitToMm": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "camera",
+  "min": 0.000001
+ },
+ "rig.camera.unitPreset": {
+  "label": "",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "camera",
+  "options": [
+   "preset",
+   "millimeters",
+   "centimeters",
+   "meters",
+   "inches"
+  ]
+ },
+ "camera.fit": {
+  "label": "lens fit",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "camera",
+  "options": [
+   "Fit to camera",
+   "Physical"
+  ]
+ },
+ "group.sensor": {
+  "label": "Sensor",
+  "kind": "group",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": null
+ },
+ "sensor.height": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensor",
+  "min": 0.1
+ },
+ "sensor.cols": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensor",
+  "min": 1,
+  "max": 16384
+ },
+ "sensor.rows": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensor",
+  "min": 1,
+  "max": 16384
+ },
+ "rig.sensor.zAuto": {
+  "label": "auto",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensor"
+ },
+ "sensor.z": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensor"
+ },
+ "rig.animation.frame": {
+  "label": "frame",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensor",
+  "min": 0
+ },
+ "sensor.activeArea.enabled": {
+  "label": "enabled",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensor"
+ },
+ "rig.sensor.activeArea.widthAuto": {
+  "label": "auto",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensor"
+ },
+ "rig.sensor.activeArea.heightAuto": {
+  "label": "auto",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensor"
+ },
+ "sensor.activeArea.offsetXMm": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensor"
+ },
+ "sensor.activeArea.offsetYMm": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensor"
+ },
+ "sensor.stack": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensor"
+ },
+ "rig.stack.add": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensor"
+ },
+ "group.sensorArtifacts": {
+  "label": "Sensor artifacts",
+  "kind": "group",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": null
+ },
+ "group.sensorArtifacts.switch": {
+  "label": "Sensor artifacts",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorArtifacts"
+ },
+ "sensor.reflectance": {
+  "label": "reflectance",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorArtifacts",
+  "min": 0,
+  "max": 1
+ },
+ "sensor.irCut.enabled": {
+  "label": "enabled",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorArtifacts"
+ },
+ "sensor.irCut.edgeNm": {
+  "label": "edge (nm)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorArtifacts",
+  "min": 380,
+  "max": 900
+ },
+ "sensor.irCut.widthNm": {
+  "label": "width (nm)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorArtifacts",
+  "min": 0.5,
+  "max": 200
+ },
+ "sensor.irCut.reflectance": {
+  "label": "reflectance",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorArtifacts",
+  "min": 0,
+  "max": 1
+ },
+ "sensor.bloom.enabled": {
+  "label": "enabled",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorArtifacts"
+ },
+ "sensor.bloom.gain": {
+  "label": "gain",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorArtifacts",
+  "min": 0
+ },
+ "sensor.bloom.radiusPx": {
+  "label": "radius (px)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorArtifacts",
+  "min": 0.1,
+  "max": 256
+ },
+ "sensor.bloom.threshold": {
+  "label": "threshold",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorArtifacts",
+  "min": 0,
+  "max": 1000000
+ },
+ "sensor.bloom.tailFraction": {
+  "label": "tail fraction",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorArtifacts",
+  "min": 0,
+  "max": 1
+ },
+ "sensor.bloom.tailExponent": {
+  "label": "tail exponent",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorArtifacts",
+  "min": 2.05,
+  "max": 8
+ },
+ "sensor.halation.enabled": {
+  "label": "enabled",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorArtifacts"
+ },
+ "sensor.halation.gain": {
+  "label": "gain",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorArtifacts",
+  "min": 0
+ },
+ "sensor.halation.radiusPx": {
+  "label": "radius (px)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorArtifacts",
+  "min": 2,
+  "max": 1024
+ },
+ "sensor.halation.tint[]": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorArtifacts",
+  "min": 0
+ },
+ "sensor.dust.enabled": {
+  "label": "enabled",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorArtifacts"
+ },
+ "sensor.dust.gain": {
+  "label": "gain",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorArtifacts",
+  "min": 0
+ },
+ "sensor.dust.level": {
+  "label": "level",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorArtifacts",
+  "min": 2,
+  "max": 5000
+ },
+ "sensor.dust.minSizeUm": {
+  "label": "min size (um)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorArtifacts",
+  "min": 1,
+  "max": 1000
+ },
+ "sensor.dust.distanceMm": {
+  "label": "distance (mm)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorArtifacts",
+  "min": 0.01,
+  "max": 20
+ },
+ "sensor.dust.seed": {
+  "label": "seed",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorArtifacts",
+  "min": 0,
+  "max": 4294967295
+ },
+ "sensor.dust.texture": {
+  "label": "texture",
+  "kind": "text",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorArtifacts"
+ },
+ "sensor.dust.display": {
+  "label": "display",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorArtifacts",
+  "options": [
+   "apply to layers",
+   "show gain map"
+  ]
+ },
+ "group.sensorResponse": {
+  "label": "Sensor response",
+  "kind": "group",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": null
+ },
+ "group.sensorResponse.switch": {
+  "label": "Sensor response",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorResponse"
+ },
+ "sensor.photosite.electronsPerUnit": {
+  "label": "electrons per unit",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorResponse",
+  "min": 0.001,
+  "max": 10000000
+ },
+ "sensor.photosite.fullWellElectrons": {
+  "label": "full well (e-)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorResponse",
+  "min": 1,
+  "max": 100000000
+ },
+ "sensor.olpf.enabled": {
+  "label": "enabled",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorResponse"
+ },
+ "sensor.olpf.spacingPx": {
+  "label": "spacing (px)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorResponse",
+  "min": 0,
+  "max": 4
+ },
+ "sensor.mosaic.enabled": {
+  "label": "enabled",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorResponse"
+ },
+ "sensor.mosaic.pattern": {
+  "label": "pattern",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorResponse",
+  "options": [
+   "rggb",
+   "bggr",
+   "grbg",
+   "gbrg"
+  ]
+ },
+ "sensor.mosaic.demosaic": {
+  "label": "demosaic",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorResponse",
+  "options": [
+   "bilinear",
+   "malvar",
+   "ahd"
+  ]
+ },
+ "sensor.noise.preset": {
+  "label": "preset",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorResponse",
+  "options": [
+   "IMX226",
+   "IMX178",
+   "IMX183",
+   "IMX540",
+   "GMAX3265",
+   "IMX264",
+   "IMX304",
+   "IMX253",
+   "CMV12000",
+   "IMX249",
+   "IMX287",
+   "custom"
+  ]
+ },
+ "sensor.noise.enabled": {
+  "label": "enabled",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorResponse"
+ },
+ "sensor.noise.gain": {
+  "label": "gain",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorResponse",
+  "min": 0
+ },
+ "sensor.noise.seed": {
+  "label": "seed",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorResponse",
+  "min": 0,
+  "max": 4294967295
+ },
+ "sensor.noise.shot": {
+  "label": "shot",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorResponse"
+ },
+ "sensor.noise.readElectrons": {
+  "label": "read (e-)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorResponse",
+  "min": 0
+ },
+ "sensor.noise.rowElectrons": {
+  "label": "row (e-)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorResponse",
+  "min": 0
+ },
+ "sensor.noise.columnElectrons": {
+  "label": "column (e-)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorResponse",
+  "min": 0
+ },
+ "sensor.noise.prnu": {
+  "label": "prnu",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorResponse",
+  "min": 0,
+  "max": 0.999
+ },
+ "sensor.grain.preset": {
+  "label": "preset",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorResponse",
+  "options": [
+   "Tri-X 400",
+   "Tri-X 320",
+   "T-Max 100",
+   "T-Max 400",
+   "T-Max P3200",
+   "Plus-X 125",
+   "Double-X 5222",
+   "Acros 100",
+   "Vision3 50D",
+   "Vision3 200T",
+   "Vision3 250D",
+   "Vision3 500T",
+   "custom"
+  ]
+ },
+ "sensor.grain.enabled": {
+  "label": "enabled",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorResponse"
+ },
+ "sensor.grain.gain": {
+  "label": "gain",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorResponse",
+  "min": 0
+ },
+ "sensor.grain.seed": {
+  "label": "seed",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorResponse",
+  "min": 0,
+  "max": 4294967295
+ },
+ "sensor.grain.radiusUm[]": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorResponse",
+  "min": 0.001,
+  "max": 100
+ },
+ "sensor.grain.gamma": {
+  "label": "gamma",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorResponse",
+  "min": 0.01
+ },
+ "sensor.grain.fogDensity": {
+  "label": "fog density",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorResponse",
+  "min": 0
+ },
+ "sensor.grain.toe": {
+  "label": "toe",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorResponse",
+  "min": 0.000001,
+  "max": 10
+ },
+ "sensor.highlights.enabled": {
+  "label": "enabled",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorResponse"
+ },
+ "sensor.highlights.clip": {
+  "label": "clip",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorResponse"
+ },
+ "sensor.highlights.desaturation": {
+  "label": "desaturation",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorResponse",
+  "min": 0,
+  "max": 1
+ },
+ "sensor.highlights.desaturationStart": {
+  "label": "desaturation start",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorResponse",
+  "min": 0,
+  "max": 0.999
+ },
+ "sensor.highlights.shoulder": {
+  "label": "shoulder",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorResponse"
+ },
+ "sensor.highlights.shoulderStart": {
+  "label": "shoulder start",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorResponse",
+  "min": 0
+ },
+ "sensor.highlights.shoulderWhite": {
+  "label": "shoulder white",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "sensorResponse",
+  "min": 0
+ },
+ "group.render": {
+  "label": "Render",
+  "kind": "group",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": null
+ },
+ "render.wavelengths": {
+  "label": "wavelengths",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "render",
+  "min": 1,
+  "max": 64
+ },
+ "render.exposure": {
+  "label": "exposure (stops)",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "render"
+ },
+ "render.primary": {
+  "label": "primary",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "render"
+ },
+ "render.primarySource": {
+  "label": "primary source",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "render",
+  "options": [
+   "none",
+   "plate relensed",
+   "emitter disks"
+  ]
+ },
+ "render.waveImage": {
+  "label": "wave image",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "render"
+ },
+ "render.ghosts": {
+  "label": "ghosts",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "render"
+ },
+ "render.ghostScale": {
+  "label": "",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "render",
+  "options": [
+   "1",
+   "1/2",
+   "1/4",
+   "1/8",
+   "1/16"
+  ]
+ },
+ "render.patternScale": {
+  "label": "",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "render",
+  "options": [
+   "1",
+   "1/2",
+   "1/4",
+   "1/8",
+   "1/16"
+  ]
+ },
+ "render.flareOutput": {
+  "label": "flare output",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "render",
+  "options": [
+   "Full",
+   "1/2",
+   "1/4",
+   "1/8"
+  ]
+ },
+ "render.plateEffectsOutput": {
+  "label": "plate effects output",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "render",
+  "options": [
+   "Full",
+   "1/2",
+   "1/4",
+   "1/8"
+  ]
+ },
+ "render.flareTint.enabled": {
+  "label": "flare tint",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "render"
+ },
+ "render.flareTint.color[]": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": "render",
+  "min": 0
+ },
+ "app.stripRig": {
+  "label": "Rig",
+  "kind": "button",
+  "scope": "main",
+  "pane": "pane-rig",
+  "group": null
+ },
+ "viewport.draft.quality": {
+  "label": "",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "main",
+  "group": null,
+  "options": [
+   "fast",
+   "normal",
+   "real"
+  ]
+ },
+ "viewport.draft.mode": {
+  "label": "",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "main",
+  "group": null,
+  "options": [
+   "off",
+   "interactive",
+   "always"
+  ]
+ },
+ "viewport.draft.gridSize": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "viewport.draft.culledGridSize": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "viewport.draft.wavelengths": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "viewport.draft.resolution": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "viewport.draft.patternScale": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "viewport.draft.ghostScale": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "viewport.draft.idleMs": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "viewport.draft.realWavelengths": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "transport.fill": {
+  "label": "",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "main",
+  "group": null,
+  "options": [
+   "off",
+   "draft",
+   "full"
+  ]
+ },
+ "transport.cacheMB": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "transport.precision": {
+  "label": "",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "main",
+  "group": null,
+  "options": [
+   "auto",
+   "half",
+   "float"
+  ]
+ },
+ "transport.sourceMB": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "transport.prefetch": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "transport.cullHeadroom": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "transport.flush": {
+  "label": "Flush cache",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "library.search": {
+  "label": "filter by name, maker, type, notes",
+  "kind": "text",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "library.gallery": {
+  "label": "Gallery",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "library.installPack": {
+  "label": "Install",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "library.packs": {
+  "label": "Packs",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "packs.install": {
+  "label": "Install",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "packs.openFolder": {
+  "label": "Open folder",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "render.preset.beauty": {
+  "label": "Beauty",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "render.preset.ghostLayers": {
+  "label": "Ghost layers",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "render.preset.stmaps": {
+  "label": "STMaps",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "render.preset.sequence": {
+  "label": "Sequence",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "render.outputDir": {
+  "label": "",
+  "kind": "text",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "render.browse": {
+  "label": "",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "render.pattern": {
+  "label": "File name pattern",
+  "kind": "text",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "render.frames": {
+  "label": "",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "main",
+  "group": null,
+  "options": [
+   "Current frame",
+   "Sequence range"
+  ]
+ },
+ "render.first": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "render.last": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "render.fileType": {
+  "label": "",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "main",
+  "group": null,
+  "options": [
+   "EXR half",
+   "EXR float"
+  ]
+ },
+ "render.png": {
+  "label": "PNG preview",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "render.ghostScaleOverride": {
+  "label": "",
+  "kind": "number",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "render.ghostScaleInherit": {
+  "label": "Inherit",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "render.layers.plate": {
+  "label": "Plate",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "render.layers.primary": {
+  "label": "Primary",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "render.layers.ghosts": {
+  "label": "Ghosts (combined)",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "render.layers.barrel": {
+  "label": "Barrel",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "render.layers.starburst": {
+  "label": "Starburst",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "render.layers.glare": {
+  "label": "Glare",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "render.layers.contamination": {
+  "label": "Contamination",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "render.layers.edgeScatter": {
+  "label": "Edge scatter",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "render.layers.dust": {
+  "label": "Sensor dust (gain)",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "render.layers.bloom": {
+  "label": "Bloom",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "render.layers.halation": {
+  "label": "Halation",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "render.layers.response": {
+  "label": "Sensor response (response, noise, grain)",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "render.ghostList": {
+  "label": "Ghosts …",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "render.ghostsAll": {
+  "label": "All",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "render.ghostsNone": {
+  "label": "None",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "render.ghost": {
+  "label": "1-2",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "render.stmaps.mono": {
+  "label": "Mono (550 nm)",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "render.stmaps.chromatic": {
+  "label": "Chromatic (red, green, blue)",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "render.run": {
+  "label": "Run",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "render.cancel": {
+  "label": "Cancel",
+  "kind": "button",
+  "scope": "main",
+  "pane": "main",
+  "group": null
+ },
+ "lens.surfaces[].conic": {
+  "label": "conic k",
+  "kind": "number",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "lens"
+ },
+ "lens.surfaces[].a2": {
+  "label": "A2",
+  "kind": "number",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "lens"
+ },
+ "lens.surfaces[].coefficients[]": {
+  "label": "",
+  "kind": "number",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "lens"
+ },
+ "lens.surfaces[].oddCoefficients[]": {
+  "label": "",
+  "kind": "number",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "lens"
+ },
+ "lens.surfaces[].coating.n": {
+  "label": "",
+  "kind": "number",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "lens",
+  "min": 1
+ },
+ "lens.surfaces[].coating.lambda": {
+  "label": "",
+  "kind": "number",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "lens",
+  "min": 300,
+  "max": 1000
+ },
+ "lens.surfaces[].edgeFinish": {
+  "label": "edge finish",
+  "kind": "menu",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "lens",
+  "options": [
+   "lens default",
+   "none",
+   "ground",
+   "inked",
+   "anodized"
+  ]
+ },
+ "rig.surfaces.rimLoss": {
+  "label": "read",
+  "kind": "button",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "lens"
+ },
+ "lens.surfaces[].axis": {
+  "label": "axis (deg)",
+  "kind": "number",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "lens"
+ },
+ "lens.surfaces[].radiusX": {
+  "label": "",
+  "kind": "number",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "lens"
+ },
+ "lens.surfaces[].radiusY": {
+  "label": "",
+  "kind": "number",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "lens"
+ },
+ "lens.surfaces[].conicX": {
+  "label": "",
+  "kind": "number",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "lens"
+ },
+ "lens.surfaces[].conicY": {
+  "label": "",
+  "kind": "number",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "lens"
+ },
+ "lens.surfaces[].glass.n": {
+  "label": "",
+  "kind": "number",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "lens",
+  "min": 1
+ },
+ "lens.surfaces[].glass.v": {
+  "label": "",
+  "kind": "number",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "lens",
+  "min": 1
+ },
+ "lens.surfaces[].glass.sellmeier[]": {
+  "label": "",
+  "kind": "number",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "lens"
+ },
+ "rig.walls.reset": {
+  "label": "",
+  "kind": "button",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "barrel"
+ },
+ "lens.walls[].radiusMm": {
+  "label": "",
+  "kind": "button",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "barrel"
+ },
+ "lens.walls[].zStartMm": {
+  "label": "",
+  "kind": "button",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "barrel"
+ },
+ "lens.walls[].zEndMm": {
+  "label": "",
+  "kind": "button",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "barrel"
+ },
+ "lens.walls[].reflectance": {
+  "label": "",
+  "kind": "button",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "barrel"
+ },
+ "lens.walls[].roughnessNm": {
+  "label": "",
+  "kind": "button",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "barrel"
+ },
+ "lens.walls[].finish": {
+  "label": "",
+  "kind": "button",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "barrel"
+ },
+ "rig.walls.remove": {
+  "label": "",
+  "kind": "button",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "barrel"
+ },
+ "lens.walls[].wavinessRad": {
+  "label": "",
+  "kind": "button",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "barrel"
+ },
+ "lens.walls[].wavinessMm": {
+  "label": "",
+  "kind": "button",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "barrel"
+ },
+ "lens.walls[].grooveDepthUm": {
+  "label": "",
+  "kind": "button",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "barrel"
+ },
+ "lens.walls[].grooveMm": {
+  "label": "",
+  "kind": "button",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "barrel"
+ },
+ "lens.walls[].grooveOrders": {
+  "label": "",
+  "kind": "button",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "barrel"
+ },
+ "lens.walls[].seed": {
+  "label": "",
+  "kind": "button",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "barrel"
+ },
+ "sensor.stack[].thicknessMm": {
+  "label": "",
+  "kind": "number",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "sensor",
+  "min": 0.001
+ },
+ "sensor.stack[].glass": {
+  "label": "",
+  "kind": "menu",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "sensor",
+  "options": [
+   "N-BK7",
+   "N-BAK4",
+   "N-SK14",
+   "N-SK16",
+   "N-SSK5",
+   "N-BAF10",
+   "N-LAK9",
+   "N-LAK8",
+   "N-LAF3",
+   "N-LAF7",
+   "N-LAF21",
+   "N-LASF44",
+   "F2",
+   "F5",
+   "SF1",
+   "SF2",
+   "SF5",
+   "N-SF1",
+   "N-SF5",
+   "N-SF6",
+   "N-SF10",
+   "N-SF11",
+   "N-SF15",
+   "N-FK51A",
+   "N-FK58",
+   "N-PK52A",
+   "S-FPL51",
+   "S-FPL53",
+   "S-FPM2"
+  ]
+ },
+ "sensor.stack[].coating": {
+  "label": "",
+  "kind": "menu",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "sensor",
+  "options": [
+   "none",
+   "QW",
+   "uncoated",
+   "single-mgf2",
+   "v-coat",
+   "qhq-broadband",
+   "multicoat-1970s",
+   "broadband-modern",
+   "vintage-amber-single",
+   "vintage-amber-double",
+   "vintage-magenta-single",
+   "vintage-magenta-double",
+   "nanostructure-graded"
+  ]
+ },
+ "sensor.stack[].gapMm": {
+  "label": "",
+  "kind": "number",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "sensor",
+  "min": 0
+ },
+ "rig.stack.remove": {
+  "label": "",
+  "kind": "button",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "sensor"
+ },
+ "sensor.activeArea.widthMm": {
+  "label": "",
+  "kind": "number",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "sensor",
+  "min": 0.1
+ },
+ "sensor.activeArea.heightMm": {
+  "label": "",
+  "kind": "number",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "sensor",
+  "min": 0.1
+ },
+ "library.details": {
+  "label": "",
+  "kind": "button",
+  "scope": "library",
+  "pane": "library",
+  "group": null
+ }
+}

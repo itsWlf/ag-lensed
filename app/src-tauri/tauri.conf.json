@@ -1,0 +1,47 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "lensed",
+  "mainBinaryName": "lensed",
+  "version": "0.1.0",
+  "identifier": "com.lensed.app",
+  "build": {
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "copyright": "Copyright 2026 Seth Josephson, Enrique De la Garza, and Jeff Hodges",
+    "targets": ["nsis"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "../../index.html": "repo/index.html",
+      "../../brand": "repo/brand",
+      "../../core": "repo/core",
+      "../../kernels": "repo/kernels",
+      "../../host/web": "repo/host/web",
+      "../../lenses/*.json": "repo/lenses/",
+      "../../lenses/.thumbs": "repo/lenses/.thumbs",
+      "../../lenses/lookalike": "repo/lenses/lookalike",
+      "../../lenses/patents": "repo/lenses/patents",
+      "../../serve.py": "repo/serve.py",
+      "../../host/py/lensed_host": "repo/host/py/lensed_host",
+      "../../docs": "repo/docs",
+      "pyenv-stage/python": "repo/host/py/python",
+      "pyenv-stage/THIRD_PARTY_NOTICES.txt": "THIRD_PARTY_NOTICES.txt",
+      "../../LICENSE": "LICENSE",
+      "../../NOTICE": "NOTICE"
+    }
+  }
+}

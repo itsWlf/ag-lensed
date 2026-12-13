@@ -1,0 +1,210 @@
+{
+  "lensed": 1,
+  "name": "Sonnar 50mm f/2",
+  "meta": {
+    "category": "classic",
+    "maker": "Zeiss Ikon",
+    "source": "US 1,998,704, L. Bertele, Photographic objective, filed 1932, priority DE September 1, 1931, assigned to Zeiss Ikon, Example I. https://patents.google.com/patent/US1998704A/en",
+    "designer": "Ludwig Bertele",
+    "year": 1931,
+    "type": "Sonnar (three group, six element)",
+    "nominalEflMm": 50,
+    "nominalFNumber": 2,
+    "format": "35 mm full frame (36 x 24 mm)",
+    "notes": "Example I (f = 100, 1:2) scaled by 0.5, the layout of the Contax Sonnar 5 cm f/2. The patent gives no iris position and the drawing shows none, so the stop sits at the midpoint of the 15.0 air space between the middle and rear groups, where the related f/1.5 patent US 1,975,678 places its iris.",
+    "tags": {
+      "brand": "Zeiss",
+      "line": "Sonnar",
+      "kind": "prime",
+      "focalMm": 50.062,
+      "aperture": {
+        "fNumber": 2
+      },
+      "use": "photo",
+      "projection": "spherical",
+      "format": "fullframe",
+      "year": 1931,
+      "era": "1930s",
+      "coatingEra": "uncoated",
+      "structure": {
+        "elements": 6,
+        "groups": 3,
+        "aspheres": 0,
+        "cylinders": 0,
+        "biconics": 0,
+        "cementedGroups": 2
+      },
+      "designer": "Ludwig Bertele",
+      "source": "patent",
+      "basis": {
+        "brand": "meta",
+        "line": "title",
+        "focal": "prescription",
+        "aperture": "prescription",
+        "use": "meta",
+        "projection": "prescription",
+        "format": "meta",
+        "year": "meta",
+        "structure": "prescription",
+        "designer": "meta",
+        "source": "meta"
+      }
+    },
+    "coating": "uncoated"
+  },
+  "lens": {
+    "surfaces": [
+      {
+        "type": "sphere",
+        "radius": 28.5,
+        "thickness": 4,
+        "glass": "N-SK16",
+        "semiDiameter": 16.59,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 73.15,
+        "thickness": 0.2,
+        "glass": "air",
+        "semiDiameter": 16.59,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 18.1,
+        "thickness": 5,
+        "glass": "N-BAF10",
+        "semiDiameter": 13.63,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 55,
+        "thickness": 3,
+        "glass": {
+          "n": 1.4645,
+          "v": 65.7
+        },
+        "semiDiameter": 13.63,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -150,
+        "thickness": 3.4,
+        "glass": {
+          "n": 1.689,
+          "v": 31.2
+        },
+        "semiDiameter": 14.19,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 11.85,
+        "thickness": 3.75,
+        "glass": "air",
+        "semiDiameter": 11.49,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "stop",
+        "radius": 0,
+        "thickness": 3.75,
+        "glass": "air",
+        "semiDiameter": 7.278,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 100,
+        "thickness": 1,
+        "glass": {
+          "n": 1.5647,
+          "v": 55.8
+        },
+        "semiDiameter": 9.49,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 15.35,
+        "thickness": 6,
+        "glass": "N-BAF10",
+        "semiDiameter": 9.49,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -76.32,
+        "thickness": 0,
+        "glass": "air",
+        "semiDiameter": 9.49,
+        "coating": {
+          "type": "none"
+        }
+      }
+    ]
+  },
+  "iris": {
+    "blades": 8,
+    "fNumber": 2,
+    "rotation": 0,
+    "roundness": 0.1
+  },
+  "sensor": {
+    "width": 36,
+    "height": 24,
+    "cols": 1920,
+    "rows": 1280,
+    "z": "auto",
+    "focusDistanceMm": 1000000000
+  },
+  "camera": {
+    "sceneUnitToMm": 10
+  },
+  "sources": {
+    "mode": "luminance",
+    "threshold": 1,
+    "minPixels": 2,
+    "maxEmitters": 512,
+    "assumedDistanceMm": 1000000000
+  },
+  "ghosts": {
+    "maxReflections": 2,
+    "minEnergy": 0.00001,
+    "gridSize": 128,
+    "overrides": {}
+  },
+  "starburst": {
+    "enabled": true,
+    "gain": 0.1,
+    "size": 40,
+    "falloff": 5.3
+  },
+  "render": {
+    "wavelengths": 9,
+    "exposure": 0,
+    "primary": true,
+    "ghosts": true
+  }
+}

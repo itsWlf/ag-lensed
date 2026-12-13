@@ -1,0 +1,20 @@
+{
+  "name": "Fixture: version 0 rig in the shape of the first core/rig.js",
+  "meta": {
+    "notes": "A version 0 rig in the shape of the first core/rig.js, with no lensed field and sensor.rows 1280. ghosts.minEnergy is an energy ratio: render.primarySource, render.ghostScale, sources.overscan, sources.track, glare, and starburst.size/falloff are absent."
+  },
+  "lens": {
+    "surfaces": [
+      { "type": "stop", "radius": 0, "thickness": 2, "glass": "air", "semiDiameter": 9, "coating": { "type": "none" } },
+      { "type": "sphere", "radius": 51.68, "thickness": 5, "glass": "N-BK7", "semiDiameter": 12, "coating": { "type": "none" } },
+      { "type": "sphere", "radius": -51.68, "thickness": 0, "glass": "air", "semiDiameter": 12, "coating": { "type": "none" } }
+    ]
+  },
+  "iris": { "blades": 8, "fNumber": 2.8, "rotation": 0, "roundness": 0.1 },
+  "sensor": { "width": 36, "height": 24, "cols": 1920, "rows": 1280, "z": "auto", "focusDistanceMm": 1e9 },
+  "camera": { "sceneUnitToMm": 10 },
+  "sources": { "mode": "luminance", "threshold": 1.0, "minPixels": 2, "maxEmitters": 512, "assumedDistanceMm": 1e9 },
+  "ghosts": { "maxReflections": 2, "minEnergy": 1e-4, "gridSize": 32, "overrides": {} },
+  "starburst": { "enabled": true, "gain": 1.0 },
+  "render": { "wavelengths": 5, "exposure": 0, "primary": true, "ghosts": true }
+}

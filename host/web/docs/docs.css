@@ -1,0 +1,29 @@
+/* Documentation view, shared by docs.html and the in-app overlay. */
+
+.docsview { display: grid; grid-template-columns: 230px 1fr; height: 100%; background: var(--bg0); color: var(--text); font: 13px/1.5 var(--ui-font); outline: none; }
+.docsview .dnav { border-right: 1px solid var(--line); padding: 10px; overflow: auto; display: flex; flex-direction: column; gap: 8px; }
+.docsview .dsearch { width: 100%; background: var(--bg2); border: 1px solid var(--line2); padding: 4px 6px; color: var(--text-hi); }
+.docsview .dlinks { display: flex; flex-direction: column; }
+.docsview .dlinks a, .docsview .dback { color: var(--text); text-decoration: none; padding: 2px 4px; }
+.docsview .dlinks a:hover, .docsview .dback:hover { color: var(--text-hi); background: var(--bg2); }
+.docsview .dlinks a.on { color: var(--accent); }
+.docsview .dhead { color: var(--text-dim); margin-top: 10px; padding: 2px 4px; text-transform: uppercase; font-size: 11px; }
+.docsview .dcontent { overflow: auto; padding: 16px 28px 60px; }
+.docsview .dpage { max-width: 1000px; }
+.docsview h1 { font-size: 20px; color: var(--text-hi); font-weight: 600; margin: 4px 0 12px; }
+.docsview h2 { font-size: 15px; color: var(--text-hi); font-weight: 600; margin: 22px 0 6px; }
+.docsview p { margin: 6px 0 10px; max-width: 760px; }
+.docsview table.dref { border-collapse: collapse; width: 100%; margin: 6px 0 14px; }
+.docsview table.dref th { text-align: left; color: var(--text-dim); font-weight: normal; border-bottom: 1px solid var(--line2); padding: 3px 8px 3px 0; }
+.docsview table.dref td { border-bottom: 1px solid var(--line); padding: 4px 8px 4px 0; vertical-align: top; }
+.docsview table.dref td.k { width: 22%; color: var(--text-hi); }
+.docsview table.dref td.n { width: 14%; font-family: var(--mono); font-size: 11px; color: var(--text-dim); overflow-wrap: anywhere; }
+.docsview .key { font-family: var(--mono); font-size: 10px; color: var(--text-faint); }
+.docsview tr.flash td { background: var(--accent-bg); }
+.docsview .dhit { display: block; padding: 6px 0; border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; }
+.docsview .dhit:hover .dhl { color: var(--accent); }
+.docsview .dhl { color: var(--text-hi); margin-right: 10px; }
+.docsview .dhw { color: var(--text-dim); font-size: 11px; }
+.docsview .dht { display: block; color: var(--text); }
+.docsoverlay { position: fixed; inset: 0; z-index: 1000; }
+.docsoverlay.hidden { display: none; }

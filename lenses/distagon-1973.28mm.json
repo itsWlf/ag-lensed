@@ -1,0 +1,299 @@
+{
+  "lensed": 1,
+  "name": "Zeiss Distagon T* 2/28 (Glatzel patent, Example 4)",
+  "meta": {
+    "category": "photography",
+    "maker": "Carl Zeiss Stiftung",
+    "source": "US 3,958,864, Erhard Glatzel (Carl Zeiss Stiftung), High Power Photographic Objective with Large Angular Field, filed Nov 25 1974, priority DE 2359156 (Nov 28 1973) and DE 2436144 (Jul 29 1974), Example 4 (Fig. 1), f/2.1. https://patents.google.com/patent/US3958864A/en",
+    "designer": "Erhard Glatzel",
+    "year": 1973,
+    "type": "Retrofocus wide angle, 7 elements, 6 groups (one cemented doublet)",
+    "nominalEflMm": 28,
+    "nominalFNumber": 2.1,
+    "format": "35 mm full frame (36 x 24 mm)",
+    "notes": "Table normalized to F = 1.0000 in the patent, scaled by 28 here. Example 4 (f/2.1, 2w = 74.5 deg) is the closest of the patent's four worked examples to the CP.2 28mm T2.1's T stop, and its seven-element, one-cemented-doublet layout matches the element count and gross shapes seen in the cp2-cutaway-2011.28mm.draft.json digitized cutaway (see that rig's notes for the element by element comparison). This patent is cited as the CP.2 28's optical basis by its own marketing copy (Zeiss Eye Candy, ProVideoCoalition, quoting Adam Wilt), not confirmed by a Zeiss optical design credit; treat this rig as the closest known published prescription, not a confirmed as-built CP.2 cell. The patent's radius sign convention ('plus for convex toward the front, minus for concave toward the front') matches this rig's position based convention surface by surface (both call a surface whose center of curvature is on the sensor side positive), so radii are transcribed unchanged, not flipped. The patent gives nd for every element but no vd and no second index, so Abbe numbers are not in the source; v is assigned per element from the closest known historical Schott glass family of matching nd (noted per surface below) and flagged assumed. None of the patent's seven nd values are within 0.002 of a core/glass.js catalog nd, so every glass is {n, v}. The patent's data table has no aperture or semi diameter column; semi diameters here are a paraxial marginal ray trace at the full f/2.1 aperture (stop semi diameter solved so the entrance pupil diameter equals 28/2.1 mm) plus a flat 15 percent margin on the surfaces in front of the stop and 5 percent behind it, standing in for the chief ray height LENSES.md calls for since the patent gives no field ray data to weight by; this is an approximation, not a patent value. The patent places the aperture stop in an unlabeled central vertex space (CS) between the cemented doublet and the fifth element, shown only as tick marks in the figure with no coordinate; it is placed here at the midpoint of that space. Efl at 587.6 nm comes out at 28.00 mm from the scaled table directly, no adjustment made.",
+    "tags": {
+      "brand": "Zeiss",
+      "line": "Distagon",
+      "kind": "prime",
+      "focalMm": 27.97,
+      "aperture": {
+        "fNumber": 2.1
+      },
+      "use": "photo",
+      "projection": "spherical",
+      "format": "fullframe",
+      "year": 1973,
+      "era": "1970s",
+      "coatingEra": "multi",
+      "structure": {
+        "elements": 8,
+        "groups": 7,
+        "aspheres": 0,
+        "cylinders": 0,
+        "biconics": 0,
+        "cementedGroups": 1
+      },
+      "designer": "Erhard Glatzel",
+      "source": "cutaway",
+      "basis": {
+        "brand": "title",
+        "line": "title",
+        "focal": "prescription",
+        "aperture": "prescription",
+        "use": "meta",
+        "projection": "prescription",
+        "format": "meta",
+        "year": "meta",
+        "structure": "prescription",
+        "designer": "meta",
+        "source": "meta"
+      }
+    },
+    "coating": "multicoat-1970s"
+  },
+  "lens": {
+    "surfaces": [
+      {
+        "type": "sphere",
+        "radius": 52.85,
+        "thickness": 1.5624,
+        "glass": {
+          "n": 1.623,
+          "v": 58.2
+        },
+        "semiDiameter": 7.67,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 21.3528,
+        "thickness": 10.8528,
+        "glass": "air",
+        "semiDiameter": 7.58,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -67.2,
+        "thickness": 12.1744,
+        "glass": {
+          "n": 1.645,
+          "v": 58
+        },
+        "semiDiameter": 9,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -46.606,
+        "thickness": 0.28,
+        "glass": "air",
+        "semiDiameter": 10.61,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 23.8504,
+        "thickness": 1.736,
+        "glass": {
+          "n": 1.744,
+          "v": 44.8
+        },
+        "semiDiameter": 10.63,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 17.08,
+        "thickness": 9.0496,
+        "glass": "air",
+        "semiDiameter": 10.37,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 25.0376,
+        "thickness": 14.5432,
+        "glass": {
+          "n": 1.744,
+          "v": 44.8
+        },
+        "semiDiameter": 12.09,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -19.796,
+        "thickness": 2.8224,
+        "glass": {
+          "n": 1.669,
+          "v": 50.9
+        },
+        "semiDiameter": 10.68,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -64.4364,
+        "thickness": 2.0468,
+        "glass": "air",
+        "semiDiameter": 10.33,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "stop",
+        "radius": 0,
+        "thickness": 2.0468,
+        "glass": "air",
+        "semiDiameter": 8.42,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -26.0316,
+        "thickness": 1.1788,
+        "glass": {
+          "n": 1.847,
+          "v": 23.8
+        },
+        "semiDiameter": 8.25,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 38.2984,
+        "thickness": 1.9376,
+        "glass": "air",
+        "semiDiameter": 8.23,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -78.4504,
+        "thickness": 2.7076,
+        "glass": {
+          "n": 1.732,
+          "v": 49.8
+        },
+        "semiDiameter": 8.54,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -22.4504,
+        "thickness": 0.0924,
+        "glass": "air",
+        "semiDiameter": 8.92,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 4166.68,
+        "thickness": 3.668,
+        "glass": {
+          "n": 1.742,
+          "v": 44.9
+        },
+        "semiDiameter": 8.92,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -32.90938,
+        "thickness": 0,
+        "glass": "air",
+        "semiDiameter": 8.81,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      }
+    ]
+  },
+  "iris": {
+    "blades": 8,
+    "fNumber": 2.1,
+    "rotation": 0,
+    "roundness": 0.1
+  },
+  "sensor": {
+    "width": 36,
+    "height": 24,
+    "cols": 1920,
+    "rows": 1280,
+    "z": "auto",
+    "focusDistanceMm": 1000000000
+  },
+  "camera": {
+    "sceneUnitToMm": 10
+  },
+  "sources": {
+    "mode": "luminance",
+    "threshold": 1,
+    "minPixels": 2,
+    "maxEmitters": 512,
+    "assumedDistanceMm": 1000000000
+  },
+  "ghosts": {
+    "maxReflections": 2,
+    "minEnergy": 0.00001,
+    "gridSize": 128,
+    "overrides": {}
+  },
+  "starburst": {
+    "enabled": true,
+    "gain": 0.1,
+    "size": 40,
+    "falloff": 5.3
+  },
+  "render": {
+    "wavelengths": 9,
+    "exposure": 0,
+    "primary": true,
+    "ghosts": true
+  }
+}

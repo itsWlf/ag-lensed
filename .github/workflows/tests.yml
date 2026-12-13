@@ -1,0 +1,94 @@
+name: tests
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  node:
+    name: Node tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # Hosted runners have no GPU and no WebGPU, so tests/gpu.test.js skips itself with this set.
+      # The GPU parity check (tools/parity.mjs) needs a machine with a GPU; see docs/TESTING.md.
+      - name: Run node --test tests/
+        run: node --test tests/
+        env:
+          LENSED_SKIP_GPU: "1"
+
+  lint-js:
+    name: JavaScript type check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # The checker of tools/lint.mjs js; the repository itself has no Node dependencies.
+      - name: Get the TypeScript checker
+        run: npm install --no-save --no-package-lock typescript@6.0.3
+      - name: Check the files jsconfig.json names
+        run: node tools/lint.mjs js
+
+  python:
+    name: Python tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: host/py
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: astral-sh/setup-uv@v3
+      - name: Run pytest
+        run: uv run pytest
+
+  rust:
+    name: Rust engine and OpenFX plugin
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: engine
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # Every clippy warning fails the job, for the host and for the WebAssembly crates.
+      - name: Clippy over the engine
+        run: node tools/lint.mjs engine
+      # The core and the packer run on the CPU; the renderer's tests need a GPU and are not run here.
+      # The tests build with the release profile, as tools/check.mjs runs them, and the release build below reuses their dependencies.
+      - name: Test lensed-core and lensed-pack
+        working-directory: engine
+        run: cargo test --release -p lensed-core -p lensed-pack
+      - name: Build the renderer, the C ABI, and the command line
+        working-directory: engine
+        run: cargo build --release -p lensed-gpu -p lensed-ffi -p lensed-cli
+      - name: Check the C header against the Rust ABI
+        working-directory: engine
+        run: cargo test --release -p lensed-ffi --test header
+      # The plugin's overlay draws with OpenGL, whose headers the runner image does not carry.
+      - name: Install the OpenGL headers
+        run: sudo apt-get update && sudo apt-get install -y libgl1-mesa-dev
+      - name: Build the OpenFX bundle and its test host
+        run: |
+          cmake -S plugins/ofx -B plugins/ofx/build/cmake -DCMAKE_BUILD_TYPE=Release
+          cmake --build plugins/ofx/build/cmake

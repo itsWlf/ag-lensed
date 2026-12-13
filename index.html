@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lensed</title>
+<link rel="icon" href="brand/lensed-mark-small.svg" type="image/svg+xml">
+<link rel="stylesheet" href="host/web/styles.css">
+<link rel="stylesheet" href="host/web/export/export.css">
+<link rel="stylesheet" href="host/web/docs/docs.css">
+</head>
+<body>
+<div id="app">
+  <header id="bar">
+    <span class="brand"><img src="brand/lensed-mark-small.svg" alt="" width="16" height="16">Lensed</span>
+    <button class="btn flat" type="button" id="cmd-new" data-doc="top.new">New</button>
+    <button class="btn flat" type="button" id="cmd-open" data-doc="top.open">Open</button>
+    <button class="btn flat" type="button" id="cmd-save" data-doc="top.save">Save</button>
+    <button class="btn flat" type="button" id="cmd-save-as" data-doc="top.saveAs">Save As</button>
+    <button class="btn flat" type="button" id="cmd-render" data-doc="top.render">Render</button>
+    <span class="sep"></span>
+    <button class="btn flat" type="button" id="lens-library" data-doc="top.library">Library</button>
+    <button class="btn flat" type="button" id="cmd-open-lens" data-doc="top.openLens">Open Lens</button>
+    <button class="btn flat" type="button" id="cmd-save-lens" data-doc="top.saveLens">Save Lens</button>
+    <button class="btn flat" type="button" id="cmd-save-lens-as" data-doc="top.saveLensAs">Save Lens As</button>
+    <span class="sep"></span>
+    <button class="btn flat" type="button" id="cmd-undo" data-doc="top.undo">Undo</button>
+    <button class="btn flat" type="button" id="cmd-redo" data-doc="top.redo">Redo</button>
+    <button class="btn flat" type="button" id="cmd-docs" data-doc="top.docs">Docs</button>
+    <span class="docname" id="doc-name"></span>
+    <span class="rigname" id="rig-name"></span>
+    <span class="grow"></span>
+    <span class="link-label hidden" id="link-label"></span>
+    <button class="btn hidden" type="button" id="cmd-link-cancel" data-doc="top.linkCancel">Cancel</button>
+    <button class="btn accept hidden" type="button" id="cmd-link-accept" data-doc="top.linkAccept">Accept</button>
+    <button class="btn flat web-note hidden" type="button" id="web-note" data-doc="top.webNote">Web version</button>
+    <span class="indicator" id="ind-sidecar" data-doc="top.sidecar">sidecar</span>
+    <span class="indicator" id="ind-gpu" data-doc="top.gpu">WebGPU</span>
+  </header>
+  <div class="missing-files hidden" id="missing-files"></div>
+
+  <main id="layout">
+    <div id="leftcol">
+      <div id="lefttop">
+        <section class="pane" id="pane-lens"></section>
+        <div class="splitter v" id="split-map"></div>
+        <section class="pane" id="pane-map"></section>
+      </div>
+      <div class="splitter h" id="split-lens"></div>
+      <section class="pane" id="pane-sources"></section>
+    </div>
+    <div class="splitter v" id="split-left"></div>
+    <section class="pane" id="pane-viewport"></section>
+    <div class="splitter v" id="split-rig"></div>
+    <aside class="pane" id="pane-rig"></aside>
+  </main>
+
+  <footer id="status">
+    <span class="msg" id="status-msg">Starting</span>
+    <span class="num" id="status-lens"></span>
+  </footer>
+</div>
+<script type="module" src="host/web/start.js"></script>
+</body>
+</html>

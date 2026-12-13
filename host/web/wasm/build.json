@@ -1,0 +1,11 @@
+{
+  "sources": "e5bc8bab1769d1620ab1f655e88314dd060274d934e280423496adf18d22b06d",
+  "files": {
+    "lensed_wasm_bg.wasm": "96be8ca5c64c158edd7703ff058e16fbd5012a22697fb082329d575d7fcfafd8",
+    "lensed_wasm.js": "63edcad9fe3f4610dede20a9e0376a8ff17b275d544d2b5f10fd874efec6b4f0"
+  },
+  "wasmBytes": 1780433,
+  "wasmGzipBytes": 563001,
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+  "wasmBindgen": "0.2.129"
+}

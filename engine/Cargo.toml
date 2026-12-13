@@ -1,0 +1,13 @@
+[workspace]
+resolver = "2"
+members = ["lensed-core", "lensed-pack", "lensed-library", "lensed-gpu", "lensed-session", "lensed-cli", "lensed-ffi", "lensed-wasm", "lensed-gpu-web"]
+
+# The profile of the WebAssembly builds (tools/wasm.mjs, lensed-gpu-web).
+# One codegen unit and no unwinding keep the file small and its bytes the same from build to build.
+[profile.wasm]
+inherits = "release"
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "debuginfo"

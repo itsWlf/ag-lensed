@@ -1,0 +1,262 @@
+{
+  "lensed": 1,
+  "name": "Olympus OM Zuiko 55mm f/1.2",
+  "meta": {
+    "category": "photography",
+    "maker": "Olympus Optical",
+    "source": "US 3,743,387, J. Nakagawa (Olympus Optical), Large aperture six component photographic lens, priority JP 1971. https://patents.google.com/patent/US3743387A/en",
+    "designer": "J. Nakagawa",
+    "year": 1971,
+    "type": "Modified Gauss, seven elements, six groups (one cemented doublet)",
+    "nominalEflMm": 55,
+    "nominalFNumber": 1.2,
+    "format": "35 mm full frame (36 x 24 mm)",
+    "notes": "The patent's data (f' = 1, F1.2, field 43 degrees, back focus 0.6899) is scaled by 55 to a 55mm efl. The stop sits in the largest air space (d6, between the third lens group and the cemented fourth group), with no position given, so it is placed at the midpoint, per docs/LENSES.md. No semi diameters are given; they were set from the paraxial marginal ray at full aperture and the chief ray at a 21.5 degree half field.",
+    "tags": {
+      "brand": "Olympus",
+      "line": "Zuiko",
+      "kind": "prime",
+      "focalMm": 54.976,
+      "aperture": {
+        "fNumber": 1.2
+      },
+      "use": "photo",
+      "projection": "spherical",
+      "format": "fullframe",
+      "year": 1971,
+      "era": "1970s",
+      "coatingEra": "multi",
+      "structure": {
+        "elements": 7,
+        "groups": 6,
+        "aspheres": 0,
+        "cylinders": 0,
+        "biconics": 0,
+        "cementedGroups": 1
+      },
+      "designer": "J. Nakagawa",
+      "source": "patent",
+      "basis": {
+        "brand": "title",
+        "line": "title",
+        "focal": "prescription",
+        "aperture": "prescription",
+        "use": "meta",
+        "projection": "prescription",
+        "format": "meta",
+        "year": "meta",
+        "structure": "prescription",
+        "designer": "meta",
+        "source": "meta"
+      }
+    },
+    "coating": "multicoat-1970s"
+  },
+  "lens": {
+    "surfaces": [
+      {
+        "type": "sphere",
+        "radius": 39.4075,
+        "thickness": 6.0665,
+        "glass": "N-LASF44",
+        "semiDiameter": 31,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 138.259,
+        "thickness": 0.1155,
+        "glass": "air",
+        "semiDiameter": 24,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 25.861,
+        "thickness": 4.895,
+        "glass": {
+          "n": 1.8061,
+          "v": 40.8
+        },
+        "semiDiameter": 21,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 39.567,
+        "thickness": 1.9085,
+        "glass": "air",
+        "semiDiameter": 20.5,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 47.6465,
+        "thickness": 1.76,
+        "glass": {
+          "n": 1.7618,
+          "v": 27.1
+        },
+        "semiDiameter": 19.5,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 16.2635,
+        "thickness": 9.38575,
+        "glass": "air",
+        "semiDiameter": 15,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "stop",
+        "radius": 0,
+        "thickness": 9.38575,
+        "glass": "air",
+        "semiDiameter": 15.195,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -17.9685,
+        "thickness": 1.76,
+        "glass": "N-SF10",
+        "semiDiameter": 15,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -97.7955,
+        "thickness": 7.634,
+        "glass": {
+          "n": 1.755,
+          "v": 52.4
+        },
+        "semiDiameter": 18.5,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -28.5615,
+        "thickness": 0.099,
+        "glass": "air",
+        "semiDiameter": 19.5,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -101.167,
+        "thickness": 5.577,
+        "glass": "N-LAK8",
+        "semiDiameter": 20.5,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -31.5755,
+        "thickness": 0.1155,
+        "glass": "air",
+        "semiDiameter": 21,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 80.6025,
+        "thickness": 3.4265,
+        "glass": "N-LAK8",
+        "semiDiameter": 18.5,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -917.224,
+        "thickness": 37.9445,
+        "glass": "air",
+        "semiDiameter": 18,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      }
+    ]
+  },
+  "iris": {
+    "blades": 8,
+    "fNumber": 1.2,
+    "rotation": 0,
+    "roundness": 0.1
+  },
+  "sensor": {
+    "width": 36,
+    "height": 24,
+    "cols": 1920,
+    "rows": 1280,
+    "z": "auto",
+    "focusDistanceMm": 1000000000
+  },
+  "camera": {
+    "sceneUnitToMm": 10
+  },
+  "sources": {
+    "mode": "luminance",
+    "threshold": 1,
+    "minPixels": 2,
+    "maxEmitters": 512,
+    "assumedDistanceMm": 1000000000
+  },
+  "ghosts": {
+    "maxReflections": 2,
+    "minEnergy": 0.00001,
+    "gridSize": 128,
+    "overrides": {}
+  },
+  "starburst": {
+    "enabled": true,
+    "gain": 0.1,
+    "size": 40,
+    "falloff": 5.3
+  },
+  "render": {
+    "wavelengths": 9,
+    "exposure": 0,
+    "primary": true,
+    "ghosts": true
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "lensed": 1,
+  "name": "Zeiss Super Speed 35mm f/1.24",
+  "meta": {
+    "category": "cinema",
+    "maker": "Carl Zeiss",
+    "source": "US 4,089,591, Erhard Glatzel, Heinz Zajadatz (Carl Zeiss), Extremely high speed objective, filed 1976, priority DE 1975, Example 5 (FIG. 5, f/1.24, 2w = 45.5 degrees). https://patents.google.com/patent/US4089591A/en",
+    "designer": "Erhard Glatzel, Heinz Zajadatz",
+    "year": 1975,
+    "type": "Extremely high speed objective: three front components (A, B, M) and a four element rear group",
+    "nominalEflMm": 35,
+    "nominalFNumber": 1.24,
+    "format": "35 mm cine (Academy, 21.95 x 16.00 mm)",
+    "notes": "Example 5 (F = 1.00000, f/1.24, 2w = 45.5 degrees, s'inf = 0.71784) scaled by 35 to a 35mm efl. R4 (the front face of the first rear group element) is aspheric in every example of this patent; the patent's camber series P = c1 H^2 + c2 H^4 + c3 H^6 + c4 H^8 + c5 H^10 (example 5: c2 = -1.1482254, c3 = c4 = c5 = 0, scaled by 1/35^3 for A4) is mapped directly onto this schema's conic 0 even asphere with A4 = c2, A6 = c3, etc; the patent does not separate a conic term from the polynomial, so this keeps the same base curvature and leading correction term without reconciling the small residual the two conventions differ by at fourth order, which is below the paraxial tolerance this file is checked against. The patent calls the space between component M and the rear group (CS, 'central space') the diaphragm location without giving a position in it, so the stop sits at its midpoint, per docs/LENSES.md. No semi diameters are given; they were set from the paraxial marginal ray at full aperture and the chief ray at a 22.75 degree half field (half of the stated 45.5 degree full field).",
+    "tags": {
+      "brand": "Zeiss",
+      "line": "Super Speed",
+      "kind": "prime",
+      "focalMm": 35.009,
+      "aperture": {
+        "fNumber": 1.24,
+        "tStop": 1.2
+      },
+      "use": "cinema",
+      "projection": "spherical",
+      "format": "super35",
+      "year": 1975,
+      "era": "1970s",
+      "coatingEra": "multi",
+      "structure": {
+        "elements": 8,
+        "groups": 6,
+        "aspheres": 1,
+        "cylinders": 0,
+        "biconics": 0,
+        "cementedGroups": 2
+      },
+      "designer": "Erhard Glatzel, Heinz Zajadatz",
+      "source": "patent",
+      "basis": {
+        "brand": "title",
+        "line": "title",
+        "focal": "prescription",
+        "aperture": "stated",
+        "use": "meta",
+        "projection": "prescription",
+        "format": "stated",
+        "year": "meta",
+        "structure": "prescription",
+        "designer": "meta",
+        "source": "meta"
+      }
+    },
+    "coating": "multicoat-1970s"
+  },
+  "lens": {
+    "surfaces": [
+      {
+        "type": "sphere",
+        "radius": 271.889,
+        "thickness": 2.4602,
+        "glass": {
+          "n": 1.61772,
+          "v": 49.78
+        },
+        "semiDiameter": 29,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 37.055,
+        "thickness": 21.225,
+        "glass": "air",
+        "semiDiameter": 26,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 53.48,
+        "thickness": 9.2617,
+        "glass": "N-LAF21",
+        "semiDiameter": 27,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -146.451,
+        "thickness": 0.0965,
+        "glass": "air",
+        "semiDiameter": 27,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 34.478,
+        "thickness": 8.3934,
+        "glass": "N-LAF21",
+        "semiDiameter": 21,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -497.633,
+        "thickness": 7.3804,
+        "glass": "SF1",
+        "semiDiameter": 20,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 30.073,
+        "thickness": 3.5841,
+        "glass": "air",
+        "semiDiameter": 13.5,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "stop",
+        "radius": 0,
+        "thickness": 3.5841,
+        "glass": "air",
+        "semiDiameter": 11.823,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "asphere",
+        "radius": -1818.57,
+        "conic": 0,
+        "coefficients": [
+          -0.000026786,
+          0,
+          0,
+          0
+        ],
+        "thickness": 1.8331,
+        "glass": {
+          "n": 1.54814,
+          "v": 45.75
+        },
+        "semiDiameter": 12.5,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 31.629,
+        "thickness": 5.6921,
+        "glass": "air",
+        "semiDiameter": 13,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -28.801,
+        "thickness": 1.4471,
+        "glass": {
+          "n": 1.7618,
+          "v": 26.95
+        },
+        "semiDiameter": 13.5,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 33.5,
+        "thickness": 7.2357,
+        "glass": "N-LAF21",
+        "semiDiameter": 19,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -28.595,
+        "thickness": 0.0965,
+        "glass": "air",
+        "semiDiameter": 13,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 51.211,
+        "thickness": 4.2449,
+        "glass": "N-LAF21",
+        "semiDiameter": 12.5,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -75.003,
+        "thickness": 25.124,
+        "glass": "air",
+        "semiDiameter": 12.5,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      }
+    ]
+  },
+  "iris": {
+    "blades": 9,
+    "fNumber": 1.24,
+    "rotation": 0,
+    "roundness": 0.1
+  },
+  "sensor": {
+    "width": 21.95,
+    "height": 16,
+    "cols": 1920,
+    "rows": 1400,
+    "z": "auto",
+    "focusDistanceMm": 1000000000
+  },
+  "camera": {
+    "sceneUnitToMm": 10
+  },
+  "sources": {
+    "mode": "luminance",
+    "threshold": 1,
+    "minPixels": 2,
+    "maxEmitters": 512,
+    "assumedDistanceMm": 1000000000
+  },
+  "ghosts": {
+    "maxReflections": 2,
+    "minEnergy": 0.00001,
+    "gridSize": 128,
+    "overrides": {}
+  },
+  "starburst": {
+    "enabled": true,
+    "gain": 0.1,
+    "size": 40,
+    "falloff": 5.3
+  },
+  "render": {
+    "wavelengths": 9,
+    "exposure": 0,
+    "primary": true,
+    "ghosts": true
+  }
+}

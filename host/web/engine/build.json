@@ -1,0 +1,11 @@
+{
+  "sources": "0748d4792a3b147d0604e087b39dccdf0ff078aa03598c074c2e3cea920c6114",
+  "files": {
+    "lensed_gpu_web_bg.wasm": "d5c3274924036172d1a209c4d7ed22835a413dd954f36f02a520084ca9626582",
+    "lensed_gpu_web.js": "8c590077bc53a9571f59b38951eb7f01e0a725a88cb9c78a8600f9c9e063c7f3"
+  },
+  "wasmBytes": 4003815,
+  "wasmGzipBytes": 1224719,
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+  "wasmBindgen": "0.2.129"
+}

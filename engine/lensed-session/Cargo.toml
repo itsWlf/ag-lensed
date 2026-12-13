@@ -1,0 +1,18 @@
+[package]
+name = "lensed-session"
+version = "0.1.0"
+edition = "2021"
+description = "Session layer of Lensed: the scene inputs of a host, packed and drawn on the native GPU engine, with the layers of the last render."
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+lensed-core = { path = "../lensed-core" }
+lensed-pack = { path = "../lensed-pack" }
+lensed-library = { path = "../lensed-library" }
+lensed-gpu = { path = "../lensed-gpu" }
+serde_json = { version = "1", features = ["preserve_order"] }
+base64 = "0.22"
+exr = "1.74"
+half = "2"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }

@@ -1,0 +1,275 @@
+{
+  "lensed": 1,
+  "name": "Biogon 21mm f/4.5",
+  "meta": {
+    "category": "photography",
+    "maker": "Carl Zeiss",
+    "source": "US 2,721,499, L. Bertele, Five component wide-angle objective, filed 1952, priority CH 1951, Example 2. https://patents.google.com/patent/US2721499A/en",
+    "designer": "Ludwig Bertele",
+    "year": 1951,
+    "type": "Biogon (near symmetric wide angle)",
+    "nominalEflMm": 21,
+    "nominalFNumber": 4.5,
+    "format": "35 mm full frame (36 x 24 mm)",
+    "notes": "Example 2 (f = 100, 1:4.5, about 90 degree field) scaled by 0.21, the layout of the Zeiss Contax Biogon 21mm f/4.5. The patent places the iris in the third air space without a position, so the stop sits at its midpoint.",
+    "tags": {
+      "brand": "Zeiss",
+      "line": "Biogon",
+      "kind": "prime",
+      "focalMm": 20.993,
+      "aperture": {
+        "fNumber": 4.5
+      },
+      "use": "photo",
+      "projection": "spherical",
+      "format": "fullframe",
+      "year": 1951,
+      "era": "1950s",
+      "coatingEra": "single",
+      "structure": {
+        "elements": 8,
+        "groups": 5,
+        "aspheres": 0,
+        "cylinders": 0,
+        "biconics": 0,
+        "cementedGroups": 2
+      },
+      "designer": "Ludwig Bertele",
+      "source": "patent",
+      "basis": {
+        "brand": "meta",
+        "line": "title",
+        "focal": "prescription",
+        "aperture": "prescription",
+        "use": "meta",
+        "projection": "prescription",
+        "format": "meta",
+        "year": "meta",
+        "structure": "prescription",
+        "designer": "meta",
+        "source": "meta"
+      }
+    },
+    "coating": "single-mgf2"
+  },
+  "lens": {
+    "surfaces": [
+      {
+        "type": "sphere",
+        "radius": 22.9194,
+        "thickness": 0.777,
+        "glass": {
+          "n": 1.5038,
+          "v": 66.7
+        },
+        "semiDiameter": 10.72,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 11.0523,
+        "thickness": 2.772,
+        "glass": "air",
+        "semiDiameter": 8.94,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 23.1525,
+        "thickness": 0.777,
+        "glass": {
+          "n": 1.48697,
+          "v": 70.3
+        },
+        "semiDiameter": 8.79,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 10.6512,
+        "thickness": 7.35,
+        "glass": "air",
+        "semiDiameter": 10.33,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 11.8104,
+        "thickness": 6.153,
+        "glass": {
+          "n": 1.7205,
+          "v": 50.3
+        },
+        "semiDiameter": 5.17,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 5.3277,
+        "thickness": 2.793,
+        "glass": {
+          "n": 1.60739,
+          "v": 59.5
+        },
+        "semiDiameter": 4.14,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -40.9332,
+        "thickness": 0.4935,
+        "glass": "air",
+        "semiDiameter": 4.14,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "stop",
+        "radius": 0,
+        "thickness": 0.4935,
+        "glass": "air",
+        "semiDiameter": 2.917,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -53.067,
+        "thickness": 0.588,
+        "glass": {
+          "n": 1.56993,
+          "v": 57.5
+        },
+        "semiDiameter": 5.2,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 6.4239,
+        "thickness": 4.977,
+        "glass": {
+          "n": 1.625,
+          "v": 53.3
+        },
+        "semiDiameter": 4.52,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -5.3571,
+        "thickness": 3.822,
+        "glass": {
+          "n": 1.71966,
+          "v": 29.3
+        },
+        "semiDiameter": 4.52,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -12.0498,
+        "thickness": 8.19,
+        "glass": "air",
+        "semiDiameter": 5.2,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -8.4315,
+        "thickness": 2.058,
+        "glass": {
+          "n": 1.642,
+          "v": 58.1
+        },
+        "semiDiameter": 8.18,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -21.5544,
+        "thickness": 0,
+        "glass": "air",
+        "semiDiameter": 8.18,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      }
+    ]
+  },
+  "iris": {
+    "blades": 8,
+    "fNumber": 4.5,
+    "rotation": 0,
+    "roundness": 0.1
+  },
+  "sensor": {
+    "width": 36,
+    "height": 24,
+    "cols": 1920,
+    "rows": 1280,
+    "z": "auto",
+    "focusDistanceMm": 1000000000
+  },
+  "camera": {
+    "sceneUnitToMm": 10
+  },
+  "sources": {
+    "mode": "luminance",
+    "threshold": 1,
+    "minPixels": 2,
+    "maxEmitters": 512,
+    "assumedDistanceMm": 1000000000
+  },
+  "ghosts": {
+    "maxReflections": 2,
+    "minEnergy": 0.00001,
+    "gridSize": 128,
+    "overrides": {}
+  },
+  "starburst": {
+    "enabled": true,
+    "gain": 0.1,
+    "size": 40,
+    "falloff": 5.3
+  },
+  "render": {
+    "wavelengths": 9,
+    "exposure": 0,
+    "primary": true,
+    "ghosts": true
+  }
+}

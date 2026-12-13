@@ -1,0 +1,237 @@
+{
+  "lensed": 1,
+  "name": "Leica Summicron 50mm f/2 (M, v4)",
+  "meta": {
+    "category": "photography",
+    "maker": "Ernst Leitz",
+    "source": "US 4,123,144, Four-member gauss objective, filed 1976, Example 8. https://patents.google.com/patent/US4123144A/en",
+    "designer": "Walter Mandler, Garry Edwards, Erich Wagner",
+    "year": 1976,
+    "type": "Double Gauss, six elements, four groups, two cemented doublets with planar bond surfaces",
+    "nominalEflMm": 50,
+    "nominalFNumber": 2,
+    "format": "35 mm full frame (36 x 24 mm)",
+    "notes": "Example 8 (f = 100, aperture ratio 1:2, field +/- 22.5 degrees, s' = 71.77) scaled by 0.5 to a 50mm efl. The patent's indices are at the e line (546.07 nm), used here directly as nd per the usual simplification; the small e to d line offset is well inside this file's efl and pupil tolerance. The patent gives no semi diameters, so they were set from the paraxial marginal ray at full aperture and the chief ray at the stated 22.5 degree half field, per docs/LENSES.md. Both cemented bond surfaces (r4, r8) are planar, per the patent's cost driven design goal, and uncoated.",
+    "tags": {
+      "brand": "Leica",
+      "line": "Summicron",
+      "kind": "prime",
+      "focalMm": 49.986,
+      "aperture": {
+        "fNumber": 2
+      },
+      "use": "photo",
+      "projection": "spherical",
+      "format": "fullframe",
+      "year": 1976,
+      "era": "1970s",
+      "coatingEra": "multi",
+      "structure": {
+        "elements": 6,
+        "groups": 4,
+        "aspheres": 0,
+        "cylinders": 0,
+        "biconics": 0,
+        "cementedGroups": 2
+      },
+      "designer": "Walter Mandler, Garry Edwards, Erich Wagner",
+      "source": "patent",
+      "basis": {
+        "brand": "title",
+        "line": "title",
+        "focal": "prescription",
+        "aperture": "prescription",
+        "use": "meta",
+        "projection": "prescription",
+        "format": "meta",
+        "year": "meta",
+        "structure": "prescription",
+        "designer": "meta",
+        "source": "meta"
+      }
+    },
+    "coating": "multicoat-1970s"
+  },
+  "lens": {
+    "surfaces": [
+      {
+        "type": "sphere",
+        "radius": 41.065,
+        "thickness": 3.835,
+        "glass": {
+          "n": 1.7343,
+          "v": 28.19
+        },
+        "semiDiameter": 20,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 187.865,
+        "thickness": 0.19,
+        "glass": "air",
+        "semiDiameter": 20,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 19.715,
+        "thickness": 6.9,
+        "glass": {
+          "n": 1.67133,
+          "v": 41.64
+        },
+        "semiDiameter": 15.5,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "flat",
+        "radius": 0,
+        "thickness": 1.245,
+        "glass": {
+          "n": 1.7919,
+          "v": 25.55
+        },
+        "semiDiameter": 15,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 14.37,
+        "thickness": 6.04,
+        "glass": "air",
+        "semiDiameter": 10.5,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "stop",
+        "radius": 0,
+        "thickness": 6.42,
+        "glass": "air",
+        "semiDiameter": 8.671,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -14.37,
+        "thickness": 0.96,
+        "glass": {
+          "n": 1.65222,
+          "v": 33.6
+        },
+        "semiDiameter": 10.5,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "flat",
+        "radius": 0,
+        "thickness": 5.015,
+        "glass": {
+          "n": 1.79227,
+          "v": 47.15
+        },
+        "semiDiameter": 14.5,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -19.715,
+        "thickness": 0.19,
+        "glass": "air",
+        "semiDiameter": 10.2,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "flat",
+        "radius": 0,
+        "thickness": 3.545,
+        "glass": {
+          "n": 1.79227,
+          "v": 47.15
+        },
+        "semiDiameter": 10,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -41.065,
+        "thickness": 35.885,
+        "glass": "air",
+        "semiDiameter": 10,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      }
+    ]
+  },
+  "iris": {
+    "blades": 10,
+    "fNumber": 2,
+    "rotation": 0,
+    "roundness": 0.1
+  },
+  "sensor": {
+    "width": 36,
+    "height": 24,
+    "cols": 1920,
+    "rows": 1280,
+    "z": "auto",
+    "focusDistanceMm": 1000000000
+  },
+  "camera": {
+    "sceneUnitToMm": 10
+  },
+  "sources": {
+    "mode": "luminance",
+    "threshold": 1,
+    "minPixels": 2,
+    "maxEmitters": 512,
+    "assumedDistanceMm": 1000000000
+  },
+  "ghosts": {
+    "maxReflections": 2,
+    "minEnergy": 0.00001,
+    "gridSize": 128,
+    "overrides": {}
+  },
+  "starburst": {
+    "enabled": true,
+    "gain": 0.1,
+    "size": 40,
+    "falloff": 5.3
+  },
+  "render": {
+    "wavelengths": 9,
+    "exposure": 0,
+    "primary": true,
+    "ghosts": true
+  }
+}

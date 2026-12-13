@@ -1,0 +1,177 @@
+{
+  "lensed": 1,
+  "name": "Hologon 15mm f/8",
+  "meta": {
+    "category": "photography",
+    "maker": "Carl Zeiss",
+    "source": "US 3,661,447, E. Glatzel, H. Schulz et al., Three lens element wide angle objective, filed 1970 as a continuation in part of a 1967 application, Table I. https://patents.google.com/patent/US3661447A/en",
+    "designer": "Erhard Glatzel, Hans Schulz",
+    "year": 1967,
+    "type": "Hologon (three element, negative outer menisci)",
+    "nominalEflMm": 15,
+    "nominalFNumber": 8,
+    "format": "35 mm full frame (36 x 24 mm)",
+    "notes": "Table I (f = 1, 1:8.0, picture angle plus or minus 60 degrees) scaled by 15, the layout of the Zeiss Hologon 15mm f/8. The patent places the fixed diaphragm in the center of the collective lens, so the stop sits inside that element at half its axial thickness; semi diameters are derived per surface (not shared across each element) so the outer menisci have the large front and small inner faces of the patent drawing.",
+    "tags": {
+      "brand": "Zeiss",
+      "line": "Hologon",
+      "kind": "prime",
+      "focalMm": 14.985,
+      "aperture": {
+        "fNumber": 8
+      },
+      "use": "photo",
+      "projection": "spherical",
+      "format": "fullframe",
+      "year": 1967,
+      "era": "1960s",
+      "coatingEra": "single",
+      "structure": {
+        "elements": 4,
+        "groups": 3,
+        "aspheres": 0,
+        "cylinders": 0,
+        "biconics": 0,
+        "cementedGroups": 1
+      },
+      "designer": "Erhard Glatzel, Hans Schulz",
+      "source": "patent",
+      "basis": {
+        "brand": "meta",
+        "line": "title",
+        "focal": "prescription",
+        "aperture": "prescription",
+        "use": "meta",
+        "projection": "prescription",
+        "format": "meta",
+        "year": "meta",
+        "structure": "prescription",
+        "designer": "meta",
+        "source": "meta"
+      }
+    },
+    "coating": "single-mgf2"
+  },
+  "lens": {
+    "surfaces": [
+      {
+        "type": "sphere",
+        "radius": 11.64,
+        "thickness": 7.9785,
+        "glass": "N-SF6",
+        "semiDiameter": 11.29,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 3.843,
+        "thickness": 2.703,
+        "glass": "air",
+        "semiDiameter": 3.73,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 5.6685,
+        "thickness": 3.8243,
+        "glass": "N-LAK8",
+        "semiDiameter": 4.96,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "stop",
+        "radius": 0,
+        "thickness": 3.8243,
+        "glass": "N-LAK8",
+        "semiDiameter": 0.767,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -5.508,
+        "thickness": 2.4045,
+        "glass": "air",
+        "semiDiameter": 4.8,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -3.6285,
+        "thickness": 5.2365,
+        "glass": "N-SF6",
+        "semiDiameter": 3.52,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -8.9835,
+        "thickness": 0,
+        "glass": "air",
+        "semiDiameter": 8.71,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      }
+    ]
+  },
+  "iris": {
+    "blades": 8,
+    "fNumber": 8,
+    "rotation": 0,
+    "roundness": 0.1
+  },
+  "sensor": {
+    "width": 36,
+    "height": 24,
+    "cols": 1920,
+    "rows": 1280,
+    "z": "auto",
+    "focusDistanceMm": 1000000000
+  },
+  "camera": {
+    "sceneUnitToMm": 10
+  },
+  "sources": {
+    "mode": "luminance",
+    "threshold": 1,
+    "minPixels": 2,
+    "maxEmitters": 512,
+    "assumedDistanceMm": 1000000000
+  },
+  "ghosts": {
+    "maxReflections": 2,
+    "minEnergy": 0.00001,
+    "gridSize": 128,
+    "overrides": {}
+  },
+  "starburst": {
+    "enabled": true,
+    "gain": 0.1,
+    "size": 40,
+    "falloff": 5.3
+  },
+  "render": {
+    "wavelengths": 9,
+    "exposure": 0,
+    "primary": true,
+    "ghosts": true
+  }
+}

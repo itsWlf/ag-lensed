@@ -1,0 +1,226 @@
+{
+  "lensed": 1,
+  "name": "Speed Panchro 50mm f/2",
+  "meta": {
+    "category": "cinema",
+    "maker": "Taylor, Taylor and Hobson",
+    "source": "US 1,955,591, H. W. Lee, Lens, filed 1932, priority GB November 14, 1931 (GB 377,537), assigned to Kapella Limited, single example. https://patents.google.com/patent/US1955591A/en",
+    "designer": "Horace W. Lee",
+    "year": 1931,
+    "type": "Speed Panchro (double Gauss, six element)",
+    "nominalEflMm": 50,
+    "nominalFNumber": 2,
+    "format": "35 mm Academy (22 x 16 mm)",
+    "notes": "The patent example is a 1 inch f/2 lens for 16 mm cameras with a 35 degree field; the table (in inches) is scaled by 50 to the 50 mm Speed Panchro for 35 mm Academy. The patent gives no iris position and the drawing shows none, so the stop sits at the midpoint of the central air space S2.",
+    "tags": {
+      "brand": "Cooke",
+      "line": "Speed Panchro",
+      "kind": "prime",
+      "focalMm": 50.045,
+      "aperture": {
+        "fNumber": 2
+      },
+      "use": "cinema",
+      "projection": "spherical",
+      "format": "super35",
+      "year": 1931,
+      "era": "1930s",
+      "coatingEra": "uncoated",
+      "structure": {
+        "elements": 6,
+        "groups": 4,
+        "aspheres": 0,
+        "cylinders": 0,
+        "biconics": 0,
+        "cementedGroups": 2
+      },
+      "designer": "Horace W. Lee",
+      "source": "patent",
+      "basis": {
+        "brand": "meta",
+        "line": "title",
+        "focal": "prescription",
+        "aperture": "prescription",
+        "use": "meta",
+        "projection": "prescription",
+        "format": "stated",
+        "year": "meta",
+        "structure": "prescription",
+        "designer": "meta",
+        "source": "meta"
+      }
+    },
+    "coating": "uncoated"
+  },
+  "lens": {
+    "surfaces": [
+      {
+        "type": "sphere",
+        "radius": 38.3,
+        "thickness": 4,
+        "glass": {
+          "n": 1.61,
+          "v": 53.3
+        },
+        "semiDiameter": 17.4,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 197.4,
+        "thickness": 0.25,
+        "glass": "air",
+        "semiDiameter": 17.4,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 20.05,
+        "thickness": 7.5,
+        "glass": {
+          "n": 1.615,
+          "v": 56.1
+        },
+        "semiDiameter": 17.01,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 51.75,
+        "thickness": 2.2,
+        "glass": {
+          "n": 1.6134,
+          "v": 36.9
+        },
+        "semiDiameter": 17.01,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 12.85,
+        "thickness": 5.5,
+        "glass": "air",
+        "semiDiameter": 12.46,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "stop",
+        "radius": 0,
+        "thickness": 5.5,
+        "glass": "air",
+        "semiDiameter": 8.196,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -15.5,
+        "thickness": 2.25,
+        "glass": "SF2",
+        "semiDiameter": 14.19,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 25,
+        "thickness": 7.85,
+        "glass": {
+          "n": 1.6437,
+          "v": 48.3
+        },
+        "semiDiameter": 12.32,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -20.75,
+        "thickness": 0.25,
+        "glass": "air",
+        "semiDiameter": 12.32,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 70,
+        "thickness": 4.05,
+        "glass": {
+          "n": 1.6234,
+          "v": 56.3
+        },
+        "semiDiameter": 14.28,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -50.5,
+        "thickness": 0,
+        "glass": "air",
+        "semiDiameter": 14.28,
+        "coating": {
+          "type": "none"
+        }
+      }
+    ]
+  },
+  "iris": {
+    "blades": 8,
+    "fNumber": 2,
+    "rotation": 0,
+    "roundness": 0.1
+  },
+  "sensor": {
+    "width": 22,
+    "height": 16,
+    "cols": 1920,
+    "rows": 1396,
+    "z": "auto",
+    "focusDistanceMm": 1000000000
+  },
+  "camera": {
+    "sceneUnitToMm": 10
+  },
+  "sources": {
+    "mode": "luminance",
+    "threshold": 1,
+    "minPixels": 2,
+    "maxEmitters": 512,
+    "assumedDistanceMm": 1000000000
+  },
+  "ghosts": {
+    "maxReflections": 2,
+    "minEnergy": 0.00001,
+    "gridSize": 128,
+    "overrides": {}
+  },
+  "starburst": {
+    "enabled": true,
+    "gain": 0.1,
+    "size": 40,
+    "falloff": 5.3
+  },
+  "render": {
+    "wavelengths": 9,
+    "exposure": 0,
+    "primary": true,
+    "ghosts": true
+  }
+}

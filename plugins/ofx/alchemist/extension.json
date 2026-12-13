@@ -1,0 +1,17 @@
+{
+  "namespace": "lensed",
+  "slug": "lens",
+  "kind": "ofx_pack",
+  "version": "v0.1.0",
+  "capabilities": ["render", "gpu"],
+  "display": {
+    "title": "lensed",
+    "grouping": "Lens",
+    "icon": "aperture",
+    "accent": "4f7cac"
+  },
+  "ofx": {
+    "bundle": "lensed.ofx.bundle",
+    "requiresRuntime": false
+  }
+}

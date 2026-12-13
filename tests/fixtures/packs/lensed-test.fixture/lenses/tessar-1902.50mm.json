@@ -1,0 +1,198 @@
+{
+  "lensed": 1,
+  "name": "Tessar 50mm f/5.5",
+  "meta": {
+    "category": "classic",
+    "maker": "Carl Zeiss",
+    "source": "US 721,240, P. Rudolph (Carl Zeiss), Photographic objective, filed July 15, 1902 (DE 142,294), the single example, page 2. https://patents.google.com/patent/US721240A/en",
+    "designer": "Paul Rudolph",
+    "year": 1902,
+    "type": "Tessar (four elements in three groups, cemented rear pair)",
+    "nominalEflMm": 50,
+    "nominalFNumber": 5.5,
+    "format": "Plates (the patent states an anastigmatically flat field of about 60 degrees); scaled here to 50 mm on 35 mm full frame (36 x 24 mm)",
+    "notes": "The patent's only example (unit focal length, 1:5.5) scaled by 50. The patent gives nD, nF and nG' but no Abbe numbers, so v is derived from nD and nF with a two term Cauchy fit; the stop distances b1 and b2 are given in the patent. The patent states no diameters; the rear cemented pair is given a semi diameter of 0.084 (just above the f/5.5 marginal ray), since its 0.030 axial thickness leaves only about 0.3 mm of edge at that height.",
+    "tags": {
+      "brand": "Zeiss",
+      "line": "Tessar",
+      "kind": "prime",
+      "focalMm": 49.608,
+      "aperture": {
+        "fNumber": 5.5
+      },
+      "use": "photo",
+      "projection": "spherical",
+      "format": "fullframe",
+      "year": 1902,
+      "era": "pre-1930",
+      "coatingEra": "uncoated",
+      "structure": {
+        "elements": 4,
+        "groups": 3,
+        "aspheres": 0,
+        "cylinders": 0,
+        "biconics": 0,
+        "cementedGroups": 1
+      },
+      "designer": "Paul Rudolph",
+      "source": "patent",
+      "basis": {
+        "brand": "meta",
+        "line": "title",
+        "focal": "prescription",
+        "aperture": "prescription",
+        "use": "meta",
+        "projection": "prescription",
+        "format": "meta",
+        "year": "meta",
+        "structure": "prescription",
+        "designer": "meta",
+        "source": "meta"
+      }
+    },
+    "coating": "uncoated",
+    "pack": {
+      "id": "lensed-test.fixture",
+      "name": "Lensed Test Fixture",
+      "version": "1.0.0"
+    }
+  },
+  "lens": {
+    "surfaces": [
+      {
+        "type": "sphere",
+        "radius": 10.75,
+        "thickness": 1.65,
+        "glass": {
+          "n": 1.61132,
+          "v": 58.7
+        },
+        "semiDiameter": 4.79,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "flat",
+        "radius": 0,
+        "thickness": 0.95,
+        "glass": "air",
+        "semiDiameter": 4.79,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -37.1,
+        "thickness": 0.55,
+        "glass": {
+          "n": 1.60457,
+          "v": 43.7
+        },
+        "semiDiameter": 5.33,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 10.4,
+        "thickness": 1.5,
+        "glass": "air",
+        "semiDiameter": 5.33,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "stop",
+        "radius": 0,
+        "thickness": 1.5,
+        "glass": "air",
+        "semiDiameter": 3.996,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -55.65,
+        "thickness": 0.55,
+        "glass": {
+          "n": 1.5211,
+          "v": 52
+        },
+        "semiDiameter": 4.2,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 12.6,
+        "thickness": 1.5,
+        "glass": {
+          "n": 1.61132,
+          "v": 56.7
+        },
+        "semiDiameter": 4.2,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -18.35,
+        "thickness": 0,
+        "glass": "air",
+        "semiDiameter": 4.2,
+        "coating": {
+          "type": "none"
+        }
+      }
+    ]
+  },
+  "iris": {
+    "blades": 8,
+    "fNumber": 5.5,
+    "rotation": 0,
+    "roundness": 0.1
+  },
+  "sensor": {
+    "width": 36,
+    "height": 24,
+    "cols": 1920,
+    "rows": 1280,
+    "z": "auto",
+    "focusDistanceMm": 1000000000
+  },
+  "camera": {
+    "sceneUnitToMm": 10
+  },
+  "sources": {
+    "mode": "luminance",
+    "threshold": 1,
+    "minPixels": 2,
+    "maxEmitters": 512,
+    "assumedDistanceMm": 1000000000
+  },
+  "ghosts": {
+    "maxReflections": 2,
+    "minEnergy": 0.00001,
+    "gridSize": 128,
+    "overrides": {}
+  },
+  "starburst": {
+    "enabled": true,
+    "gain": 0.1,
+    "size": 40,
+    "falloff": 5.3
+  },
+  "render": {
+    "wavelengths": 9,
+    "exposure": 0,
+    "primary": true,
+    "ghosts": true
+  }
+}

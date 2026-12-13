@@ -1,0 +1,11 @@
+[package]
+name = "lensed-core"
+version = "0.1.0"
+edition = "2021"
+description = "Physics core of Lensed: rig schema, glass, color, trace, ghosts, paraxial optics, field cutoff, and source extraction."
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }

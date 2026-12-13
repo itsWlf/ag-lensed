@@ -1,0 +1,9 @@
+{
+  "name": "lensed",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "imports": {
+    "#lensed-wasm": "./host/web/wasm/lensed_wasm.js"
+  }
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>lensed parity</title>
+<link rel="icon" href="data:,">
+<style>
+  body { font: 13px/1.5 ui-monospace, Consolas, monospace; margin: 16px; background: #111; color: #ddd; }
+  .pass { color: #7c7; }
+  .fail { color: #e66; }
+  pre { white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<h1>trace.wgsl against core/trace.js</h1>
+<p id="verdict">running</p>
+<h1>Ghost energy at render.ghostScale 0.25 against 1.0</h1>
+<p id="energy">waiting</p>
+<h1>Plate, bloom, and halation energy</h1>
+<p id="sensor">waiting</p>
+<h1>Radiance cap and source footprint</h1>
+<p id="radiance">waiting</p>
+<h1>Layer stack: plate exposure and ghost solo</h1>
+<p id="layers">waiting</p>
+<h1>Culled ghosts on the coarse grid</h1>
+<p id="culled">waiting</p>
+<h1>Ghost edge diffraction</h1>
+<p id="diffraction">waiting</p>
+<h1>Ghost grid level of detail</h1>
+<p id="lod">waiting</p>
+<h1>Field dependent starburst</h1>
+<p id="fieldStarburst">waiting</p>
+<h1>Line spectrum layers</h1>
+<p id="sodium">waiting</p>
+<h1>Edge flare paths</h1>
+<p id="edgeFlares">waiting</p>
+<h1>Lens blur against applyPsf</h1>
+<p id="lensBlur">waiting</p>
+<p id="resample">waiting</p>
+<h1>Sensor response against sensorResponse</h1>
+<p id="response">waiting</p>
+<h1>Lens contamination patterns against the CPU</h1>
+<p id="contamination">waiting</p>
+<pre id="log"></pre>
+<script type="module" src="parity.js"></script>
+</body>
+</html>

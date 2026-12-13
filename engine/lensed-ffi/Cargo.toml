@@ -1,0 +1,22 @@
+[package]
+name = "lensed-ffi"
+version = "0.1.0"
+edition = "2021"
+description = "C ABI of the Lensed engine for compositor plugins: rig JSON, emitters, and a plate in; named float layers out."
+license = "Apache-2.0"
+publish = false
+
+[lib]
+name = "lensed_ffi"
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+lensed-core = { path = "../lensed-core" }
+lensed-pack = { path = "../lensed-pack" }
+lensed-session = { path = "../lensed-session" }
+lensed-library = { path = "../lensed-library" }
+serde_json = "1"
+
+[dev-dependencies]
+lensed-gpu = { path = "../lensed-gpu" }
+exr = "1.74"

@@ -1,0 +1,271 @@
+{
+  "lensed": 1,
+  "name": "Olympus OM Zuiko 50mm f/1.2",
+  "meta": {
+    "category": "photography",
+    "maker": "Olympus Optical",
+    "source": "US 4,099,843, Toshihiro Imai (Olympus Optical), Compact large-aperture photographic lens system with long back focal length, priority JP 1976-03-02, Embodiment 2. https://patents.google.com/patent/US4099843A/en",
+    "designer": "Toshihiro Imai",
+    "year": 1976,
+    "type": "Double Gauss, seven elements, six components (one cemented doublet)",
+    "nominalEflMm": 50,
+    "nominalFNumber": 1.2,
+    "format": "35 mm full frame (36 x 24 mm)",
+    "notes": "Embodiment 2 (f = 100, F1.2, field 46 degrees, fB = 74.5) scaled by 0.5 to a 50mm efl. Embodiment 1 of the same patent was tried first but its paraxial efl came out 4 percent off nominal (just outside this file's 3 percent gate) even though its total length matched the patent's stated sum exactly; Embodiment 2 (a close variant from the same patent) was transcribed the same way and lands within tolerance, so it is used instead. The patent states the stop sits between the third and fourth lens components but gives no position within that air space, so it is placed at the midpoint, per docs/LENSES.md. No semi diameters are given; they were set from the paraxial marginal ray at full aperture and the chief ray at a 23 degree half field.",
+    "tags": {
+      "brand": "Olympus",
+      "line": "Zuiko",
+      "kind": "prime",
+      "focalMm": 51.259,
+      "aperture": {
+        "fNumber": 1.2
+      },
+      "use": "photo",
+      "projection": "spherical",
+      "format": "fullframe",
+      "year": 1976,
+      "era": "1970s",
+      "coatingEra": "multi",
+      "structure": {
+        "elements": 7,
+        "groups": 6,
+        "aspheres": 0,
+        "cylinders": 0,
+        "biconics": 0,
+        "cementedGroups": 1
+      },
+      "designer": "Toshihiro Imai",
+      "source": "patent",
+      "basis": {
+        "brand": "title",
+        "line": "title",
+        "focal": "prescription",
+        "aperture": "prescription",
+        "use": "meta",
+        "projection": "prescription",
+        "format": "meta",
+        "year": "meta",
+        "structure": "prescription",
+        "designer": "meta",
+        "source": "meta"
+      }
+    },
+    "coating": "multicoat-1970s"
+  },
+  "lens": {
+    "surfaces": [
+      {
+        "type": "sphere",
+        "radius": 45.045,
+        "thickness": 5.3,
+        "glass": {
+          "n": 1.834,
+          "v": 37.19
+        },
+        "semiDiameter": 29,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 293.16,
+        "thickness": 0.1,
+        "glass": "air",
+        "semiDiameter": 21.5,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 27.3375,
+        "thickness": 5.96,
+        "glass": {
+          "n": 1.8044,
+          "v": 39.62
+        },
+        "semiDiameter": 19.5,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 45.8895,
+        "thickness": 1.395,
+        "glass": "air",
+        "semiDiameter": 18,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 78.419,
+        "thickness": 1.54,
+        "glass": "N-SF11",
+        "semiDiameter": 18,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 17.6895,
+        "thickness": 8.4975,
+        "glass": "air",
+        "semiDiameter": 14.5,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "stop",
+        "radius": 0,
+        "thickness": 8.4975,
+        "glass": "air",
+        "semiDiameter": 14.293,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -16.549,
+        "thickness": 1.44,
+        "glass": {
+          "n": 1.84666,
+          "v": 23.9
+        },
+        "semiDiameter": 14.2,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -36.0325,
+        "thickness": 6.44,
+        "glass": {
+          "n": 1.734,
+          "v": 51.52
+        },
+        "semiDiameter": 17.5,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -24.178,
+        "thickness": 0.1,
+        "glass": "air",
+        "semiDiameter": 19,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -122.2665,
+        "thickness": 5.845,
+        "glass": {
+          "n": 1.72916,
+          "v": 54.7
+        },
+        "semiDiameter": 20.5,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -31.8005,
+        "thickness": 0.1,
+        "glass": "air",
+        "semiDiameter": 21,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 78.854,
+        "thickness": 3.365,
+        "glass": {
+          "n": 1.72916,
+          "v": 54.7
+        },
+        "semiDiameter": 19,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -356.4585,
+        "thickness": 37.25,
+        "glass": "air",
+        "semiDiameter": 19,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      }
+    ]
+  },
+  "iris": {
+    "blades": 8,
+    "fNumber": 1.2,
+    "rotation": 0,
+    "roundness": 0.1
+  },
+  "sensor": {
+    "width": 36,
+    "height": 24,
+    "cols": 1920,
+    "rows": 1280,
+    "z": "auto",
+    "focusDistanceMm": 1000000000
+  },
+  "camera": {
+    "sceneUnitToMm": 10
+  },
+  "sources": {
+    "mode": "luminance",
+    "threshold": 1,
+    "minPixels": 2,
+    "maxEmitters": 512,
+    "assumedDistanceMm": 1000000000
+  },
+  "ghosts": {
+    "maxReflections": 2,
+    "minEnergy": 0.00001,
+    "gridSize": 128,
+    "overrides": {}
+  },
+  "starburst": {
+    "enabled": true,
+    "gain": 0.1,
+    "size": 40,
+    "falloff": 5.3
+  },
+  "render": {
+    "wavelengths": 9,
+    "exposure": 0,
+    "primary": true,
+    "ghosts": true
+  }
+}

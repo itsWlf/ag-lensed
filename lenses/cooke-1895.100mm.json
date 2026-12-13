@@ -1,0 +1,175 @@
+{
+  "lensed": 1,
+  "name": "Cooke Triplet 100mm f/3.7",
+  "meta": {
+    "category": "classic",
+    "maker": "T. Cooke and Sons",
+    "source": "US 568,052, H. D. Taylor, Lens, filed November 30, 1895, Series I (Fig. 7), page 7. https://patents.google.com/patent/US568052A/en",
+    "designer": "H. Dennis Taylor",
+    "year": 1895,
+    "type": "Cooke triplet (three simple lenses, positive, negative, positive)",
+    "nominalEflMm": 100,
+    "nominalFNumber": 3.7,
+    "format": "Plates (at f/4 the patent states coverage of a plate whose longer side is half the focal length); scaled here to 100 mm on 35 mm full frame (36 x 24 mm)",
+    "notes": "Taylor's first patent, US 540,122 (1894, GB 22,607 of 1893), gives radii and thicknesses for a cemented triplet but no air spaces, so this uses Series I from his follow up patent, the first complete simple triplet example (unit focal length, full opening F/3.7), scaled by 100. The patent signs radii by surface shape (plus convex, minus concave), converted here to the usual sign convention; diameters are the finished lens diameters; the patent puts the diaphragm as close as possible behind the negative lens, so the stop sits 0.019 behind its rear vertex, the sag of that surface at the stop radius.",
+    "tags": {
+      "brand": "Cooke",
+      "kind": "prime",
+      "focalMm": 99.976,
+      "aperture": {
+        "fNumber": 3.7
+      },
+      "use": "photo",
+      "projection": "spherical",
+      "format": "fullframe",
+      "year": 1895,
+      "era": "pre-1930",
+      "coatingEra": "uncoated",
+      "structure": {
+        "elements": 3,
+        "groups": 3,
+        "aspheres": 0,
+        "cylinders": 0,
+        "biconics": 0,
+        "cementedGroups": 0
+      },
+      "designer": "H. Dennis Taylor",
+      "source": "patent",
+      "basis": {
+        "brand": "title",
+        "focal": "prescription",
+        "aperture": "prescription",
+        "use": "meta",
+        "projection": "prescription",
+        "format": "meta",
+        "year": "meta",
+        "structure": "prescription",
+        "designer": "meta",
+        "source": "meta"
+      }
+    },
+    "coating": "uncoated"
+  },
+  "lens": {
+    "surfaces": [
+      {
+        "type": "sphere",
+        "radius": 26.36,
+        "thickness": 5.9,
+        "glass": {
+          "n": 1.5108,
+          "v": 62.1
+        },
+        "semiDiameter": 14.1,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -150.7,
+        "thickness": 10.9,
+        "glass": "air",
+        "semiDiameter": 14.1,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -29.77,
+        "thickness": 0.2,
+        "glass": "F5",
+        "semiDiameter": 11.65,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 24.15,
+        "thickness": 1.9,
+        "glass": "air",
+        "semiDiameter": 11.65,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "stop",
+        "radius": 0,
+        "thickness": 10.6,
+        "glass": "air",
+        "semiDiameter": 9.376,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 150.7,
+        "thickness": 5.9,
+        "glass": {
+          "n": 1.5108,
+          "v": 62.1
+        },
+        "semiDiameter": 13.65,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -26.36,
+        "thickness": 0,
+        "glass": "air",
+        "semiDiameter": 13.65,
+        "coating": {
+          "type": "none"
+        }
+      }
+    ]
+  },
+  "iris": {
+    "blades": 8,
+    "fNumber": 3.7,
+    "rotation": 0,
+    "roundness": 0.1
+  },
+  "sensor": {
+    "width": 36,
+    "height": 24,
+    "cols": 1920,
+    "rows": 1280,
+    "z": "auto",
+    "focusDistanceMm": 1000000000
+  },
+  "camera": {
+    "sceneUnitToMm": 10
+  },
+  "sources": {
+    "mode": "luminance",
+    "threshold": 1,
+    "minPixels": 2,
+    "maxEmitters": 512,
+    "assumedDistanceMm": 1000000000
+  },
+  "ghosts": {
+    "maxReflections": 2,
+    "minEnergy": 0.00001,
+    "gridSize": 128,
+    "overrides": {}
+  },
+  "starburst": {
+    "enabled": true,
+    "gain": 0.1,
+    "size": 40,
+    "falloff": 5.3
+  },
+  "render": {
+    "wavelengths": 9,
+    "exposure": 0,
+    "primary": true,
+    "ghosts": true
+  }
+}

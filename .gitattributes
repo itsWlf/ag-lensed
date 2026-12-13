@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.exr binary
+# The WebAssembly modules of the Rust core and of the GPU engine, written by node tools/wasm.mjs build.
+# The files are never merged or edited by hand: a conflict here is resolved by building again.
+host/web/wasm/** binary linguist-generated
+host/web/engine/** binary linguist-generated

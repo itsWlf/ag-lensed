@@ -1,0 +1,15 @@
+[package]
+name = "lensed-library"
+version = "0.1.0"
+edition = "2021"
+description = "Lens library of Lensed: the built in, studio, and user lens folders, lens references, lens packs, and their install, verify, and remove."
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+lensed-core = { path = "../lensed-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+# Reads lens pack zips: stored and deflate entries only, deflate through flate2 on its pure Rust backend (miniz_oxide).
+zip = { version = "9.9.0", default-features = false, features = ["deflate-flate2"] }
+flate2 = { version = "1.1", default-features = false, features = ["rust_backend"] }

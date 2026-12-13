@@ -1,0 +1,16 @@
+{
+  "lensed": 1,
+  "kind": "scene",
+  "name": "web",
+  "rig": { "path": "lenses/patents/photo/US004364644_Example01P.json" },
+  "inputs": null,
+  "emitters": {
+    "mode": "manual",
+    "manual": [{ "on": true, "xDeg": 12, "yDeg": 6, "intensity": 200000, "sizeDeg": 0.1 }],
+    "track": null,
+    "plate": false,
+    "enabled": true
+  },
+  "frame": null,
+  "view": { "exposure": 0, "layers": null }
+}

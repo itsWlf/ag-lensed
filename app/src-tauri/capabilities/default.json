@@ -1,0 +1,39 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Permissions for the main window: core defaults, the dialog plugin native.js uses for browse(), the API command, the app's native render and viewport commands, and the scene file commands of src/files.rs (their Save and Open dialogs, the write of a chosen file, the window title, the unsaved changes question, and closing the window), the confirmation question, and the command that opens the lens packs folder. The page is served by the shell on a loopback port, so the capability also applies to that origin.",
+  "windows": [
+    "main"
+  ],
+  "remote": {
+    "urls": [
+      "http://127.0.0.1:*"
+    ]
+  },
+  "permissions": [
+    "core:default",
+    "core:event:default",
+    "dialog:default",
+    "allow-lensed-api",
+    "allow-lensed-render-begin",
+    "allow-lensed-render-cancel",
+    "allow-lensed-render-frame",
+    "allow-lensed-render-stmaps",
+    "allow-lensed-set-plate",
+    "allow-lensed-view-begin",
+    "allow-lensed-view-scene",
+    "allow-lensed-view-plate",
+    "allow-lensed-view-depth",
+    "allow-lensed-view-frame",
+    "allow-lensed-view-readback",
+    "allow-lensed-view-mode",
+    "allow-lensed-file-save-dialog",
+    "allow-lensed-file-open-dialog",
+    "allow-lensed-file-write",
+    "allow-lensed-document-state",
+    "allow-lensed-ask-unsaved",
+    "allow-lensed-close-window",
+    "allow-lensed-confirm",
+    "allow-lensed-show-packs-folder"
+  ]
+}

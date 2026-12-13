@@ -1,0 +1,29 @@
+__pycache__/
+*.py[cod]
+.venv/
+host/py/.venv/
+.pytest_cache/
+node_modules/
+*.exr
+*.hdr
+project/
+out/
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+app/node_modules/
+app/src-tauri/target/
+app/src-tauri/gen/
+app/src-tauri/pyenv-stage/
+app/python/
+app/dist/
+engine/target/
+# Lens packs built by the pack build tool.
+dist-packs/
+# The path of the Node executable on this machine, read by the tests that run Node from Python.
+.lensed-node
+# The After Effects plugin's cargo target and build folder.
+plugins/ae/target/
+plugins/ae/build/

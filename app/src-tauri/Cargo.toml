@@ -1,0 +1,55 @@
+[package]
+name = "app"
+version = "0.1.0"
+description = "Desktop shell of Lensed"
+authors = ["Seth Josephson", "Enrique De la Garza", "Jeff Hodges"]
+license = "Apache-2.0"
+edition = "2024"
+rust-version = "1.90"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+# The executable is lensed (lensed.exe on Windows); the package keeps its name.
+[[bin]]
+name = "lensed"
+path = "src/main.rs"
+
+[lib]
+name = "app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.7.2", features = [] }
+
+[dependencies]
+serde_json = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+log = "0.4"
+tauri = { version = "2.12.3", features = ["devtools"] }
+tauri-plugin-log = "2"
+tauri-plugin-dialog = "2"
+lensed-core = { path = "../../engine/lensed-core" }
+lensed-pack = { path = "../../engine/lensed-pack" }
+lensed-gpu = { path = "../../engine/lensed-gpu" }
+lensed-session = { path = "../../engine/lensed-session" }
+wgpu = "30"
+
+[dev-dependencies]
+# The tests read the EXR files a render wrote.
+exr = "1.74"
+
+# The engine crates and their dependencies pack and draw frames on the CPU and GPU, which needs optimized code in development builds too.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[target.'cfg(windows)'.dependencies]
+# A job object that ends the sidecar with the app, however the app ends (src/lib.rs tie_to_app_lifetime), the reset of an inherited DLL directory (clear_inherited_dll_directory), and the window's large icon (set_large_icon).
+windows-sys = { version = "0.60", features = ["Win32_Foundation", "Win32_System_JobObjects", "Win32_System_LibraryLoader", "Win32_System_Threading", "Win32_Security", "Win32_UI_WindowsAndMessaging"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# The main window's WebKitGTK settings (src/lib.rs enable_webkit_webgpu) and the signal that ends the sidecar with the app (end_with_parent).
+webkit2gtk = "2.0"
+libc = "0.2"

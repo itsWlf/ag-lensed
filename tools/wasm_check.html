@@ -1,0 +1,16 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Lensed WebAssembly module check</title>
+<!-- The page of node tools/wasm.mjs chrome: it loads the module as the app does and prints its version, or the error. -->
+<pre id="out">loading</pre>
+<script type="module">
+  const out = document.getElementById('out');
+  try {
+    const { loadWasm } = await import('../host/web/wasmLoader.js');
+    const { wasm } = await import('../core/wasm.js');
+    await loadWasm();
+    out.textContent = wasm().lensed_version();
+  } catch (err) {
+    out.textContent = `error: ${err.message}`;
+  }
+</script>

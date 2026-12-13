@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lensed docs</title>
+<link rel="icon" href="brand/lensed-mark-small.svg" type="image/svg+xml">
+<link rel="stylesheet" href="host/web/styles.css">
+<link rel="stylesheet" href="host/web/docs/docs.css">
+<style>html, body { height: 100%; overflow: hidden; } #docs { height: 100vh; }</style>
+</head>
+<body>
+<div id="docs"></div>
+<script type="module">
+import { loadWasm } from './host/web/wasmLoader.js';
+await loadWasm();
+const { mountDocs } = await import('./host/web/docs/view.js');
+const view = await mountDocs(document.getElementById('docs'));
+const go = () => view.show(decodeURIComponent(location.hash.slice(1)) || null);
+window.addEventListener('hashchange', go);
+go();
+</script>
+</body>
+</html>

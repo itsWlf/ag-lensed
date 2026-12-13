@@ -1,0 +1,238 @@
+{
+  "lensed": 1,
+  "kind": "scene",
+  "name": "discs",
+  "rig": {
+    "lensed": 1,
+    "name": "Double Gauss 50mm",
+    "meta": {
+      "category": "reference",
+      "maker": "pbrt-v4 scenes",
+      "source": "pbrt-v4 scenes repository, lenses/dgauss.50mm.dat. https://github.com/mmp/pbrt-v4-scenes/tree/master/lenses",
+      "type": "Double Gauss",
+      "nominalEflMm": 50,
+      "nominalFNumber": 2,
+      "notes": "Built from lenses/dgauss.50mm.txt with catalog glasses assigned by hand. The pbrt file cites US 2,673,491 (Tronnier) and Modern Lens Design, p. 312, scaled to 50 mm from 100 mm.",
+      "tags": {
+        "kind": "prime",
+        "focalMm": 50.253,
+        "aperture": {
+          "fNumber": 2
+        },
+        "use": "photo",
+        "projection": "spherical",
+        "structure": {
+          "elements": 6,
+          "groups": 4,
+          "aspheres": 0,
+          "cylinders": 0,
+          "biconics": 0,
+          "cementedGroups": 2
+        },
+        "source": "synthetic",
+        "basis": {
+          "focal": "prescription",
+          "aperture": "prescription",
+          "use": "meta",
+          "projection": "prescription",
+          "structure": "prescription",
+          "source": "meta"
+        }
+      }
+    },
+    "lens": {
+      "surfaces": [
+        {
+          "type": "sphere",
+          "radius": 29.475,
+          "thickness": 3.76,
+          "glass": "N-BAF10",
+          "semiDiameter": 12.6,
+          "coating": {
+            "type": "quarterwave",
+            "n": 1.38,
+            "lambda": 550
+          }
+        },
+        {
+          "type": "sphere",
+          "radius": 84.83,
+          "thickness": 0.12,
+          "glass": "air",
+          "semiDiameter": 12.6,
+          "coating": {
+            "type": "quarterwave",
+            "n": 1.38,
+            "lambda": 550
+          }
+        },
+        {
+          "type": "sphere",
+          "radius": 19.275,
+          "thickness": 4.025,
+          "glass": "N-BAF10",
+          "semiDiameter": 11.5,
+          "coating": {
+            "type": "quarterwave",
+            "n": 1.38,
+            "lambda": 550
+          }
+        },
+        {
+          "type": "sphere",
+          "radius": 40.77,
+          "thickness": 3.275,
+          "glass": "N-SF15",
+          "semiDiameter": 11.5,
+          "coating": {
+            "type": "none"
+          }
+        },
+        {
+          "type": "sphere",
+          "radius": 12.75,
+          "thickness": 5.705,
+          "glass": "air",
+          "semiDiameter": 9,
+          "coating": {
+            "type": "quarterwave",
+            "n": 1.38,
+            "lambda": 550
+          }
+        },
+        {
+          "type": "stop",
+          "radius": 0,
+          "thickness": 4.5,
+          "glass": "air",
+          "semiDiameter": 8.55,
+          "coating": {
+            "type": "none"
+          }
+        },
+        {
+          "type": "sphere",
+          "radius": -14.495,
+          "thickness": 1.18,
+          "glass": {
+            "n": 1.603,
+            "v": 38.03
+          },
+          "semiDiameter": 8.5,
+          "coating": {
+            "type": "quarterwave",
+            "n": 1.38,
+            "lambda": 550
+          }
+        },
+        {
+          "type": "sphere",
+          "radius": 40.77,
+          "thickness": 6.065,
+          "glass": "N-SSK5",
+          "semiDiameter": 10,
+          "coating": {
+            "type": "none"
+          }
+        },
+        {
+          "type": "sphere",
+          "radius": -20.385,
+          "thickness": 0.19,
+          "glass": "air",
+          "semiDiameter": 10,
+          "coating": {
+            "type": "quarterwave",
+            "n": 1.38,
+            "lambda": 550
+          }
+        },
+        {
+          "type": "sphere",
+          "radius": 437.065,
+          "thickness": 3.22,
+          "glass": {
+            "n": 1.717,
+            "v": 47.96
+          },
+          "semiDiameter": 10,
+          "coating": {
+            "type": "quarterwave",
+            "n": 1.38,
+            "lambda": 550
+          }
+        },
+        {
+          "type": "sphere",
+          "radius": -39.73,
+          "thickness": 0,
+          "glass": "air",
+          "semiDiameter": 10,
+          "coating": {
+            "type": "quarterwave",
+            "n": 1.38,
+            "lambda": 550
+          }
+        }
+      ]
+    },
+    "iris": {
+      "blades": 8,
+      "fNumber": 2,
+      "rotation": 0,
+      "roundness": 0.1
+    },
+    "sensor": {
+      "width": 36,
+      "height": 20.25,
+      "cols": 960,
+      "rows": 540,
+      "z": "auto",
+      "focusDistanceMm": 1000000000
+    },
+    "camera": {
+      "sceneUnitToMm": 10
+    },
+    "sources": {
+      "mode": "luminance",
+      "threshold": 4.0,
+      "minPixels": 2,
+      "maxEmitters": 512,
+      "assumedDistanceMm": 1000000000
+    },
+    "ghosts": {
+      "maxReflections": 2,
+      "minEnergy": 0.00001,
+      "gridSize": 128,
+      "overrides": {}
+    },
+    "starburst": {
+      "enabled": true,
+      "gain": 0.1,
+      "size": 40,
+      "falloff": 5.3
+    },
+    "render": {
+      "wavelengths": 9,
+      "exposure": 0,
+      "primary": true,
+      "ghosts": true
+    }
+  },
+  "inputs": {
+    "plate": {
+      "path": "discs.exr",
+      "colorspace": "linear_rec709"
+    }
+  },
+  "emitters": {
+    "mode": "extracted",
+    "manual": [],
+    "track": null
+  },
+  "frame": 1,
+  "view": {
+    "exposure": 0,
+    "layers": null
+  }
+}

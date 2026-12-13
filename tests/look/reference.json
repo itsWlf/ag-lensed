@@ -1,0 +1,270 @@
+{
+ "width": 480,
+ "height": 320,
+ "frames": {
+  "dgauss.50mm__axis__on.png": {
+   "ghostPaths": 116,
+   "ghostsDrawn": 106,
+   "energy": {
+    "ghost": 0.07217826332739438,
+    "starburst": 0.3737443354116738,
+    "glare": 0.1438093413464203,
+    "scatter": 0
+   },
+   "error": null
+  },
+  "dgauss.50mm__mid__on.png": {
+   "ghostPaths": 116,
+   "ghostsDrawn": 70,
+   "energy": {
+    "ghost": 0.02495714157126175,
+    "starburst": 0.30003342429098334,
+    "glare": 0.13385962711521285,
+    "scatter": 0.005309971543038503
+   },
+   "error": null
+  },
+  "dgauss.50mm__edge__on.png": {
+   "ghostPaths": 116,
+   "ghostsDrawn": 47,
+   "energy": {
+    "ghost": 0.004003244719187986,
+    "starburst": 0.17418930418105677,
+    "glare": 0.10701820967951556,
+    "scatter": 0.008500003759998591
+   },
+   "error": null
+  },
+  "dgauss.50mm__outside__on.png": {
+   "ghostPaths": 116,
+   "ghostsDrawn": 37,
+   "energy": {
+    "ghost": 0.005452963328175812,
+    "starburst": 0.0016537987487507662,
+    "glare": 0.011991795378173058,
+    "scatter": 0.009388417072590818
+   },
+   "error": null
+  },
+  "masterprime-2004.50mm__axis__on.png": {
+   "ghostPaths": 406,
+   "ghostsDrawn": 384,
+   "energy": {
+    "ghost": 0.10890831639702507,
+    "starburst": 0.19334704920959178,
+    "glare": 0.14212930071312907,
+    "scatter": 0.000007023551093289661
+   },
+   "error": null
+  },
+  "masterprime-2004.50mm__mid__on.png": {
+   "ghostPaths": 406,
+   "ghostsDrawn": 347,
+   "energy": {
+    "ghost": 0.04753925591235848,
+    "starburst": 0.1462769816448792,
+    "glare": 0.13465339388526984,
+    "scatter": 0.000010297869730824066
+   },
+   "error": null
+  },
+  "masterprime-2004.50mm__edge__on.png": {
+   "ghostPaths": 406,
+   "ghostsDrawn": 313,
+   "energy": {
+    "ghost": 0.024235848338450616,
+    "starburst": 0.1144695036041695,
+    "glare": 0.11498939830285501,
+    "scatter": 0.00014390563447356833
+   },
+   "error": null
+  },
+  "masterprime-2004.50mm__outside__on.png": {
+   "ghostPaths": 406,
+   "ghostsDrawn": 308,
+   "energy": {
+    "ghost": 0.023477144942432342,
+    "starburst": 0.0001865174108399423,
+    "glare": 0.021380279648032113,
+    "scatter": 0.00010590676611888843
+   },
+   "error": null
+  },
+  "cooke-anamorphic-zoom-2013.40mm__axis__on.png": {
+   "ghostPaths": 1903,
+   "ghostsDrawn": 1493,
+   "energy": {
+    "ghost": 0.18416896900958002,
+    "starburst": 0.002660013204140623,
+    "glare": 0.09135660481096111,
+    "scatter": 5.316982375258894e-7
+   },
+   "error": null
+  },
+  "cooke-anamorphic-zoom-2013.40mm__mid__on.png": {
+   "ghostPaths": 1903,
+   "ghostsDrawn": 1419,
+   "energy": {
+    "ghost": 0.04640688161675181,
+    "starburst": 0.001749464076020567,
+    "glare": 0.08860258344744143,
+    "scatter": 0
+   },
+   "error": null
+  },
+  "cooke-anamorphic-zoom-2013.40mm__edge__on.png": {
+   "ghostPaths": 1903,
+   "ghostsDrawn": 1086,
+   "energy": {
+    "ghost": 0.006464404645428196,
+    "starburst": 0.0015104607618742734,
+    "glare": 0.0745246573605444,
+    "scatter": 0
+   },
+   "error": null
+  },
+  "cooke-anamorphic-zoom-2013.40mm__outside__on.png": {
+   "ghostPaths": 1903,
+   "ghostsDrawn": 1064,
+   "energy": {
+    "ghost": 0.028190655240731194,
+    "starburst": 0.0016086165429054513,
+    "glare": 0.07392771525128475,
+    "scatter": 0.0000683689302531112
+   },
+   "error": null
+  },
+  "speedpanchro-1931.50mm__axis__on.png": {
+   "ghostPaths": 114,
+   "ghostsDrawn": 106,
+   "energy": {
+    "ghost": 0.9812862216960259,
+    "starburst": 0.2367063441349631,
+    "glare": 0.1423241113321192,
+    "scatter": 0
+   },
+   "error": null
+  },
+  "speedpanchro-1931.50mm__mid__on.png": {
+   "ghostPaths": 114,
+   "ghostsDrawn": 86,
+   "energy": {
+    "ghost": 0.4607350944457486,
+    "starburst": 0.2163084574305745,
+    "glare": 0.12622512873787073,
+    "scatter": 0.0007727156164417364
+   },
+   "error": null
+  },
+  "speedpanchro-1931.50mm__edge__on.png": {
+   "ghostPaths": 114,
+   "ghostsDrawn": 67,
+   "energy": {
+    "ghost": 0.3657664209429503,
+    "starburst": 0.17975254090696047,
+    "glare": 0.11200937356530603,
+    "scatter": 0.0007931288454406125
+   },
+   "error": null
+  },
+  "speedpanchro-1931.50mm__outside__on.png": {
+   "ghostPaths": 114,
+   "ghostsDrawn": 72,
+   "energy": {
+    "ghost": 0.4081763259549813,
+    "starburst": 0.0009695434988753394,
+    "glare": 0.020366372946568553,
+    "scatter": 0.0009264884477937671
+   },
+   "error": null
+  },
+  "fisheye-nikkor-1970.6mm__axis__on.png": {
+   "ghostPaths": 403,
+   "ghostsDrawn": 118,
+   "energy": {
+    "ghost": 0.0022502190713934926,
+    "starburst": 0,
+    "glare": -0.001431096222403977,
+    "scatter": 0.0035396602529757662
+   },
+   "error": null
+  },
+  "fisheye-nikkor-1970.6mm__mid__on.png": {
+   "ghostPaths": 403,
+   "ghostsDrawn": 119,
+   "energy": {
+    "ghost": 0.002088455651690359,
+    "starburst": 0.062396892761417896,
+    "glare": 0.00016053679313406664,
+    "scatter": 0.001895522269372009
+   },
+   "error": null
+  },
+  "fisheye-nikkor-1970.6mm__edge__on.png": {
+   "ghostPaths": 403,
+   "ghostsDrawn": 108,
+   "energy": {
+    "ghost": 0.001177974938029736,
+    "starburst": 0,
+    "glare": -0.0031016371003902503,
+    "scatter": 0.0036615380745062065
+   },
+   "error": null
+  },
+  "fisheye-nikkor-1970.6mm__outside__on.png": {
+   "ghostPaths": 403,
+   "ghostsDrawn": 101,
+   "energy": {
+    "ghost": 0.0011668659627717096,
+    "starburst": 0,
+    "glare": -0.0037491207515296093,
+    "scatter": 0.0038500561494479125
+   },
+   "error": null
+  },
+  "dgauss.50mm__axis__off.png": {
+   "ghostPaths": 55,
+   "ghostsDrawn": 55,
+   "energy": {
+    "ghost": 0.054299873839315074,
+    "starburst": 0.3766407977601016,
+    "glare": 0.1438093413464203,
+    "scatter": null
+   },
+   "error": null
+  },
+  "dgauss.50mm__edge__off.png": {
+   "ghostPaths": 55,
+   "ghostsDrawn": 35,
+   "energy": {
+    "ghost": 0.003671086641011174,
+    "starburst": 0.1743642834699251,
+    "glare": 0.11522796431003633,
+    "scatter": null
+   },
+   "error": null
+  },
+  "summicron-1976.50mm__axis__off.png": {
+   "ghostPaths": 55,
+   "ghostsDrawn": 55,
+   "energy": {
+    "ghost": 0.10658182653798025,
+    "starburst": 0.35206243096164913,
+    "glare": 0.14228770972166016,
+    "scatter": null
+   },
+   "error": null
+  },
+  "summicron-1976.50mm__edge__off.png": {
+   "ghostPaths": 55,
+   "ghostsDrawn": 43,
+   "energy": {
+    "ghost": 0.014739877134655051,
+    "starburst": 0.21056106565566174,
+    "glare": 0.1125677327266728,
+    "scatter": null
+   },
+   "error": null
+  }
+ }
+}

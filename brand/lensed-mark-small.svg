@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="56 56 288 288" width="32" height="32" role="img" aria-label="lensed">
+<path d="M132,68 L180,68 L180,182 A38,38 0 0,0 218,220 L332,220 L332,268 L218,268 A86,86 0 0,1 132,182 Z" fill="#8E52BA" fill-opacity="0.3"/>
+<path d="M100,100 L148,100 L148,182 A70,70 0 0,0 218,252 L300,252 L300,300 L218,300 A118,118 0 0,1 100,182 Z" fill="#2E8A7E" fill-opacity="0.65"/>
+<path d="M68,132 L116,132 L116,182 A102,102 0 0,0 218,284 L268,284 L268,332 L218,332 A150,150 0 0,1 68,182 Z" fill="#E8452C"/>
+</svg>

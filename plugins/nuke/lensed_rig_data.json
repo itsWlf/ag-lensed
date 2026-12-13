@@ -1,0 +1,5936 @@
+{
+  "generated": "tools/nuke_panel_data.mjs",
+  "defaults": {
+    "lens.barrel": {
+      "enabled": false,
+      "gain": 1,
+      "clearanceMm": 1,
+      "reflectance": 0.053,
+      "roughnessNm": 55,
+      "finish": "none",
+      "wavinessRad": 0,
+      "wavinessMm": 2,
+      "grooveMm": 0.1,
+      "grooveDepthUm": 0,
+      "grooveOrders": 6,
+      "seed": 1
+    },
+    "lens.barrel.throat": {
+      "enabled": false,
+      "clearanceMm": 1,
+      "reflectance": 0.053,
+      "roughnessNm": 55,
+      "finish": "none",
+      "wavinessRad": 0,
+      "wavinessMm": 2,
+      "grooveMm": 0.1,
+      "grooveDepthUm": 0,
+      "grooveOrders": 6
+    },
+    "lens.hood": {
+      "enabled": false,
+      "lengthMm": 50,
+      "openingRadiusMm": "auto",
+      "marginDeg": 2
+    },
+    "iris": {
+      "blades": 8,
+      "fNumber": 2.8,
+      "rotation": 0,
+      "roundness": 0.1,
+      "faceReflectance": 0,
+      "barrelRadius": "auto",
+      "mechanism": {
+        "enabled": false,
+        "pivotRadius": 2.5,
+        "armLength": 1.5,
+        "edgeRadius": 2,
+        "rotation": 0
+      }
+    },
+    "ghosts": {
+      "maxReflections": 2,
+      "minEnergy": 0.00001,
+      "cullPeakFraction": 0.9,
+      "gridSize": 128,
+      "culledGridSize": 8,
+      "cullFadeStops": 1,
+      "cellPixels": 1,
+      "edgeDiffraction": true,
+      "overrides": {}
+    },
+    "starburst": {
+      "enabled": true,
+      "gain": 0.1,
+      "size": 1,
+      "falloff": 5.3,
+      "fieldDependent": false
+    },
+    "glare": {
+      "enabled": true,
+      "gain": 1,
+      "fraction": 0.002,
+      "exponent": 2.5,
+      "thetaZero": 0.05,
+      "veil": 0.00025
+    },
+    "edgeScatter": {
+      "enabled": true,
+      "gain": 1,
+      "pupilSamples": 64,
+      "maxSamples": 4096,
+      "splatPixels": 2,
+      "neighbors": 16
+    },
+    "contamination": {
+      "enabled": true,
+      "minValue": 0.00001,
+      "gain": 1,
+      "front": {
+        "dust": {
+          "enabled": false,
+          "level": 2000,
+          "minSizeUm": 50,
+          "diffuse": 0,
+          "seed": 1,
+          "texture": ""
+        },
+        "scratches": {
+          "enabled": false,
+          "count": 60,
+          "lengthMm": 15,
+          "widthUm": 4,
+          "widthVariation": 0.4,
+          "angle": 30,
+          "angleSpread": 8,
+          "arcRadiusMm": 150,
+          "strength": 0.8,
+          "seed": 2,
+          "texture": ""
+        },
+        "smudge": {
+          "enabled": false,
+          "radiusMm": 12,
+          "thicknessNm": 400,
+          "rmsNm": 60,
+          "streakWidthUm": 8,
+          "streakLengthUm": 400,
+          "wipeAngle": 0,
+          "wipeRadiusMm": 15,
+          "tailExponent": 2,
+          "ridgeCount": 40,
+          "ridgeThicknessNm": 300,
+          "ridgeWidthUm": 30,
+          "index": 1.48,
+          "seed": 3,
+          "texture": ""
+        },
+        "haze": {
+          "enabled": false,
+          "rmsNm": 10,
+          "correlationUm": 2,
+          "index": 1.5,
+          "texture": ""
+        },
+        "drops": {
+          "enabled": false,
+          "coverage": 0.05,
+          "radiusMinMm": 0.2,
+          "radiusMaxMm": 1.5,
+          "contactAngle": 40,
+          "seed": 4
+        }
+      },
+      "rear": {
+        "dust": {
+          "enabled": false,
+          "level": 2000,
+          "minSizeUm": 50,
+          "diffuse": 0,
+          "seed": 11,
+          "texture": ""
+        },
+        "scratches": {
+          "enabled": false,
+          "count": 60,
+          "lengthMm": 15,
+          "widthUm": 4,
+          "widthVariation": 0.4,
+          "angle": 30,
+          "angleSpread": 8,
+          "arcRadiusMm": 150,
+          "strength": 0.8,
+          "seed": 12,
+          "texture": ""
+        },
+        "smudge": {
+          "enabled": false,
+          "radiusMm": 12,
+          "thicknessNm": 400,
+          "rmsNm": 60,
+          "streakWidthUm": 8,
+          "streakLengthUm": 400,
+          "wipeAngle": 0,
+          "wipeRadiusMm": 15,
+          "tailExponent": 2,
+          "ridgeCount": 40,
+          "ridgeThicknessNm": 300,
+          "ridgeWidthUm": 30,
+          "index": 1.48,
+          "seed": 13,
+          "texture": ""
+        },
+        "haze": {
+          "enabled": false,
+          "rmsNm": 10,
+          "correlationUm": 2,
+          "index": 1.5,
+          "texture": ""
+        },
+        "drops": {
+          "enabled": false,
+          "coverage": 0.05,
+          "radiusMinMm": 0.2,
+          "radiusMaxMm": 1.5,
+          "contactAngle": 40,
+          "seed": 14
+        }
+      },
+      "pane": {
+        "distanceMm": 100,
+        "index": 1.52,
+        "dust": {
+          "enabled": false,
+          "level": 2000,
+          "minSizeUm": 50,
+          "diffuse": 0,
+          "seed": 21
+        },
+        "drops": {
+          "enabled": false,
+          "coverage": 0.05,
+          "radiusMinMm": 0.2,
+          "radiusMaxMm": 1.5,
+          "contactAngle": 40,
+          "seed": 24
+        }
+      },
+      "inner": {
+        "surface": 1,
+        "dust": {
+          "enabled": false,
+          "level": 2000,
+          "minSizeUm": 50,
+          "diffuse": 0,
+          "seed": 31
+        }
+      }
+    },
+    "sources": {
+      "mode": "luminance",
+      "threshold": 1,
+      "gain": 1,
+      "minPixels": 2,
+      "maxEmitters": 512,
+      "assumedDistanceMm": 1000000000,
+      "overscan": 0.5,
+      "plateSqueeze": "desqueezed",
+      "track": {
+        "enabled": false,
+        "matchRadiusDeg": 1,
+        "maxCarryFrames": 240,
+        "fadeStartFrames": 240,
+        "damping": 0,
+        "cameraMotion": true,
+        "motionSearchDeg": 15,
+        "backward": true
+      },
+      "usd": {
+        "path": "",
+        "camera": null,
+        "lights": {},
+        "includeDome": false,
+        "frame": null,
+        "occlusion": true,
+        "occlusionIgnore": ""
+      }
+    },
+    "sensor": {
+      "width": 36,
+      "height": 24,
+      "cols": 1920,
+      "rows": 1280,
+      "z": "auto",
+      "focusDistanceMm": 1000000000,
+      "focusPlane": "best",
+      "reflectance": 0.04,
+      "irCut": {
+        "enabled": false,
+        "edgeNm": 650,
+        "widthNm": 10,
+        "reflectance": 0.9
+      },
+      "stack": [],
+      "activeArea": {
+        "enabled": false,
+        "widthMm": null,
+        "heightMm": null,
+        "offsetXMm": 0,
+        "offsetYMm": 0
+      },
+      "bloom": {
+        "enabled": true,
+        "gain": 0.02,
+        "radiusPx": 3,
+        "threshold": 1,
+        "tailFraction": 0.3,
+        "tailExponent": 3
+      },
+      "halation": {
+        "enabled": false,
+        "gain": 0.01,
+        "radiusPx": 12,
+        "tint": [
+          1,
+          0.25,
+          0.1
+        ]
+      },
+      "photosite": {
+        "fullWellElectrons": 30000,
+        "electronsPerUnit": 2000
+      },
+      "olpf": {
+        "enabled": false,
+        "spacingPx": 1
+      },
+      "mosaic": {
+        "enabled": false,
+        "pattern": "rggb",
+        "demosaic": "malvar"
+      },
+      "noise": {
+        "enabled": false,
+        "gain": 1,
+        "seed": 0,
+        "shot": true,
+        "readElectrons": 3,
+        "rowElectrons": 0,
+        "columnElectrons": 0,
+        "prnu": 0
+      },
+      "grain": {
+        "enabled": false,
+        "gain": 1,
+        "seed": 0,
+        "radiusUm": [
+          0.12,
+          0.1,
+          0.16
+        ],
+        "gamma": 0.6,
+        "fogDensity": 0.1,
+        "toe": 0.01
+      },
+      "highlights": {
+        "enabled": false,
+        "clip": true,
+        "desaturation": 1,
+        "desaturationStart": 0.8,
+        "shoulder": false,
+        "shoulderStart": 4,
+        "shoulderWhite": 16
+      },
+      "dust": {
+        "enabled": false,
+        "gain": 1,
+        "level": 600,
+        "minSizeUm": 30,
+        "distanceMm": 1,
+        "seed": 1,
+        "texture": "",
+        "display": "apply"
+      }
+    },
+    "lensBlur": {
+      "enabled": false,
+      "mix": 1,
+      "fieldSamples": [
+        9,
+        7
+      ],
+      "pupilSamples": 64,
+      "maxRadiusPx": 16,
+      "diffraction": true,
+      "edge": "repeat"
+    },
+    "depthOfField": {
+      "enabled": false,
+      "quality": "medium",
+      "mode": "draft",
+      "bandPx": 1,
+      "nodePx": 256,
+      "pupilSamples": 64,
+      "maxConvRadiusPx": 64,
+      "exactThreshold": 4,
+      "exactBlurPx": 1,
+      "plateOverscan": 0,
+      "extendEdges": true,
+      "plateFocalMm": 0,
+      "fill": false,
+      "compensateVignetting": false,
+      "compensateDistortion": false,
+      "useDepth": true,
+      "flatDepthMm": 3000
+    },
+    "render": {
+      "wavelengths": 9,
+      "exposure": 0,
+      "primary": true,
+      "ghosts": true,
+      "ghostScale": 0.25,
+      "patternScale": 1,
+      "primarySource": "none",
+      "colorspace": "rec709",
+      "flareTint": {
+        "enabled": false,
+        "color": [
+          1,
+          1,
+          1
+        ]
+      },
+      "waveImage": false,
+      "flareOutput": 1,
+      "plateEffectsOutput": 1,
+      "outputFilter": "hermite"
+    }
+  },
+  "barrelPresets": {
+    "off": {
+      "label": "off",
+      "note": "No barrel: the light past the rims leaves the trace.",
+      "values": {
+        "enabled": false,
+        "clearanceMm": 1,
+        "reflectance": 0.053,
+        "roughnessNm": 55,
+        "wavinessRad": 0,
+        "wavinessMm": 2,
+        "grooveMm": 0.1,
+        "grooveDepthUm": 0,
+        "grooveOrders": 6
+      }
+    },
+    "blackened": {
+      "label": "blackened modern",
+      "note": "A modern cine barrel: flocked or matte black, 1 mm clear of the rims, so its reflections are dim and rarely reach the frame.",
+      "values": {
+        "enabled": true,
+        "clearanceMm": 1,
+        "reflectance": 0.02,
+        "roughnessNm": 80,
+        "wavinessRad": 0,
+        "wavinessMm": 2,
+        "grooveMm": 0.1,
+        "grooveDepthUm": 0,
+        "grooveOrders": 6
+      }
+    },
+    "anodized": {
+      "label": "machined, anodized",
+      "note": "Turned aluminum, black anodized: a faint waviness breaks its rings into strands, and shallow turning marks color them.",
+      "values": {
+        "enabled": true,
+        "clearanceMm": 0.5,
+        "reflectance": 0.053,
+        "roughnessNm": 55,
+        "wavinessRad": 0.004,
+        "wavinessMm": 2,
+        "grooveMm": 0.1,
+        "grooveDepthUm": 0.3,
+        "grooveOrders": 6
+      }
+    },
+    "bare": {
+      "label": "bare turned bore",
+      "note": "Unfinished turned metal close to the rims: bright rings with strong rainbow orders from the turning marks.",
+      "values": {
+        "enabled": true,
+        "clearanceMm": 0.3,
+        "reflectance": 0.3,
+        "roughnessNm": 20,
+        "wavinessRad": 0.002,
+        "wavinessMm": 3,
+        "grooveMm": 0.1,
+        "grooveDepthUm": 0.8,
+        "grooveOrders": 8
+      }
+    },
+    "vintage": {
+      "label": "vintage, worn",
+      "note": "An old barrel with worn black paint: broken, colored arcs and streaks.",
+      "values": {
+        "enabled": true,
+        "clearanceMm": 0.3,
+        "reflectance": 0.1,
+        "roughnessNm": 40,
+        "wavinessRad": 0.02,
+        "wavinessMm": 1,
+        "grooveMm": 0.1,
+        "grooveDepthUm": 0.4,
+        "grooveOrders": 6
+      }
+    },
+    "rough": {
+      "label": "rough cast",
+      "note": "A rough, uneven bore: its reflections spray into a fan of streaks.",
+      "values": {
+        "enabled": true,
+        "clearanceMm": 0.3,
+        "reflectance": 0.08,
+        "roughnessNm": 40,
+        "wavinessRad": 0.08,
+        "wavinessMm": 0.8,
+        "grooveMm": 0.1,
+        "grooveDepthUm": 0,
+        "grooveOrders": 6
+      }
+    },
+    "sweetSpot": {
+      "label": "sweet spot",
+      "note": "Bright metal close to the rims, with fine, faint waviness and coarse turning marks: clean, evenly colored rings.",
+      "values": {
+        "enabled": true,
+        "clearanceMm": 0.1,
+        "reflectance": 0.3,
+        "roughnessNm": 40,
+        "wavinessRad": 0.01,
+        "wavinessMm": 0.1,
+        "grooveMm": 1,
+        "grooveDepthUm": 0.6,
+        "grooveOrders": 15
+      }
+    }
+  },
+  "barrelPresetFields": [
+    "enabled",
+    "clearanceMm",
+    "reflectance",
+    "roughnessNm",
+    "wavinessRad",
+    "wavinessMm",
+    "grooveMm",
+    "grooveDepthUm",
+    "grooveOrders"
+  ],
+  "throatFields": [
+    "clearanceMm",
+    "reflectance",
+    "roughnessNm",
+    "finish",
+    "wavinessRad",
+    "wavinessMm",
+    "grooveMm",
+    "grooveDepthUm",
+    "grooveOrders"
+  ],
+  "edgeFinishes": [
+    "none",
+    "ground",
+    "inked",
+    "anodized"
+  ],
+  "outputScales": [
+    {
+      "value": 1,
+      "label": "Full"
+    },
+    {
+      "value": 0.5,
+      "label": "1/2"
+    },
+    {
+      "value": 0.25,
+      "label": "1/4"
+    },
+    {
+      "value": 0.125,
+      "label": "1/8"
+    }
+  ],
+  "contaminationPresets": {
+    "clean": {
+      "label": "clean",
+      "note": "No dust, scratches, smudge, or haze on either element.",
+      "values": {
+        "front": {
+          "dust": {
+            "enabled": false,
+            "level": 2000,
+            "minSizeUm": 50
+          },
+          "scratches": {
+            "enabled": false,
+            "count": 60,
+            "lengthMm": 15,
+            "widthUm": 4,
+            "angle": 30,
+            "angleSpread": 8,
+            "arcRadiusMm": 150,
+            "strength": 0.8
+          },
+          "smudge": {
+            "enabled": false,
+            "radiusMm": 12,
+            "thicknessNm": 400,
+            "rmsNm": 60,
+            "wipeAngle": 0,
+            "ridgeCount": 40
+          },
+          "haze": {
+            "enabled": false,
+            "rmsNm": 10,
+            "correlationUm": 2
+          },
+          "drops": {
+            "enabled": false,
+            "coverage": 0.05,
+            "radiusMinMm": 0.2,
+            "radiusMaxMm": 1.5,
+            "contactAngle": 40
+          }
+        },
+        "rear": {
+          "dust": {
+            "enabled": false,
+            "level": 2000,
+            "minSizeUm": 50
+          },
+          "scratches": {
+            "enabled": false,
+            "count": 60,
+            "lengthMm": 15,
+            "widthUm": 4,
+            "angle": 30,
+            "angleSpread": 8,
+            "arcRadiusMm": 150,
+            "strength": 0.8
+          },
+          "smudge": {
+            "enabled": false,
+            "radiusMm": 12,
+            "thicknessNm": 400,
+            "rmsNm": 60,
+            "wipeAngle": 0,
+            "ridgeCount": 40
+          },
+          "haze": {
+            "enabled": false,
+            "rmsNm": 10,
+            "correlationUm": 2
+          },
+          "drops": {
+            "enabled": false,
+            "coverage": 0.05,
+            "radiusMinMm": 0.2,
+            "radiusMaxMm": 1.5,
+            "contactAngle": 40
+          }
+        }
+      }
+    },
+    "lightDust": {
+      "label": "light dust",
+      "note": "A few particles on the front element: faint halos in defocused highlights.",
+      "values": {
+        "front": {
+          "dust": {
+            "enabled": true,
+            "level": 600,
+            "minSizeUm": 50
+          },
+          "scratches": {
+            "enabled": false,
+            "count": 60,
+            "lengthMm": 15,
+            "widthUm": 4,
+            "angle": 30,
+            "angleSpread": 8,
+            "arcRadiusMm": 150,
+            "strength": 0.8
+          },
+          "smudge": {
+            "enabled": false,
+            "radiusMm": 12,
+            "thicknessNm": 400,
+            "rmsNm": 60,
+            "wipeAngle": 0,
+            "ridgeCount": 40
+          },
+          "haze": {
+            "enabled": false,
+            "rmsNm": 10,
+            "correlationUm": 2
+          },
+          "drops": {
+            "enabled": false,
+            "coverage": 0.05,
+            "radiusMinMm": 0.2,
+            "radiusMaxMm": 1.5,
+            "contactAngle": 40
+          }
+        },
+        "rear": {
+          "dust": {
+            "enabled": false,
+            "level": 2000,
+            "minSizeUm": 50
+          },
+          "scratches": {
+            "enabled": false,
+            "count": 60,
+            "lengthMm": 15,
+            "widthUm": 4,
+            "angle": 30,
+            "angleSpread": 8,
+            "arcRadiusMm": 150,
+            "strength": 0.8
+          },
+          "smudge": {
+            "enabled": false,
+            "radiusMm": 12,
+            "thicknessNm": 400,
+            "rmsNm": 60,
+            "wipeAngle": 0,
+            "ridgeCount": 40
+          },
+          "haze": {
+            "enabled": false,
+            "rmsNm": 10,
+            "correlationUm": 2
+          },
+          "drops": {
+            "enabled": false,
+            "coverage": 0.05,
+            "radiusMinMm": 0.2,
+            "radiusMaxMm": 1.5,
+            "contactAngle": 40
+          }
+        }
+      }
+    },
+    "dusty": {
+      "label": "dusty",
+      "note": "Dust on both elements: many halos and a dust shadow in the starburst.",
+      "values": {
+        "front": {
+          "dust": {
+            "enabled": true,
+            "level": 2000,
+            "minSizeUm": 50
+          },
+          "scratches": {
+            "enabled": false,
+            "count": 60,
+            "lengthMm": 15,
+            "widthUm": 4,
+            "angle": 30,
+            "angleSpread": 8,
+            "arcRadiusMm": 150,
+            "strength": 0.8
+          },
+          "smudge": {
+            "enabled": false,
+            "radiusMm": 12,
+            "thicknessNm": 400,
+            "rmsNm": 60,
+            "wipeAngle": 0,
+            "ridgeCount": 40
+          },
+          "haze": {
+            "enabled": false,
+            "rmsNm": 10,
+            "correlationUm": 2
+          },
+          "drops": {
+            "enabled": false,
+            "coverage": 0.05,
+            "radiusMinMm": 0.2,
+            "radiusMaxMm": 1.5,
+            "contactAngle": 40
+          }
+        },
+        "rear": {
+          "dust": {
+            "enabled": true,
+            "level": 1000,
+            "minSizeUm": 50
+          },
+          "scratches": {
+            "enabled": false,
+            "count": 60,
+            "lengthMm": 15,
+            "widthUm": 4,
+            "angle": 30,
+            "angleSpread": 8,
+            "arcRadiusMm": 150,
+            "strength": 0.8
+          },
+          "smudge": {
+            "enabled": false,
+            "radiusMm": 12,
+            "thicknessNm": 400,
+            "rmsNm": 60,
+            "wipeAngle": 0,
+            "ridgeCount": 40
+          },
+          "haze": {
+            "enabled": false,
+            "rmsNm": 10,
+            "correlationUm": 2
+          },
+          "drops": {
+            "enabled": false,
+            "coverage": 0.05,
+            "radiusMinMm": 0.2,
+            "radiusMaxMm": 1.5,
+            "contactAngle": 40
+          }
+        }
+      }
+    },
+    "fingerprint": {
+      "label": "fingerprint smudge",
+      "note": "An oil smear on the front element: streaks of light across the wipe and a soft glow.",
+      "values": {
+        "front": {
+          "dust": {
+            "enabled": false,
+            "level": 2000,
+            "minSizeUm": 50
+          },
+          "scratches": {
+            "enabled": false,
+            "count": 60,
+            "lengthMm": 15,
+            "widthUm": 4,
+            "angle": 30,
+            "angleSpread": 8,
+            "arcRadiusMm": 150,
+            "strength": 0.8
+          },
+          "smudge": {
+            "enabled": true,
+            "radiusMm": 12,
+            "thicknessNm": 400,
+            "rmsNm": 60,
+            "wipeAngle": 30,
+            "ridgeCount": 40
+          },
+          "haze": {
+            "enabled": false,
+            "rmsNm": 10,
+            "correlationUm": 2
+          },
+          "drops": {
+            "enabled": false,
+            "coverage": 0.05,
+            "radiusMinMm": 0.2,
+            "radiusMaxMm": 1.5,
+            "contactAngle": 40
+          }
+        },
+        "rear": {
+          "dust": {
+            "enabled": false,
+            "level": 2000,
+            "minSizeUm": 50
+          },
+          "scratches": {
+            "enabled": false,
+            "count": 60,
+            "lengthMm": 15,
+            "widthUm": 4,
+            "angle": 30,
+            "angleSpread": 8,
+            "arcRadiusMm": 150,
+            "strength": 0.8
+          },
+          "smudge": {
+            "enabled": false,
+            "radiusMm": 12,
+            "thicknessNm": 400,
+            "rmsNm": 60,
+            "wipeAngle": 0,
+            "ridgeCount": 40
+          },
+          "haze": {
+            "enabled": false,
+            "rmsNm": 10,
+            "correlationUm": 2
+          },
+          "drops": {
+            "enabled": false,
+            "coverage": 0.05,
+            "radiusMinMm": 0.2,
+            "radiusMaxMm": 1.5,
+            "contactAngle": 40
+          }
+        }
+      }
+    },
+    "scratched": {
+      "label": "scratched",
+      "note": "Cleaning marks on the front element: each diffracts a streak across itself.",
+      "values": {
+        "front": {
+          "dust": {
+            "enabled": false,
+            "level": 2000,
+            "minSizeUm": 50
+          },
+          "scratches": {
+            "enabled": true,
+            "count": 60,
+            "lengthMm": 15,
+            "widthUm": 4,
+            "angle": 30,
+            "angleSpread": 8,
+            "arcRadiusMm": 150,
+            "strength": 0.8
+          },
+          "smudge": {
+            "enabled": false,
+            "radiusMm": 12,
+            "thicknessNm": 400,
+            "rmsNm": 60,
+            "wipeAngle": 0,
+            "ridgeCount": 40
+          },
+          "haze": {
+            "enabled": false,
+            "rmsNm": 10,
+            "correlationUm": 2
+          },
+          "drops": {
+            "enabled": false,
+            "coverage": 0.05,
+            "radiusMinMm": 0.2,
+            "radiusMaxMm": 1.5,
+            "contactAngle": 40
+          }
+        },
+        "rear": {
+          "dust": {
+            "enabled": false,
+            "level": 2000,
+            "minSizeUm": 50
+          },
+          "scratches": {
+            "enabled": false,
+            "count": 60,
+            "lengthMm": 15,
+            "widthUm": 4,
+            "angle": 30,
+            "angleSpread": 8,
+            "arcRadiusMm": 150,
+            "strength": 0.8
+          },
+          "smudge": {
+            "enabled": false,
+            "radiusMm": 12,
+            "thicknessNm": 400,
+            "rmsNm": 60,
+            "wipeAngle": 0,
+            "ridgeCount": 40
+          },
+          "haze": {
+            "enabled": false,
+            "rmsNm": 10,
+            "correlationUm": 2
+          },
+          "drops": {
+            "enabled": false,
+            "coverage": 0.05,
+            "radiusMinMm": 0.2,
+            "radiusMaxMm": 1.5,
+            "contactAngle": 40
+          }
+        }
+      }
+    },
+    "hazy": {
+      "label": "hazy",
+      "note": "A fine film over both elements: a wide, low contrast glow around bright sources.",
+      "values": {
+        "front": {
+          "dust": {
+            "enabled": false,
+            "level": 2000,
+            "minSizeUm": 50
+          },
+          "scratches": {
+            "enabled": false,
+            "count": 60,
+            "lengthMm": 15,
+            "widthUm": 4,
+            "angle": 30,
+            "angleSpread": 8,
+            "arcRadiusMm": 150,
+            "strength": 0.8
+          },
+          "smudge": {
+            "enabled": false,
+            "radiusMm": 12,
+            "thicknessNm": 400,
+            "rmsNm": 60,
+            "wipeAngle": 0,
+            "ridgeCount": 40
+          },
+          "haze": {
+            "enabled": true,
+            "rmsNm": 10,
+            "correlationUm": 2
+          },
+          "drops": {
+            "enabled": false,
+            "coverage": 0.05,
+            "radiusMinMm": 0.2,
+            "radiusMaxMm": 1.5,
+            "contactAngle": 40
+          }
+        },
+        "rear": {
+          "dust": {
+            "enabled": false,
+            "level": 2000,
+            "minSizeUm": 50
+          },
+          "scratches": {
+            "enabled": false,
+            "count": 60,
+            "lengthMm": 15,
+            "widthUm": 4,
+            "angle": 30,
+            "angleSpread": 8,
+            "arcRadiusMm": 150,
+            "strength": 0.8
+          },
+          "smudge": {
+            "enabled": false,
+            "radiusMm": 12,
+            "thicknessNm": 400,
+            "rmsNm": 60,
+            "wipeAngle": 0,
+            "ridgeCount": 40
+          },
+          "haze": {
+            "enabled": true,
+            "rmsNm": 5,
+            "correlationUm": 2
+          },
+          "drops": {
+            "enabled": false,
+            "coverage": 0.05,
+            "radiusMinMm": 0.2,
+            "radiusMaxMm": 1.5,
+            "contactAngle": 40
+          }
+        }
+      }
+    },
+    "dirty": {
+      "label": "dirty",
+      "note": "A neglected lens: dust, scratches, a smudge, and haze on the front element, and dust on the rear.",
+      "values": {
+        "front": {
+          "dust": {
+            "enabled": true,
+            "level": 3000,
+            "minSizeUm": 50
+          },
+          "scratches": {
+            "enabled": true,
+            "count": 120,
+            "lengthMm": 12,
+            "widthUm": 5,
+            "angle": 30,
+            "angleSpread": 40,
+            "arcRadiusMm": 150,
+            "strength": 0.8
+          },
+          "smudge": {
+            "enabled": true,
+            "radiusMm": 15,
+            "thicknessNm": 400,
+            "rmsNm": 80,
+            "wipeAngle": 60,
+            "ridgeCount": 60
+          },
+          "haze": {
+            "enabled": true,
+            "rmsNm": 8,
+            "correlationUm": 2
+          },
+          "drops": {
+            "enabled": false,
+            "coverage": 0.05,
+            "radiusMinMm": 0.2,
+            "radiusMaxMm": 1.5,
+            "contactAngle": 40
+          }
+        },
+        "rear": {
+          "dust": {
+            "enabled": true,
+            "level": 1500,
+            "minSizeUm": 50
+          },
+          "scratches": {
+            "enabled": false,
+            "count": 60,
+            "lengthMm": 15,
+            "widthUm": 4,
+            "angle": 30,
+            "angleSpread": 8,
+            "arcRadiusMm": 150,
+            "strength": 0.8
+          },
+          "smudge": {
+            "enabled": false,
+            "radiusMm": 12,
+            "thicknessNm": 400,
+            "rmsNm": 60,
+            "wipeAngle": 0,
+            "ridgeCount": 40
+          },
+          "haze": {
+            "enabled": false,
+            "rmsNm": 10,
+            "correlationUm": 2
+          },
+          "drops": {
+            "enabled": false,
+            "coverage": 0.05,
+            "radiusMinMm": 0.2,
+            "radiusMaxMm": 1.5,
+            "contactAngle": 40
+          }
+        }
+      }
+    },
+    "wet": {
+      "label": "wet",
+      "note": "Water drops on the front element: soft disks of light around bright sources.",
+      "values": {
+        "front": {
+          "dust": {
+            "enabled": false,
+            "level": 2000,
+            "minSizeUm": 50
+          },
+          "scratches": {
+            "enabled": false,
+            "count": 60,
+            "lengthMm": 15,
+            "widthUm": 4,
+            "angle": 30,
+            "angleSpread": 8,
+            "arcRadiusMm": 150,
+            "strength": 0.8
+          },
+          "smudge": {
+            "enabled": false,
+            "radiusMm": 12,
+            "thicknessNm": 400,
+            "rmsNm": 60,
+            "wipeAngle": 0,
+            "ridgeCount": 40
+          },
+          "haze": {
+            "enabled": false,
+            "rmsNm": 10,
+            "correlationUm": 2
+          },
+          "drops": {
+            "enabled": true,
+            "coverage": 0.05,
+            "radiusMinMm": 0.2,
+            "radiusMaxMm": 1.5,
+            "contactAngle": 40
+          }
+        },
+        "rear": {
+          "dust": {
+            "enabled": false,
+            "level": 2000,
+            "minSizeUm": 50
+          },
+          "scratches": {
+            "enabled": false,
+            "count": 60,
+            "lengthMm": 15,
+            "widthUm": 4,
+            "angle": 30,
+            "angleSpread": 8,
+            "arcRadiusMm": 150,
+            "strength": 0.8
+          },
+          "smudge": {
+            "enabled": false,
+            "radiusMm": 12,
+            "thicknessNm": 400,
+            "rmsNm": 60,
+            "wipeAngle": 0,
+            "ridgeCount": 40
+          },
+          "haze": {
+            "enabled": false,
+            "rmsNm": 10,
+            "correlationUm": 2
+          },
+          "drops": {
+            "enabled": false,
+            "coverage": 0.05,
+            "radiusMinMm": 0.2,
+            "radiusMaxMm": 1.5,
+            "contactAngle": 40
+          }
+        }
+      }
+    }
+  },
+  "contaminationPresetFields": {
+    "dust": [
+      "enabled",
+      "level",
+      "minSizeUm"
+    ],
+    "scratches": [
+      "enabled",
+      "count",
+      "lengthMm",
+      "widthUm",
+      "angle",
+      "angleSpread",
+      "arcRadiusMm",
+      "strength"
+    ],
+    "smudge": [
+      "enabled",
+      "radiusMm",
+      "thicknessNm",
+      "rmsNm",
+      "wipeAngle",
+      "ridgeCount"
+    ],
+    "haze": [
+      "enabled",
+      "rmsNm",
+      "correlationUm"
+    ],
+    "drops": [
+      "enabled",
+      "coverage",
+      "radiusMinMm",
+      "radiusMaxMm",
+      "contactAngle"
+    ]
+  },
+  "sensorPresets": {
+    "grain": [
+      {
+        "key": "kodak-tri-x-400",
+        "label": "Tri-X 400",
+        "note": "Kodak Tri-X 400, black and white negative, 135, 120: RMS granularity 17, F-4017.",
+        "fields": {
+          "sensor.grain.radiusUm": [
+            0.4526,
+            0.4526,
+            0.4526
+          ]
+        }
+      },
+      {
+        "key": "kodak-tri-x-320",
+        "label": "Tri-X 320",
+        "note": "Kodak Tri-X 320, black and white negative, sheet: RMS granularity 16, F-4017.",
+        "fields": {
+          "sensor.grain.radiusUm": [
+            0.4258,
+            0.4258,
+            0.4258
+          ]
+        }
+      },
+      {
+        "key": "kodak-t-max-100",
+        "label": "T-Max 100",
+        "note": "Kodak T-Max 100, black and white negative, not listed on the sheet: RMS granularity 8, F-4016.",
+        "fields": {
+          "sensor.grain.radiusUm": [
+            0.2124,
+            0.2124,
+            0.2124
+          ]
+        }
+      },
+      {
+        "key": "kodak-t-max-400",
+        "label": "T-Max 400",
+        "note": "Kodak T-Max 400, black and white negative, not listed on the sheet: RMS granularity 10, F-4043.",
+        "fields": {
+          "sensor.grain.radiusUm": [
+            0.2656,
+            0.2656,
+            0.2656
+          ]
+        }
+      },
+      {
+        "key": "kodak-t-max-p3200",
+        "label": "T-Max P3200",
+        "note": "Kodak T-Max P3200, black and white negative, not listed on the sheet: RMS granularity 18, F-4001.",
+        "fields": {
+          "sensor.grain.radiusUm": [
+            0.4793,
+            0.4793,
+            0.4793
+          ]
+        }
+      },
+      {
+        "key": "kodak-plus-x-125",
+        "label": "Plus-X 125",
+        "note": "Kodak Plus-X 125, black and white negative, 135, 120, 220: RMS granularity 10, F-4018.",
+        "fields": {
+          "sensor.grain.radiusUm": [
+            0.2656,
+            0.2656,
+            0.2656
+          ]
+        }
+      },
+      {
+        "key": "eastman-double-x-5222",
+        "label": "Double-X 5222",
+        "note": "Kodak Double-X 5222, black and white negative, 35 mm (5222), 16 mm (7222): RMS granularity 14, H-1-5222.",
+        "fields": {
+          "sensor.grain.radiusUm": [
+            0.3723,
+            0.3723,
+            0.3723
+          ]
+        }
+      },
+      {
+        "key": "fujifilm-neopan-100-acros",
+        "label": "Acros 100",
+        "note": "Fujifilm Acros 100, black and white negative, 135, 120: RMS granularity 7, AF3-095E.",
+        "fields": {
+          "sensor.grain.radiusUm": [
+            0.1858,
+            0.1858,
+            0.1858
+          ]
+        }
+      },
+      {
+        "key": "kodak-vision3-50d",
+        "label": "Vision3 50D",
+        "note": "Kodak Vision3 50D, color negative, motion picture, 65 mm, 35 mm (5203), 16 mm (7203): RMS granularity 4.6, 4.4, 8.4 (RGB), H-1-5203t.",
+        "fields": {
+          "sensor.grain.radiusUm": [
+            0.122,
+            0.1167,
+            0.223
+          ]
+        }
+      },
+      {
+        "key": "kodak-vision3-200t",
+        "label": "Vision3 200T",
+        "note": "Kodak Vision3 200T, color negative, motion picture, 65 mm, 35 mm (5213), 16 mm (7213), Super 8: RMS granularity 5.2, 6.4, 15.4 (RGB), H-1-5213t.",
+        "fields": {
+          "sensor.grain.radiusUm": [
+            0.1379,
+            0.1698,
+            0.4098
+          ]
+        }
+      },
+      {
+        "key": "kodak-vision3-250d",
+        "label": "Vision3 250D",
+        "note": "Kodak Vision3 250D, color negative, motion picture, 65 mm, 35 mm (5207), 16 mm (7207): RMS granularity 5.4, 6.3, 13.4 (RGB), H-1-5207t.",
+        "fields": {
+          "sensor.grain.radiusUm": [
+            0.1432,
+            0.1672,
+            0.3563
+          ]
+        }
+      },
+      {
+        "key": "kodak-vision3-500t",
+        "label": "Vision3 500T",
+        "note": "Kodak Vision3 500T, color negative, motion picture, 65 mm, 35 mm (5219), 16 mm (7219), Super 8: RMS granularity 6.4, 7.1, 19.2 (RGB), H-1-5219t.",
+        "fields": {
+          "sensor.grain.radiusUm": [
+            0.1698,
+            0.1884,
+            0.5115
+          ]
+        }
+      }
+    ],
+    "noise": [
+      {
+        "key": "sony-imx226",
+        "label": "IMX226",
+        "note": "Sony IMX226 in the Teledyne FLIR Blackfly S BFS-U3-120S4C, 1.85 micrometer pixels: read noise 5.55 e-, saturation 10630 e- (EMVA 1288).",
+        "fields": {
+          "sensor.photosite.fullWellElectrons": 10630,
+          "sensor.photosite.electronsPerUnit": 7516.55,
+          "sensor.noise.shot": true,
+          "sensor.noise.readElectrons": 5.55,
+          "sensor.noise.rowElectrons": 0,
+          "sensor.noise.columnElectrons": 0,
+          "sensor.noise.prnu": 0
+        }
+      },
+      {
+        "key": "sony-imx178",
+        "label": "IMX178",
+        "note": "Sony IMX178 in the Teledyne FLIR Blackfly S BFS-U3-63S4C, 2.4 micrometer pixels: read noise 2.48 e-, saturation 13950 e- (EMVA 1288).",
+        "fields": {
+          "sensor.photosite.fullWellElectrons": 13950,
+          "sensor.photosite.electronsPerUnit": 9864.14,
+          "sensor.noise.shot": true,
+          "sensor.noise.readElectrons": 2.48,
+          "sensor.noise.rowElectrons": 0,
+          "sensor.noise.columnElectrons": 0,
+          "sensor.noise.prnu": 0
+        }
+      },
+      {
+        "key": "sony-imx183",
+        "label": "IMX183",
+        "note": "Sony IMX183 in the LUCID Triton2 TRT200S-C, 2.4 micrometer pixels: read noise 3.14 e-, saturation 14734 e- (EMVA 1288).",
+        "fields": {
+          "sensor.photosite.fullWellElectrons": 14734,
+          "sensor.photosite.electronsPerUnit": 10418.51,
+          "sensor.noise.shot": true,
+          "sensor.noise.readElectrons": 3.14,
+          "sensor.noise.rowElectrons": 0,
+          "sensor.noise.columnElectrons": 0,
+          "sensor.noise.prnu": 0.0051
+        }
+      },
+      {
+        "key": "sony-imx540",
+        "label": "IMX540",
+        "note": "Sony IMX540 in the Teledyne FLIR Blackfly S BFS-U3-244S8C, 2.74 micrometer pixels: read noise 2.33 e-, saturation 9623 e- (EMVA 1288).",
+        "fields": {
+          "sensor.photosite.fullWellElectrons": 9623,
+          "sensor.photosite.electronsPerUnit": 6804.49,
+          "sensor.noise.shot": true,
+          "sensor.noise.readElectrons": 2.33,
+          "sensor.noise.rowElectrons": 0,
+          "sensor.noise.columnElectrons": 0,
+          "sensor.noise.prnu": 0
+        }
+      },
+      {
+        "key": "gpixel-gmax3265",
+        "label": "GMAX3265",
+        "note": "Gpixel GMAX3265 in the LUCID Atlas10 ATX650G-CT2, 3.2 micrometer pixels: read noise 5.6 e-, saturation 11148 e- (EMVA 1288).",
+        "fields": {
+          "sensor.photosite.fullWellElectrons": 11148,
+          "sensor.photosite.electronsPerUnit": 7882.83,
+          "sensor.noise.shot": true,
+          "sensor.noise.readElectrons": 5.6,
+          "sensor.noise.rowElectrons": 0,
+          "sensor.noise.columnElectrons": 0,
+          "sensor.noise.prnu": 0.0172
+        }
+      },
+      {
+        "key": "sony-imx264",
+        "label": "IMX264",
+        "note": "Sony IMX264 in the LUCID Triton TRI050S-C, 3.45 micrometer pixels: read noise 2.13 e-, saturation 10587 e- (EMVA 1288).",
+        "fields": {
+          "sensor.photosite.fullWellElectrons": 10587,
+          "sensor.photosite.electronsPerUnit": 7486.14,
+          "sensor.noise.shot": true,
+          "sensor.noise.readElectrons": 2.13,
+          "sensor.noise.rowElectrons": 0,
+          "sensor.noise.columnElectrons": 0,
+          "sensor.noise.prnu": 0.0068
+        }
+      },
+      {
+        "key": "sony-imx304",
+        "label": "IMX304",
+        "note": "Sony IMX304 in the Teledyne FLIR Blackfly S BFS-U3-122S6C, 3.45 micrometer pixels: read noise 2.23 e-, saturation 10951 e- (EMVA 1288).",
+        "fields": {
+          "sensor.photosite.fullWellElectrons": 10951,
+          "sensor.photosite.electronsPerUnit": 7743.53,
+          "sensor.noise.shot": true,
+          "sensor.noise.readElectrons": 2.23,
+          "sensor.noise.rowElectrons": 0,
+          "sensor.noise.columnElectrons": 0,
+          "sensor.noise.prnu": 0
+        }
+      },
+      {
+        "key": "sony-imx253",
+        "label": "IMX253",
+        "note": "Sony IMX253 in the Teledyne FLIR Blackfly S BFS-U3-123S6C, 3.45 micrometer pixels: read noise 5 e-, saturation 11391 e- (EMVA 1288).",
+        "fields": {
+          "sensor.photosite.fullWellElectrons": 11391,
+          "sensor.photosite.electronsPerUnit": 8054.65,
+          "sensor.noise.shot": true,
+          "sensor.noise.readElectrons": 5,
+          "sensor.noise.rowElectrons": 0,
+          "sensor.noise.columnElectrons": 0,
+          "sensor.noise.prnu": 0
+        }
+      },
+      {
+        "key": "cmosis-cmv12000",
+        "label": "CMV12000",
+        "note": "CMOSIS CMV12000 in the XIMEA xiB CB120MU-CM (monochrome), 5.5 micrometer pixels: read noise 13.4 e-, saturation 10195.6 e- (EMVA 1288).",
+        "fields": {
+          "sensor.photosite.fullWellElectrons": 10195.6,
+          "sensor.photosite.electronsPerUnit": 7209.38,
+          "sensor.noise.shot": true,
+          "sensor.noise.readElectrons": 13.4,
+          "sensor.noise.rowElectrons": 0,
+          "sensor.noise.columnElectrons": 0,
+          "sensor.noise.prnu": 0
+        }
+      },
+      {
+        "key": "sony-imx249",
+        "label": "IMX249",
+        "note": "Sony IMX249 in the Teledyne FLIR Blackfly S BFS-U3-23S6C, 5.86 micrometer pixels: read noise 10.25 e-, saturation 33279 e- (EMVA 1288).",
+        "fields": {
+          "sensor.photosite.fullWellElectrons": 33279,
+          "sensor.photosite.electronsPerUnit": 23531.81,
+          "sensor.noise.shot": true,
+          "sensor.noise.readElectrons": 10.25,
+          "sensor.noise.rowElectrons": 0,
+          "sensor.noise.columnElectrons": 0,
+          "sensor.noise.prnu": 0
+        }
+      },
+      {
+        "key": "sony-imx287",
+        "label": "IMX287",
+        "note": "Sony IMX287 in the Teledyne FLIR Blackfly S BFS-U3-04S2C, 6.9 micrometer pixels: read noise 3.8 e-, saturation 22436 e- (EMVA 1288).",
+        "fields": {
+          "sensor.photosite.fullWellElectrons": 22436,
+          "sensor.photosite.electronsPerUnit": 15864.65,
+          "sensor.noise.shot": true,
+          "sensor.noise.readElectrons": 3.8,
+          "sensor.noise.rowElectrons": 0,
+          "sensor.noise.columnElectrons": 0,
+          "sensor.noise.prnu": 0
+        }
+      }
+    ]
+  },
+  "depthOfFieldRungs": [
+    {
+      "mode": "draft",
+      "bandPx": 4,
+      "nodePx": 1024,
+      "pupilSamples": 48,
+      "maxConvRadiusPx": 16,
+      "exactThreshold": 4,
+      "exactBlurPx": 1,
+      "quality": "preview"
+    },
+    {
+      "mode": "draft",
+      "bandPx": 2,
+      "nodePx": 384,
+      "pupilSamples": 48,
+      "maxConvRadiusPx": 32,
+      "exactThreshold": 4,
+      "exactBlurPx": 1,
+      "quality": "low"
+    },
+    {
+      "mode": "draft",
+      "bandPx": 1,
+      "nodePx": 256,
+      "pupilSamples": 64,
+      "maxConvRadiusPx": 64,
+      "exactThreshold": 4,
+      "exactBlurPx": 1,
+      "quality": "medium"
+    },
+    {
+      "mode": "draft",
+      "bandPx": 1,
+      "nodePx": 192,
+      "pupilSamples": 128,
+      "maxConvRadiusPx": 64,
+      "exactThreshold": 4,
+      "exactBlurPx": 1,
+      "quality": "high"
+    },
+    {
+      "mode": "full",
+      "bandPx": 1,
+      "nodePx": 192,
+      "pupilSamples": 128,
+      "maxConvRadiusPx": 64,
+      "exactThreshold": 4,
+      "exactBlurPx": 1,
+      "quality": "full"
+    }
+  ],
+  "depthOfFieldLegacy": {
+    "quality": "custom",
+    "fields": {
+      "mode": "draft",
+      "bandPx": 1,
+      "nodePx": 192,
+      "pupilSamples": 128,
+      "maxConvRadiusPx": 64,
+      "exactThreshold": 4,
+      "exactBlurPx": 1
+    }
+  },
+  "mosaicPatterns": [
+    "rggb",
+    "bggr",
+    "grbg",
+    "gbrg"
+  ],
+  "demosaicMethods": [
+    "bilinear",
+    "malvar",
+    "ahd"
+  ],
+  "limits": {
+    "lens.barrel.gain": [
+      0,
+      null,
+      false
+    ],
+    "lens.barrel.clearanceMm": [
+      0.00005,
+      null,
+      false
+    ],
+    "lens.barrel.reflectance": [
+      0,
+      0.999999999,
+      false
+    ],
+    "lens.barrel.roughnessNm": [
+      0,
+      null,
+      false
+    ],
+    "lens.barrel.wavinessRad": [
+      0,
+      0.5,
+      false
+    ],
+    "lens.barrel.wavinessMm": [
+      3.64309074211996e-10,
+      null,
+      false
+    ],
+    "lens.barrel.grooveMm": [
+      6.075710906580543e-11,
+      null,
+      false
+    ],
+    "lens.barrel.grooveDepthUm": [
+      0,
+      null,
+      false
+    ],
+    "lens.barrel.grooveOrders": [
+      0,
+      64,
+      true
+    ],
+    "lens.barrel.seed": [
+      0,
+      2147483646,
+      true
+    ],
+    "lens.barrel.throat.clearanceMm": [
+      1e-9,
+      null,
+      false
+    ],
+    "lens.barrel.throat.reflectance": [
+      0,
+      0.999999999,
+      false
+    ],
+    "lens.barrel.throat.roughnessNm": [
+      0,
+      null,
+      false
+    ],
+    "lens.barrel.throat.wavinessRad": [
+      0,
+      0.5,
+      false
+    ],
+    "lens.barrel.throat.wavinessMm": [
+      3.64309074211996e-10,
+      null,
+      false
+    ],
+    "lens.barrel.throat.grooveMm": [
+      6.075710906580543e-11,
+      null,
+      false
+    ],
+    "lens.barrel.throat.grooveDepthUm": [
+      0,
+      null,
+      false
+    ],
+    "lens.barrel.throat.grooveOrders": [
+      0,
+      64,
+      true
+    ],
+    "lens.hood.lengthMm": [
+      1e-9,
+      null,
+      false
+    ],
+    "lens.hood.marginDeg": [
+      0,
+      44.99999999,
+      false
+    ],
+    "iris.blades": [
+      0,
+      4294967295,
+      true
+    ],
+    "iris.fNumber": [
+      1e-9,
+      null,
+      false
+    ],
+    "iris.rotation": [
+      null,
+      null,
+      false
+    ],
+    "iris.roundness": [
+      0,
+      1,
+      false
+    ],
+    "iris.faceReflectance": [
+      0,
+      1,
+      false
+    ],
+    "iris.mechanism.pivotRadius": [
+      1e-9,
+      3.499999999,
+      false
+    ],
+    "iris.mechanism.armLength": [
+      0.500000001,
+      4.499999998,
+      false
+    ],
+    "iris.mechanism.edgeRadius": [
+      1.000000001,
+      null,
+      false
+    ],
+    "iris.mechanism.rotation": [
+      null,
+      null,
+      false
+    ],
+    "ghosts.minEnergy": [
+      0,
+      null,
+      false
+    ],
+    "ghosts.cullPeakFraction": [
+      1e-9,
+      1,
+      false
+    ],
+    "ghosts.gridSize": [
+      2,
+      512,
+      true
+    ],
+    "ghosts.cullFadeStops": [
+      0,
+      null,
+      false
+    ],
+    "ghosts.cellPixels": [
+      0,
+      null,
+      false
+    ],
+    "starburst.gain": [
+      null,
+      null,
+      false
+    ],
+    "starburst.size": [
+      1e-9,
+      null,
+      false
+    ],
+    "starburst.falloff": [
+      0,
+      null,
+      false
+    ],
+    "glare.gain": [
+      null,
+      null,
+      false
+    ],
+    "glare.fraction": [
+      0,
+      1,
+      false
+    ],
+    "glare.exponent": [
+      1e-9,
+      null,
+      false
+    ],
+    "glare.thetaZero": [
+      3.0381056974307446e-11,
+      null,
+      false
+    ],
+    "glare.veil": [
+      0,
+      1,
+      false
+    ],
+    "edgeScatter.gain": [
+      0,
+      null,
+      false
+    ],
+    "edgeScatter.pupilSamples": [
+      8,
+      512,
+      true
+    ],
+    "edgeScatter.maxSamples": [
+      1,
+      1000000,
+      true
+    ],
+    "edgeScatter.splatPixels": [
+      3.64309074211996e-10,
+      null,
+      false
+    ],
+    "edgeScatter.neighbors": [
+      1,
+      64,
+      true
+    ],
+    "contamination.minValue": [
+      0,
+      null,
+      false
+    ],
+    "contamination.gain": [
+      0,
+      null,
+      false
+    ],
+    "contamination.front.dust.level": [
+      1.000000000084623,
+      null,
+      false
+    ],
+    "contamination.front.dust.minSizeUm": [
+      1,
+      null,
+      false
+    ],
+    "contamination.front.dust.diffuse": [
+      0,
+      1,
+      false
+    ],
+    "contamination.front.dust.seed": [
+      0,
+      4294967295,
+      true
+    ],
+    "contamination.front.scratches.count": [
+      0,
+      10000,
+      true
+    ],
+    "contamination.front.scratches.lengthMm": [
+      4.1973568845836537e-10,
+      null,
+      false
+    ],
+    "contamination.front.scratches.widthUm": [
+      1e-9,
+      null,
+      false
+    ],
+    "contamination.front.scratches.widthVariation": [
+      0,
+      null,
+      false
+    ],
+    "contamination.front.scratches.angle": [
+      null,
+      null,
+      false
+    ],
+    "contamination.front.scratches.angleSpread": [
+      null,
+      null,
+      false
+    ],
+    "contamination.front.scratches.arcRadiusMm": [
+      0,
+      null,
+      false
+    ],
+    "contamination.front.scratches.strength": [
+      0,
+      1,
+      false
+    ],
+    "contamination.front.scratches.seed": [
+      0,
+      4294967295,
+      true
+    ],
+    "contamination.front.smudge.radiusMm": [
+      3.7178855076514493e-10,
+      null,
+      false
+    ],
+    "contamination.front.smudge.thicknessNm": [
+      0,
+      null,
+      false
+    ],
+    "contamination.front.smudge.rmsNm": [
+      0,
+      null,
+      false
+    ],
+    "contamination.front.smudge.streakWidthUm": [
+      1e-9,
+      null,
+      false
+    ],
+    "contamination.front.smudge.streakLengthUm": [
+      5.917552621417625e-11,
+      null,
+      false
+    ],
+    "contamination.front.smudge.wipeAngle": [
+      null,
+      null,
+      false
+    ],
+    "contamination.front.smudge.wipeRadiusMm": [
+      0,
+      null,
+      false
+    ],
+    "contamination.front.smudge.tailExponent": [
+      1.000000001,
+      null,
+      false
+    ],
+    "contamination.front.smudge.ridgeCount": [
+      0,
+      10000,
+      true
+    ],
+    "contamination.front.smudge.ridgeThicknessNm": [
+      0,
+      null,
+      false
+    ],
+    "contamination.front.smudge.ridgeWidthUm": [
+      3.894713769360728e-10,
+      null,
+      false
+    ],
+    "contamination.front.smudge.index": [
+      1,
+      null,
+      false
+    ],
+    "contamination.front.smudge.seed": [
+      0,
+      4294967295,
+      true
+    ],
+    "contamination.front.haze.rmsNm": [
+      0,
+      null,
+      false
+    ],
+    "contamination.front.haze.correlationUm": [
+      3.64309074211996e-10,
+      null,
+      false
+    ],
+    "contamination.front.haze.index": [
+      1,
+      null,
+      false
+    ],
+    "contamination.front.drops.coverage": [
+      0,
+      0.9,
+      false
+    ],
+    "contamination.front.drops.radiusMinMm": [
+      1.2149419860037303e-10,
+      1.5,
+      false
+    ],
+    "contamination.front.drops.radiusMaxMm": [
+      0.2,
+      null,
+      false
+    ],
+    "contamination.front.drops.contactAngle": [
+      1e-9,
+      90,
+      false
+    ],
+    "contamination.front.drops.seed": [
+      0,
+      4294967295,
+      true
+    ],
+    "contamination.rear.dust.level": [
+      1.000000000084623,
+      null,
+      false
+    ],
+    "contamination.rear.dust.minSizeUm": [
+      1,
+      null,
+      false
+    ],
+    "contamination.rear.dust.diffuse": [
+      0,
+      1,
+      false
+    ],
+    "contamination.rear.dust.seed": [
+      0,
+      4294967295,
+      true
+    ],
+    "contamination.rear.scratches.count": [
+      0,
+      10000,
+      true
+    ],
+    "contamination.rear.scratches.lengthMm": [
+      4.1973568845836537e-10,
+      null,
+      false
+    ],
+    "contamination.rear.scratches.widthUm": [
+      1e-9,
+      null,
+      false
+    ],
+    "contamination.rear.scratches.widthVariation": [
+      0,
+      null,
+      false
+    ],
+    "contamination.rear.scratches.angle": [
+      null,
+      null,
+      false
+    ],
+    "contamination.rear.scratches.angleSpread": [
+      null,
+      null,
+      false
+    ],
+    "contamination.rear.scratches.arcRadiusMm": [
+      0,
+      null,
+      false
+    ],
+    "contamination.rear.scratches.strength": [
+      0,
+      1,
+      false
+    ],
+    "contamination.rear.scratches.seed": [
+      0,
+      4294967295,
+      true
+    ],
+    "contamination.rear.smudge.radiusMm": [
+      3.7178855076514493e-10,
+      null,
+      false
+    ],
+    "contamination.rear.smudge.thicknessNm": [
+      0,
+      null,
+      false
+    ],
+    "contamination.rear.smudge.rmsNm": [
+      0,
+      null,
+      false
+    ],
+    "contamination.rear.smudge.streakWidthUm": [
+      1e-9,
+      null,
+      false
+    ],
+    "contamination.rear.smudge.streakLengthUm": [
+      5.917552621417625e-11,
+      null,
+      false
+    ],
+    "contamination.rear.smudge.wipeAngle": [
+      null,
+      null,
+      false
+    ],
+    "contamination.rear.smudge.wipeRadiusMm": [
+      0,
+      null,
+      false
+    ],
+    "contamination.rear.smudge.tailExponent": [
+      1.000000001,
+      null,
+      false
+    ],
+    "contamination.rear.smudge.ridgeCount": [
+      0,
+      10000,
+      true
+    ],
+    "contamination.rear.smudge.ridgeThicknessNm": [
+      0,
+      null,
+      false
+    ],
+    "contamination.rear.smudge.ridgeWidthUm": [
+      3.894713769360728e-10,
+      null,
+      false
+    ],
+    "contamination.rear.smudge.index": [
+      1,
+      null,
+      false
+    ],
+    "contamination.rear.smudge.seed": [
+      0,
+      4294967295,
+      true
+    ],
+    "contamination.rear.haze.rmsNm": [
+      0,
+      null,
+      false
+    ],
+    "contamination.rear.haze.correlationUm": [
+      3.64309074211996e-10,
+      null,
+      false
+    ],
+    "contamination.rear.haze.index": [
+      1,
+      null,
+      false
+    ],
+    "contamination.rear.drops.coverage": [
+      0,
+      0.9,
+      false
+    ],
+    "contamination.rear.drops.radiusMinMm": [
+      1.2149419860037303e-10,
+      1.5,
+      false
+    ],
+    "contamination.rear.drops.radiusMaxMm": [
+      0.2,
+      null,
+      false
+    ],
+    "contamination.rear.drops.contactAngle": [
+      1e-9,
+      90,
+      false
+    ],
+    "contamination.rear.drops.seed": [
+      0,
+      4294967295,
+      true
+    ],
+    "contamination.pane.distanceMm": [
+      1e-9,
+      null,
+      false
+    ],
+    "contamination.pane.index": [
+      1,
+      null,
+      false
+    ],
+    "contamination.pane.dust.level": [
+      1.000000000084623,
+      null,
+      false
+    ],
+    "contamination.pane.dust.minSizeUm": [
+      1,
+      null,
+      false
+    ],
+    "contamination.pane.dust.diffuse": [
+      0,
+      1,
+      false
+    ],
+    "contamination.pane.dust.seed": [
+      0,
+      4294967295,
+      true
+    ],
+    "contamination.pane.drops.coverage": [
+      0,
+      0.9,
+      false
+    ],
+    "contamination.pane.drops.radiusMinMm": [
+      1.2149419860037303e-10,
+      1.5,
+      false
+    ],
+    "contamination.pane.drops.radiusMaxMm": [
+      0.2,
+      null,
+      false
+    ],
+    "contamination.pane.drops.contactAngle": [
+      1e-9,
+      90,
+      false
+    ],
+    "contamination.pane.drops.seed": [
+      0,
+      4294967295,
+      true
+    ],
+    "contamination.inner.surface": [
+      1,
+      null,
+      true
+    ],
+    "contamination.inner.dust.level": [
+      1.000000000084623,
+      null,
+      false
+    ],
+    "contamination.inner.dust.minSizeUm": [
+      1,
+      null,
+      false
+    ],
+    "contamination.inner.dust.diffuse": [
+      0,
+      1,
+      false
+    ],
+    "contamination.inner.dust.seed": [
+      0,
+      4294967295,
+      true
+    ],
+    "sources.threshold": [
+      0,
+      null,
+      false
+    ],
+    "sources.gain": [
+      0,
+      null,
+      false
+    ],
+    "sources.minPixels": [
+      1,
+      null,
+      true
+    ],
+    "sources.maxEmitters": [
+      1,
+      null,
+      true
+    ],
+    "sources.assumedDistanceMm": [
+      1.9481757786848908e-11,
+      null,
+      false
+    ],
+    "sources.overscan": [
+      0,
+      null,
+      false
+    ],
+    "sources.track.matchRadiusDeg": [
+      1e-9,
+      null,
+      false
+    ],
+    "sources.track.maxCarryFrames": [
+      0,
+      null,
+      true
+    ],
+    "sources.track.fadeStartFrames": [
+      0,
+      null,
+      true
+    ],
+    "sources.track.damping": [
+      0,
+      1,
+      false
+    ],
+    "sources.track.motionSearchDeg": [
+      4.1973568845836537e-10,
+      90,
+      false
+    ],
+    "sensor.width": [
+      2.5136565233257156e-10,
+      null,
+      false
+    ],
+    "sensor.height": [
+      4.555771015426688e-10,
+      null,
+      false
+    ],
+    "sensor.cols": [
+      1,
+      null,
+      true
+    ],
+    "sensor.rows": [
+      1,
+      null,
+      true
+    ],
+    "sensor.focusDistanceMm": [
+      1.9481757786848908e-11,
+      null,
+      false
+    ],
+    "sensor.reflectance": [
+      0,
+      1,
+      false
+    ],
+    "sensor.irCut.edgeNm": [
+      4.382445106086713e-10,
+      null,
+      false
+    ],
+    "sensor.irCut.widthNm": [
+      4.7479476549170904e-11,
+      null,
+      false
+    ],
+    "sensor.irCut.reflectance": [
+      0,
+      1,
+      false
+    ],
+    "sensor.activeArea.offsetXMm": [
+      null,
+      null,
+      false
+    ],
+    "sensor.activeArea.offsetYMm": [
+      null,
+      null,
+      false
+    ],
+    "sensor.bloom.gain": [
+      0,
+      null,
+      false
+    ],
+    "sensor.bloom.radiusPx": [
+      1.199471376901257e-10,
+      null,
+      false
+    ],
+    "sensor.bloom.threshold": [
+      0,
+      null,
+      false
+    ],
+    "sensor.bloom.tailFraction": [
+      0,
+      1,
+      false
+    ],
+    "sensor.bloom.tailExponent": [
+      2.000000001,
+      null,
+      false
+    ],
+    "sensor.halation.gain": [
+      0,
+      null,
+      false
+    ],
+    "sensor.halation.radiusPx": [
+      2,
+      null,
+      false
+    ],
+    "sensor.halation.tint.0": [
+      0,
+      null,
+      false
+    ],
+    "sensor.halation.tint.1": [
+      0,
+      null,
+      false
+    ],
+    "sensor.halation.tint.2": [
+      0,
+      null,
+      false
+    ],
+    "sensor.photosite.fullWellElectrons": [
+      1e-9,
+      null,
+      false
+    ],
+    "sensor.photosite.electronsPerUnit": [
+      3.863600384719154e-10,
+      null,
+      false
+    ],
+    "sensor.olpf.spacingPx": [
+      0,
+      4,
+      false
+    ],
+    "sensor.noise.gain": [
+      0,
+      null,
+      false
+    ],
+    "sensor.noise.seed": [
+      0,
+      4294967295,
+      true
+    ],
+    "sensor.noise.readElectrons": [
+      0,
+      null,
+      false
+    ],
+    "sensor.noise.rowElectrons": [
+      0,
+      null,
+      false
+    ],
+    "sensor.noise.columnElectrons": [
+      0,
+      null,
+      false
+    ],
+    "sensor.noise.prnu": [
+      0,
+      0.999999999,
+      false
+    ],
+    "sensor.grain.gain": [
+      0,
+      null,
+      false
+    ],
+    "sensor.grain.seed": [
+      0,
+      4294967295,
+      true
+    ],
+    "sensor.grain.radiusUm.0": [
+      4.117192963347485e-10,
+      null,
+      false
+    ],
+    "sensor.grain.radiusUm.1": [
+      6.075710906580543e-11,
+      null,
+      false
+    ],
+    "sensor.grain.radiusUm.2": [
+      2.6660835943840744e-10,
+      null,
+      false
+    ],
+    "sensor.grain.gamma": [
+      3.6424256245467067e-10,
+      null,
+      false
+    ],
+    "sensor.grain.fogDensity": [
+      0,
+      null,
+      false
+    ],
+    "sensor.grain.toe": [
+      1.75483200238882e-10,
+      null,
+      false
+    ],
+    "sensor.highlights.desaturation": [
+      0,
+      1,
+      false
+    ],
+    "sensor.highlights.desaturationStart": [
+      0,
+      0.9999999998783058,
+      false
+    ],
+    "sensor.highlights.shoulderStart": [
+      0,
+      15.99999999,
+      false
+    ],
+    "sensor.highlights.shoulderWhite": [
+      4.000000000323789,
+      null,
+      false
+    ],
+    "sensor.dust.gain": [
+      0,
+      null,
+      false
+    ],
+    "sensor.dust.level": [
+      1.000000000359771,
+      null,
+      false
+    ],
+    "sensor.dust.minSizeUm": [
+      1,
+      null,
+      false
+    ],
+    "sensor.dust.distanceMm": [
+      1e-9,
+      null,
+      false
+    ],
+    "sensor.dust.seed": [
+      0,
+      4294967295,
+      true
+    ],
+    "lensBlur.mix": [
+      0,
+      1,
+      false
+    ],
+    "lensBlur.fieldSamples.0": [
+      2,
+      33,
+      true
+    ],
+    "lensBlur.fieldSamples.1": [
+      2,
+      33,
+      true
+    ],
+    "lensBlur.pupilSamples": [
+      8,
+      512,
+      true
+    ],
+    "lensBlur.maxRadiusPx": [
+      0,
+      22,
+      true
+    ],
+    "depthOfField.bandPx": [
+      1e-9,
+      null,
+      false
+    ],
+    "depthOfField.nodePx": [
+      16,
+      1024,
+      true
+    ],
+    "depthOfField.pupilSamples": [
+      16,
+      512,
+      true
+    ],
+    "depthOfField.maxConvRadiusPx": [
+      16,
+      1024,
+      true
+    ],
+    "depthOfField.exactThreshold": [
+      1e-9,
+      null,
+      false
+    ],
+    "depthOfField.exactBlurPx": [
+      0,
+      null,
+      false
+    ],
+    "depthOfField.plateOverscan": [
+      0,
+      1,
+      false
+    ],
+    "depthOfField.plateFocalMm": [
+      0,
+      null,
+      false
+    ],
+    "depthOfField.flatDepthMm": [
+      1e-9,
+      null,
+      false
+    ],
+    "render.wavelengths": [
+      1,
+      256,
+      true
+    ],
+    "render.exposure": [
+      null,
+      null,
+      false
+    ],
+    "render.ghostScale": [
+      0.0625,
+      1,
+      false
+    ],
+    "render.flareTint.color.0": [
+      0,
+      null,
+      false
+    ],
+    "render.flareTint.color.1": [
+      0,
+      null,
+      false
+    ],
+    "render.flareTint.color.2": [
+      0,
+      null,
+      false
+    ],
+    "flicker.fps": [
+      4.555771015426688e-10,
+      null,
+      false
+    ],
+    "flicker.shutterAngle": [
+      1e-9,
+      360,
+      false
+    ],
+    "flicker.seed": [
+      0,
+      4294967295,
+      true
+    ],
+    "flicker.variation": [
+      0,
+      1,
+      false
+    ],
+    "flicker.mains.amount": [
+      0,
+      1,
+      false
+    ],
+    "flicker.mains.lineHz": [
+      60,
+      60,
+      true
+    ],
+    "flicker.organic.amount": [
+      0,
+      1,
+      false
+    ],
+    "flicker.organic.speedHz": [
+      3.64309074211996e-10,
+      null,
+      false
+    ],
+    "flicker.twinkle.amount": [
+      0,
+      1,
+      false
+    ],
+    "flicker.twinkle.speedHz": [
+      4.7479476549170904e-11,
+      null,
+      false
+    ],
+    "lens.zoom.position": [
+      0,
+      1,
+      false
+    ],
+    "lens.hood.openingRadiusMm": [
+      1e-9,
+      null,
+      false
+    ],
+    "sensor.z": [
+      null,
+      null,
+      false
+    ],
+    "sensor.activeArea.widthMm": [
+      3.894713769360728e-10,
+      null,
+      false
+    ],
+    "sensor.activeArea.heightMm": [
+      1e-9,
+      null,
+      false
+    ],
+    "ghosts.culledGridSize": [
+      0,
+      512,
+      true
+    ]
+  },
+  "panel": {
+    "rigTabs": [
+      "Lensed",
+      "Sources",
+      "Barrel and hood",
+      "Flare",
+      "Sensor"
+    ],
+    "rigFields": [
+      [
+        "Lensed",
+        "Lens",
+        "iris.fNumber",
+        "f-number",
+        "f",
+        [
+          0.7,
+          64
+        ],
+        "Sets the f-number that scales the iris inside the semi diameter of the stop",
+        1
+      ],
+      [
+        "Lensed",
+        "Lens",
+        "lens.zoom.position",
+        "Zoom",
+        "f",
+        [
+          0,
+          1
+        ],
+        "Sets the zoom position between the first and the last tabulated state of a zoom lens; a lens without zoom ignores it",
+        1
+      ],
+      [
+        "Sources",
+        "Detection",
+        "sources.minPixels",
+        "Min pixels",
+        "i",
+        [
+          1,
+          100
+        ],
+        "Sets the smallest component, in pixels, that becomes an emitter",
+        1
+      ],
+      [
+        "Sources",
+        "Detection",
+        "sources.maxEmitters",
+        "Max sources",
+        "i",
+        [
+          1,
+          512
+        ],
+        "Sets the most emitters kept, brightest first",
+        1
+      ],
+      [
+        "Sources",
+        "Detection",
+        "sources.assumedDistanceMm",
+        "Distance (mm)",
+        "f",
+        [
+          1000,
+          1000000
+        ],
+        "Sets the distance given to emitters whose depth is unknown",
+        1
+      ],
+      [
+        "Sources",
+        "Detection",
+        "sources.overscan",
+        "Overscan",
+        "f",
+        [
+          0,
+          2
+        ],
+        "Sets the border beyond each frame edge where sources are placed or estimated, as a fraction of the frame width and height",
+        1
+      ],
+      [
+        "Sources",
+        "Scene lights",
+        "sources.usd.includeDome",
+        "Dome",
+        "b",
+        null,
+        "Includes dome lights as a single placeholder emitter pointed down the camera axis",
+        1
+      ],
+      [
+        "Barrel and hood",
+        "Barrel",
+        "lens.barrel.gain",
+        "Strength",
+        "f",
+        [
+          0,
+          10
+        ],
+        "Sets the gain of the barrel layer: every wall path and its groove orders",
+        1
+      ],
+      [
+        "Barrel and hood",
+        "Barrel",
+        "lens.barrel.clearanceMm",
+        "Clearance (mm)",
+        "f",
+        [
+          0.01,
+          5
+        ],
+        "Sets the gap from each air gap's larger rim to its wall; the throat clears the last rim and the frame half diagonal",
+        1
+      ],
+      [
+        "Barrel and hood",
+        "Barrel",
+        "lens.barrel.reflectance",
+        "Reflectance",
+        "f",
+        [
+          0,
+          0.999
+        ],
+        "Sets the normal incidence reflectance of the barrel finish",
+        1
+      ],
+      [
+        "Barrel and hood",
+        "Barrel",
+        "lens.barrel.roughnessNm",
+        "Roughness (nm)",
+        "f",
+        [
+          0,
+          500
+        ],
+        "Sets the rms roughness of the barrel finish",
+        1
+      ],
+      [
+        "Barrel and hood",
+        "Barrel",
+        "lens.barrel.wavinessRad",
+        "Waviness (rad)",
+        "f",
+        [
+          0,
+          0.3
+        ],
+        "Sets the rms slope of the bore surface along its axis; 0 is a smooth cylinder",
+        1
+      ],
+      [
+        "Barrel and hood",
+        "Barrel",
+        "lens.barrel.wavinessMm",
+        "Waviness size (mm)",
+        "f",
+        [
+          0.05,
+          20
+        ],
+        "Sets the correlation length of the waviness, the size of its facets",
+        1
+      ],
+      [
+        "Barrel and hood",
+        "Barrel",
+        "lens.barrel.grooveDepthUm",
+        "Grooves (um)",
+        "f",
+        [
+          0,
+          5
+        ],
+        "Sets the amplitude of the turning marks that diffract into rainbow orders; 0 is none",
+        1
+      ],
+      [
+        "Barrel and hood",
+        "Barrel",
+        "lens.barrel.grooveMm",
+        "Groove pitch (mm)",
+        "f",
+        [
+          0.01,
+          2
+        ],
+        "Sets the pitch of the turning marks, the feed per revolution",
+        1
+      ],
+      [
+        "Barrel and hood",
+        "Barrel",
+        "lens.barrel.grooveOrders",
+        "Groove orders",
+        "i",
+        [
+          0,
+          20
+        ],
+        "Sets the largest groove order traced; each wall gets 2 x orders + 1 paths",
+        1
+      ],
+      [
+        "Barrel and hood",
+        "Barrel",
+        "lens.barrel.seed",
+        "Seed",
+        "i",
+        [
+          0,
+          1000
+        ],
+        "Sets the seed of the waviness; wall n of the barrel uses seed + n",
+        1
+      ],
+      [
+        "Barrel and hood",
+        "Barrel",
+        "lens.barrel.finish",
+        "Finish",
+        "c",
+        "edgeFinishes",
+        "Sets the diffuse finish of every derived wall for the edge scatter; none scatters nothing",
+        1
+      ],
+      [
+        "Barrel and hood",
+        "Mount throat",
+        "lens.barrel.throat.enabled",
+        "Own settings",
+        "b",
+        null,
+        "Gives the mount throat, the wall from the last surface to the sensor, its own settings; off, it takes the barrel fields",
+        1
+      ],
+      [
+        "Barrel and hood",
+        "Mount throat",
+        "lens.barrel.throat.clearanceMm",
+        "Clearance (mm)",
+        "f",
+        [
+          0.01,
+          10
+        ],
+        "Sets the gap between the throat and the larger of the last rim and the frame half diagonal",
+        1
+      ],
+      [
+        "Barrel and hood",
+        "Mount throat",
+        "lens.barrel.throat.reflectance",
+        "Reflectance",
+        "f",
+        [
+          0,
+          0.999
+        ],
+        "Sets the normal incidence reflectance of the throat finish",
+        1
+      ],
+      [
+        "Barrel and hood",
+        "Mount throat",
+        "lens.barrel.throat.roughnessNm",
+        "Roughness (nm)",
+        "f",
+        [
+          0,
+          500
+        ],
+        "Sets the rms roughness of the throat finish",
+        1
+      ],
+      [
+        "Barrel and hood",
+        "Mount throat",
+        "lens.barrel.throat.wavinessRad",
+        "Waviness (rad)",
+        "f",
+        [
+          0,
+          0.3
+        ],
+        "Sets the rms slope of the throat surface along its axis; 0 is a smooth bore",
+        1
+      ],
+      [
+        "Barrel and hood",
+        "Mount throat",
+        "lens.barrel.throat.wavinessMm",
+        "Waviness size (mm)",
+        "f",
+        [
+          0.05,
+          20
+        ],
+        "Sets the correlation length of the throat waviness",
+        1
+      ],
+      [
+        "Barrel and hood",
+        "Mount throat",
+        "lens.barrel.throat.grooveDepthUm",
+        "Grooves (um)",
+        "f",
+        [
+          0,
+          5
+        ],
+        "Sets the amplitude of the throat turning marks or ribs; 0 is none",
+        1
+      ],
+      [
+        "Barrel and hood",
+        "Mount throat",
+        "lens.barrel.throat.grooveMm",
+        "Groove pitch (mm)",
+        "f",
+        [
+          0.01,
+          2
+        ],
+        "Sets the pitch of the throat turning marks or ribs",
+        1
+      ],
+      [
+        "Barrel and hood",
+        "Mount throat",
+        "lens.barrel.throat.grooveOrders",
+        "Groove orders",
+        "i",
+        [
+          0,
+          20
+        ],
+        "Sets the largest groove order traced on the throat",
+        1
+      ],
+      [
+        "Barrel and hood",
+        "Mount throat",
+        "lens.barrel.throat.finish",
+        "Finish",
+        "c",
+        "edgeFinishes",
+        "Sets the diffuse finish of the mount throat for the edge scatter; none scatters nothing",
+        1
+      ],
+      [
+        "Barrel and hood",
+        "Hood",
+        "lens.hood.lengthMm",
+        "Length (mm)",
+        "f",
+        [
+          0.1,
+          300
+        ],
+        "Sets the distance from the vertex of the first element to the hood opening",
+        1
+      ],
+      [
+        "Barrel and hood",
+        "Hood",
+        "lens.hood.openingRadiusMm",
+        "Opening (mm)",
+        "a",
+        [
+          1,
+          200
+        ],
+        "Sets the radius of the hood opening",
+        1
+      ],
+      [
+        "Barrel and hood",
+        "Hood",
+        "lens.hood.marginDeg",
+        "Margin (deg)",
+        "f",
+        [
+          0,
+          44
+        ],
+        "Sets how far past the frame corner the auto opening passes light",
+        1
+      ],
+      [
+        "Barrel and hood",
+        "Rims",
+        "lens.edgeFinish",
+        "Rim finish",
+        "c",
+        "edgeFinishes",
+        "Sets the finish of every element rim that sets none of its own",
+        1
+      ],
+      [
+        "Barrel and hood",
+        "Edge scatter",
+        "edgeScatter.gain",
+        "Strength",
+        "f",
+        [
+          0,
+          10
+        ],
+        "Sets the gain of the edge scatter layer: the diffuse light of every rim and wall that has a finish",
+        1
+      ],
+      [
+        "Barrel and hood",
+        "Edge scatter",
+        "edgeScatter.pupilSamples",
+        "Pupil samples",
+        "i",
+        [
+          8,
+          512
+        ],
+        "Sets the rays per axis of the entrance plane grid each emitter traces to find the light that dies at the rims and walls",
+        1
+      ],
+      [
+        "Barrel and hood",
+        "Edge scatter",
+        "edgeScatter.maxSamples",
+        "Max samples",
+        "i",
+        [
+          64,
+          65536
+        ],
+        "Caps the scattered samples of one emitter, shared over the wavelengths",
+        1
+      ],
+      [
+        "Barrel and hood",
+        "Edge scatter",
+        "edgeScatter.neighbors",
+        "Neighbors",
+        "i",
+        [
+          1,
+          64
+        ],
+        "Sets k: each scattered sample spreads over the area set by its k-th nearest landed sample of the same emitter, every wavelength included",
+        1
+      ],
+      [
+        "Barrel and hood",
+        "Edge scatter",
+        "edgeScatter.splatPixels",
+        "Min splat (px)",
+        "f",
+        [
+          0.01,
+          10
+        ],
+        "Sets the smallest standard deviation of a scattered sample on the pattern layer, in its pixels",
+        1
+      ],
+      [
+        "Flare",
+        "Iris",
+        "iris.blades",
+        "Blades",
+        "i",
+        [
+          0,
+          20
+        ],
+        "Sets the number of iris blades; fewer than 3 gives a circular iris",
+        1
+      ],
+      [
+        "Flare",
+        "Iris",
+        "iris.roundness",
+        "Roundness",
+        "f",
+        [
+          0,
+          1
+        ],
+        "Blends the blade polygon toward a circle: 0 is straight sided, 1 is round",
+        1
+      ],
+      [
+        "Flare",
+        "Iris",
+        "iris.rotation",
+        "Rotation (deg)",
+        "f",
+        [
+          -180,
+          180
+        ],
+        "Rotates the blade polygon about the axis",
+        57.29577951308232
+      ],
+      [
+        "Flare",
+        "Iris",
+        "iris.mechanism.enabled",
+        "Mechanism",
+        "b",
+        null,
+        "Sets the opening's size, rotation, and roundness at each f-number from the blades' pivots, arms, and curved edges",
+        1
+      ],
+      [
+        "Flare",
+        "Iris",
+        "iris.mechanism.pivotRadius",
+        "Pivot radius",
+        "f",
+        [
+          0.1,
+          3.5
+        ],
+        "Sets the distance from the axis to each blade's pivot pin, in stop semi diameters",
+        1
+      ],
+      [
+        "Flare",
+        "Iris",
+        "iris.mechanism.armLength",
+        "Arm length",
+        "f",
+        [
+          0.5,
+          4.5
+        ],
+        "Sets the distance from a blade's pivot to the center of its working edge, in stop semi diameters",
+        1
+      ],
+      [
+        "Flare",
+        "Iris",
+        "iris.mechanism.edgeRadius",
+        "Edge radius",
+        "f",
+        [
+          1,
+          10
+        ],
+        "Sets the radius of the circular arc of each blade's working edge, in stop semi diameters",
+        1
+      ],
+      [
+        "Flare",
+        "Iris",
+        "iris.mechanism.rotation",
+        "Pivot rotation (deg)",
+        "f",
+        [
+          -180,
+          180
+        ],
+        "Rotates the blades' pivots about the axis",
+        57.29577951308232
+      ],
+      [
+        "Flare",
+        "Iris",
+        "iris.faceReflectance",
+        "Face reflectance",
+        "f",
+        [
+          0,
+          1
+        ],
+        "Sets the reflectance of the front face of the iris blades; above 0 adds the iris face ghosts f-i",
+        1
+      ],
+      [
+        "Flare",
+        "Iris",
+        "iris.barrelRadius",
+        "Barrel radius (mm)",
+        "a",
+        [
+          0.1,
+          50
+        ],
+        "Sets the inner radius of the barrel at the stop, the outer edge of the iris face",
+        1
+      ],
+      [
+        "Flare",
+        "Ghosts",
+        "ghosts.maxReflections",
+        "Reflections",
+        "c",
+        [
+          0,
+          2,
+          4,
+          6
+        ],
+        "Sets the most reflections of a ghost path: 0 draws no ghost or wall path, 2 two bounce paths, 4 and 6 cavity bounces",
+        1
+      ],
+      [
+        "Flare",
+        "Ghosts",
+        "ghosts.minEnergy",
+        "Min energy",
+        "f",
+        [
+          0,
+          0.001
+        ],
+        "Sets the smallest peak value of a ghost in the ghost layer after radiance, gain, and exposure; dimmer ghosts take the culled grid size",
+        1
+      ],
+      [
+        "Flare",
+        "Ghosts",
+        "ghosts.gridSize",
+        "Grid size",
+        "i",
+        [
+          8,
+          512
+        ],
+        "Sets the grid of rays over the entrance pupil, in rays per side, traced for each kept ghost and for the direct path",
+        1
+      ],
+      [
+        "Flare",
+        "Ghosts",
+        "ghosts.culledGridSize",
+        "Culled grid size",
+        "i",
+        [
+          0,
+          512
+        ],
+        "Sets the grid size of the ghosts min energy culls, drawn coarse instead of dropped; 0 drops them",
+        1
+      ],
+      [
+        "Flare",
+        "Ghosts",
+        "ghosts.cullFadeStops",
+        "Cull fade (stops)",
+        "f",
+        [
+          0,
+          8
+        ],
+        "Sets the range above min energy over which a ghost fades from the culled grid to its own; 0 switches at once",
+        1
+      ],
+      [
+        "Flare",
+        "Ghosts",
+        "ghosts.cellPixels",
+        "Cell pixels",
+        "f",
+        [
+          0,
+          64
+        ],
+        "Sets the largest extent, in ghost layer pixels, of a grid cell of a kept ghost; 0 traces every ghost at the grid size",
+        1
+      ],
+      [
+        "Flare",
+        "Ghosts",
+        "ghosts.edgeDiffraction",
+        "Edge diffraction",
+        "b",
+        null,
+        "Softens the iris edge of each ghost by the Fresnel diffraction scale of the image of the stop on the sensor",
+        1
+      ],
+      [
+        "Flare",
+        "Ghosts",
+        "render.wavelengths",
+        "Wavelengths",
+        "i",
+        [
+          1,
+          33
+        ],
+        "Sets the number of spectral samples, spaced evenly over 400 to 700 nm",
+        1
+      ],
+      [
+        "Flare",
+        "Starburst",
+        "render.waveImage",
+        "Wave image",
+        "b",
+        null,
+        "Draws each source as the diffraction pattern of its traced pupil in place of the direct path disk; draft qualities draw the disk",
+        1
+      ],
+      [
+        "Flare",
+        "Starburst",
+        "starburst.gain",
+        "Strength",
+        "f",
+        [
+          0,
+          10
+        ],
+        "Sets the share of the source light drawn as the diffraction pattern; at 1 the pattern carries all of it and the disk none",
+        1
+      ],
+      [
+        "Flare",
+        "Starburst",
+        "starburst.size",
+        "Size",
+        "f",
+        [
+          0.1,
+          10
+        ],
+        "Scales the pattern on the sensor; 1 is the physical scale",
+        1
+      ],
+      [
+        "Flare",
+        "Starburst",
+        "starburst.falloff",
+        "Falloff",
+        "f",
+        [
+          0,
+          20
+        ],
+        "Sets the exponent p of the radial window (1 - rho^2)^p that fades the rays toward the texture edge",
+        1
+      ],
+      [
+        "Flare",
+        "Starburst",
+        "starburst.fieldDependent",
+        "Field dependent",
+        "b",
+        null,
+        "Draws each source with the pattern of its vignetted pupil (cat eye vignetting)",
+        1
+      ],
+      [
+        "Flare",
+        "Glare",
+        "glare.gain",
+        "Strength",
+        "f",
+        [
+          0,
+          10
+        ],
+        "Scales the halo and the veil",
+        1
+      ],
+      [
+        "Flare",
+        "Glare",
+        "glare.fraction",
+        "Fraction",
+        "f",
+        [
+          0,
+          0.05
+        ],
+        "Sets the fraction of the energy of each emitter scattered into the halo, within one sensor diagonal",
+        1
+      ],
+      [
+        "Flare",
+        "Glare",
+        "glare.exponent",
+        "Exponent",
+        "f",
+        [
+          1,
+          4
+        ],
+        "Sets the power law exponent n of the halo 1 / (theta^2 + theta0^2)^(n / 2)",
+        1
+      ],
+      [
+        "Flare",
+        "Glare",
+        "glare.thetaZero",
+        "Core (deg)",
+        "f",
+        [
+          0.001,
+          1
+        ],
+        "Sets the core angle theta0 of the halo",
+        1
+      ],
+      [
+        "Flare",
+        "Glare",
+        "glare.veil",
+        "Veil",
+        "f",
+        [
+          0,
+          0.01
+        ],
+        "Sets the fraction of the summed emitter energy, in or out of frame, spread evenly over the frame",
+        1
+      ],
+      [
+        "Flare",
+        "Lens blur",
+        "lensBlur.mix",
+        "Mix",
+        "f",
+        [
+          0,
+          1
+        ],
+        "Blends from the sharp plate (0) to the blurred plate (1); emitter disks are not blurred",
+        1
+      ],
+      [
+        "Flare",
+        "Lens blur",
+        "lensBlur.fieldSamples",
+        "Field samples",
+        "i2",
+        [
+          2,
+          33
+        ],
+        "Sets the PSF nodes across and down the sensor",
+        1
+      ],
+      [
+        "Flare",
+        "Lens blur",
+        "lensBlur.pupilSamples",
+        "Pupil samples",
+        "i",
+        [
+          8,
+          512
+        ],
+        "Sets the rays per axis of the pupil grid traced at each node and wavelength",
+        1
+      ],
+      [
+        "Flare",
+        "Lens blur",
+        "lensBlur.maxRadiusPx",
+        "Max radius (px)",
+        "i",
+        [
+          0,
+          22
+        ],
+        "Sets the largest kernel radius in sensor pixels; light beyond it is dropped",
+        1
+      ],
+      [
+        "Flare",
+        "Lens blur",
+        "lensBlur.diffraction",
+        "Diffraction",
+        "b",
+        null,
+        "Convolves each spot with the Airy pattern of its pupil",
+        1
+      ],
+      [
+        "Flare",
+        "Lens blur",
+        "lensBlur.edge",
+        "Edge",
+        "c",
+        [
+          "black",
+          "repeat"
+        ],
+        "Sets what the blur reads outside the frame: black reads nothing; repeat reads the nearest edge pixel",
+        1
+      ],
+      [
+        "Flare",
+        "Focus",
+        "sensor.focusDistanceMm",
+        "Focus distance (mm)",
+        "f",
+        [
+          100,
+          100000
+        ],
+        "Sets the focus distance from the first surface vertex",
+        1
+      ],
+      [
+        "Flare",
+        "Depth of field",
+        "depthOfField.enabled",
+        "Enabled",
+        "b",
+        null,
+        "Renders the depth layers through the lens in place of the plate; the native engine draws it",
+        1
+      ],
+      [
+        "Flare",
+        "Depth of field",
+        "depthOfField.useDepth",
+        "Use depth",
+        "b",
+        null,
+        "Reads each pixel's distance from the depth channel; off places the whole plate at the flat depth",
+        1
+      ],
+      [
+        "Flare",
+        "Depth of field",
+        "depthOfField.flatDepthMm",
+        "Flat depth (mm)",
+        "f",
+        [
+          100,
+          100000
+        ],
+        "Sets the distance of the whole plate in mm while the depth channel is not used",
+        1
+      ],
+      [
+        "Flare",
+        "Depth of field",
+        "depthOfField.quality",
+        "Quality",
+        "c",
+        [
+          "preview",
+          "low",
+          "medium",
+          "high",
+          "full",
+          "custom"
+        ],
+        "Sets mode and the sample fields to a rung, preview lowest and full highest; custom keeps the fields as set by hand",
+        1
+      ],
+      [
+        "Flare",
+        "Depth of field",
+        "depthOfField.mode",
+        "Mode",
+        "c",
+        [
+          "draft",
+          "full"
+        ],
+        "Sets the method: draft convolves every pixel with interpolated kernels; full also traces the brightest pixels one by one",
+        1
+      ],
+      [
+        "Flare",
+        "Depth of field",
+        "depthOfField.bandPx",
+        "Band (px)",
+        "f",
+        [
+          0.05,
+          16
+        ],
+        "Sets the depth band step in output pixels of blur radius",
+        1
+      ],
+      [
+        "Flare",
+        "Depth of field",
+        "depthOfField.nodePx",
+        "Node spacing (px)",
+        "i",
+        [
+          16,
+          1024
+        ],
+        "Sets the largest spacing of the field nodes whose kernels are traced, in output pixels",
+        1
+      ],
+      [
+        "Flare",
+        "Depth of field",
+        "depthOfField.pupilSamples",
+        "Pupil samples",
+        "i",
+        [
+          16,
+          512
+        ],
+        "Sets the rays per axis of the pupil grid of each kernel and each exact pixel",
+        1
+      ],
+      [
+        "Flare",
+        "Depth of field",
+        "depthOfField.maxConvRadiusPx",
+        "Max conv radius (px)",
+        "i",
+        [
+          16,
+          1024
+        ],
+        "Sets the largest kernel margin convolved at full resolution, in convolution pixels",
+        1
+      ],
+      [
+        "Flare",
+        "Depth of field",
+        "depthOfField.exactThreshold",
+        "Exact threshold",
+        "f",
+        [
+          0.001,
+          1000
+        ],
+        "Sets the luminance where full mode starts to trace a pixel on its own",
+        1
+      ],
+      [
+        "Flare",
+        "Depth of field",
+        "depthOfField.exactBlurPx",
+        "Exact blur (px)",
+        "f",
+        [
+          0,
+          64
+        ],
+        "Sets the kernel radius where full mode starts to trace a bright pixel on its own; 0 traces every bright pixel",
+        1
+      ],
+      [
+        "Flare",
+        "Depth of field",
+        "depthOfField.plateOverscan",
+        "Plate overscan",
+        "f",
+        [
+          0,
+          1
+        ],
+        "Sets how far the depth layers extend past each edge of the frame, as a share of the frame's size",
+        1
+      ],
+      [
+        "Flare",
+        "Depth of field",
+        "depthOfField.extendEdges",
+        "Extend edges",
+        "b",
+        null,
+        "Repeats the plate's edge pixels past its edges as far as the blur reaches",
+        1
+      ],
+      [
+        "Flare",
+        "Depth of field",
+        "depthOfField.plateFocalMm",
+        "Plate focal (mm)",
+        "f",
+        [
+          0,
+          2000
+        ],
+        "Sets the horizontal focal length of the layers' pinhole camera in mm; 0 takes the lens's horizontal efl focused at infinity",
+        1
+      ],
+      [
+        "Flare",
+        "Depth of field",
+        "depthOfField.compensateVignetting",
+        "Compensate vignetting",
+        "b",
+        null,
+        "Removes the lens's falloff toward the frame's edges and corners from the result",
+        1
+      ],
+      [
+        "Flare",
+        "Depth of field",
+        "depthOfField.compensateDistortion",
+        "Compensate distortion",
+        "b",
+        null,
+        "Places each plate pixel at the scene point whose chief ray at the focus distance lands on that pixel's position in the frame",
+        1
+      ],
+      [
+        "Flare",
+        "Depth of field",
+        "depthOfField.fill",
+        "Fill",
+        "b",
+        null,
+        "Adds a fill layer behind the foreground edges of a single depth layer",
+        1
+      ],
+      [
+        "Flare",
+        "Render",
+        "render.primarySource",
+        "Primary source",
+        "c",
+        [
+          {
+            "value": "none",
+            "label": "none"
+          },
+          {
+            "value": "relensed",
+            "label": "plate relensed"
+          },
+          {
+            "value": "emitters",
+            "label": "emitter disks"
+          }
+        ],
+        "Sets what the primary layer shows: none draws nothing, plate relensed warps the plate through the lens, emitter disks draws the emitters as disks",
+        1
+      ],
+      [
+        "Flare",
+        "Render",
+        "render.patternScale",
+        "Pattern scale",
+        "c",
+        [
+          {
+            "value": 1,
+            "label": "1"
+          },
+          {
+            "value": 0.5,
+            "label": "1/2"
+          },
+          {
+            "value": 0.25,
+            "label": "1/4"
+          },
+          {
+            "value": 0.125,
+            "label": "1/8"
+          },
+          {
+            "value": 0.0625,
+            "label": "1/16"
+          }
+        ],
+        "Sets the resolution of the pattern layer (starburst, glare, lens contamination, and edge scatter) relative to the sensor",
+        1
+      ],
+      [
+        "Flare",
+        "Render",
+        "render.flareOutput",
+        "Flare output",
+        "c",
+        "outputScales",
+        "Sets the resolution the ghosts, starburst, glare, contamination, and edge scatter are drawn at before they are upsampled to the output",
+        1
+      ],
+      [
+        "Flare",
+        "Render",
+        "render.plateEffectsOutput",
+        "Plate effects output",
+        "c",
+        "outputScales",
+        "Sets the resolution the relensed plate, lens blur, and depth of field are computed at before they are upsampled to the output",
+        1
+      ],
+      [
+        "Sensor",
+        "Sensor",
+        "sensor.width",
+        "Sensor width (mm)",
+        "f",
+        [
+          1,
+          80
+        ],
+        "Sets the width of the sensor",
+        1
+      ],
+      [
+        "Sensor",
+        "Sensor",
+        "sensor.z",
+        "Sensor z (mm)",
+        "a",
+        [
+          0,
+          500
+        ],
+        "Sets the z of the sensor plane",
+        1
+      ],
+      [
+        "Sensor",
+        "Active area",
+        "sensor.activeArea.enabled",
+        "Active area",
+        "b",
+        null,
+        "Limits the sensor reflection to the active area; off, the whole sensor plane reflects",
+        1
+      ],
+      [
+        "Sensor",
+        "Active area",
+        "sensor.activeArea.widthMm",
+        "Width (mm)",
+        "a",
+        [
+          1,
+          80
+        ],
+        "Sets the width of the reflecting rectangle",
+        1
+      ],
+      [
+        "Sensor",
+        "Active area",
+        "sensor.activeArea.heightMm",
+        "Height (mm)",
+        "a",
+        [
+          1,
+          60
+        ],
+        "Sets the height of the reflecting rectangle",
+        1
+      ],
+      [
+        "Sensor",
+        "Active area",
+        "sensor.activeArea.offsetXMm",
+        "Offset x (mm)",
+        "f",
+        [
+          -10,
+          10
+        ],
+        "Sets the center of the active area along x",
+        1
+      ],
+      [
+        "Sensor",
+        "Active area",
+        "sensor.activeArea.offsetYMm",
+        "Offset y (mm)",
+        "f",
+        [
+          -10,
+          10
+        ],
+        "Sets the center of the active area along y",
+        1
+      ],
+      [
+        "Sensor",
+        "Reflection",
+        "sensor.reflectance",
+        "Reflectance",
+        "f",
+        [
+          0,
+          1
+        ],
+        "Sets the spectrally flat reflectance of the sensor behind its filters, the source of the sensor ghosts s-i",
+        1
+      ],
+      [
+        "Sensor",
+        "Reflection",
+        "sensor.irCut.enabled",
+        "IR cut filter",
+        "b",
+        null,
+        "Adds a dichroic IR cut filter at the sensor plane that reflects red light into the sensor ghosts",
+        1
+      ],
+      [
+        "Sensor",
+        "Reflection",
+        "sensor.irCut.edgeNm",
+        "IR cut edge (nm)",
+        "f",
+        [
+          380,
+          900
+        ],
+        "Sets the wavelength at which the filter reflects half its maximum",
+        1
+      ],
+      [
+        "Sensor",
+        "Reflection",
+        "sensor.irCut.widthNm",
+        "IR cut width (nm)",
+        "f",
+        [
+          0.5,
+          200
+        ],
+        "Sets the width of the edge; the reflectance rises from 10 to 90 percent of its maximum over 4.39 widths",
+        1
+      ],
+      [
+        "Sensor",
+        "Reflection",
+        "sensor.irCut.reflectance",
+        "IR cut reflectance",
+        "f",
+        [
+          0,
+          1
+        ],
+        "Sets the reflectance of the filter well above its edge",
+        1
+      ],
+      [
+        "Sensor",
+        "Bloom",
+        "sensor.bloom.gain",
+        "Strength",
+        "f",
+        [
+          0,
+          0.2
+        ],
+        "Sets the fraction of the light above the threshold spread into the bloom",
+        1
+      ],
+      [
+        "Sensor",
+        "Bloom",
+        "sensor.bloom.radiusPx",
+        "Radius (px)",
+        "f",
+        [
+          0.5,
+          20
+        ],
+        "Sets three core scales of the bloom at the threshold; the scale grows by one radius per stop over it",
+        1
+      ],
+      [
+        "Sensor",
+        "Bloom",
+        "sensor.bloom.threshold",
+        "Threshold",
+        "f",
+        [
+          0,
+          100
+        ],
+        "Sets the pixel value per channel above which light blooms",
+        1
+      ],
+      [
+        "Sensor",
+        "Bloom",
+        "sensor.bloom.tailFraction",
+        "Tail",
+        "f",
+        [
+          0,
+          1
+        ],
+        "Sets the fraction of the bloom in the power law tail; the rest is in the exponential core",
+        1
+      ],
+      [
+        "Sensor",
+        "Bloom",
+        "sensor.bloom.tailExponent",
+        "Tail exponent",
+        "f",
+        [
+          1,
+          6
+        ],
+        "Sets the power n of the tail, which falls as distance^-n",
+        1
+      ],
+      [
+        "Sensor",
+        "Halation",
+        "sensor.halation.gain",
+        "Strength",
+        "f",
+        [
+          0,
+          0.1
+        ],
+        "Sets the fraction of the emitter energy that returns as halation, before the tint",
+        1
+      ],
+      [
+        "Sensor",
+        "Halation",
+        "sensor.halation.radiusPx",
+        "Radius (px)",
+        "f",
+        [
+          2,
+          100
+        ],
+        "Sets the radius holding half the halation energy, twice the film base thickness",
+        1
+      ],
+      [
+        "Sensor",
+        "Halation",
+        "sensor.halation.tint",
+        "Tint",
+        "rgb",
+        null,
+        "Sets the color of the halation",
+        1
+      ],
+      [
+        "Sensor",
+        "Noise",
+        "sensor.noise.gain",
+        "Strength",
+        "f",
+        [
+          0,
+          4
+        ],
+        "Scales the difference from the noise free count",
+        1
+      ],
+      [
+        "Sensor",
+        "Noise",
+        "sensor.noise.shot",
+        "Shot",
+        "b",
+        null,
+        "Adds Poisson photon shot noise",
+        1
+      ],
+      [
+        "Sensor",
+        "Noise",
+        "sensor.noise.readElectrons",
+        "Read (e-)",
+        "f",
+        [
+          0,
+          50
+        ],
+        "Sets the standard deviation of the read noise in electrons",
+        1
+      ],
+      [
+        "Sensor",
+        "Noise",
+        "sensor.noise.rowElectrons",
+        "Row (e-)",
+        "f",
+        [
+          0,
+          10
+        ],
+        "Sets the standard deviation of a fixed offset per row, in electrons",
+        1
+      ],
+      [
+        "Sensor",
+        "Noise",
+        "sensor.noise.columnElectrons",
+        "Column (e-)",
+        "f",
+        [
+          0,
+          10
+        ],
+        "Sets the standard deviation of a fixed offset per column, in electrons",
+        1
+      ],
+      [
+        "Sensor",
+        "Noise",
+        "sensor.noise.prnu",
+        "PRNU",
+        "f",
+        [
+          0,
+          0.05
+        ],
+        "Sets the photo response nonuniformity: the standard deviation of the gain error per photosite",
+        1
+      ],
+      [
+        "Sensor",
+        "Noise",
+        "sensor.noise.seed",
+        "Seed",
+        "i",
+        [
+          0,
+          1000
+        ],
+        "Seeds the noise; the fixed pattern depends on it only, shot and read noise on it and the frame number",
+        1
+      ],
+      [
+        "Sensor",
+        "Noise",
+        "sensor.photosite.fullWellElectrons",
+        "Full well (e-)",
+        "f",
+        [
+          1000,
+          200000
+        ],
+        "Sets the full well capacity in electrons; the clip value is full well over electrons per unit",
+        1
+      ],
+      [
+        "Sensor",
+        "Noise",
+        "sensor.photosite.electronsPerUnit",
+        "Electrons per unit",
+        "f",
+        [
+          10,
+          20000
+        ],
+        "Sets the electrons a linear value of 1 produces in one photosite",
+        1
+      ],
+      [
+        "Sensor",
+        "Grain",
+        "sensor.grain.gain",
+        "Strength",
+        "f",
+        [
+          0,
+          4
+        ],
+        "Scales the grain",
+        1
+      ],
+      [
+        "Sensor",
+        "Grain",
+        "sensor.grain.radiusUm",
+        "Radius (um)",
+        "rgb",
+        null,
+        "Sets the radius of the grains of the red, green, and blue layers",
+        1
+      ],
+      [
+        "Sensor",
+        "Grain",
+        "sensor.grain.gamma",
+        "Gamma",
+        "f",
+        [
+          0.1,
+          2
+        ],
+        "Sets the slope of density over log10 exposure",
+        1
+      ],
+      [
+        "Sensor",
+        "Grain",
+        "sensor.grain.fogDensity",
+        "Fog",
+        "f",
+        [
+          0,
+          1
+        ],
+        "Sets the density of the unexposed film",
+        1
+      ],
+      [
+        "Sensor",
+        "Grain",
+        "sensor.grain.toe",
+        "Toe",
+        "f",
+        [
+          0,
+          0.1
+        ],
+        "Sets the linear value at which density starts to rise",
+        1
+      ],
+      [
+        "Sensor",
+        "Grain",
+        "sensor.grain.seed",
+        "Seed",
+        "i",
+        [
+          0,
+          1000
+        ],
+        "Seeds the grain pattern, which also changes with the frame number",
+        1
+      ],
+      [
+        "Sensor",
+        "Highlights",
+        "sensor.highlights.enabled",
+        "Highlight rolloff",
+        "b",
+        null,
+        "Switches the full well clip, highlight desaturation, and shoulder on or off",
+        1
+      ],
+      [
+        "Sensor",
+        "Highlights",
+        "sensor.highlights.clip",
+        "Clip",
+        "b",
+        null,
+        "Clips each photosite at the full well",
+        1
+      ],
+      [
+        "Sensor",
+        "Highlights",
+        "sensor.highlights.desaturation",
+        "Desaturation",
+        "f",
+        [
+          0,
+          1
+        ],
+        "Sets the blend of clipped highlights toward their largest channel",
+        1
+      ],
+      [
+        "Sensor",
+        "Highlights",
+        "sensor.highlights.desaturationStart",
+        "Desaturation start",
+        "f",
+        [
+          0,
+          0.99
+        ],
+        "Sets the fraction of the clip value where desaturation begins",
+        1
+      ],
+      [
+        "Sensor",
+        "Highlights",
+        "sensor.highlights.shoulder",
+        "Shoulder",
+        "b",
+        null,
+        "Rolls values above the shoulder start off toward the shoulder white",
+        1
+      ],
+      [
+        "Sensor",
+        "Highlights",
+        "sensor.highlights.shoulderStart",
+        "Shoulder start",
+        "f",
+        [
+          0,
+          16
+        ],
+        "Sets the linear value where the shoulder begins",
+        1
+      ],
+      [
+        "Sensor",
+        "Highlights",
+        "sensor.highlights.shoulderWhite",
+        "Shoulder white",
+        "f",
+        [
+          1,
+          64
+        ],
+        "Sets the linear value the shoulder approaches, above the shoulder start",
+        1
+      ],
+      [
+        "Sensor",
+        "Filter and mosaic",
+        "sensor.olpf.enabled",
+        "OLPF",
+        "b",
+        null,
+        "Adds a four spot birefringent low pass filter",
+        1
+      ],
+      [
+        "Sensor",
+        "Filter and mosaic",
+        "sensor.olpf.spacingPx",
+        "OLPF spacing (px)",
+        "f",
+        [
+          0,
+          2
+        ],
+        "Sets the spot separation in pixels; 1 puts the zero of the transfer at the Nyquist frequency",
+        1
+      ],
+      [
+        "Sensor",
+        "Filter and mosaic",
+        "sensor.mosaic.enabled",
+        "Mosaic",
+        "b",
+        null,
+        "Adds a Bayer color filter array and its demosaic",
+        1
+      ],
+      [
+        "Sensor",
+        "Filter and mosaic",
+        "sensor.mosaic.pattern",
+        "Pattern",
+        "c",
+        "mosaicPatterns",
+        "Sets the filter colors of the 2 by 2 cell at column 0, row 0",
+        1
+      ],
+      [
+        "Sensor",
+        "Filter and mosaic",
+        "sensor.mosaic.demosaic",
+        "Demosaic",
+        "c",
+        "demosaicMethods",
+        "Chooses the demosaic: bilinear, malvar for gradient corrected interpolation (Malvar, He, Cutler 2004), or ahd for adaptive homogeneity directed interpolation (Hirakawa, Parks 2005)",
+        1
+      ],
+      [
+        "Sensor",
+        "Sensor dust",
+        "sensor.dust.gain",
+        "Strength",
+        "f",
+        [
+          0,
+          2
+        ],
+        "Scales the shadow depth; 1 is opaque particles",
+        1
+      ],
+      [
+        "Sensor",
+        "Sensor dust",
+        "sensor.dust.level",
+        "Level",
+        "f",
+        [
+          0,
+          5000
+        ],
+        "Sets the density as the IEST-STD-CC1246E cleanliness level",
+        1
+      ],
+      [
+        "Sensor",
+        "Sensor dust",
+        "sensor.dust.minSizeUm",
+        "Min size (um)",
+        "f",
+        [
+          1,
+          200
+        ],
+        "Sets the smallest particle drawn",
+        1
+      ],
+      [
+        "Sensor",
+        "Sensor dust",
+        "sensor.dust.distanceMm",
+        "Distance (mm)",
+        "f",
+        [
+          0.1,
+          5
+        ],
+        "Sets the distance of the dust in front of the sensor, the filter stack thickness",
+        1
+      ],
+      [
+        "Sensor",
+        "Sensor dust",
+        "sensor.dust.seed",
+        "Seed",
+        "i",
+        [
+          0,
+          1000
+        ],
+        "Seeds the particle positions",
+        1
+      ],
+      [
+        "Sensor",
+        "Sensor dust",
+        "sensor.dust.display",
+        "Display",
+        "c",
+        [
+          {
+            "value": "apply",
+            "label": "apply to layers"
+          },
+          {
+            "value": "map",
+            "label": "show gain map"
+          }
+        ],
+        "Chooses what the dust does: apply to layers multiplies the layers by its gain map, show gain map shows the map",
+        1
+      ]
+    ],
+    "gapFields": {
+      "ghosts.culledGridSize": [
+        0,
+        2
+      ]
+    },
+    "autoFields": {
+      "iris.barrelRadius": {
+        "auto": "auto",
+        "tip": "Sets the barrel radius at the stop to the stop's semi diameter"
+      },
+      "lens.hood.openingRadiusMm": {
+        "auto": "auto",
+        "tip": "Derives the opening radius from the frame, clearing the frame corner by the margin"
+      },
+      "sensor.z": {
+        "auto": "auto",
+        "tip": "Sets the sensor position from the focus distance"
+      },
+      "sensor.activeArea.widthMm": {
+        "auto": null,
+        "tip": "Takes the sensor width as the width of the active area"
+      },
+      "sensor.activeArea.heightMm": {
+        "auto": null,
+        "tip": "Takes the sensor height as the height of the active area"
+      }
+    },
+    "contaminationFields": [
+      [
+        "contamination.gain",
+        "Gain",
+        "d",
+        [
+          0,
+          10
+        ]
+      ],
+      [
+        "contamination.minValue",
+        "Min value",
+        "d",
+        [
+          0,
+          0.001
+        ]
+      ],
+      [
+        "contamination.front.dust.enabled",
+        "Front dust",
+        "b",
+        null
+      ],
+      [
+        "contamination.front.dust.level",
+        "Level",
+        "d",
+        [
+          2,
+          5000
+        ]
+      ],
+      [
+        "contamination.front.dust.minSizeUm",
+        "Min size (um)",
+        "d",
+        [
+          1,
+          1000
+        ]
+      ],
+      [
+        "contamination.front.dust.diffuse",
+        "Diffuse",
+        "d",
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        "contamination.front.dust.seed",
+        "Seed",
+        "i",
+        [
+          0,
+          1000
+        ]
+      ],
+      [
+        "contamination.front.scratches.enabled",
+        "Front scratches",
+        "b",
+        null
+      ],
+      [
+        "contamination.front.scratches.count",
+        "Count",
+        "i",
+        [
+          0,
+          256
+        ]
+      ],
+      [
+        "contamination.front.scratches.lengthMm",
+        "Length (mm)",
+        "d",
+        [
+          0.01,
+          200
+        ]
+      ],
+      [
+        "contamination.front.scratches.widthUm",
+        "Width (um)",
+        "d",
+        [
+          0.1,
+          100
+        ]
+      ],
+      [
+        "contamination.front.scratches.angle",
+        "Angle (deg)",
+        "d",
+        [
+          -180,
+          180
+        ]
+      ],
+      [
+        "contamination.front.scratches.angleSpread",
+        "Spread (deg)",
+        "d",
+        [
+          0,
+          180
+        ]
+      ],
+      [
+        "contamination.front.scratches.widthVariation",
+        "Width variation",
+        "d",
+        [
+          0,
+          2
+        ]
+      ],
+      [
+        "contamination.front.scratches.arcRadiusMm",
+        "Arc radius (mm)",
+        "d",
+        [
+          0,
+          500
+        ]
+      ],
+      [
+        "contamination.front.scratches.strength",
+        "Strength",
+        "d",
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        "contamination.front.scratches.seed",
+        "Seed",
+        "i",
+        [
+          0,
+          1000
+        ]
+      ],
+      [
+        "contamination.front.smudge.enabled",
+        "Front smudge",
+        "b",
+        null
+      ],
+      [
+        "contamination.front.smudge.radiusMm",
+        "Radius (mm)",
+        "d",
+        [
+          0.1,
+          200
+        ]
+      ],
+      [
+        "contamination.front.smudge.thicknessNm",
+        "Thickness (nm)",
+        "d",
+        [
+          0,
+          10000
+        ]
+      ],
+      [
+        "contamination.front.smudge.rmsNm",
+        "Streaks rms (nm)",
+        "d",
+        [
+          0,
+          1000
+        ]
+      ],
+      [
+        "contamination.front.smudge.streakWidthUm",
+        "Streak width (um)",
+        "d",
+        [
+          0.1,
+          1000
+        ]
+      ],
+      [
+        "contamination.front.smudge.streakLengthUm",
+        "Streak length (um)",
+        "d",
+        [
+          0.1,
+          100000
+        ]
+      ],
+      [
+        "contamination.front.smudge.wipeAngle",
+        "Wipe angle (deg)",
+        "d",
+        [
+          -180,
+          180
+        ]
+      ],
+      [
+        "contamination.front.smudge.wipeRadiusMm",
+        "Wipe radius (mm)",
+        "d",
+        [
+          0,
+          500
+        ]
+      ],
+      [
+        "contamination.front.smudge.ridgeCount",
+        "Ridges",
+        "i",
+        [
+          0,
+          400
+        ]
+      ],
+      [
+        "contamination.front.smudge.ridgeThicknessNm",
+        "Ridge thickness (nm)",
+        "d",
+        [
+          0,
+          5000
+        ]
+      ],
+      [
+        "contamination.front.smudge.ridgeWidthUm",
+        "Ridge width (um)",
+        "d",
+        [
+          1,
+          1000
+        ]
+      ],
+      [
+        "contamination.front.smudge.tailExponent",
+        "Tail exponent",
+        "d",
+        [
+          0,
+          8
+        ]
+      ],
+      [
+        "contamination.front.smudge.index",
+        "Smudge index",
+        "d",
+        [
+          1,
+          3
+        ]
+      ],
+      [
+        "contamination.front.smudge.seed",
+        "Seed",
+        "i",
+        [
+          0,
+          1000
+        ]
+      ],
+      [
+        "contamination.front.haze.enabled",
+        "Front haze",
+        "b",
+        null
+      ],
+      [
+        "contamination.front.haze.rmsNm",
+        "Haze rms (nm)",
+        "d",
+        [
+          0,
+          100
+        ]
+      ],
+      [
+        "contamination.front.haze.correlationUm",
+        "Correlation (um)",
+        "d",
+        [
+          0.1,
+          1000
+        ]
+      ],
+      [
+        "contamination.front.haze.index",
+        "Haze index",
+        "d",
+        [
+          1,
+          3
+        ]
+      ],
+      [
+        "contamination.front.drops.enabled",
+        "Front drops",
+        "b",
+        null
+      ],
+      [
+        "contamination.front.drops.coverage",
+        "Coverage",
+        "d",
+        [
+          0,
+          0.9
+        ]
+      ],
+      [
+        "contamination.front.drops.radiusMinMm",
+        "Min radius (mm)",
+        "d",
+        [
+          0.01,
+          10
+        ]
+      ],
+      [
+        "contamination.front.drops.radiusMaxMm",
+        "Max radius (mm)",
+        "d",
+        [
+          0.01,
+          10
+        ]
+      ],
+      [
+        "contamination.front.drops.contactAngle",
+        "Contact angle (deg)",
+        "d",
+        [
+          1,
+          90
+        ]
+      ],
+      [
+        "contamination.front.drops.seed",
+        "Seed",
+        "i",
+        [
+          0,
+          1000
+        ]
+      ],
+      [
+        "contamination.rear.dust.enabled",
+        "Rear dust",
+        "b",
+        null
+      ],
+      [
+        "contamination.rear.dust.level",
+        "Level",
+        "d",
+        [
+          2,
+          5000
+        ]
+      ],
+      [
+        "contamination.rear.dust.minSizeUm",
+        "Min size (um)",
+        "d",
+        [
+          1,
+          1000
+        ]
+      ],
+      [
+        "contamination.rear.dust.diffuse",
+        "Diffuse",
+        "d",
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        "contamination.rear.dust.seed",
+        "Seed",
+        "i",
+        [
+          0,
+          1000
+        ]
+      ],
+      [
+        "contamination.rear.scratches.enabled",
+        "Rear scratches",
+        "b",
+        null
+      ],
+      [
+        "contamination.rear.scratches.count",
+        "Count",
+        "i",
+        [
+          0,
+          256
+        ]
+      ],
+      [
+        "contamination.rear.scratches.lengthMm",
+        "Length (mm)",
+        "d",
+        [
+          0.01,
+          200
+        ]
+      ],
+      [
+        "contamination.rear.scratches.widthUm",
+        "Width (um)",
+        "d",
+        [
+          0.1,
+          100
+        ]
+      ],
+      [
+        "contamination.rear.scratches.angle",
+        "Angle (deg)",
+        "d",
+        [
+          -180,
+          180
+        ]
+      ],
+      [
+        "contamination.rear.scratches.angleSpread",
+        "Spread (deg)",
+        "d",
+        [
+          0,
+          180
+        ]
+      ],
+      [
+        "contamination.rear.scratches.widthVariation",
+        "Width variation",
+        "d",
+        [
+          0,
+          2
+        ]
+      ],
+      [
+        "contamination.rear.scratches.arcRadiusMm",
+        "Arc radius (mm)",
+        "d",
+        [
+          0,
+          500
+        ]
+      ],
+      [
+        "contamination.rear.scratches.strength",
+        "Strength",
+        "d",
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        "contamination.rear.scratches.seed",
+        "Seed",
+        "i",
+        [
+          0,
+          1000
+        ]
+      ],
+      [
+        "contamination.rear.smudge.enabled",
+        "Rear smudge",
+        "b",
+        null
+      ],
+      [
+        "contamination.rear.smudge.radiusMm",
+        "Radius (mm)",
+        "d",
+        [
+          0.1,
+          200
+        ]
+      ],
+      [
+        "contamination.rear.smudge.thicknessNm",
+        "Thickness (nm)",
+        "d",
+        [
+          0,
+          10000
+        ]
+      ],
+      [
+        "contamination.rear.smudge.rmsNm",
+        "Streaks rms (nm)",
+        "d",
+        [
+          0,
+          1000
+        ]
+      ],
+      [
+        "contamination.rear.smudge.streakWidthUm",
+        "Streak width (um)",
+        "d",
+        [
+          0.1,
+          1000
+        ]
+      ],
+      [
+        "contamination.rear.smudge.streakLengthUm",
+        "Streak length (um)",
+        "d",
+        [
+          0.1,
+          100000
+        ]
+      ],
+      [
+        "contamination.rear.smudge.wipeAngle",
+        "Wipe angle (deg)",
+        "d",
+        [
+          -180,
+          180
+        ]
+      ],
+      [
+        "contamination.rear.smudge.wipeRadiusMm",
+        "Wipe radius (mm)",
+        "d",
+        [
+          0,
+          500
+        ]
+      ],
+      [
+        "contamination.rear.smudge.ridgeCount",
+        "Ridges",
+        "i",
+        [
+          0,
+          400
+        ]
+      ],
+      [
+        "contamination.rear.smudge.ridgeThicknessNm",
+        "Ridge thickness (nm)",
+        "d",
+        [
+          0,
+          5000
+        ]
+      ],
+      [
+        "contamination.rear.smudge.ridgeWidthUm",
+        "Ridge width (um)",
+        "d",
+        [
+          1,
+          1000
+        ]
+      ],
+      [
+        "contamination.rear.smudge.tailExponent",
+        "Tail exponent",
+        "d",
+        [
+          0,
+          8
+        ]
+      ],
+      [
+        "contamination.rear.smudge.index",
+        "Smudge index",
+        "d",
+        [
+          1,
+          3
+        ]
+      ],
+      [
+        "contamination.rear.smudge.seed",
+        "Seed",
+        "i",
+        [
+          0,
+          1000
+        ]
+      ],
+      [
+        "contamination.rear.haze.enabled",
+        "Rear haze",
+        "b",
+        null
+      ],
+      [
+        "contamination.rear.haze.rmsNm",
+        "Haze rms (nm)",
+        "d",
+        [
+          0,
+          100
+        ]
+      ],
+      [
+        "contamination.rear.haze.correlationUm",
+        "Correlation (um)",
+        "d",
+        [
+          0.1,
+          1000
+        ]
+      ],
+      [
+        "contamination.rear.haze.index",
+        "Haze index",
+        "d",
+        [
+          1,
+          3
+        ]
+      ],
+      [
+        "contamination.rear.drops.enabled",
+        "Rear drops",
+        "b",
+        null
+      ],
+      [
+        "contamination.rear.drops.coverage",
+        "Coverage",
+        "d",
+        [
+          0,
+          0.9
+        ]
+      ],
+      [
+        "contamination.rear.drops.radiusMinMm",
+        "Min radius (mm)",
+        "d",
+        [
+          0.01,
+          10
+        ]
+      ],
+      [
+        "contamination.rear.drops.radiusMaxMm",
+        "Max radius (mm)",
+        "d",
+        [
+          0.01,
+          10
+        ]
+      ],
+      [
+        "contamination.rear.drops.contactAngle",
+        "Contact angle (deg)",
+        "d",
+        [
+          1,
+          90
+        ]
+      ],
+      [
+        "contamination.rear.drops.seed",
+        "Seed",
+        "i",
+        [
+          0,
+          1000
+        ]
+      ],
+      [
+        "contamination.pane.distanceMm",
+        "Pane distance (mm)",
+        "d",
+        [
+          1,
+          10000
+        ]
+      ],
+      [
+        "contamination.pane.index",
+        "Pane index",
+        "d",
+        [
+          1,
+          3
+        ]
+      ],
+      [
+        "contamination.pane.drops.enabled",
+        "Pane drops",
+        "b",
+        null
+      ],
+      [
+        "contamination.pane.drops.coverage",
+        "Coverage",
+        "d",
+        [
+          0,
+          0.9
+        ]
+      ],
+      [
+        "contamination.pane.drops.radiusMinMm",
+        "Min radius (mm)",
+        "d",
+        [
+          0.01,
+          10
+        ]
+      ],
+      [
+        "contamination.pane.drops.radiusMaxMm",
+        "Max radius (mm)",
+        "d",
+        [
+          0.01,
+          10
+        ]
+      ],
+      [
+        "contamination.pane.drops.contactAngle",
+        "Contact angle (deg)",
+        "d",
+        [
+          1,
+          90
+        ]
+      ],
+      [
+        "contamination.pane.drops.seed",
+        "Seed",
+        "i",
+        [
+          0,
+          1000
+        ]
+      ],
+      [
+        "contamination.pane.dust.enabled",
+        "Pane dust",
+        "b",
+        null
+      ],
+      [
+        "contamination.pane.dust.level",
+        "Level",
+        "d",
+        [
+          2,
+          5000
+        ]
+      ],
+      [
+        "contamination.pane.dust.minSizeUm",
+        "Min size (um)",
+        "d",
+        [
+          1,
+          1000
+        ]
+      ],
+      [
+        "contamination.pane.dust.diffuse",
+        "Diffuse",
+        "d",
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        "contamination.pane.dust.seed",
+        "Seed",
+        "i",
+        [
+          0,
+          1000
+        ]
+      ],
+      [
+        "contamination.inner.surface",
+        "Inner surface",
+        "i",
+        [
+          1,
+          40
+        ]
+      ],
+      [
+        "contamination.inner.dust.enabled",
+        "Inner dust",
+        "b",
+        null
+      ],
+      [
+        "contamination.inner.dust.level",
+        "Level",
+        "d",
+        [
+          2,
+          5000
+        ]
+      ],
+      [
+        "contamination.inner.dust.minSizeUm",
+        "Min size (um)",
+        "d",
+        [
+          1,
+          1000
+        ]
+      ],
+      [
+        "contamination.inner.dust.diffuse",
+        "Diffuse",
+        "d",
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        "contamination.inner.dust.seed",
+        "Seed",
+        "i",
+        [
+          0,
+          1000
+        ]
+      ]
+    ],
+    "contaminationTips": {
+      "gain": "Sets the gain of the contamination layer: the dust halos, scratch streaks, smudge and haze scatter, and the disks of drops and dust",
+      "minValue": "Sets the smallest value a scratch streak is drawn down to, after exposure; 0 draws every streak to 16 zeros of its profile",
+      "dust.seed": "Seeds the random placement of the particles",
+      "scratches.widthVariation": "Sets the spread of the scratch width along a scratch, as the standard deviation of its natural log",
+      "scratches.arcRadiusMm": "Sets the radius of curvature of the scratches; each takes 0.5 to 1.5 times it and bends either way; 0 for straight scratches",
+      "scratches.seed": "Seeds the random placement of the scratches",
+      "smudge.streakWidthUm": "Sets the correlation length across the wipe; shorter scatters wider",
+      "smudge.streakLengthUm": "Sets the correlation length along the wipe",
+      "smudge.wipeRadiusMm": "Sets the radius of the circular wipe through the smudge center, along the wipe angle there; 0 for a straight wipe",
+      "smudge.ridgeThicknessNm": "Sets the mean oil thickness of a ridge; each ridge draws its own from a spread around it",
+      "smudge.ridgeWidthUm": "Sets the mean width of a ridge; narrower ridges throw longer rays",
+      "smudge.tailExponent": "Sets the exponent C of the K-correlation spectrum of the streaks; 2 is an exponential correlation, 0 a Gaussian with no tail",
+      "smudge.index": "Sets the refractive index of the oil film",
+      "smudge.seed": "Seeds the smudge center and its ridges",
+      "haze.index": "Sets the refractive index of the haze film",
+      "drops.seed": "Seeds the random sizes and placement of the drops",
+      "pane.drops.seed": "Seeds the random sizes and placement of the drops",
+      "pane.dust.seed": "Seeds the random placement of the particles",
+      "inner.dust.seed": "Seeds the random placement of the particles",
+      "dust.enabled": "Adds opaque particles that shadow defocused highlights and ghosts and diffract into the starburst and contamination layers",
+      "dust.level": "Sets the density as the IEST-STD-CC1246E cleanliness level: the particle size in micrometers of which one is found per 0.1 m^2",
+      "dust.minSizeUm": "Sets the smallest particle drawn",
+      "dust.diffuse": "Sets the share of the light a particle blocks that it scatters on into the lens as a defocused disk or a veil",
+      "scratches.enabled": "Adds hairline scratches, each diffracting a streak perpendicular to itself",
+      "scratches.count": "Sets the number of scratches",
+      "scratches.lengthMm": "Sets the length of each scratch",
+      "scratches.widthUm": "Sets the width of each scratch",
+      "scratches.angle": "Sets the mean direction of the scratches from +x",
+      "scratches.angleSpread": "Sets the range around the angle within which scratch directions are drawn uniformly, on either side",
+      "scratches.strength": "Sets the loss of amplitude inside a scratch, where the amplitude transmission is 1 - strength",
+      "smudge.enabled": "Adds an oil film patch whose streaks scatter light perpendicular to the wipe into the contamination layer",
+      "smudge.radiusMm": "Sets the radius of the oil film patch",
+      "smudge.thicknessNm": "Sets the film thickness at the patch center, a low frequency phase",
+      "smudge.rmsNm": "Sets the strength as the rms thickness of the fine streak structure",
+      "smudge.wipeAngle": "Sets the direction of the wipe from +x",
+      "smudge.ridgeCount": "Sets the number of dominant wipe ridges, thicker oil streaks along the wipe that each throw a thin ray; 0 for none",
+      "haze.enabled": "Adds a fine film over the whole element that scatters into a wide glow in the contamination layer",
+      "haze.rmsNm": "Sets the strength as the rms thickness of the haze structure",
+      "haze.correlationUm": "Sets the correlation length of the haze structure; shorter scatters wider",
+      "drops.enabled": "Adds water drops that refract light into defocused disks on the front element and a soft cone on the rear",
+      "drops.coverage": "Sets the fraction of the clear aperture the drops cover",
+      "drops.radiusMinMm": "Sets the smallest drop radius",
+      "drops.radiusMaxMm": "Sets the largest drop radius",
+      "drops.contactAngle": "Sets the angle between the drop surface and the glass; a larger angle spreads the light wider",
+      "pane.distanceMm": "Sets the distance of a glass pane in front of the lens, such as a filter or a window; nearer panes draw larger disks",
+      "pane.index": "Sets the refractive index of the pane",
+      "pane.drops.enabled": "Adds water drops on the pane that draw defocused disks around bright sources",
+      "pane.drops.coverage": "Sets the fraction of the pane the drops cover",
+      "pane.drops.radiusMinMm": "Sets the smallest drop radius",
+      "pane.drops.radiusMaxMm": "Sets the largest drop radius",
+      "pane.drops.contactAngle": "Sets the angle between the drop surface and the glass; a larger angle spreads the light wider",
+      "pane.dust.enabled": "Adds dust on the pane that dims the image and, with diffuse above 0, draws defocused disks",
+      "pane.dust.level": "Sets the density as the IEST-STD-CC1246E cleanliness level: the particle size in micrometers of which one is found per 0.1 m^2",
+      "pane.dust.minSizeUm": "Sets the smallest particle drawn",
+      "pane.dust.diffuse": "Sets the share of the light a particle blocks that it scatters on into the lens as a defocused disk",
+      "inner.surface": "Sets the lens surface, counted from 0 at the front, carrying the inner dust; it must lie ahead of the stop and face air",
+      "inner.dust.enabled": "Adds dust on an inner lens surface that dims the image and, with diffuse above 0, draws smaller defocused disks",
+      "inner.dust.level": "Sets the density as the IEST-STD-CC1246E cleanliness level: the particle size in micrometers of which one is found per 0.1 m^2",
+      "inner.dust.minSizeUm": "Sets the smallest particle drawn",
+      "inner.dust.diffuse": "Sets the share of the light a particle blocks that it scatters on into the lens as a defocused disk"
+    },
+    "lensSqueeze": {
+      "path": "lens.squeeze",
+      "label": "Squeeze",
+      "tip": "Gives the squeeze the plate is desqueezed at, the one the lens is sold with; without it, the traced squeeze applies"
+    },
+    "lineHz": [
+      50,
+      60
+    ],
+    "flickerParams": [
+      {
+        "knob": "flicker_on",
+        "param": "flickerEnabled",
+        "path": "flicker.enabled",
+        "field": "enabled",
+        "kind": "b",
+        "default": false,
+        "display": null,
+        "min": null,
+        "max": null,
+        "label": "Flicker",
+        "tip": "Varies each source's brightness from frame to frame"
+      },
+      {
+        "knob": "flicker_fps",
+        "param": "flickerFps",
+        "path": "flicker.fps",
+        "field": "fps",
+        "kind": "d",
+        "default": 24,
+        "display": [
+          1,
+          120
+        ],
+        "min": 0.000001,
+        "max": 10000000000,
+        "label": "Frame rate",
+        "tip": "Sets the frames per second of the shot"
+      },
+      {
+        "knob": "flicker_shutter",
+        "param": "flickerShutter",
+        "path": "flicker.shutterAngle",
+        "field": "shutterAngle",
+        "kind": "d",
+        "default": 180,
+        "display": [
+          1,
+          360
+        ],
+        "min": 0.000001,
+        "max": 360,
+        "label": "Shutter angle",
+        "tip": "Sets the shutter angle in degrees"
+      },
+      {
+        "knob": "flicker_mains",
+        "param": "flickerMains",
+        "path": "flicker.mains.amount",
+        "field": "mains.amount",
+        "kind": "d",
+        "default": 0,
+        "display": [
+          0,
+          1
+        ],
+        "min": 0,
+        "max": 1,
+        "label": "Mains",
+        "tip": "Sets the depth of the AC mains pulse of sodium, fluorescent, and some LED lights"
+      },
+      {
+        "knob": "flicker_line",
+        "param": "flickerLineHz",
+        "path": "flicker.mains.lineHz",
+        "field": "mains.lineHz",
+        "kind": "l",
+        "default": 60,
+        "display": null,
+        "min": null,
+        "max": null,
+        "label": "Line frequency",
+        "tip": "Sets the mains frequency; lights pulse at twice it"
+      },
+      {
+        "knob": "flicker_organic",
+        "param": "flickerOrganic",
+        "path": "flicker.organic.amount",
+        "field": "organic.amount",
+        "kind": "d",
+        "default": 0,
+        "display": [
+          0,
+          1
+        ],
+        "min": 0,
+        "max": 1,
+        "label": "Organic",
+        "tip": "Sets the amount of smooth random flicker, as of fire, candles, and failing bulbs"
+      },
+      {
+        "knob": "flicker_organic_speed",
+        "param": "flickerOrganicSpeed",
+        "path": "flicker.organic.speedHz",
+        "field": "organic.speedHz",
+        "kind": "d",
+        "default": 2,
+        "display": [
+          0.1,
+          20
+        ],
+        "min": 0.000001,
+        "max": 10000000000,
+        "label": "Organic speed",
+        "tip": "Sets the speed of the organic flicker in Hz"
+      },
+      {
+        "knob": "flicker_twinkle",
+        "param": "flickerTwinkle",
+        "path": "flicker.twinkle.amount",
+        "field": "twinkle.amount",
+        "kind": "d",
+        "default": 0,
+        "display": [
+          0,
+          1
+        ],
+        "min": 0,
+        "max": 1,
+        "label": "Twinkle",
+        "tip": "Sets the amount of fast twinkle, as of distant lights through the air"
+      },
+      {
+        "knob": "flicker_twinkle_speed",
+        "param": "flickerTwinkleSpeed",
+        "path": "flicker.twinkle.speedHz",
+        "field": "twinkle.speedHz",
+        "kind": "d",
+        "default": 10,
+        "display": [
+          1,
+          50
+        ],
+        "min": 0.000001,
+        "max": 10000000000,
+        "label": "Twinkle speed",
+        "tip": "Sets the speed of the twinkle in Hz"
+      },
+      {
+        "knob": "flicker_variation",
+        "param": "flickerVariation",
+        "path": "flicker.variation",
+        "field": "variation",
+        "kind": "d",
+        "default": 1,
+        "display": [
+          0,
+          1
+        ],
+        "min": 0,
+        "max": 1,
+        "label": "Variation",
+        "tip": "Sets how much each source's flicker differs from the others, from 0 (together) to 1 (each on its own)"
+      },
+      {
+        "knob": "flicker_seed",
+        "param": "flickerSeed",
+        "path": "flicker.seed",
+        "field": "seed",
+        "kind": "i",
+        "default": 0,
+        "display": [
+          0,
+          1000
+        ],
+        "min": 0,
+        "max": 2147483647,
+        "label": "Seed",
+        "tip": "Sets the seed of the flicker"
+      }
+    ],
+    "trackParams": [
+      {
+        "knob": "track_carry",
+        "param": "trackCarryFrames",
+        "path": "sources.track.maxCarryFrames",
+        "field": "maxCarryFrames",
+        "kind": "i",
+        "default": 240,
+        "display": [
+          0,
+          480
+        ],
+        "min": 0,
+        "max": 2147483647,
+        "label": "Carry frames",
+        "tip": "Sets the most frames a source is carried after it was last seen on the plate"
+      },
+      {
+        "knob": "track_fade",
+        "param": "trackFadeStart",
+        "path": "sources.track.fadeStartFrames",
+        "field": "fadeStartFrames",
+        "kind": "i",
+        "default": 240,
+        "display": [
+          0,
+          480
+        ],
+        "min": 0,
+        "max": 2147483647,
+        "label": "Fade after",
+        "tip": "Sets the frames a carried source keeps its full brightness before it dims to 0 at Carry frames"
+      },
+      {
+        "knob": "track_match",
+        "param": "trackMatchRadius",
+        "path": "sources.track.matchRadiusDeg",
+        "field": "matchRadiusDeg",
+        "kind": "d",
+        "default": 1,
+        "display": [
+          0.1,
+          10
+        ],
+        "min": 0.000001,
+        "max": 10000000000,
+        "label": "Match radius",
+        "tip": "Sets the largest angle in degrees between a source's predicted position and a plate source matched to it"
+      },
+      {
+        "knob": "track_damping",
+        "param": "trackDamping",
+        "path": "sources.track.damping",
+        "field": "damping",
+        "kind": "d",
+        "default": 0,
+        "display": [
+          0,
+          1
+        ],
+        "min": 0,
+        "max": 1,
+        "label": "Damping",
+        "tip": "Sets how much a carried source slows each frame, from 0 (keeps its motion) to 1 (stops)"
+      },
+      {
+        "knob": "track_backward",
+        "param": "trackBackward",
+        "path": "sources.track.backward",
+        "field": "backward",
+        "kind": "b",
+        "default": true,
+        "display": null,
+        "min": null,
+        "max": null,
+        "label": "Backward",
+        "tip": "Also tracks from the last frame back to the first, carrying a source that enters the frame back to earlier frames"
+      },
+      {
+        "knob": "track_camera",
+        "param": "trackCameraMotion",
+        "path": "sources.track.cameraMotion",
+        "field": "cameraMotion",
+        "kind": "b",
+        "default": true,
+        "display": null,
+        "min": null,
+        "max": null,
+        "label": "Camera motion",
+        "tip": "Moves a source seen only once with the motion the other sources share"
+      },
+      {
+        "knob": "track_search",
+        "param": "trackMotionSearch",
+        "path": "sources.track.motionSearchDeg",
+        "field": "motionSearchDeg",
+        "kind": "d",
+        "default": 15,
+        "display": [
+          1,
+          45
+        ],
+        "min": 0.000001,
+        "max": 90,
+        "label": "Motion search",
+        "tip": "Sets the largest angle in degrees searched when the shared motion is estimated"
+      }
+    ]
+  },
+  "switches": {
+    "rows": {
+      "lensBlur": [
+        "lensBlur.enabled"
+      ],
+      "primary": [
+        "render.primary"
+      ],
+      "ghosts": [
+        "render.ghosts"
+      ],
+      "barrel": [
+        "lens.barrel.enabled"
+      ],
+      "starburst": [
+        "starburst.enabled"
+      ],
+      "glare": [
+        "glare.enabled"
+      ],
+      "contamination": [
+        "contamination.enabled"
+      ],
+      "edgeScatter": [
+        "edgeScatter.enabled"
+      ],
+      "bloom": [
+        "sensor.bloom.enabled"
+      ],
+      "halation": [
+        "sensor.halation.enabled"
+      ],
+      "dust": [
+        "sensor.dust.enabled"
+      ],
+      "noise": [
+        "sensor.noise.enabled"
+      ],
+      "grain": [
+        "sensor.grain.enabled"
+      ],
+      "sensorResponse": [
+        "sensor.olpf.enabled",
+        "sensor.mosaic.enabled",
+        "sensor.highlights.enabled"
+      ],
+      "depthOfField": [
+        "depthOfField.enabled"
+      ],
+      "hood": [
+        "lens.hood.enabled"
+      ]
+    },
+    "rowOn": {
+      "depthOfField": {
+        "depthOfField.fill": true,
+        "depthOfField.compensateVignetting": true
+      }
+    },
+    "edgeScatterFinish": "inked",
+    "contaminationWear": "used",
+    "firstLook": {
+      "lens": "patents/photo/US004364644_Example01P.json",
+      "rowsFromLens": true,
+      "rowsOn": [
+        "sensorResponse"
+      ],
+      "sources": {
+        "enabled": true,
+        "plate": false,
+        "manual": true
+      },
+      "fitToPlate": true,
+      "manualFrame": [
+        0.68,
+        0.62
+      ],
+      "manualSizePx": 3
+    },
+    "manual": {
+      "on": true,
+      "xDeg": 4.5,
+      "yDeg": 2.5,
+      "intensity": 200000,
+      "sizeDeg": 0.1
+    }
+  }
+}

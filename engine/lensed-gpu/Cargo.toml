@@ -1,0 +1,32 @@
+[package]
+name = "lensed-gpu"
+version = "0.1.0"
+edition = "2021"
+description = "Native GPU engine of Lensed: the WGSL kernels of kernels/ run on wgpu, stage by stage as host/web/gpu."
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+lensed-core = { path = "../lensed-core" }
+lensed-pack = { path = "../lensed-pack", default-features = false }
+wgpu = "30"
+web-time = "1"
+bytemuck = { version = "1", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+half = "2"
+
+[features]
+default = ["files"]
+# Reading packed scenes and plates from disk (lensed-pack's feature of the same name); the browser build leaves it out.
+files = ["lensed-pack/files"]
+
+[target.'cfg(not(target_family = "wasm"))'.dependencies]
+pollster = "1"
+
+[target.'cfg(target_family = "wasm")'.dependencies]
+futures-channel = "0.3"
+
+[dev-dependencies]
+serde_json = "1"

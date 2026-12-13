@@ -1,0 +1,27 @@
+{
+  "lensedPack": 1,
+  "id": "lensed-test.fixture",
+  "name": "Lensed Test Fixture",
+  "version": "1.0.0",
+  "author": "Lensed",
+  "license": "LICENSE.txt",
+  "licenseLine": "Test fixture of the Lensed repository, Apache License 2.0.",
+  "requires": {
+    "lensed": "0.1.0",
+    "rig": 1
+  },
+  "readme": "README.md",
+  "previewVersion": "v3",
+  "lenses": [
+    {
+      "file": "tessar-1902.50mm.json",
+      "name": "Tessar 50mm f/5.5",
+      "sha1": "21966d53aaff54f2"
+    }
+  ],
+  "presets": [],
+  "scenes": [],
+  "aliases": {
+    "tessar.50mm.json": "tessar-1902.50mm.json"
+  }
+}

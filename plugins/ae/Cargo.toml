@@ -1,0 +1,33 @@
+[package]
+name = "lensed-ae"
+version = "0.1.0"
+edition = "2024"
+description = "After Effects effect of Lensed: the layer is the plate, and the engine draws the lens artifacts through lensed-ffi."
+license = "Apache-2.0"
+publish = false
+build = "build.rs"
+
+[lib]
+name = "lensed_ae"
+crate-type = ["cdylib"]
+
+[dependencies]
+after-effects = "0.4"
+lensed-ffi = { path = "../../engine/lensed-ffi" }
+lensed-core = { path = "../../engine/lensed-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+exr = "1.74"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_LibraryLoader", "Win32_System_Registry", "Win32_System_Threading", "Win32_UI_Controls_Dialogs", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+
+[build-dependencies]
+pipl = "0.1"
+
+[profile.release]
+opt-level = 3
+debug = false
+panic = "unwind"
+
+[workspace]

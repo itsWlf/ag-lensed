@@ -1,0 +1,406 @@
+{
+  "lensed": 1,
+  "name": "AZU 24mm f/2.8 1.33x Anamorphic",
+  "meta": {
+    "category": "anamorphic",
+    "maker": "Zhongshan AZU Optoelectronics",
+    "source": "US 10,969,568 B1, Anamorphic lens, priority CN 202010659844.2 filed 2020-07-09, Example 1. https://patents.google.com/patent/US10969568B1/en",
+    "designer": "Zhongshan AZU Optoelectronics",
+    "year": 2020,
+    "type": "Anamorphic: four cylinder front elements (X power, X power cemented pair, then a Y power singlet crossed 90 degrees), nine spherical elements (two cemented pairs) with an inner focus group",
+    "nominalEflMm": 24.4,
+    "nominalFNumber": 2.8,
+    "format": "1.33x anamorphic, half frame / APS-C (23.58 x 15.89 mm), derived from the patent's stated 36.10 degree vertical and 51.62 degree horizontal native field",
+    "notes": "Example 1. The patent's table gives an X radius and a Y radius per surface directly (flat columns printed 'Inf'), so cylinder axes come straight from which column is finite: lens 1 to 3 have the X radius finite (axis 0, power in x) and lens 4 has the Y radius finite (axis pi/2, power in y, crossed 90 degrees from the first three per the patent text). Lens 1's first surface has both radii infinite, so it is a flat, not a cylinder. The sixth lens's front surface prints X radius +327.020 and Y radius -327.020; every other spherical surface in the table has identical X and Y radii, so one of the two has an OCR sign slip. Using -327.020 (the Y column) gives a paraxial efl within 1 percent of nominal in both directions; using +327.020 gives an efl about 8 percent high, so -327.020 is used for this surface's single radius. No semi diameters are given; they were set from the paraxial marginal ray at full aperture and the chief ray at the stated half field (18.05 by 25.81 degrees) per docs/LENSES.md. Three cemented pairs (lenses 2-3, 8-9, 10-11 in the patent's numbering) are uncoated at their shared interface. The stop ('Light bar') sits where the patent places it, between the ninth and tenth lens.",
+    "tags": {
+      "kind": "prime",
+      "focalMm": 24.612,
+      "aperture": {
+        "fNumber": 2.8
+      },
+      "use": "photo",
+      "projection": {
+        "type": "anamorphic",
+        "squeeze": 1.33
+      },
+      "format": "apsc",
+      "year": 2020,
+      "era": "2020s",
+      "coatingEra": "nano",
+      "structure": {
+        "elements": 13,
+        "groups": 10,
+        "aspheres": 0,
+        "cylinders": 6,
+        "biconics": 0,
+        "cementedGroups": 3
+      },
+      "designer": "Zhongshan AZU Optoelectronics",
+      "source": "patent",
+      "basis": {
+        "focal": "prescription",
+        "aperture": "prescription",
+        "use": "meta",
+        "projection": "title",
+        "format": "meta",
+        "year": "meta",
+        "structure": "prescription",
+        "designer": "meta",
+        "source": "meta"
+      }
+    },
+    "coating": "broadband-modern"
+  },
+  "lens": {
+    "squeeze": 1.33,
+    "surfaces": [
+      {
+        "type": "flat",
+        "radius": 0,
+        "thickness": 3.22,
+        "glass": {
+          "n": 1.63,
+          "v": 60.2
+        },
+        "semiDiameter": 32,
+        "coating": {
+          "type": "preset",
+          "name": "broadband-modern"
+        }
+      },
+      {
+        "type": "cylinder",
+        "radius": 32.72,
+        "thickness": 12.1,
+        "glass": "air",
+        "semiDiameter": 31.5,
+        "coating": {
+          "type": "preset",
+          "name": "broadband-modern"
+        },
+        "axis": 0
+      },
+      {
+        "type": "cylinder",
+        "radius": 138.252,
+        "thickness": 12.44,
+        "glass": {
+          "n": 1.75,
+          "v": 27.2
+        },
+        "semiDiameter": 25,
+        "coating": {
+          "type": "preset",
+          "name": "broadband-modern"
+        },
+        "axis": 0
+      },
+      {
+        "type": "cylinder",
+        "radius": 25.305,
+        "thickness": 13.22,
+        "glass": {
+          "n": 1.9,
+          "v": 35.3
+        },
+        "semiDiameter": 22,
+        "coating": {
+          "type": "none"
+        },
+        "axis": 0
+      },
+      {
+        "type": "cylinder",
+        "radius": -118.9,
+        "thickness": 1,
+        "glass": "air",
+        "semiDiameter": 19,
+        "coating": {
+          "type": "preset",
+          "name": "broadband-modern"
+        },
+        "axis": 0
+      },
+      {
+        "type": "cylinder",
+        "radius": 292.284,
+        "thickness": 3.62,
+        "glass": {
+          "n": 1.49,
+          "v": 70.4
+        },
+        "semiDiameter": 18,
+        "coating": {
+          "type": "preset",
+          "name": "broadband-modern"
+        },
+        "axis": 1.5707963267948966
+      },
+      {
+        "type": "cylinder",
+        "radius": -161.89,
+        "thickness": 1.92,
+        "glass": "air",
+        "semiDiameter": 17,
+        "coating": {
+          "type": "preset",
+          "name": "broadband-modern"
+        },
+        "axis": 1.5707963267948966
+      },
+      {
+        "type": "sphere",
+        "radius": -113.652,
+        "thickness": 1.52,
+        "glass": {
+          "n": 1.9,
+          "v": 35.2
+        },
+        "semiDiameter": 16,
+        "coating": {
+          "type": "preset",
+          "name": "broadband-modern"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 28.24,
+        "thickness": 3.55,
+        "glass": "air",
+        "semiDiameter": 15,
+        "coating": {
+          "type": "preset",
+          "name": "broadband-modern"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -327.02,
+        "thickness": 16,
+        "glass": {
+          "n": 1.66,
+          "v": 33.8
+        },
+        "semiDiameter": 10.5,
+        "coating": {
+          "type": "preset",
+          "name": "broadband-modern"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -67.08,
+        "thickness": 0.4,
+        "glass": "air",
+        "semiDiameter": 10,
+        "coating": {
+          "type": "preset",
+          "name": "broadband-modern"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 67.362,
+        "thickness": 13.1,
+        "glass": {
+          "n": 1.8,
+          "v": 46.6
+        },
+        "semiDiameter": 9.5,
+        "coating": {
+          "type": "preset",
+          "name": "broadband-modern"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -67.362,
+        "thickness": 2.2,
+        "glass": "air",
+        "semiDiameter": 8,
+        "coating": {
+          "type": "preset",
+          "name": "broadband-modern"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 18.485,
+        "thickness": 5.12,
+        "glass": {
+          "n": 1.83,
+          "v": 42.7
+        },
+        "semiDiameter": 7,
+        "coating": {
+          "type": "preset",
+          "name": "broadband-modern"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -69.14,
+        "thickness": 1.52,
+        "glass": {
+          "n": 1.64,
+          "v": 36
+        },
+        "semiDiameter": 6.5,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 16.435,
+        "thickness": 5.5,
+        "glass": "air",
+        "semiDiameter": 5.7,
+        "coating": {
+          "type": "preset",
+          "name": "broadband-modern"
+        }
+      },
+      {
+        "type": "stop",
+        "radius": 0,
+        "thickness": 7.7,
+        "glass": "air",
+        "semiDiameter": 4.272,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -11.962,
+        "thickness": 1.53,
+        "glass": {
+          "n": 1.92,
+          "v": 20.9
+        },
+        "semiDiameter": 6,
+        "coating": {
+          "type": "preset",
+          "name": "broadband-modern"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 35.138,
+        "thickness": 6.7,
+        "glass": {
+          "n": 1.49,
+          "v": 70.4
+        },
+        "semiDiameter": 7.5,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -16.018,
+        "thickness": 0.28,
+        "glass": "air",
+        "semiDiameter": 10,
+        "coating": {
+          "type": "preset",
+          "name": "broadband-modern"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 218.583,
+        "thickness": 5.75,
+        "glass": {
+          "n": 1.9,
+          "v": 31.3
+        },
+        "semiDiameter": 12.5,
+        "coating": {
+          "type": "preset",
+          "name": "broadband-modern"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -35.606,
+        "thickness": 0.23,
+        "glass": "air",
+        "semiDiameter": 13.5,
+        "coating": {
+          "type": "preset",
+          "name": "broadband-modern"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 54.89,
+        "thickness": 4.9,
+        "glass": {
+          "n": 1.9,
+          "v": 35.4
+        },
+        "semiDiameter": 14.5,
+        "coating": {
+          "type": "preset",
+          "name": "broadband-modern"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -181.985,
+        "thickness": 18,
+        "glass": "air",
+        "semiDiameter": 14.5,
+        "coating": {
+          "type": "preset",
+          "name": "broadband-modern"
+        }
+      }
+    ]
+  },
+  "iris": {
+    "blades": 9,
+    "fNumber": 2.8,
+    "rotation": 0,
+    "roundness": 0.1
+  },
+  "sensor": {
+    "width": 23.58,
+    "height": 15.89,
+    "cols": 1920,
+    "rows": 1294,
+    "z": "auto",
+    "focusDistanceMm": 1000000000
+  },
+  "camera": {
+    "sceneUnitToMm": 10
+  },
+  "sources": {
+    "mode": "luminance",
+    "threshold": 1,
+    "minPixels": 2,
+    "maxEmitters": 512,
+    "assumedDistanceMm": 1000000000
+  },
+  "ghosts": {
+    "maxReflections": 2,
+    "minEnergy": 0.00001,
+    "gridSize": 128,
+    "overrides": {}
+  },
+  "starburst": {
+    "enabled": true,
+    "gain": 0.1,
+    "size": 40,
+    "falloff": 5.3
+  },
+  "render": {
+    "wavelengths": 9,
+    "exposure": 0,
+    "primary": true,
+    "ghosts": true
+  }
+}

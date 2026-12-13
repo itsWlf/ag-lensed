@@ -1,0 +1,81 @@
+[package]
+name = "lensed-pack"
+version = "0.1.0"
+edition = "2021"
+description = "Packs a Lensed scene into the GPU tables of one frame: lens tables, paths, emitters, meshes, and the stage tables, with plate input from EXR, PNG, and JPEG."
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+lensed-core = { path = "../lensed-core" }
+lensed-library = { path = "../lensed-library", optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+base64 = "0.22"
+half = "2"
+exr = { version = "1.74", optional = true }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"], optional = true }
+
+[features]
+default = ["files"]
+# Reading scene documents, packed scene files, and EXR, PNG, and JPEG plates from disk.
+# The WebAssembly module (lensed-wasm) builds without it.
+files = ["dep:exr", "dep:image", "dep:lensed-library"]
+
+# Tests that read files from disk.
+
+[[test]]
+name = "carried"
+required-features = ["files"]
+
+[[test]]
+name = "barrel_sweep"
+required-features = ["files"]
+
+[[test]]
+name = "dof_extent"
+required-features = ["files"]
+
+[[test]]
+name = "dof_fill"
+required-features = ["files"]
+
+[[test]]
+name = "dof_fill_edges"
+required-features = ["files"]
+
+[[test]]
+name = "incremental"
+required-features = ["files"]
+
+[[test]]
+name = "plate_input"
+required-features = ["files"]
+
+[[test]]
+name = "stage_contamination"
+required-features = ["files"]
+
+[[test]]
+name = "placer"
+required-features = ["files"]
+
+[[test]]
+name = "sensor_dust"
+required-features = ["files"]
+
+[[test]]
+name = "packed_tables"
+required-features = ["files"]
+
+[[test]]
+name = "dof_flat_field"
+required-features = ["files"]
+
+[[test]]
+name = "dof_pupil_window"
+required-features = ["files"]
+
+[[test]]
+name = "dof_extend_edges"
+required-features = ["files"]

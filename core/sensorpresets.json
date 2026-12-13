@@ -1,0 +1,1046 @@
+{
+ "format": "lensed-sensor-presets",
+ "version": 1,
+ "notice": "Product names are trademarks of their owners and identify the products whose published data the values are derived from. No endorsement is implied.",
+ "grain": {
+  "fields": [
+   "sensor.grain.radiusUm"
+  ],
+  "method": "radiusUm per layer is the radius whose RMS density granularity at density 1 over a 48 micrometer diameter circular aperture, computed with grainMoments of core/response.js over the square of equal area (side 24 sqrt(pi) micrometers), equals the published value over 1000.",
+  "presets": [
+   {
+    "id": "kodak-tri-x-400",
+    "label": "Tri-X 400",
+    "maker": "Kodak",
+    "product": "Kodak Professional Tri-X 400 (400TX)",
+    "kind": "black and white negative",
+    "speed": "ISO 400",
+    "formats": [
+     "135",
+     "120"
+    ],
+    "status": "current",
+    "published": {
+     "granularity": [
+      17,
+      17,
+      17
+     ],
+     "basis": "one silver layer, the same value for each layer",
+     "condition": "net diffuse density 1.0, 48 micrometer aperture, 12x magnification",
+     "process": "HC-110 dilution B, 20 C",
+     "readFrom": "table"
+    },
+    "fields": {
+     "sensor.grain.radiusUm": [
+      0.4526,
+      0.4526,
+      0.4526
+     ]
+    },
+    "sources": [
+     {
+      "title": "Kodak Professional Tri-X 320 and 400 Films, technical data",
+      "publication": "F-4017",
+      "revision": "Revised 10-21",
+      "url": "https://kodakprofessional.com/sites/default/files/wysiwyg/film/f4017_trix_320400.pdf",
+      "host": "manufacturer",
+      "accessed": "2026-12-01"
+     }
+    ]
+   },
+   {
+    "id": "kodak-tri-x-320",
+    "label": "Tri-X 320",
+    "maker": "Kodak",
+    "product": "Kodak Professional Tri-X 320 (320TXP)",
+    "kind": "black and white negative",
+    "speed": "ISO 320",
+    "formats": [
+     "sheet"
+    ],
+    "status": "current",
+    "published": {
+     "granularity": [
+      16,
+      16,
+      16
+     ],
+     "basis": "one silver layer, the same value for each layer",
+     "condition": "net diffuse density 1.0, 48 micrometer aperture, 12x magnification",
+     "process": "HC-110 dilution B, 20 C",
+     "readFrom": "table"
+    },
+    "fields": {
+     "sensor.grain.radiusUm": [
+      0.4258,
+      0.4258,
+      0.4258
+     ]
+    },
+    "sources": [
+     {
+      "title": "Kodak Professional Tri-X 320 and 400 Films, technical data",
+      "publication": "F-4017",
+      "revision": "Revised 10-21",
+      "url": "https://kodakprofessional.com/sites/default/files/wysiwyg/film/f4017_trix_320400.pdf",
+      "host": "manufacturer",
+      "accessed": "2026-12-01"
+     }
+    ]
+   },
+   {
+    "id": "kodak-t-max-100",
+    "label": "T-Max 100",
+    "maker": "Kodak",
+    "product": "Kodak Professional T-Max 100 (100TMX)",
+    "kind": "black and white negative",
+    "speed": "EI 100",
+    "formats": [
+     "not listed on the sheet"
+    ],
+    "status": "current",
+    "published": {
+     "granularity": [
+      8,
+      8,
+      8
+     ],
+     "basis": "one silver layer, the same value for each layer",
+     "condition": "net diffuse density 1.0, 48 micrometer aperture, 12x magnification",
+     "process": "D-76, 20 C",
+     "readFrom": "table"
+    },
+    "fields": {
+     "sensor.grain.radiusUm": [
+      0.2124,
+      0.2124,
+      0.2124
+     ]
+    },
+    "sources": [
+     {
+      "title": "Kodak Professional T-Max 100 Film, technical data",
+      "publication": "F-4016",
+      "revision": "Revised 6-18",
+      "accessed": "2026-12-01"
+     }
+    ]
+   },
+   {
+    "id": "kodak-t-max-400",
+    "label": "T-Max 400",
+    "maker": "Kodak",
+    "product": "Kodak Professional T-Max 400 (400TMY)",
+    "kind": "black and white negative",
+    "speed": "EI 400",
+    "formats": [
+     "not listed on the sheet"
+    ],
+    "status": "current",
+    "published": {
+     "granularity": [
+      10,
+      10,
+      10
+     ],
+     "basis": "one silver layer, the same value for each layer",
+     "condition": "net diffuse density 1.0, 48 micrometer aperture, 12x magnification",
+     "process": "D-76, 20 C",
+     "readFrom": "table"
+    },
+    "fields": {
+     "sensor.grain.radiusUm": [
+      0.2656,
+      0.2656,
+      0.2656
+     ]
+    },
+    "sources": [
+     {
+      "title": "Kodak Professional T-Max 400 Film, technical data",
+      "publication": "F-4043",
+      "revision": "Revised 2-16",
+      "accessed": "2026-12-01"
+     }
+    ]
+   },
+   {
+    "id": "kodak-t-max-p3200",
+    "label": "T-Max P3200",
+    "maker": "Kodak",
+    "product": "Kodak Professional T-Max P3200 (P3200TMZ)",
+    "kind": "black and white negative",
+    "speed": "EI 800 to 1000",
+    "formats": [
+     "not listed on the sheet"
+    ],
+    "status": "current",
+    "published": {
+     "granularity": [
+      18,
+      18,
+      18
+     ],
+     "basis": "one silver layer, the same value for each layer",
+     "condition": "net diffuse density 1.0, 48 micrometer aperture, 12x magnification",
+     "process": "D-76, 20 C",
+     "readFrom": "table"
+    },
+    "fields": {
+     "sensor.grain.radiusUm": [
+      0.4793,
+      0.4793,
+      0.4793
+     ]
+    },
+    "sources": [
+     {
+      "title": "Kodak Professional T-Max P3200 Film, technical data",
+      "publication": "F-4001",
+      "revision": "Revised 04-19",
+      "accessed": "2026-12-01"
+     }
+    ]
+   },
+   {
+    "id": "kodak-plus-x-125",
+    "label": "Plus-X 125",
+    "maker": "Kodak",
+    "product": "Kodak Professional Plus-X 125 (125PX)",
+    "kind": "black and white negative",
+    "speed": "ISO 125",
+    "formats": [
+     "135",
+     "120",
+     "220"
+    ],
+    "status": "discontinued",
+    "published": {
+     "granularity": [
+      10,
+      10,
+      10
+     ],
+     "basis": "one silver layer, the same value for each layer",
+     "condition": "net diffuse density 1.0, 48 micrometer aperture, 12x magnification",
+     "process": "HC-110 dilution B, 21 C",
+     "readFrom": "table"
+    },
+    "fields": {
+     "sensor.grain.radiusUm": [
+      0.2656,
+      0.2656,
+      0.2656
+     ]
+    },
+    "sources": [
+     {
+      "title": "Kodak Professional Plus-X 125 Film, technical data",
+      "publication": "F-4018",
+      "revision": "Revised 5-07",
+      "accessed": "2026-12-01"
+     }
+    ]
+   },
+   {
+    "id": "eastman-double-x-5222",
+    "label": "Double-X 5222",
+    "maker": "Kodak",
+    "product": "Eastman Double-X Negative Film 5222 / 7222",
+    "kind": "black and white negative",
+    "speed": "EI 200 tungsten, 250 daylight",
+    "formats": [
+     "35 mm (5222)",
+     "16 mm (7222)"
+    ],
+    "status": "current",
+    "published": {
+     "granularity": [
+      14,
+      14,
+      14
+     ],
+     "basis": "one silver layer, the same value for each layer",
+     "condition": "net diffuse visual density 1.0, 48 micrometer aperture",
+     "process": "D-96, control gamma 0.65 to 0.70",
+     "readFrom": "table"
+    },
+    "fields": {
+     "sensor.grain.radiusUm": [
+      0.3723,
+      0.3723,
+      0.3723
+     ]
+    },
+    "sources": [
+     {
+      "title": "Eastman Double-X Negative Film 5222 / 7222, technical data",
+      "publication": "H-1-5222",
+      "revision": "Revised 3-22",
+      "url": "https://www.kodak.com/content/products-brochures/Film/DOUBLEX-Technical-Data-EN.pdf",
+      "host": "manufacturer",
+      "accessed": "2026-12-01"
+     }
+    ]
+   },
+   {
+    "id": "fujifilm-neopan-100-acros",
+    "label": "Acros 100",
+    "maker": "Fujifilm",
+    "product": "Fujifilm Neopan 100 Acros",
+    "kind": "black and white negative",
+    "speed": "ISO 100",
+    "formats": [
+     "135",
+     "120"
+    ],
+    "status": "discontinued",
+    "published": {
+     "granularity": [
+      7,
+      7,
+      7
+     ],
+     "basis": "one silver layer, the same value for each layer",
+     "condition": "1.0 above minimum density, 48 micrometer diameter aperture, 12x magnification",
+     "process": "Microfine",
+     "readFrom": "table"
+    },
+    "fields": {
+     "sensor.grain.radiusUm": [
+      0.1858,
+      0.1858,
+      0.1858
+     ]
+    },
+    "sources": [
+     {
+      "title": "Fujifilm Neopan 100 Acros, data sheet",
+      "publication": "AF3-095E",
+      "revision": null,
+      "accessed": "2026-12-01"
+     }
+    ]
+   },
+   {
+    "id": "kodak-vision3-50d",
+    "label": "Vision3 50D",
+    "maker": "Kodak",
+    "product": "Kodak Vision3 50D Color Negative Film 5203 / 7203",
+    "kind": "color negative, motion picture",
+    "speed": "EI 50 daylight",
+    "formats": [
+     "65 mm",
+     "35 mm (5203)",
+     "16 mm (7203)"
+    ],
+    "status": "current",
+    "published": {
+     "granularity": [
+      4.6,
+      4.4,
+      8.4
+     ],
+     "basis": "per layer, red green blue",
+     "condition": "read with red, green, and blue filters, 48 micrometer aperture, ECN-2 process",
+     "process": "ECN-2",
+     "readFrom": "chart",
+     "reading": {
+      "densityAboveMinimum": 1,
+      "minimumDensity": [
+       0.178,
+       0.615,
+       0.905
+      ],
+      "logRelativeExposure": [
+       2.925,
+       2.766,
+       2.707
+      ]
+     }
+    },
+    "fields": {
+     "sensor.grain.radiusUm": [
+      0.122,
+      0.1167,
+      0.223
+     ]
+    },
+    "sources": [
+     {
+      "title": "Kodak Vision3 50D Color Negative Film 5203 / 7203, technical data",
+      "publication": "H-1-5203t",
+      "revision": "Revised 7-15",
+      "url": "https://www.kodak.com/content/products-brochures/Film/VISION3-50D-Color-Negative-Film-7203-TECHNICAL-DATA.pdf",
+      "host": "manufacturer",
+      "accessed": "2026-12-12"
+     }
+    ]
+   },
+   {
+    "id": "kodak-vision3-200t",
+    "label": "Vision3 200T",
+    "maker": "Kodak",
+    "product": "Kodak Vision3 200T Color Negative Film 5213 / 7213",
+    "kind": "color negative, motion picture",
+    "speed": "EI 200 tungsten",
+    "formats": [
+     "65 mm",
+     "35 mm (5213)",
+     "16 mm (7213)",
+     "Super 8"
+    ],
+    "status": "current",
+    "published": {
+     "granularity": [
+      5.2,
+      6.4,
+      15.4
+     ],
+     "basis": "per layer, red green blue",
+     "condition": "read with red, green, and blue filters, 48 micrometer aperture, ECN-2 process",
+     "process": "ECN-2",
+     "readFrom": "chart",
+     "reading": {
+      "densityAboveMinimum": 1,
+      "minimumDensity": [
+       0.194,
+       0.61,
+       0.898
+      ],
+      "logRelativeExposure": [
+       3.123,
+       2.929,
+       2.897
+      ]
+     }
+    },
+    "fields": {
+     "sensor.grain.radiusUm": [
+      0.1379,
+      0.1698,
+      0.4098
+     ]
+    },
+    "sources": [
+     {
+      "title": "Kodak Vision3 200T Color Negative Film 5213 / 7213, technical data",
+      "publication": "H-1-5213t",
+      "revision": "May 2010",
+      "accessed": "2026-12-01"
+     }
+    ]
+   },
+   {
+    "id": "kodak-vision3-250d",
+    "label": "Vision3 250D",
+    "maker": "Kodak",
+    "product": "Kodak Vision3 250D Color Negative Film 5207 / 7207",
+    "kind": "color negative, motion picture",
+    "speed": "EI 250 daylight",
+    "formats": [
+     "65 mm",
+     "35 mm (5207)",
+     "16 mm (7207)"
+    ],
+    "status": "current",
+    "published": {
+     "granularity": [
+      5.4,
+      6.3,
+      13.4
+     ],
+     "basis": "per layer, red green blue",
+     "condition": "read with red, green, and blue filters, 48 micrometer aperture, ECN-2 process",
+     "process": "ECN-2",
+     "readFrom": "chart",
+     "reading": {
+      "densityAboveMinimum": 1,
+      "minimumDensity": [
+       0.228,
+       0.593,
+       1.006
+      ],
+      "logRelativeExposure": [
+       3.126,
+       2.847,
+       2.865
+      ]
+     }
+    },
+    "fields": {
+     "sensor.grain.radiusUm": [
+      0.1432,
+      0.1672,
+      0.3563
+     ]
+    },
+    "sources": [
+     {
+      "title": "Kodak Vision3 250D Color Negative Film 5207 / 7207, technical data",
+      "publication": "H-1-5207t",
+      "revision": "April 2009",
+      "accessed": "2026-12-01"
+     }
+    ]
+   },
+   {
+    "id": "kodak-vision3-500t",
+    "label": "Vision3 500T",
+    "maker": "Kodak",
+    "product": "Kodak Vision3 500T Color Negative Film 5219 / 7219",
+    "kind": "color negative, motion picture",
+    "speed": "EI 500 tungsten",
+    "formats": [
+     "65 mm",
+     "35 mm (5219)",
+     "16 mm (7219)",
+     "Super 8"
+    ],
+    "status": "current",
+    "published": {
+     "granularity": [
+      6.4,
+      7.1,
+      19.2
+     ],
+     "basis": "per layer, red green blue",
+     "condition": "read with red, green, and blue filters, 48 micrometer aperture, ECN-2 process",
+     "process": "ECN-2",
+     "readFrom": "chart",
+     "reading": {
+      "densityAboveMinimum": 1,
+      "minimumDensity": [
+       0.21,
+       0.596,
+       0.892
+      ],
+      "logRelativeExposure": [
+       3.023,
+       2.747,
+       2.778
+      ]
+     }
+    },
+    "fields": {
+     "sensor.grain.radiusUm": [
+      0.1698,
+      0.1884,
+      0.5115
+     ]
+    },
+    "sources": [
+     {
+      "title": "Kodak Vision3 500T Color Negative Film 5219 / 7219, technical data",
+      "publication": "H-1-5219t",
+      "revision": "Revised 7-15",
+      "url": "https://www.kodak.com/content/products-brochures/Film/VISION3-500T-Color-Negative-Film-7219-TECHNICAL-DATA.pdf",
+      "host": "manufacturer",
+      "accessed": "2026-12-01"
+     }
+    ]
+   }
+  ]
+ },
+ "noise": {
+  "fields": [
+   "sensor.photosite.fullWellElectrons",
+   "sensor.photosite.electronsPerUnit",
+   "sensor.noise.shot",
+   "sensor.noise.readElectrons",
+   "sensor.noise.rowElectrons",
+   "sensor.noise.columnElectrons",
+   "sensor.noise.prnu"
+  ],
+  "method": "fullWellElectrons is the saturation capacity; electronsPerUnit is the saturation capacity over sqrt(2), which puts saturation at linear sqrt(2), the ISO 12232 saturation based speed point with an 18 percent gray at 0.18; readElectrons is the temporal dark noise; prnu is the PRNU percentage over 100, 0 when not published; row and column are 0, not published.",
+  "presets": [
+   {
+    "id": "sony-imx226",
+    "label": "IMX226",
+    "sensor": "Sony IMX226",
+    "camera": "Teledyne FLIR Blackfly S",
+    "model": "BFS-U3-120S4C",
+    "format": "1/1.7 type",
+    "pixelPitchUm": 1.85,
+    "pixels": [
+     4000,
+     3000
+    ],
+    "settings": [
+     {
+      "id": "emva",
+      "label": "EMVA 1288",
+      "gain": "not stated in the report",
+      "published": {
+       "saturationElectrons": 10630,
+       "temporalDarkNoiseElectrons": 5.55,
+       "prnuPercent": null
+      },
+      "fields": {
+       "sensor.photosite.fullWellElectrons": 10630,
+       "sensor.photosite.electronsPerUnit": 7516.55,
+       "sensor.noise.shot": true,
+       "sensor.noise.readElectrons": 5.55,
+       "sensor.noise.rowElectrons": 0,
+       "sensor.noise.columnElectrons": 0,
+       "sensor.noise.prnu": 0
+      }
+     }
+    ],
+    "sources": [
+     {
+      "title": "Teledyne FLIR Blackfly S BFS-U3-120S4 EMVA 1288 results",
+      "publication": null,
+      "revision": "11/17/2022",
+      "url": "https://softwareservices.flir.com/BFS-U3-120S4/latest/EMVA/EMVA.html",
+      "host": "camera maker (EMVA 1288 report)",
+      "accessed": "2026-12-01"
+     }
+    ]
+   },
+   {
+    "id": "sony-imx178",
+    "label": "IMX178",
+    "sensor": "Sony IMX178",
+    "camera": "Teledyne FLIR Blackfly S",
+    "model": "BFS-U3-63S4C",
+    "format": "1/1.8 type",
+    "pixelPitchUm": 2.4,
+    "pixels": [
+     3072,
+     2048
+    ],
+    "settings": [
+     {
+      "id": "emva",
+      "label": "EMVA 1288",
+      "gain": "not stated in the report",
+      "published": {
+       "saturationElectrons": 13950,
+       "temporalDarkNoiseElectrons": 2.48,
+       "prnuPercent": null
+      },
+      "fields": {
+       "sensor.photosite.fullWellElectrons": 13950,
+       "sensor.photosite.electronsPerUnit": 9864.14,
+       "sensor.noise.shot": true,
+       "sensor.noise.readElectrons": 2.48,
+       "sensor.noise.rowElectrons": 0,
+       "sensor.noise.columnElectrons": 0,
+       "sensor.noise.prnu": 0
+      }
+     }
+    ],
+    "sources": [
+     {
+      "title": "Teledyne FLIR Blackfly S BFS-U3-63S4 EMVA 1288 results",
+      "publication": null,
+      "revision": "11/16/2022",
+      "url": "https://softwareservices.flir.com/BFS-U3-63S4/latest/EMVA/EMVA.html",
+      "host": "camera maker (EMVA 1288 report)",
+      "accessed": "2026-12-01"
+     }
+    ]
+   },
+   {
+    "id": "sony-imx183",
+    "label": "IMX183",
+    "sensor": "Sony IMX183",
+    "camera": "LUCID Triton2",
+    "model": "TRT200S-C",
+    "format": "1 type, 15.86 mm diagonal",
+    "pixelPitchUm": 2.4,
+    "pixels": [
+     5472,
+     3648
+    ],
+    "settings": [
+     {
+      "id": "emva",
+      "label": "EMVA 1288",
+      "gain": "not stated in the report",
+      "published": {
+       "saturationElectrons": 14734,
+       "temporalDarkNoiseElectrons": 3.14,
+       "prnuPercent": 0.51
+      },
+      "fields": {
+       "sensor.photosite.fullWellElectrons": 14734,
+       "sensor.photosite.electronsPerUnit": 10418.51,
+       "sensor.noise.shot": true,
+       "sensor.noise.readElectrons": 3.14,
+       "sensor.noise.rowElectrons": 0,
+       "sensor.noise.columnElectrons": 0,
+       "sensor.noise.prnu": 0.0051
+      }
+     }
+    ],
+    "sources": [
+     {
+      "title": "LUCID Vision Labs Triton2 20 MP (IMX183), EMVA 1288 data",
+      "publication": null,
+      "revision": null,
+      "url": "https://thinklucid.com/product/triton2-20-mp-imx183/",
+      "host": "camera maker (EMVA 1288 report)",
+      "accessed": "2026-12-01"
+     }
+    ]
+   },
+   {
+    "id": "sony-imx540",
+    "label": "IMX540",
+    "sensor": "Sony IMX540",
+    "camera": "Teledyne FLIR Blackfly S",
+    "model": "BFS-U3-244S8C",
+    "format": "4/3 type",
+    "pixelPitchUm": 2.74,
+    "pixels": [
+     5320,
+     4600
+    ],
+    "settings": [
+     {
+      "id": "emva",
+      "label": "EMVA 1288",
+      "gain": "not stated in the report",
+      "published": {
+       "saturationElectrons": 9623,
+       "temporalDarkNoiseElectrons": 2.33,
+       "prnuPercent": null
+      },
+      "fields": {
+       "sensor.photosite.fullWellElectrons": 9623,
+       "sensor.photosite.electronsPerUnit": 6804.49,
+       "sensor.noise.shot": true,
+       "sensor.noise.readElectrons": 2.33,
+       "sensor.noise.rowElectrons": 0,
+       "sensor.noise.columnElectrons": 0,
+       "sensor.noise.prnu": 0
+      }
+     }
+    ],
+    "sources": [
+     {
+      "title": "Teledyne FLIR Blackfly S BFS-U3-244S8 EMVA 1288 results",
+      "publication": null,
+      "revision": "11/17/2022",
+      "url": "https://softwareservices.flir.com/BFS-U3-244S8/latest/EMVA/EMVA.html",
+      "host": "camera maker (EMVA 1288 report)",
+      "accessed": "2026-12-01"
+     }
+    ]
+   },
+   {
+    "id": "gpixel-gmax3265",
+    "label": "GMAX3265",
+    "sensor": "Gpixel GMAX3265",
+    "camera": "LUCID Atlas10",
+    "model": "ATX650G-CT2",
+    "format": "2.3 type, 37.4 mm diagonal",
+    "pixelPitchUm": 3.2,
+    "pixels": [
+     9344,
+     7000
+    ],
+    "settings": [
+     {
+      "id": "emva",
+      "label": "EMVA 1288",
+      "gain": "not stated in the report",
+      "published": {
+       "saturationElectrons": 11148,
+       "temporalDarkNoiseElectrons": 5.6,
+       "prnuPercent": 1.72
+      },
+      "fields": {
+       "sensor.photosite.fullWellElectrons": 11148,
+       "sensor.photosite.electronsPerUnit": 7882.83,
+       "sensor.noise.shot": true,
+       "sensor.noise.readElectrons": 5.6,
+       "sensor.noise.rowElectrons": 0,
+       "sensor.noise.columnElectrons": 0,
+       "sensor.noise.prnu": 0.0172
+      }
+     }
+    ],
+    "note": "Measured without an IR cut filter.",
+    "sources": [
+     {
+      "title": "LUCID Vision Labs Atlas10 65 MP (GMAX3265), EMVA 1288 data",
+      "publication": null,
+      "revision": null,
+      "url": "https://thinklucid.com/product/atlas10-65-mp-gmax3265/",
+      "host": "camera maker (EMVA 1288 report)",
+      "accessed": "2026-12-01"
+     }
+    ]
+   },
+   {
+    "id": "sony-imx264",
+    "label": "IMX264",
+    "sensor": "Sony IMX264",
+    "camera": "LUCID Triton",
+    "model": "TRI050S-C",
+    "format": "2/3 type, 11.1 mm diagonal",
+    "pixelPitchUm": 3.45,
+    "pixels": [
+     2448,
+     2048
+    ],
+    "settings": [
+     {
+      "id": "emva",
+      "label": "EMVA 1288",
+      "gain": "not stated in the report",
+      "published": {
+       "saturationElectrons": 10587,
+       "temporalDarkNoiseElectrons": 2.13,
+       "prnuPercent": 0.68
+      },
+      "fields": {
+       "sensor.photosite.fullWellElectrons": 10587,
+       "sensor.photosite.electronsPerUnit": 7486.14,
+       "sensor.noise.shot": true,
+       "sensor.noise.readElectrons": 2.13,
+       "sensor.noise.rowElectrons": 0,
+       "sensor.noise.columnElectrons": 0,
+       "sensor.noise.prnu": 0.0068
+      }
+     }
+    ],
+    "sources": [
+     {
+      "title": "LUCID Vision Labs Triton 5.0 MP (IMX264), EMVA 1288 data",
+      "publication": null,
+      "revision": null,
+      "url": "https://thinklucid.com/product/triton-5-mp-imx264/",
+      "host": "camera maker (EMVA 1288 report)",
+      "accessed": "2026-12-01"
+     }
+    ]
+   },
+   {
+    "id": "sony-imx304",
+    "label": "IMX304",
+    "sensor": "Sony IMX304",
+    "camera": "Teledyne FLIR Blackfly S",
+    "model": "BFS-U3-122S6C",
+    "format": "1.1 type",
+    "pixelPitchUm": 3.45,
+    "pixels": [
+     4096,
+     3000
+    ],
+    "settings": [
+     {
+      "id": "emva",
+      "label": "EMVA 1288",
+      "gain": "not stated in the report",
+      "published": {
+       "saturationElectrons": 10951,
+       "temporalDarkNoiseElectrons": 2.23,
+       "prnuPercent": null
+      },
+      "fields": {
+       "sensor.photosite.fullWellElectrons": 10951,
+       "sensor.photosite.electronsPerUnit": 7743.53,
+       "sensor.noise.shot": true,
+       "sensor.noise.readElectrons": 2.23,
+       "sensor.noise.rowElectrons": 0,
+       "sensor.noise.columnElectrons": 0,
+       "sensor.noise.prnu": 0
+      }
+     }
+    ],
+    "sources": [
+     {
+      "title": "Teledyne FLIR Blackfly S BFS-U3-122S6 EMVA 1288 results",
+      "publication": null,
+      "revision": "11/6/2023",
+      "url": "https://softwareservices.flir.com/BFS-U3-122S6/latest/EMVA/EMVA.html",
+      "host": "camera maker (EMVA 1288 report)",
+      "accessed": "2026-12-01"
+     }
+    ]
+   },
+   {
+    "id": "sony-imx253",
+    "label": "IMX253",
+    "sensor": "Sony IMX253",
+    "camera": "Teledyne FLIR Blackfly S",
+    "model": "BFS-U3-123S6C",
+    "format": "1.1 type",
+    "pixelPitchUm": 3.45,
+    "pixels": [
+     4096,
+     3000
+    ],
+    "settings": [
+     {
+      "id": "emva",
+      "label": "EMVA 1288",
+      "gain": "not stated in the report",
+      "published": {
+       "saturationElectrons": 11391,
+       "temporalDarkNoiseElectrons": 5,
+       "prnuPercent": null
+      },
+      "fields": {
+       "sensor.photosite.fullWellElectrons": 11391,
+       "sensor.photosite.electronsPerUnit": 8054.65,
+       "sensor.noise.shot": true,
+       "sensor.noise.readElectrons": 5,
+       "sensor.noise.rowElectrons": 0,
+       "sensor.noise.columnElectrons": 0,
+       "sensor.noise.prnu": 0
+      }
+     }
+    ],
+    "sources": [
+     {
+      "title": "Teledyne FLIR Blackfly S BFS-U3-123S6 EMVA 1288 results",
+      "publication": null,
+      "revision": "11/17/2022",
+      "url": "https://softwareservices.flir.com/BFS-U3-123S6/latest/EMVA/EMVA.html",
+      "host": "camera maker (EMVA 1288 report)",
+      "accessed": "2026-12-01"
+     }
+    ]
+   },
+   {
+    "id": "cmosis-cmv12000",
+    "label": "CMV12000",
+    "sensor": "CMOSIS CMV12000",
+    "camera": "XIMEA xiB",
+    "model": "CB120MU-CM (monochrome)",
+    "format": "22 x 16 mm active area",
+    "pixelPitchUm": 5.5,
+    "pixels": [
+     4096,
+     3072
+    ],
+    "settings": [
+     {
+      "id": "emva",
+      "label": "EMVA 1288",
+      "gain": "not stated in the report",
+      "published": {
+       "saturationElectrons": 10195.6,
+       "temporalDarkNoiseElectrons": 13.4,
+       "prnuPercent": null
+      },
+      "fields": {
+       "sensor.photosite.fullWellElectrons": 10195.6,
+       "sensor.photosite.electronsPerUnit": 7209.38,
+       "sensor.noise.shot": true,
+       "sensor.noise.readElectrons": 13.4,
+       "sensor.noise.rowElectrons": 0,
+       "sensor.noise.columnElectrons": 0,
+       "sensor.noise.prnu": 0
+      }
+     }
+    ],
+    "note": "Values of the monochrome model; the page lists a full well of 13500 e- and a saturation capacity of 10195.6 e-.",
+    "sources": [
+     {
+      "title": "XIMEA CB120MU-CM, EMVA 1288 results",
+      "publication": null,
+      "revision": null,
+      "url": "https://www.ximea.com/en/products/application-specific-oem-and-custom/pci-express-high-speed-cameras-xib/cb120mu-cm",
+      "host": "camera maker (EMVA 1288 results; the page does not say who measured them)",
+      "accessed": "2026-12-01"
+     }
+    ]
+   },
+   {
+    "id": "sony-imx249",
+    "label": "IMX249",
+    "sensor": "Sony IMX249",
+    "camera": "Teledyne FLIR Blackfly S",
+    "model": "BFS-U3-23S6C",
+    "format": "1/1.2 type",
+    "pixelPitchUm": 5.86,
+    "pixels": [
+     1920,
+     1200
+    ],
+    "settings": [
+     {
+      "id": "emva",
+      "label": "EMVA 1288",
+      "gain": "not stated in the report",
+      "published": {
+       "saturationElectrons": 33279,
+       "temporalDarkNoiseElectrons": 10.25,
+       "prnuPercent": null
+      },
+      "fields": {
+       "sensor.photosite.fullWellElectrons": 33279,
+       "sensor.photosite.electronsPerUnit": 23531.81,
+       "sensor.noise.shot": true,
+       "sensor.noise.readElectrons": 10.25,
+       "sensor.noise.rowElectrons": 0,
+       "sensor.noise.columnElectrons": 0,
+       "sensor.noise.prnu": 0
+      }
+     }
+    ],
+    "sources": [
+     {
+      "title": "Teledyne FLIR Blackfly S BFS-U3-23S6 EMVA 1288 results",
+      "publication": null,
+      "revision": "11/3/2025",
+      "url": "https://softwareservices.flir.com/BFS-U3-23S6/latest/EMVA/EMVA.html",
+      "host": "camera maker (EMVA 1288 report)",
+      "accessed": "2026-12-01"
+     }
+    ]
+   },
+   {
+    "id": "sony-imx287",
+    "label": "IMX287",
+    "sensor": "Sony IMX287",
+    "camera": "Teledyne FLIR Blackfly S",
+    "model": "BFS-U3-04S2C",
+    "format": "1/2.9 type",
+    "pixelPitchUm": 6.9,
+    "pixels": [
+     720,
+     540
+    ],
+    "settings": [
+     {
+      "id": "emva",
+      "label": "EMVA 1288",
+      "gain": "not stated in the report",
+      "published": {
+       "saturationElectrons": 22436,
+       "temporalDarkNoiseElectrons": 3.8,
+       "prnuPercent": null
+      },
+      "fields": {
+       "sensor.photosite.fullWellElectrons": 22436,
+       "sensor.photosite.electronsPerUnit": 15864.65,
+       "sensor.noise.shot": true,
+       "sensor.noise.readElectrons": 3.8,
+       "sensor.noise.rowElectrons": 0,
+       "sensor.noise.columnElectrons": 0,
+       "sensor.noise.prnu": 0
+      }
+     }
+    ],
+    "sources": [
+     {
+      "title": "Teledyne FLIR Blackfly S BFS-U3-04S2 EMVA 1288 results",
+      "publication": null,
+      "revision": "10/21/2022",
+      "url": "https://softwareservices.flir.com/BFS-U3-04S2/latest/EMVA/EMVA.html",
+      "host": "camera maker (EMVA 1288 report)",
+      "accessed": "2026-12-01"
+     }
+    ]
+   }
+  ]
+ }
+}

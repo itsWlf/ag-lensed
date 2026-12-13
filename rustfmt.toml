@@ -1,0 +1,7 @@
+# Formatting of every Rust crate in the repository (cargo fmt in engine/, app/src-tauri, plugins/ae).
+# Stable options only; comments are left as written (wrap_comments and normalize_comments are off by default).
+# Comments keep one sentence per line and are never wrapped, whatever their length.
+max_width = 160
+use_small_heuristics = "Max"
+# Rows of numbers that end in an empty comment stay one row per line.
+short_array_element_width_threshold = 16

@@ -1,0 +1,243 @@
+{
+  "lensed": 1,
+  "name": "Planar 85mm f/1.4",
+  "meta": {
+    "category": "photography",
+    "maker": "Carl Zeiss",
+    "source": "US 3,948,584, H. Basista and B. Sonnenberg (Carl Zeiss), High speed lens of the extended Gauss type, priority DE 2,315,071 (1973), Example 10. https://patents.google.com/patent/US3948584A/en",
+    "designer": "Heinrich Basista, Bernhard Sonnenberg",
+    "year": 1973,
+    "type": "Planar (Gauss type, 6 elements, 5 groups)",
+    "nominalEflMm": 85,
+    "nominalFNumber": 1.4,
+    "format": "35 mm full frame (36 x 24 mm)",
+    "notes": "Example 10 (F = 1.0, f/1.4, back focus s' = 0.4415 F) scaled by 85; lens catalogs link the German priority application to the Zeiss Planar 85mm f/1.4 for Contax, and the 6 element, 5 group layout matches it. The iris is in the central space CS without a stated position, so the stop sits at its midpoint.",
+    "tags": {
+      "brand": "Zeiss",
+      "line": "Planar",
+      "kind": "prime",
+      "focalMm": 84.953,
+      "aperture": {
+        "fNumber": 1.4
+      },
+      "use": "photo",
+      "projection": "spherical",
+      "format": "fullframe",
+      "year": 1973,
+      "era": "1970s",
+      "coatingEra": "multi",
+      "structure": {
+        "elements": 6,
+        "groups": 5,
+        "aspheres": 0,
+        "cylinders": 0,
+        "biconics": 0,
+        "cementedGroups": 1
+      },
+      "designer": "Heinrich Basista, Bernhard Sonnenberg",
+      "source": "patent",
+      "basis": {
+        "brand": "meta",
+        "line": "title",
+        "focal": "prescription",
+        "aperture": "prescription",
+        "use": "meta",
+        "projection": "prescription",
+        "format": "meta",
+        "year": "meta",
+        "structure": "prescription",
+        "designer": "meta",
+        "source": "meta"
+      }
+    },
+    "coating": "multicoat-1970s"
+  },
+  "lens": {
+    "surfaces": [
+      {
+        "type": "sphere",
+        "radius": 57.8238,
+        "thickness": 11.7898,
+        "glass": {
+          "n": 1.6516,
+          "v": 58.49
+        },
+        "semiDiameter": 34.34,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 1221.9345,
+        "thickness": 0.1998,
+        "glass": "air",
+        "semiDiameter": 34.34,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 41.2326,
+        "thickness": 10.8905,
+        "glass": {
+          "n": 1.6516,
+          "v": 58.49
+        },
+        "semiDiameter": 31.86,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 112.9149,
+        "thickness": 2.7975,
+        "glass": "air",
+        "semiDiameter": 26.57,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 1029.1035,
+        "thickness": 9.7915,
+        "glass": "N-LAF7",
+        "semiDiameter": 26.14,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -55.7813,
+        "thickness": 3.397,
+        "glass": "N-SF15",
+        "semiDiameter": 27.21,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 21.8892,
+        "thickness": 8.3927,
+        "glass": "air",
+        "semiDiameter": 21.23,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "stop",
+        "radius": 0,
+        "thickness": 8.3927,
+        "glass": "air",
+        "semiDiameter": 14.733,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -22.6916,
+        "thickness": 3.8966,
+        "glass": {
+          "n": 1.74,
+          "v": 28.2
+        },
+        "semiDiameter": 17.96,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -29.4041,
+        "thickness": 0.1998,
+        "glass": "air",
+        "semiDiameter": 17.96,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 127.6097,
+        "thickness": 7.4934,
+        "glass": {
+          "n": 1.72,
+          "v": 50.42
+        },
+        "semiDiameter": 18.64,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -46.5996,
+        "thickness": 0,
+        "glass": "air",
+        "semiDiameter": 18.64,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      }
+    ]
+  },
+  "iris": {
+    "blades": 8,
+    "fNumber": 1.4,
+    "rotation": 0,
+    "roundness": 0.1
+  },
+  "sensor": {
+    "width": 36,
+    "height": 24,
+    "cols": 1920,
+    "rows": 1280,
+    "z": "auto",
+    "focusDistanceMm": 1000000000
+  },
+  "camera": {
+    "sceneUnitToMm": 10
+  },
+  "sources": {
+    "mode": "luminance",
+    "threshold": 1,
+    "minPixels": 2,
+    "maxEmitters": 512,
+    "assumedDistanceMm": 1000000000
+  },
+  "ghosts": {
+    "maxReflections": 2,
+    "minEnergy": 0.00001,
+    "gridSize": 128,
+    "overrides": {}
+  },
+  "starburst": {
+    "enabled": true,
+    "gain": 0.1,
+    "size": 40,
+    "falloff": 5.3
+  },
+  "render": {
+    "wavelengths": 9,
+    "exposure": 0,
+    "primary": true,
+    "ghosts": true
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "lensed": 1,
+  "name": "Schneider Cine-Xenon 25mm f/1.4",
+  "meta": {
+    "category": "cinema",
+    "maker": "Jos. Schneider & Co., Optische Werke",
+    "source": "US 3,005,379, Gunter Klemt (Jos. Schneider and Co.), High-speed gaussian dual objective, priority Germany 1957-10-22, Example (Table/Numerical Example) A. Google Patents text was garbled OCR for this patent; the clean numerical example came from the GB equivalent, GB 849,576, same priority and tables. https://patents.google.com/patent/US3005379A/en , https://patents.google.com/patent/GB849576A/en",
+    "designer": "Gunter Klemt",
+    "year": 1957,
+    "type": "Gaussian dual objective, four air spaced members, three cemented doublets and a singlet",
+    "nominalEflMm": 25,
+    "nominalFNumber": 1.4,
+    "format": "16 mm cine",
+    "notes": "Numerical Example A (f = 100, aperture ratio 1:1.4, s' = 57.99) scaled by 0.25 to a 25mm efl. The patent states the central air space d6 is the diaphragm space but gives no stop position within it, so the stop is placed at its midpoint, per docs/LENSES.md. No semi diameters are given; they were set from the paraxial marginal ray at full aperture and the chief ray at a 20 degree half field.",
+    "tags": {
+      "brand": "Schneider",
+      "line": "Cine-Xenon",
+      "kind": "prime",
+      "focalMm": 25.004,
+      "aperture": {
+        "fNumber": 1.4
+      },
+      "use": "cinema",
+      "projection": "spherical",
+      "format": "16mm",
+      "year": 1957,
+      "era": "1950s",
+      "coatingEra": "single",
+      "structure": {
+        "elements": 7,
+        "groups": 4,
+        "aspheres": 0,
+        "cylinders": 0,
+        "biconics": 0,
+        "cementedGroups": 3
+      },
+      "designer": "Gunter Klemt",
+      "source": "patent",
+      "basis": {
+        "brand": "title",
+        "line": "title",
+        "focal": "prescription",
+        "aperture": "prescription",
+        "use": "meta",
+        "projection": "prescription",
+        "format": "stated",
+        "year": "meta",
+        "structure": "prescription",
+        "designer": "meta",
+        "source": "meta"
+      }
+    },
+    "coating": "single-mgf2"
+  },
+  "lens": {
+    "surfaces": [
+      {
+        "type": "sphere",
+        "radius": 18.4975,
+        "thickness": 4.56,
+        "glass": {
+          "n": 1.6779,
+          "v": 55.5
+        },
+        "semiDiameter": 9.2,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -114.225,
+        "thickness": 0.7525,
+        "glass": {
+          "n": 1.6889,
+          "v": 31.2
+        },
+        "semiDiameter": 8.8,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 74.1875,
+        "thickness": 0.08,
+        "glass": "air",
+        "semiDiameter": 8.5,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 9.595,
+        "thickness": 2.735,
+        "glass": "N-BAF10",
+        "semiDiameter": 7.6,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 15.13,
+        "thickness": 1.1225,
+        "glass": {
+          "n": 1.6166,
+          "v": 36.6
+        },
+        "semiDiameter": 7,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 6.3325,
+        "thickness": 2.90125,
+        "glass": "air",
+        "semiDiameter": 5.6,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "stop",
+        "radius": 0,
+        "thickness": 2.90125,
+        "glass": "air",
+        "semiDiameter": 5.452,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -8.6725,
+        "thickness": 0.9025,
+        "glass": "SF5",
+        "semiDiameter": 6.2,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 31.5525,
+        "thickness": 3.8575,
+        "glass": {
+          "n": 1.6583,
+          "v": 57.3
+        },
+        "semiDiameter": 10,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -12.385,
+        "thickness": 0.08,
+        "glass": "air",
+        "semiDiameter": 6,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 53.605,
+        "thickness": 2.375,
+        "glass": {
+          "n": 1.744,
+          "v": 44.9
+        },
+        "semiDiameter": 7,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -21.3025,
+        "thickness": 14.4975,
+        "glass": "air",
+        "semiDiameter": 7.5,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      }
+    ]
+  },
+  "iris": {
+    "blades": 10,
+    "fNumber": 1.4,
+    "rotation": 0,
+    "roundness": 0.1
+  },
+  "sensor": {
+    "width": 10.26,
+    "height": 7.49,
+    "cols": 1920,
+    "rows": 1402,
+    "z": "auto",
+    "focusDistanceMm": 1000000000
+  },
+  "camera": {
+    "sceneUnitToMm": 10
+  },
+  "sources": {
+    "mode": "luminance",
+    "threshold": 1,
+    "minPixels": 2,
+    "maxEmitters": 512,
+    "assumedDistanceMm": 1000000000
+  },
+  "ghosts": {
+    "maxReflections": 2,
+    "minEnergy": 0.00001,
+    "gridSize": 128,
+    "overrides": {}
+  },
+  "starburst": {
+    "enabled": true,
+    "gain": 0.1,
+    "size": 40,
+    "falloff": 5.3
+  },
+  "render": {
+    "wavelengths": 9,
+    "exposure": 0,
+    "primary": true,
+    "ghosts": true
+  }
+}

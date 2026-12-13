@@ -1,0 +1,276 @@
+{
+  "lensed": 1,
+  "name": "Nikkor-O Auto 35mm f/2",
+  "meta": {
+    "category": "photography",
+    "maker": "Nippon Kogaku (Nikon)",
+    "source": "US 3,507,558, Y. Shimizu (Nippon Kogaku), Camera lens of a large aperture ratio having long back focus, filed 1966, priority JP 1965, the single Example. https://patents.google.com/patent/US3507558A/en",
+    "designer": "Yoshiyuki Shimizu",
+    "year": 1965,
+    "type": "Retrofocus wide angle (8 elements, 6 groups)",
+    "nominalEflMm": 35,
+    "nominalFNumber": 2,
+    "format": "35 mm full frame (36 x 24 mm)",
+    "notes": "The Example (f = 1, F:2, 2w = 62 degrees, back focus 1.1337f) scaled by 35; this patent is the one cited for the Nikkor-O Auto 35mm f/2. The printed table sets each d one row above its surface (d1 is the thickness after r1) and lists n1 to n15 as the media before r1 to after r14; the stop has no stated position and sits in the air space d7 between the two cemented doublets, about 0.09 behind r7 as the drawing shows.",
+    "tags": {
+      "brand": "Nikon",
+      "kind": "prime",
+      "focalMm": 34.965,
+      "aperture": {
+        "fNumber": 2
+      },
+      "use": "photo",
+      "projection": "spherical",
+      "format": "fullframe",
+      "year": 1965,
+      "era": "1960s",
+      "coatingEra": "single",
+      "structure": {
+        "elements": 8,
+        "groups": 6,
+        "aspheres": 0,
+        "cylinders": 0,
+        "biconics": 0,
+        "cementedGroups": 2
+      },
+      "designer": "Yoshiyuki Shimizu",
+      "source": "patent",
+      "basis": {
+        "brand": "title",
+        "focal": "prescription",
+        "aperture": "prescription",
+        "use": "meta",
+        "projection": "prescription",
+        "format": "meta",
+        "year": "meta",
+        "structure": "prescription",
+        "designer": "meta",
+        "source": "meta"
+      }
+    },
+    "coating": "single-mgf2"
+  },
+  "lens": {
+    "surfaces": [
+      {
+        "type": "sphere",
+        "radius": 112.4095,
+        "thickness": 3.7915,
+        "glass": "N-LAK8",
+        "semiDiameter": 17.6,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "flat",
+        "radius": 0,
+        "thickness": 0.0973,
+        "glass": "air",
+        "semiDiameter": 17.6,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 48.6115,
+        "thickness": 2.1388,
+        "glass": "N-BK7",
+        "semiDiameter": 16.22,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 16.723,
+        "thickness": 10.8888,
+        "glass": "air",
+        "semiDiameter": 16.22,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 31.3075,
+        "thickness": 7.9723,
+        "glass": {
+          "n": 1.66755,
+          "v": 41.9
+        },
+        "semiDiameter": 14.64,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -53.473,
+        "thickness": 10.2084,
+        "glass": {
+          "n": 1.51454,
+          "v": 54.62
+        },
+        "semiDiameter": 14.64,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 33.054,
+        "thickness": 3.15,
+        "glass": "air",
+        "semiDiameter": 14.64,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "stop",
+        "radius": 0,
+        "thickness": 2.0027,
+        "glass": "air",
+        "semiDiameter": 8.434,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -20.972,
+        "thickness": 0.9723,
+        "glass": "N-SF11",
+        "semiDiameter": 12.31,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 37.7125,
+        "thickness": 6.8054,
+        "glass": {
+          "n": 1.74443,
+          "v": 49.4
+        },
+        "semiDiameter": 12.31,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -25.102,
+        "thickness": 0.0973,
+        "glass": "air",
+        "semiDiameter": 12.31,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -106.946,
+        "thickness": 2.9165,
+        "glass": {
+          "n": 1.76684,
+          "v": 46.2
+        },
+        "semiDiameter": 13.02,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -37.4185,
+        "thickness": 0.0973,
+        "glass": "air",
+        "semiDiameter": 13.02,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 126.3885,
+        "thickness": 2.4304,
+        "glass": {
+          "n": 1.744,
+          "v": 44.9
+        },
+        "semiDiameter": 13.13,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -76.853,
+        "thickness": 0,
+        "glass": "air",
+        "semiDiameter": 13.13,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      }
+    ]
+  },
+  "iris": {
+    "blades": 8,
+    "fNumber": 2,
+    "rotation": 0,
+    "roundness": 0.1
+  },
+  "sensor": {
+    "width": 36,
+    "height": 24,
+    "cols": 1920,
+    "rows": 1280,
+    "z": "auto",
+    "focusDistanceMm": 1000000000
+  },
+  "camera": {
+    "sceneUnitToMm": 10
+  },
+  "sources": {
+    "mode": "luminance",
+    "threshold": 1,
+    "minPixels": 2,
+    "maxEmitters": 512,
+    "assumedDistanceMm": 1000000000
+  },
+  "ghosts": {
+    "maxReflections": 2,
+    "minEnergy": 0.00001,
+    "gridSize": 128,
+    "overrides": {}
+  },
+  "starburst": {
+    "enabled": true,
+    "gain": 0.1,
+    "size": 40,
+    "falloff": 5.3
+  },
+  "render": {
+    "wavelengths": 9,
+    "exposure": 0,
+    "primary": true,
+    "ghosts": true
+  }
+}

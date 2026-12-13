@@ -1,0 +1,29 @@
+{
+  "name": "Fixture: version 0 rig with the radiance cap and extended source sampling",
+  "meta": {
+    "notes": "A version 0 rig with render.primarySource ('plate', 'relensed', or 'emitters') and render.sourceSamples ('auto', 1, 7, or 19). With render.primarySource present, ghosts.minEnergy is a minimum rendered value and migration leaves it unchanged. Migration renames primarySource 'plate' to 'none' and removes sourceSamples."
+  },
+  "lens": {
+    "surfaces": [
+      { "type": "stop", "radius": 0, "thickness": 2, "glass": "air", "semiDiameter": 9, "coating": { "type": "none" } },
+      { "type": "sphere", "radius": 51.68, "thickness": 5, "glass": "N-BK7", "semiDiameter": 12, "coating": { "type": "none" } },
+      { "type": "sphere", "radius": -51.68, "thickness": 0, "glass": "air", "semiDiameter": 12, "coating": { "type": "none" } }
+    ]
+  },
+  "iris": { "blades": 8, "fNumber": 2.8, "rotation": 0, "roundness": 0.1 },
+  "sensor": {
+    "width": 36, "height": 24, "cols": 1920, "rows": 1280, "z": "auto", "focusDistanceMm": 1e9,
+    "reflectance": 0.04,
+    "bloom": { "enabled": true, "gain": 0.1, "radiusPx": 3, "threshold": 1.0, "tailFraction": 0.3, "tailExponent": 3 },
+    "halation": { "enabled": false, "gain": 0.05, "radiusPx": 12, "tint": [1, 0.25, 0.1] }
+  },
+  "camera": { "sceneUnitToMm": 10 },
+  "sources": {
+    "mode": "luminance", "threshold": 1.0, "minPixels": 2, "maxEmitters": 512, "assumedDistanceMm": 1e9, "overscan": 0.5,
+    "track": { "enabled": false, "matchRadiusDeg": 1.0, "maxCarryFrames": 240, "damping": 0 }
+  },
+  "ghosts": { "maxReflections": 2, "minEnergy": 1e-5, "gridSize": 32, "overrides": {} },
+  "starburst": { "enabled": true, "gain": 1.0, "size": 1, "falloff": 2 },
+  "glare": { "enabled": true, "gain": 1.0, "fraction": 0.01, "exponent": 2.5, "thetaZero": 0.05, "veil": 0.002 },
+  "render": { "wavelengths": 5, "exposure": 0, "primary": true, "ghosts": true, "ghostScale": 0.25, "primarySource": "plate", "sourceSamples": "auto" }
+}

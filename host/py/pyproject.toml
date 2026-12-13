@@ -1,0 +1,27 @@
+[project]
+name = "lensed-host"
+version = "0.1.0"
+description = "Python sidecar for Lensed: EXR and USD I/O, source extraction, exports."
+requires-python = ">=3.12,<3.13"
+license = "Apache-2.0"
+dependencies = [
+    "numpy",
+    "scipy",
+    "OpenImageIO",
+    "usd-core",
+    "av>=19.0.1",
+    "opencolorio>=2.6.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pillow",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

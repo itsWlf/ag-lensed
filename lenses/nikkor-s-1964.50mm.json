@@ -1,0 +1,248 @@
+{
+  "lensed": 1,
+  "name": "Nikkor-S Auto 50mm f/1.4",
+  "meta": {
+    "category": "photography",
+    "maker": "Nippon Kogaku (Nikon)",
+    "source": "US 3,560,079, Z. Wakimoto and Y. Simizu (Nippon Kogaku), Photographic lens of large aperture ratio having long back focus, filed 1968, priority JP 1964, Example 1. https://patents.google.com/patent/US3560079A/en",
+    "designer": "Zenji Wakimoto, Yoshiyuki Shimizu",
+    "year": 1964,
+    "type": "Double Gauss (7 elements, 5 groups, split rear group)",
+    "nominalEflMm": 50,
+    "nominalFNumber": 1.4,
+    "format": "35 mm full frame (36 x 24 mm)",
+    "notes": "Example 1 (f = 1, F:1.4, field 23 degrees half angle, S = 0.75f) scaled by 50; this patent is the one cited for the Nikkor-S Auto 50mm f/1.4. The patent puts the iris between the third and fourth elements without a position, so the stop sits at the midpoint of d5.",
+    "tags": {
+      "brand": "Nikon",
+      "kind": "prime",
+      "focalMm": 49.967,
+      "aperture": {
+        "fNumber": 1.4
+      },
+      "use": "photo",
+      "projection": "spherical",
+      "format": "fullframe",
+      "year": 1964,
+      "era": "1960s",
+      "coatingEra": "single",
+      "structure": {
+        "elements": 7,
+        "groups": 5,
+        "aspheres": 0,
+        "cylinders": 0,
+        "biconics": 0,
+        "cementedGroups": 2
+      },
+      "designer": "Zenji Wakimoto, Yoshiyuki Shimizu",
+      "source": "patent",
+      "basis": {
+        "brand": "title",
+        "focal": "prescription",
+        "aperture": "prescription",
+        "use": "meta",
+        "projection": "prescription",
+        "format": "meta",
+        "year": "meta",
+        "structure": "prescription",
+        "designer": "meta",
+        "source": "meta"
+      }
+    },
+    "coating": "single-mgf2"
+  },
+  "lens": {
+    "surfaces": [
+      {
+        "type": "sphere",
+        "radius": 38.275,
+        "thickness": 6.3,
+        "glass": {
+          "n": 1.66446,
+          "v": 35.9
+        },
+        "semiDiameter": 23.35,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 125.265,
+        "thickness": 0.095,
+        "glass": "air",
+        "semiDiameter": 23.35,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 28.68,
+        "thickness": 8.43,
+        "glass": {
+          "n": 1.6935,
+          "v": 53.4
+        },
+        "semiDiameter": 19.87,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 620.205,
+        "thickness": 1.645,
+        "glass": "SF2",
+        "semiDiameter": 19.87,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 16.2,
+        "thickness": 8.14,
+        "glass": "air",
+        "semiDiameter": 15.71,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "stop",
+        "radius": 0,
+        "thickness": 8.14,
+        "glass": "air",
+        "semiDiameter": 12.066,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -14.46,
+        "thickness": 2.035,
+        "glass": "N-SF15",
+        "semiDiameter": 14.03,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -193.8,
+        "thickness": 8.235,
+        "glass": "N-LAK8",
+        "semiDiameter": 14.03,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -22.675,
+        "thickness": 0.195,
+        "glass": "air",
+        "semiDiameter": 18.32,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -116.28,
+        "thickness": 4.165,
+        "glass": {
+          "n": 1.6779,
+          "v": 55.5
+        },
+        "semiDiameter": 16.66,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -31.785,
+        "thickness": 0.095,
+        "glass": "air",
+        "semiDiameter": 16.66,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 77.52,
+        "thickness": 3.1,
+        "glass": "N-LAK8",
+        "semiDiameter": 18.81,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -843.87,
+        "thickness": 0,
+        "glass": "air",
+        "semiDiameter": 18.81,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        }
+      }
+    ]
+  },
+  "iris": {
+    "blades": 8,
+    "fNumber": 1.4,
+    "rotation": 0,
+    "roundness": 0.1
+  },
+  "sensor": {
+    "width": 36,
+    "height": 24,
+    "cols": 1920,
+    "rows": 1280,
+    "z": "auto",
+    "focusDistanceMm": 1000000000
+  },
+  "camera": {
+    "sceneUnitToMm": 10
+  },
+  "sources": {
+    "mode": "luminance",
+    "threshold": 1,
+    "minPixels": 2,
+    "maxEmitters": 512,
+    "assumedDistanceMm": 1000000000
+  },
+  "ghosts": {
+    "maxReflections": 2,
+    "minEnergy": 0.00001,
+    "gridSize": 128,
+    "overrides": {}
+  },
+  "starburst": {
+    "enabled": true,
+    "gain": 0.1,
+    "size": 40,
+    "falloff": 5.3
+  },
+  "render": {
+    "wavelengths": 9,
+    "exposure": 0,
+    "primary": true,
+    "ghosts": true
+  }
+}

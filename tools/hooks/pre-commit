@@ -1,0 +1,16 @@
+#!/bin/sh
+# Runs the quick checks of tools/check.mjs before a commit; installed by git config core.hooksPath tools/hooks.
+# Node comes from LENSED_NODE, else the path in .lensed-node at the root of this working tree or of the folder that holds the repository's .git folder, else node on PATH.
+# Without any of them the hook warns and lets the commit through.
+root=$(git rev-parse --show-toplevel)
+common=$(cd "$(git rev-parse --git-common-dir)/.." && pwd)
+node=${LENSED_NODE:-}
+for dir in "$root" "$common"; do
+  if [ -z "$node" ] && [ -f "$dir/.lensed-node" ]; then node=$(head -n 1 "$dir/.lensed-node"); fi
+done
+if [ -z "$node" ] && command -v node >/dev/null 2>&1; then node=node; fi
+if [ -z "$node" ]; then
+  echo "pre-commit: no Node found (LENSED_NODE, .lensed-node, or PATH); the quick checks did not run." >&2
+  exit 0
+fi
+exec "$node" "$root/tools/check.mjs" --quick

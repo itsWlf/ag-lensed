@@ -1,0 +1,251 @@
+{
+  "lensed": 1,
+  "name": "Minolta MD 85mm f/2.8 Varisoft Rokkor",
+  "meta": {
+    "category": "photography",
+    "maker": "Minolta",
+    "source": "US 4,124,276, Yukio Okano, Akiyoshi Nakamura, Toshinobu Ogura (Minolta Camera), Soft focus lens system, priority JP 1975-12-22, Embodiment 3 (Table 6). https://patents.google.com/patent/US4124276A/en",
+    "designer": "Yukio Okano, Akiyoshi Nakamura, Toshinobu Ogura",
+    "year": 1975,
+    "type": "Variable soft focus, six elements, lens group A (a cemented pair plus two singlets, split into movable sub groups AI and AII) and a single element group B across a variable meniscus air space",
+    "nominalEflMm": 85,
+    "nominalFNumber": 2.8,
+    "format": "35 mm full frame (36 x 24 mm)",
+    "notes": "Embodiment 3 (f = 100, F2.8, field 28 degrees, s' = 66.90), the normal (sharp focus) air space setting, scaled by 0.85 to an 85mm efl. The patent marks the diaphragm as sitting in the dA4 air space (between the second and third elements) without a position, so the stop is placed at its midpoint, per docs/LENSES.md. The soft focus air space dB0 and the internal focus space dA7 are both held at their stated normal-condition values; varying dB0 is the lens's actual soft focus control, not represented here. No semi diameters are given; they were set from the paraxial marginal ray at full aperture and the chief ray at a 14 degree half field.",
+    "tags": {
+      "brand": "Minolta",
+      "kind": "prime",
+      "focalMm": 84.944,
+      "aperture": {
+        "fNumber": 2.8
+      },
+      "use": "photo",
+      "projection": "spherical",
+      "specialty": [
+        "soft-focus"
+      ],
+      "format": "fullframe",
+      "year": 1975,
+      "era": "1970s",
+      "coatingEra": "multi",
+      "structure": {
+        "elements": 6,
+        "groups": 5,
+        "aspheres": 0,
+        "cylinders": 0,
+        "biconics": 0,
+        "cementedGroups": 1
+      },
+      "designer": "Yukio Okano, Akiyoshi Nakamura, Toshinobu Ogura",
+      "source": "patent",
+      "basis": {
+        "brand": "title",
+        "focal": "prescription",
+        "aperture": "prescription",
+        "use": "meta",
+        "projection": "prescription",
+        "specialty": "title",
+        "format": "meta",
+        "year": "meta",
+        "structure": "prescription",
+        "designer": "meta",
+        "source": "meta"
+      }
+    },
+    "coating": "multicoat-1970s"
+  },
+  "lens": {
+    "surfaces": [
+      {
+        "type": "sphere",
+        "radius": 40.5595,
+        "thickness": 7.344,
+        "glass": {
+          "n": 1.7495,
+          "v": 50.1
+        },
+        "semiDiameter": 20.5,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 846.19,
+        "thickness": 7.9645,
+        "glass": "air",
+        "semiDiameter": 19.5,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -60.866,
+        "thickness": 2.737,
+        "glass": {
+          "n": 1.6398,
+          "v": 34.7
+        },
+        "semiDiameter": 15,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 30.572,
+        "thickness": 3.14075,
+        "glass": "air",
+        "semiDiameter": 13.5,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "stop",
+        "radius": 0,
+        "thickness": 3.14075,
+        "glass": "air",
+        "semiDiameter": 11.947,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 553.109,
+        "thickness": 2.1505,
+        "glass": {
+          "n": 1.54072,
+          "v": 46.8
+        },
+        "semiDiameter": 13.5,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": 30.354,
+        "thickness": 9.0865,
+        "glass": {
+          "n": 1.72,
+          "v": 52.1
+        },
+        "semiDiameter": 15.5,
+        "coating": {
+          "type": "none"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -46.084,
+        "thickness": 2.346,
+        "glass": "air",
+        "semiDiameter": 16,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -42.2,
+        "thickness": 4.913,
+        "glass": {
+          "n": 1.6968,
+          "v": 55.5
+        },
+        "semiDiameter": 16,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -29.521,
+        "thickness": 2.074,
+        "glass": "air",
+        "semiDiameter": 17,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -26.825,
+        "thickness": 2.737,
+        "glass": {
+          "n": 1.57616,
+          "v": 41.4
+        },
+        "semiDiameter": 17,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      },
+      {
+        "type": "sphere",
+        "radius": -41.432,
+        "thickness": 56.865,
+        "glass": "air",
+        "semiDiameter": 17.5,
+        "coating": {
+          "type": "preset",
+          "name": "multicoat-1970s"
+        }
+      }
+    ]
+  },
+  "iris": {
+    "blades": 8,
+    "fNumber": 2.8,
+    "rotation": 0,
+    "roundness": 0.1
+  },
+  "sensor": {
+    "width": 36,
+    "height": 24,
+    "cols": 1920,
+    "rows": 1280,
+    "z": "auto",
+    "focusDistanceMm": 1000000000
+  },
+  "camera": {
+    "sceneUnitToMm": 10
+  },
+  "sources": {
+    "mode": "luminance",
+    "threshold": 1,
+    "minPixels": 2,
+    "maxEmitters": 512,
+    "assumedDistanceMm": 1000000000
+  },
+  "ghosts": {
+    "maxReflections": 2,
+    "minEnergy": 0.00001,
+    "gridSize": 128,
+    "overrides": {}
+  },
+  "starburst": {
+    "enabled": true,
+    "gain": 0.1,
+    "size": 40,
+    "falloff": 5.3
+  },
+  "render": {
+    "wavelengths": 9,
+    "exposure": 0,
+    "primary": true,
+    "ghosts": true
+  }
+}

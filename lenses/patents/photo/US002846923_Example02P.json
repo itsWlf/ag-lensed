@@ -1,0 +1,512 @@
+{
+  "lensed": 1,
+  "name": "Farrand Super-Farron 76mm f0.87",
+  "iris": {
+    "blades": 8,
+    "fNumber": 0.86643,
+    "rotation": 0,
+    "roundness": 0.1
+  },
+  "sensor": {
+    "width": 36,
+    "height": 24,
+    "cols": 1920,
+    "rows": 1280,
+    "z": 117.83439056295691,
+    "focusDistanceMm": 1000000000,
+    "reflectance": 0.04,
+    "bloom": {
+      "enabled": true,
+      "gain": 0.02,
+      "radiusPx": 3,
+      "threshold": 1,
+      "tailFraction": 0.3,
+      "tailExponent": 3
+    },
+    "halation": {
+      "enabled": false,
+      "gain": 0.01,
+      "radiusPx": 12,
+      "tint": [
+        1,
+        0.25,
+        0.1
+      ]
+    },
+    "photosite": {
+      "fullWellElectrons": 30000,
+      "electronsPerUnit": 2000
+    },
+    "olpf": {
+      "enabled": false,
+      "spacingPx": 1
+    },
+    "mosaic": {
+      "enabled": false,
+      "pattern": "rggb",
+      "demosaic": "malvar"
+    },
+    "noise": {
+      "enabled": false,
+      "gain": 1,
+      "seed": 0,
+      "shot": true,
+      "readElectrons": 3,
+      "rowElectrons": 0,
+      "columnElectrons": 0,
+      "prnu": 0
+    },
+    "grain": {
+      "enabled": false,
+      "gain": 1,
+      "seed": 0,
+      "radiusUm": [
+        0.12,
+        0.1,
+        0.16
+      ],
+      "gamma": 0.6,
+      "fogDensity": 0.1,
+      "toe": 0.01
+    },
+    "highlights": {
+      "enabled": false,
+      "clip": true,
+      "desaturation": 1,
+      "desaturationStart": 0.8,
+      "shoulder": false,
+      "shoulderStart": 4,
+      "shoulderWhite": 16
+    },
+    "dust": {
+      "enabled": false,
+      "gain": 1,
+      "level": 300,
+      "minSizeUm": 8,
+      "distanceMm": 2,
+      "seed": 1,
+      "texture": "",
+      "display": "apply"
+    }
+  },
+  "camera": {
+    "sceneUnitToMm": 10
+  },
+  "sources": {
+    "mode": "luminance",
+    "threshold": 1,
+    "minPixels": 2,
+    "maxEmitters": 512,
+    "assumedDistanceMm": 1000000000,
+    "overscan": 0.5,
+    "track": {
+      "enabled": false,
+      "matchRadiusDeg": 1,
+      "maxCarryFrames": 240,
+      "damping": 0,
+      "cameraMotion": true,
+      "motionSearchDeg": 15,
+      "backward": true
+    },
+    "usd": {
+      "path": "",
+      "camera": null,
+      "lights": {},
+      "includeDome": false,
+      "frame": null
+    }
+  },
+  "ghosts": {
+    "maxReflections": 2,
+    "minEnergy": 0.00001,
+    "cullPeakFraction": 0.9,
+    "gridSize": 32,
+    "overrides": {}
+  },
+  "starburst": {
+    "enabled": true,
+    "gain": 0.1,
+    "size": 40,
+    "falloff": 5.3
+  },
+  "glare": {
+    "enabled": true,
+    "gain": 1,
+    "fraction": 0.002,
+    "exponent": 2.5,
+    "thetaZero": 0.05,
+    "veil": 0.0005
+  },
+  "lensBlur": {
+    "enabled": false,
+    "mix": 1,
+    "fieldSamples": [
+      9,
+      7
+    ],
+    "pupilSamples": 64,
+    "maxRadiusPx": 16,
+    "diffraction": true
+  },
+  "contamination": {
+    "front": {
+      "dust": {
+        "enabled": false,
+        "level": 500,
+        "minSizeUm": 25,
+        "seed": 1,
+        "texture": ""
+      },
+      "scratches": {
+        "enabled": false,
+        "count": 4,
+        "lengthMm": 12,
+        "widthUm": 10,
+        "angle": 30,
+        "angleSpread": 20,
+        "strength": 0.6,
+        "seed": 2,
+        "texture": ""
+      },
+      "smudge": {
+        "enabled": false,
+        "radiusMm": 12,
+        "thicknessNm": 400,
+        "rmsNm": 60,
+        "streakWidthUm": 8,
+        "streakLengthUm": 400,
+        "wipeAngle": 0,
+        "index": 1.48,
+        "seed": 3,
+        "texture": ""
+      },
+      "haze": {
+        "enabled": false,
+        "rmsNm": 10,
+        "correlationUm": 2,
+        "index": 1.5,
+        "texture": ""
+      }
+    },
+    "rear": {
+      "dust": {
+        "enabled": false,
+        "level": 500,
+        "minSizeUm": 25,
+        "seed": 11,
+        "texture": ""
+      },
+      "scratches": {
+        "enabled": false,
+        "count": 4,
+        "lengthMm": 12,
+        "widthUm": 10,
+        "angle": 30,
+        "angleSpread": 20,
+        "strength": 0.6,
+        "seed": 12,
+        "texture": ""
+      },
+      "smudge": {
+        "enabled": false,
+        "radiusMm": 12,
+        "thicknessNm": 400,
+        "rmsNm": 60,
+        "streakWidthUm": 8,
+        "streakLengthUm": 400,
+        "wipeAngle": 0,
+        "index": 1.48,
+        "seed": 13,
+        "texture": ""
+      },
+      "haze": {
+        "enabled": false,
+        "rmsNm": 10,
+        "correlationUm": 2,
+        "index": 1.5,
+        "texture": ""
+      }
+    }
+  },
+  "render": {
+    "wavelengths": 5,
+    "exposure": 0,
+    "primary": true,
+    "ghosts": true,
+    "ghostScale": 0.25,
+    "primarySource": "none"
+  },
+  "meta": {
+    "source": "PhotonsToPhotos Optical Bench (Bill Claff), US 2,846,923, Example 2",
+    "designer": "Farrand",
+    "year": 1958,
+    "type": "fast portrait",
+    "nominalEflMm": 76,
+    "nominalFNumber": 0.86643,
+    "format": "Image height 43.2 mm",
+    "notes": "Example 2 of patent US 2,846,923 as transcribed by the PhotonsToPhotos Optical Bench.",
+    "category": "photography",
+    "maker": "Farrand",
+    "tags": {
+      "kind": "prime",
+      "focalMm": 75.968,
+      "aperture": {
+        "fNumber": 0.866
+      },
+      "use": "photo",
+      "projection": "spherical",
+      "format": "fullframe",
+      "year": 1958,
+      "era": "1950s",
+      "coatingEra": "single",
+      "structure": {
+        "elements": 9,
+        "groups": 7,
+        "aspheres": 0,
+        "cylinders": 0,
+        "biconics": 0,
+        "cementedGroups": 2
+      },
+      "designer": "Farrand",
+      "source": "p2p",
+      "basis": {
+        "focal": "prescription",
+        "aperture": "prescription",
+        "use": "meta",
+        "projection": "prescription",
+        "format": "imageHeight",
+        "year": "meta",
+        "structure": "prescription",
+        "designer": "meta",
+        "source": "meta"
+      }
+    },
+    "coating": "single-mgf2"
+  },
+  "lens": {
+    "surfaces": [
+      {
+        "type": "sphere",
+        "radius": 103.54772,
+        "thickness": 10.85937,
+        "glass": {
+          "n": 1.58896,
+          "v": 61.5
+        },
+        "semiDiameter": 47.9,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        },
+        "vertexZ": 0
+      },
+      {
+        "type": "sphere",
+        "radius": 597.56824,
+        "thickness": 0.4037,
+        "glass": "air",
+        "semiDiameter": 47.9,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        },
+        "vertexZ": 10.85937
+      },
+      {
+        "type": "sphere",
+        "radius": 64.28832,
+        "thickness": 11.15407,
+        "glass": {
+          "n": 1.63934,
+          "v": 55.5
+        },
+        "semiDiameter": 43.075,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        },
+        "vertexZ": 11.26307
+      },
+      {
+        "type": "sphere",
+        "radius": 168.44184,
+        "thickness": 0.30277,
+        "glass": "air",
+        "semiDiameter": 43.075,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        },
+        "vertexZ": 22.417140000000003
+      },
+      {
+        "type": "sphere",
+        "radius": 41.30805,
+        "thickness": 19.82543,
+        "glass": {
+          "n": 1.63934,
+          "v": 55.5
+        },
+        "semiDiameter": 35.07,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        },
+        "vertexZ": 22.719910000000002
+      },
+      {
+        "type": "flat",
+        "radius": 0,
+        "thickness": 2.42217,
+        "glass": "N-SF15",
+        "semiDiameter": 35.07,
+        "coating": {
+          "type": "none"
+        },
+        "vertexZ": 42.54534
+      },
+      {
+        "type": "sphere",
+        "radius": 22.80874,
+        "thickness": 12.92885,
+        "glass": "air",
+        "semiDiameter": 20.355,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        },
+        "vertexZ": 44.967510000000004
+      },
+      {
+        "type": "stop",
+        "radius": 0,
+        "thickness": 8.8,
+        "glass": "air",
+        "semiDiameter": 19.0835,
+        "coating": {
+          "type": "none"
+        },
+        "vertexZ": 57.89636
+      },
+      {
+        "type": "sphere",
+        "radius": -38.58307,
+        "thickness": 2.96715,
+        "glass": "N-SF10",
+        "semiDiameter": 18.67,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        },
+        "vertexZ": 66.69636
+      },
+      {
+        "type": "sphere",
+        "radius": -59.28251,
+        "thickness": 0.98905,
+        "glass": "air",
+        "semiDiameter": 20.8,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        },
+        "vertexZ": 69.66351
+      },
+      {
+        "type": "sphere",
+        "radius": -310.23884,
+        "thickness": 2.95504,
+        "glass": {
+          "n": 1.63598,
+          "v": 35.6
+        },
+        "semiDiameter": 22.775,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        },
+        "vertexZ": 70.65256000000001
+      },
+      {
+        "type": "sphere",
+        "radius": 29.13665,
+        "thickness": 14.80549,
+        "glass": {
+          "n": 1.74464,
+          "v": 44.6
+        },
+        "semiDiameter": 22.775,
+        "coating": {
+          "type": "none"
+        },
+        "vertexZ": 73.6076
+      },
+      {
+        "type": "sphere",
+        "radius": -72.14019,
+        "thickness": 0.98905,
+        "glass": "air",
+        "semiDiameter": 22.775,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        },
+        "vertexZ": 88.41309000000001
+      },
+      {
+        "type": "sphere",
+        "radius": 49.29109,
+        "thickness": 17.5607,
+        "glass": {
+          "n": 1.74464,
+          "v": 44.6
+        },
+        "semiDiameter": 23.68,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        },
+        "vertexZ": 89.40214000000002
+      },
+      {
+        "type": "sphere",
+        "radius": -109.50232,
+        "thickness": 4.52762,
+        "glass": "air",
+        "semiDiameter": 23.68,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        },
+        "vertexZ": 106.96284000000001
+      },
+      {
+        "type": "sphere",
+        "radius": -56.386,
+        "thickness": 1.51385,
+        "glass": {
+          "n": 1.51637,
+          "v": 56.4
+        },
+        "semiDiameter": 23.79,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        },
+        "vertexZ": 111.49046000000001
+      },
+      {
+        "type": "sphere",
+        "radius": 72.14019,
+        "thickness": 4.86,
+        "glass": "air",
+        "semiDiameter": 21.375,
+        "coating": {
+          "type": "preset",
+          "name": "single-mgf2"
+        },
+        "vertexZ": 113.00431000000002
+      }
+    ]
+  }
+}

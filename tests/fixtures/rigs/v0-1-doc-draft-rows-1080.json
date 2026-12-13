@@ -1,0 +1,20 @@
+{
+  "name": "Fixture: version 0 rig in the shape of the schema sketch, sensor.rows 1080",
+  "meta": {
+    "notes": "A version 0 rig in the shape of the first schema sketch of docs/ARCHITECTURE.md, which no code wrote. Its sensor.rows is 1080, the case core/migrate.js changes to 1280. It has no render.primarySource, so ghosts.minEnergy is an energy ratio."
+  },
+  "lens": {
+    "surfaces": [
+      { "type": "stop", "radius": 0, "thickness": 2, "glass": "air", "semiDiameter": 9, "coating": { "type": "none" } },
+      { "type": "sphere", "radius": 51.68, "thickness": 5, "glass": "N-BK7", "semiDiameter": 12, "coating": { "type": "none" } },
+      { "type": "sphere", "radius": -51.68, "thickness": 0, "glass": "air", "semiDiameter": 12, "coating": { "type": "none" } }
+    ]
+  },
+  "iris": { "blades": 8, "fNumber": 2.8, "rotation": 0, "roundness": 0.1 },
+  "sensor": { "width": 36, "height": 24, "cols": 1920, "rows": 1080, "z": "auto", "focusDistanceMm": 1e9 },
+  "camera": { "sceneUnitToMm": 10 },
+  "sources": { "mode": "luminance", "threshold": 1.0, "minPixels": 2, "maxEmitters": 512, "assumedDistanceMm": 1e9 },
+  "ghosts": { "maxReflections": 2, "minEnergy": 1e-4, "gridSize": 32, "overrides": {} },
+  "starburst": { "enabled": true, "gain": 1.0 },
+  "render": { "wavelengths": 5, "exposure": 0, "primary": true, "ghosts": true }
+}

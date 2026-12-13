@@ -1,0 +1,3021 @@
+{
+  "bare": {
+    "emitters.kernels": {
+      "bytes": 256,
+      "fnv": "00f66ee201072184"
+    },
+    "emitters.table": {
+      "bytes": 256,
+      "fnv": "e6f34b346693123f"
+    },
+    "meshes.table": {
+      "bytes": 25920,
+      "fnv": "59868f90f100b2b2"
+    },
+    "paths.table": {
+      "bytes": 896,
+      "fnv": "b4424510e9ea7243"
+    },
+    "trace.encounters": {
+      "bytes": 4464,
+      "fnv": "c7041231394f4715"
+    },
+    "trace.lensInfo": {
+      "bytes": 96,
+      "fnv": "59a48cc2282fa171"
+    },
+    "trace.media": {
+      "bytes": 432,
+      "fnv": "0e084a95b00cb5f2"
+    },
+    "trace.surfaces": {
+      "bytes": 1760,
+      "fnv": "4bf5751c382616f5"
+    },
+    "trace.waves": {
+      "bytes": 48,
+      "fnv": "385cee90e059c3ee",
+      "sum": 4950.0,
+      "max": 700.0
+    },
+    "uniforms.gridParams": {
+      "bytes": 48,
+      "fnv": "3684304069a7ccfb"
+    },
+    "uniforms.irisParams": {
+      "bytes": 32,
+      "fnv": "7c12d45a8e5933ea"
+    }
+  },
+  "emitter": {
+    "emitters.kernels": {
+      "bytes": 256,
+      "fnv": "00f66ee201072184"
+    },
+    "emitters.table": {
+      "bytes": 256,
+      "fnv": "e6f34b346693123f"
+    },
+    "meshes.table": {
+      "bytes": 25920,
+      "fnv": "eed255ebff879ba3"
+    },
+    "paths.table": {
+      "bytes": 896,
+      "fnv": "b4424510e9ea7243"
+    },
+    "stages.dust.lens.fractions": {
+      "bytes": 9472,
+      "fnv": "47070f4453d745ec",
+      "sum": 0.607852894099771,
+      "max": 0.019421348348259926
+    },
+    "stages.dust.lens.haloParams": {
+      "bytes": 32,
+      "fnv": "f5a9233bfea78e5d"
+    },
+    "stages.dust.lens.halos": {
+      "bytes": 64,
+      "fnv": "d7f9b55bb57e6a1a",
+      "sum": 7.235616683959961,
+      "max": 4.135718822479248
+    },
+    "stages.dust.lens.kernel.data": {
+      "bytes": 16384,
+      "fnv": "0bab87235a47468d",
+      "sum": 4.512257589926859,
+      "max": 0.004629632458090782
+    },
+    "stages.dust.lens.scatter": {
+      "bytes": 21040,
+      "fnv": "8fd18abae91b4ffc"
+    },
+    "stages.dust.lens.scatterParams": {
+      "bytes": 32,
+      "fnv": "fba8961aac2b5135"
+    },
+    "stages.dust.lens.waves": {
+      "bytes": 144,
+      "fnv": "f7fca2ed827ce28e",
+      "sum": 4952.999999989435,
+      "max": 700.0
+    },
+    "stages.dust.screen.cells": {
+      "bytes": 19664,
+      "fnv": "a3b733ae5cb96804"
+    },
+    "stages.dust.screen.discs": {
+      "bytes": 12880,
+      "fnv": "156730553cc58ee4",
+      "sum": 244.5576819529524,
+      "max": 1.0
+    },
+    "stages.dust.screen.params": {
+      "bytes": 80,
+      "fnv": "fc3b115d7e507b9d"
+    },
+    "stages.dust.screen.segs": {
+      "bytes": 1280,
+      "fnv": "e8484dbe79a8d3bf",
+      "sum": 54.26142249915574,
+      "max": 1.1287649869918823
+    },
+    "stages.glare.halos": {
+      "bytes": 32,
+      "fnv": "dbf7217eaafe51b5",
+      "sum": 4.377867698669434,
+      "max": 4.387963771820068
+    },
+    "stages.glare.kernel.data": {
+      "bytes": 4096,
+      "fnv": "d7efa915b8dd76ea",
+      "sum": 16.083385418257148,
+      "max": 0.07703643292188644
+    },
+    "stages.glare.params": {
+      "bytes": 48,
+      "fnv": "b4cd296337972279"
+    },
+    "stages.lensBlur.atlas.data": {
+      "bytes": 257544,
+      "fnv": "2adb116bd94efb0c",
+      "sum": 189.00294721126556,
+      "max": 0.56494140625
+    },
+    "stages.lensBlur.taps": {
+      "bytes": 4088,
+      "fnv": "258b4f9ad556a044",
+      "sum": 4.0175226972192505e-42,
+      "max": 1.8216880036222622e-44
+    },
+    "stages.response.grainTable": {
+      "bytes": 1560,
+      "fnv": "f159e2fbe5354952",
+      "sum": 16.48921169541427,
+      "max": 0.36910519003868103
+    },
+    "stages.response.params": {
+      "bytes": 128,
+      "fnv": "bf3d76117839b474"
+    },
+    "stages.sensorDust.params": {
+      "bytes": 48,
+      "fnv": "ec698680750431a5"
+    },
+    "stages.sensorDust.particles": {
+      "bytes": 11680,
+      "fnv": "1ed02d8a1c8f2955",
+      "sum": -95.08441279549152,
+      "max": 17.907297134399414
+    },
+    "stages.sensorStage.bloom.core": {
+      "bytes": 64,
+      "fnv": "8b16d7b776587033",
+      "sum": 3253.719999987632,
+      "max": 1920.0
+    },
+    "stages.sensorStage.bloom.tail": {
+      "bytes": 64,
+      "fnv": "a6edf6e7a3db76bd",
+      "sum": 3256.320000011474,
+      "max": 1920.0
+    },
+    "stages.sensorStage.halation.params": {
+      "bytes": 16,
+      "fnv": "46029dd946b2451c"
+    },
+    "stages.sensorStage.halation.splats": {
+      "bytes": 48,
+      "fnv": "854ac89c961c2a00",
+      "sum": -3.37163006933406,
+      "max": 3.8631248474121094
+    },
+    "stages.starburst.billboards": {
+      "bytes": 64,
+      "fnv": "6f878d6b1d7f36a2"
+    },
+    "stages.starburst.outlines": {
+      "bytes": 16,
+      "fnv": "88201fb960ff6465"
+    },
+    "stages.starburst.params": {
+      "bytes": 32,
+      "fnv": "4c2e7c48b490cfce"
+    },
+    "stages.starburst.texture.levels.0": {
+      "bytes": 2097152,
+      "fnv": "9bf533ede5708ba7",
+      "sum": 603799.4744644761,
+      "max": 16384.0
+    },
+    "stages.starburst.texture.levels.1": {
+      "bytes": 524288,
+      "fnv": "cc32917b865f0413",
+      "sum": 150957.07082349062,
+      "max": 13208.0
+    },
+    "stages.starburst.texture.levels.2": {
+      "bytes": 131072,
+      "fnv": "5485dd64dbf1a855",
+      "sum": 37734.45087361336,
+      "max": 5468.0
+    },
+    "stages.starburst.texture.levels.3": {
+      "bytes": 32768,
+      "fnv": "960e4b1767eb06ed",
+      "sum": 9433.726133227348,
+      "max": 1525.0
+    },
+    "stages.starburst.texture.levels.4": {
+      "bytes": 8192,
+      "fnv": "fa151c6f8c00d87a",
+      "sum": 2358.74741178751,
+      "max": 387.75
+    },
+    "stages.starburst.texture.levels.5": {
+      "bytes": 2048,
+      "fnv": "2be7871226836958",
+      "sum": 589.6845189332962,
+      "max": 97.6875
+    },
+    "stages.starburst.texture.levels.6": {
+      "bytes": 512,
+      "fnv": "5114777b21f4db5f",
+      "sum": 147.40386831760406,
+      "max": 24.484375
+    },
+    "stages.starburst.texture.levels.7": {
+      "bytes": 128,
+      "fnv": "2d59fe91edc7f2e5",
+      "sum": 36.85445016622543,
+      "max": 6.12890625
+    },
+    "stages.starburst.texture.levels.8": {
+      "bytes": 32,
+      "fnv": "c70c679c5cae048d",
+      "sum": 9.213623046875,
+      "max": 1.5322265625
+    },
+    "stages.starburst.texture.levels.9": {
+      "bytes": 8,
+      "fnv": "e1c2af5fd4487b2a",
+      "sum": 2.30322265625,
+      "max": 0.7685546875
+    },
+    "trace.encounters": {
+      "bytes": 4464,
+      "fnv": "c7041231394f4715"
+    },
+    "trace.lensInfo": {
+      "bytes": 96,
+      "fnv": "59a48cc2282fa171"
+    },
+    "trace.media": {
+      "bytes": 432,
+      "fnv": "0e084a95b00cb5f2"
+    },
+    "trace.surfaces": {
+      "bytes": 1760,
+      "fnv": "4bf5751c382616f5"
+    },
+    "trace.waves": {
+      "bytes": 48,
+      "fnv": "385cee90e059c3ee",
+      "sum": 4950.0,
+      "max": 700.0
+    },
+    "uniforms.gridParams": {
+      "bytes": 48,
+      "fnv": "3684304069a7ccfb"
+    },
+    "uniforms.irisParams": {
+      "bytes": 32,
+      "fnv": "7c12d45a8e5933ea"
+    }
+  },
+  "plate": {
+    "emitters.kernels": {
+      "bytes": 256,
+      "fnv": "eba7a087e9b8b829"
+    },
+    "emitters.table": {
+      "bytes": 256,
+      "fnv": "6cf4ee88628b35cf"
+    },
+    "meshes.table": {
+      "bytes": 24192,
+      "fnv": "db6e81e7051b4c2d"
+    },
+    "paths.table": {
+      "bytes": 896,
+      "fnv": "b4424510e9ea7243"
+    },
+    "plate.rgba": {
+      "bytes": 9830400,
+      "fnv": "34fd18a8fea9cce5",
+      "sum": 165120.0,
+      "max": 8.0
+    },
+    "stages.dust.lens.fractions": {
+      "bytes": 9328,
+      "fnv": "820047b130d06fa0",
+      "sum": 0.5830993751219254,
+      "max": 0.019569065421819687
+    },
+    "stages.dust.lens.haloParams": {
+      "bytes": 32,
+      "fnv": "f5a9233bfea78e5d"
+    },
+    "stages.dust.lens.halos": {
+      "bytes": 64,
+      "fnv": "98a6fcae49e55b0a",
+      "sum": 411.31512451171875,
+      "max": 71.08985900878906
+    },
+    "stages.dust.lens.kernel.data": {
+      "bytes": 16384,
+      "fnv": "7cfa7aa3f1d83204",
+      "sum": 0.4225489954161764,
+      "max": 0.0002715772425290197
+    },
+    "stages.dust.lens.scatter": {
+      "bytes": 20720,
+      "fnv": "405d8ec8acbf54f3"
+    },
+    "stages.dust.lens.scatterParams": {
+      "bytes": 32,
+      "fnv": "fba8961aac2b5135"
+    },
+    "stages.dust.lens.waves": {
+      "bytes": 144,
+      "fnv": "f7fca2ed827ce28e",
+      "sum": 4952.999999989435,
+      "max": 700.0
+    },
+    "stages.dust.screen.cells": {
+      "bytes": 19664,
+      "fnv": "a3b733ae5cb96804"
+    },
+    "stages.dust.screen.discs": {
+      "bytes": 12880,
+      "fnv": "156730553cc58ee4",
+      "sum": 244.5576819529524,
+      "max": 1.0
+    },
+    "stages.dust.screen.params": {
+      "bytes": 80,
+      "fnv": "fc3b115d7e507b9d"
+    },
+    "stages.dust.screen.segs": {
+      "bytes": 1280,
+      "fnv": "e8484dbe79a8d3bf",
+      "sum": 54.26142249915574,
+      "max": 1.1287649869918823
+    },
+    "stages.glare.halos": {
+      "bytes": 32,
+      "fnv": "3ab769a8d7bc2aeb",
+      "sum": 218.722412109375,
+      "max": 75.4257583618164
+    },
+    "stages.glare.kernel.data": {
+      "bytes": 4096,
+      "fnv": "d7efa915b8dd76ea",
+      "sum": 16.083385418257148,
+      "max": 0.07703643292188644
+    },
+    "stages.glare.params": {
+      "bytes": 48,
+      "fnv": "3914fdd1365929cf"
+    },
+    "stages.lensBlur.atlas.data": {
+      "bytes": 257544,
+      "fnv": "2adb116bd94efb0c",
+      "sum": 189.00294721126556,
+      "max": 0.56494140625
+    },
+    "stages.lensBlur.taps": {
+      "bytes": 4088,
+      "fnv": "258b4f9ad556a044",
+      "sum": 4.0175226972192505e-42,
+      "max": 1.8216880036222622e-44
+    },
+    "stages.response.grainTable": {
+      "bytes": 1560,
+      "fnv": "f159e2fbe5354952",
+      "sum": 16.48921169541427,
+      "max": 0.36910519003868103
+    },
+    "stages.response.params": {
+      "bytes": 128,
+      "fnv": "2b8fcc31879712b1"
+    },
+    "stages.sensorDust.params": {
+      "bytes": 48,
+      "fnv": "ec698680750431a5"
+    },
+    "stages.sensorDust.particles": {
+      "bytes": 11680,
+      "fnv": "1ed02d8a1c8f2955",
+      "sum": -95.08441279549152,
+      "max": 17.907297134399414
+    },
+    "stages.sensorStage.bloom.core": {
+      "bytes": 64,
+      "fnv": "8b16d7b776587033",
+      "sum": 3253.719999987632,
+      "max": 1920.0
+    },
+    "stages.sensorStage.bloom.tail": {
+      "bytes": 64,
+      "fnv": "a6edf6e7a3db76bd",
+      "sum": 3256.320000011474,
+      "max": 1920.0
+    },
+    "stages.sensorStage.halation.params": {
+      "bytes": 16,
+      "fnv": "46029dd946b2451c"
+    },
+    "stages.sensorStage.halation.splats": {
+      "bytes": 48,
+      "fnv": "0dde47f2c2896707",
+      "sum": 1.7825831323862076,
+      "max": 5.342520236968994
+    },
+    "stages.starburst.billboards": {
+      "bytes": 64,
+      "fnv": "a8047d4a0fe7a642"
+    },
+    "stages.starburst.outlines": {
+      "bytes": 16,
+      "fnv": "88201fb960ff6465"
+    },
+    "stages.starburst.params": {
+      "bytes": 32,
+      "fnv": "4c2e7c48b490cfce"
+    },
+    "stages.starburst.texture.levels.0": {
+      "bytes": 2097152,
+      "fnv": "9bf533ede5708ba7",
+      "sum": 603799.4744644761,
+      "max": 16384.0
+    },
+    "stages.starburst.texture.levels.1": {
+      "bytes": 524288,
+      "fnv": "cc32917b865f0413",
+      "sum": 150957.07082349062,
+      "max": 13208.0
+    },
+    "stages.starburst.texture.levels.2": {
+      "bytes": 131072,
+      "fnv": "5485dd64dbf1a855",
+      "sum": 37734.45087361336,
+      "max": 5468.0
+    },
+    "stages.starburst.texture.levels.3": {
+      "bytes": 32768,
+      "fnv": "960e4b1767eb06ed",
+      "sum": 9433.726133227348,
+      "max": 1525.0
+    },
+    "stages.starburst.texture.levels.4": {
+      "bytes": 8192,
+      "fnv": "fa151c6f8c00d87a",
+      "sum": 2358.74741178751,
+      "max": 387.75
+    },
+    "stages.starburst.texture.levels.5": {
+      "bytes": 2048,
+      "fnv": "2be7871226836958",
+      "sum": 589.6845189332962,
+      "max": 97.6875
+    },
+    "stages.starburst.texture.levels.6": {
+      "bytes": 512,
+      "fnv": "5114777b21f4db5f",
+      "sum": 147.40386831760406,
+      "max": 24.484375
+    },
+    "stages.starburst.texture.levels.7": {
+      "bytes": 128,
+      "fnv": "2d59fe91edc7f2e5",
+      "sum": 36.85445016622543,
+      "max": 6.12890625
+    },
+    "stages.starburst.texture.levels.8": {
+      "bytes": 32,
+      "fnv": "c70c679c5cae048d",
+      "sum": 9.213623046875,
+      "max": 1.5322265625
+    },
+    "stages.starburst.texture.levels.9": {
+      "bytes": 8,
+      "fnv": "e1c2af5fd4487b2a",
+      "sum": 2.30322265625,
+      "max": 0.7685546875
+    },
+    "trace.encounters": {
+      "bytes": 4464,
+      "fnv": "c7041231394f4715"
+    },
+    "trace.lensInfo": {
+      "bytes": 96,
+      "fnv": "59a48cc2282fa171"
+    },
+    "trace.media": {
+      "bytes": 432,
+      "fnv": "0e084a95b00cb5f2"
+    },
+    "trace.surfaces": {
+      "bytes": 1760,
+      "fnv": "4bf5751c382616f5"
+    },
+    "trace.waves": {
+      "bytes": 48,
+      "fnv": "385cee90e059c3ee",
+      "sum": 4950.0,
+      "max": 700.0
+    },
+    "uniforms.gridParams": {
+      "bytes": 48,
+      "fnv": "3684304069a7ccfb"
+    },
+    "uniforms.irisParams": {
+      "bytes": 32,
+      "fnv": "7c12d45a8e5933ea"
+    }
+  },
+  "relensed": {
+    "emitters.kernels": {
+      "bytes": 256,
+      "fnv": "21ce869b33fcebe0"
+    },
+    "emitters.table": {
+      "bytes": 256,
+      "fnv": "4de95797e5806b0f"
+    },
+    "meshes.table": {
+      "bytes": 24192,
+      "fnv": "cfce4dec746fffb5"
+    },
+    "paths.table": {
+      "bytes": 896,
+      "fnv": "b4424510e9ea7243"
+    },
+    "plate.maps.runs.0.encounters": {
+      "bytes": 16,
+      "fnv": "88201fb960ff6465"
+    },
+    "plate.maps.runs.0.lensInfo": {
+      "bytes": 96,
+      "fnv": "695ea4110216e7a9"
+    },
+    "plate.maps.runs.0.media": {
+      "bytes": 48,
+      "fnv": "d7705d785c7c1dc3"
+    },
+    "plate.maps.runs.0.params": {
+      "bytes": 80,
+      "fnv": "ea1a8ef79b3e76ba"
+    },
+    "plate.maps.runs.0.surfaces": {
+      "bytes": 1760,
+      "fnv": "4bf5751c382616f5"
+    },
+    "plate.maps.runs.0.waves": {
+      "bytes": 16,
+      "fnv": "26c725700a48482b",
+      "sum": 650.0,
+      "max": 650.0
+    },
+    "plate.maps.runs.1.encounters": {
+      "bytes": 16,
+      "fnv": "88201fb960ff6465"
+    },
+    "plate.maps.runs.1.lensInfo": {
+      "bytes": 96,
+      "fnv": "695ea4110216e7a9"
+    },
+    "plate.maps.runs.1.media": {
+      "bytes": 48,
+      "fnv": "925c818247cfd83f"
+    },
+    "plate.maps.runs.1.params": {
+      "bytes": 80,
+      "fnv": "ea1a8ef79b3e76ba"
+    },
+    "plate.maps.runs.1.surfaces": {
+      "bytes": 1760,
+      "fnv": "4bf5751c382616f5"
+    },
+    "plate.maps.runs.1.waves": {
+      "bytes": 16,
+      "fnv": "4c6979569b6480f8",
+      "sum": 550.0,
+      "max": 550.0
+    },
+    "plate.maps.runs.2.encounters": {
+      "bytes": 16,
+      "fnv": "88201fb960ff6465"
+    },
+    "plate.maps.runs.2.lensInfo": {
+      "bytes": 96,
+      "fnv": "695ea4110216e7a9"
+    },
+    "plate.maps.runs.2.media": {
+      "bytes": 48,
+      "fnv": "26c99902c1fcbeef"
+    },
+    "plate.maps.runs.2.params": {
+      "bytes": 80,
+      "fnv": "ea1a8ef79b3e76ba"
+    },
+    "plate.maps.runs.2.surfaces": {
+      "bytes": 1760,
+      "fnv": "4bf5751c382616f5"
+    },
+    "plate.maps.runs.2.waves": {
+      "bytes": 16,
+      "fnv": "f6db59e7bab4bcb5",
+      "sum": 450.0,
+      "max": 450.0
+    },
+    "plate.rgba": {
+      "bytes": 9830400,
+      "fnv": "34fd18a8fea9cce5",
+      "sum": 165120.0,
+      "max": 8.0
+    },
+    "stages.dust.lens.fractions": {
+      "bytes": 9328,
+      "fnv": "5e5256fd3c360557",
+      "sum": 0.5830780494266109,
+      "max": 0.019567031413316727
+    },
+    "stages.dust.lens.haloParams": {
+      "bytes": 32,
+      "fnv": "f5a9233bfea78e5d"
+    },
+    "stages.dust.lens.halos": {
+      "bytes": 64,
+      "fnv": "31953b83f91a07b1",
+      "sum": 409.9964156150818,
+      "max": 70.8680419921875
+    },
+    "stages.dust.lens.kernel.data": {
+      "bytes": 16384,
+      "fnv": "3cdad7c4ddafb5bf",
+      "sum": 0.4236240609265587,
+      "max": 0.0002723505604080856
+    },
+    "stages.dust.lens.scatter": {
+      "bytes": 20720,
+      "fnv": "83d195665f94f481"
+    },
+    "stages.dust.lens.scatterParams": {
+      "bytes": 32,
+      "fnv": "fba8961aac2b5135"
+    },
+    "stages.dust.lens.waves": {
+      "bytes": 144,
+      "fnv": "f7fca2ed827ce28e",
+      "sum": 4952.999999989435,
+      "max": 700.0
+    },
+    "stages.dust.screen.cells": {
+      "bytes": 19664,
+      "fnv": "a3b733ae5cb96804"
+    },
+    "stages.dust.screen.discs": {
+      "bytes": 12880,
+      "fnv": "156730553cc58ee4",
+      "sum": 244.5576819529524,
+      "max": 1.0
+    },
+    "stages.dust.screen.params": {
+      "bytes": 80,
+      "fnv": "fc3b115d7e507b9d"
+    },
+    "stages.dust.screen.segs": {
+      "bytes": 1280,
+      "fnv": "e8484dbe79a8d3bf",
+      "sum": 54.26142249915574,
+      "max": 1.1287649869918823
+    },
+    "stages.glare.halos": {
+      "bytes": 32,
+      "fnv": "eef3abd2a8f8c23f",
+      "sum": 218.02228236198425,
+      "max": 75.1904067993164
+    },
+    "stages.glare.kernel.data": {
+      "bytes": 4096,
+      "fnv": "d7efa915b8dd76ea",
+      "sum": 16.083385418257148,
+      "max": 0.07703643292188644
+    },
+    "stages.glare.params": {
+      "bytes": 48,
+      "fnv": "8ea9615b5c495fc1"
+    },
+    "stages.lensBlur.atlas.data": {
+      "bytes": 257544,
+      "fnv": "2adb116bd94efb0c",
+      "sum": 189.00294721126556,
+      "max": 0.56494140625
+    },
+    "stages.lensBlur.taps": {
+      "bytes": 4088,
+      "fnv": "258b4f9ad556a044",
+      "sum": 4.0175226972192505e-42,
+      "max": 1.8216880036222622e-44
+    },
+    "stages.response.grainTable": {
+      "bytes": 1560,
+      "fnv": "f159e2fbe5354952",
+      "sum": 16.48921169541427,
+      "max": 0.36910519003868103
+    },
+    "stages.response.params": {
+      "bytes": 128,
+      "fnv": "bf3d76117839b474"
+    },
+    "stages.sensorDust.params": {
+      "bytes": 48,
+      "fnv": "ec698680750431a5"
+    },
+    "stages.sensorDust.particles": {
+      "bytes": 11680,
+      "fnv": "1ed02d8a1c8f2955",
+      "sum": -95.08441279549152,
+      "max": 17.907297134399414
+    },
+    "stages.sensorStage.bloom.core": {
+      "bytes": 64,
+      "fnv": "8b16d7b776587033",
+      "sum": 3253.719999987632,
+      "max": 1920.0
+    },
+    "stages.sensorStage.bloom.tail": {
+      "bytes": 64,
+      "fnv": "a6edf6e7a3db76bd",
+      "sum": 3256.320000011474,
+      "max": 1920.0
+    },
+    "stages.sensorStage.halation.params": {
+      "bytes": 16,
+      "fnv": "46029dd946b2451c"
+    },
+    "stages.sensorStage.halation.splats": {
+      "bytes": 48,
+      "fnv": "606fab838ad5008a",
+      "sum": 1.779852755367756,
+      "max": 5.339789390563965
+    },
+    "stages.starburst.billboards": {
+      "bytes": 64,
+      "fnv": "e99b0d4b3d448350"
+    },
+    "stages.starburst.outlines": {
+      "bytes": 16,
+      "fnv": "88201fb960ff6465"
+    },
+    "stages.starburst.params": {
+      "bytes": 32,
+      "fnv": "4c2e7c48b490cfce"
+    },
+    "stages.starburst.texture.levels.0": {
+      "bytes": 2097152,
+      "fnv": "9bf533ede5708ba7",
+      "sum": 603799.4744644761,
+      "max": 16384.0
+    },
+    "stages.starburst.texture.levels.1": {
+      "bytes": 524288,
+      "fnv": "cc32917b865f0413",
+      "sum": 150957.07082349062,
+      "max": 13208.0
+    },
+    "stages.starburst.texture.levels.2": {
+      "bytes": 131072,
+      "fnv": "5485dd64dbf1a855",
+      "sum": 37734.45087361336,
+      "max": 5468.0
+    },
+    "stages.starburst.texture.levels.3": {
+      "bytes": 32768,
+      "fnv": "960e4b1767eb06ed",
+      "sum": 9433.726133227348,
+      "max": 1525.0
+    },
+    "stages.starburst.texture.levels.4": {
+      "bytes": 8192,
+      "fnv": "fa151c6f8c00d87a",
+      "sum": 2358.74741178751,
+      "max": 387.75
+    },
+    "stages.starburst.texture.levels.5": {
+      "bytes": 2048,
+      "fnv": "2be7871226836958",
+      "sum": 589.6845189332962,
+      "max": 97.6875
+    },
+    "stages.starburst.texture.levels.6": {
+      "bytes": 512,
+      "fnv": "5114777b21f4db5f",
+      "sum": 147.40386831760406,
+      "max": 24.484375
+    },
+    "stages.starburst.texture.levels.7": {
+      "bytes": 128,
+      "fnv": "2d59fe91edc7f2e5",
+      "sum": 36.85445016622543,
+      "max": 6.12890625
+    },
+    "stages.starburst.texture.levels.8": {
+      "bytes": 32,
+      "fnv": "c70c679c5cae048d",
+      "sum": 9.213623046875,
+      "max": 1.5322265625
+    },
+    "stages.starburst.texture.levels.9": {
+      "bytes": 8,
+      "fnv": "e1c2af5fd4487b2a",
+      "sum": 2.30322265625,
+      "max": 0.7685546875
+    },
+    "trace.encounters": {
+      "bytes": 4464,
+      "fnv": "c7041231394f4715"
+    },
+    "trace.lensInfo": {
+      "bytes": 96,
+      "fnv": "59a48cc2282fa171"
+    },
+    "trace.media": {
+      "bytes": 432,
+      "fnv": "0e084a95b00cb5f2"
+    },
+    "trace.surfaces": {
+      "bytes": 1760,
+      "fnv": "4bf5751c382616f5"
+    },
+    "trace.waves": {
+      "bytes": 48,
+      "fnv": "385cee90e059c3ee",
+      "sum": 4950.0,
+      "max": 700.0
+    },
+    "uniforms.gridParams": {
+      "bytes": 48,
+      "fnv": "3684304069a7ccfb"
+    },
+    "uniforms.irisParams": {
+      "bytes": 32,
+      "fnv": "7c12d45a8e5933ea"
+    }
+  },
+  "lamps": {
+    "emitters.kernels": {
+      "bytes": 288,
+      "fnv": "4e550e83a40e7ec4"
+    },
+    "emitters.table": {
+      "bytes": 256,
+      "fnv": "e14c4bf88055d7a5"
+    },
+    "meshes.table": {
+      "bytes": 53424,
+      "fnv": "4f4e30c598db1745"
+    },
+    "paths.table": {
+      "bytes": 896,
+      "fnv": "b4424510e9ea7243"
+    },
+    "stages.dust.lens.fractions": {
+      "bytes": 25536,
+      "fnv": "9c1e8ca27da4839c",
+      "sum": 0.8995388995863381,
+      "max": 0.03814697265625
+    },
+    "stages.dust.lens.haloParams": {
+      "bytes": 32,
+      "fnv": "f5a9233bfea78e5d"
+    },
+    "stages.dust.lens.halos": {
+      "bytes": 192,
+      "fnv": "22c09c5525d89786",
+      "sum": 51.74739718437195,
+      "max": 4.519230365753174
+    },
+    "stages.dust.lens.kernel.data": {
+      "bytes": 49152,
+      "fnv": "a5276961bcf836b2",
+      "sum": 11.864046024805644,
+      "max": 0.007609959226101637
+    },
+    "stages.dust.lens.scatter": {
+      "bytes": 56560,
+      "fnv": "88d5b23c0b40382f"
+    },
+    "stages.dust.lens.scatterParams": {
+      "bytes": 32,
+      "fnv": "fba8961aac2b5135"
+    },
+    "stages.dust.lens.waves": {
+      "bytes": 144,
+      "fnv": "f7fca2ed827ce28e",
+      "sum": 4952.999999989435,
+      "max": 700.0
+    },
+    "stages.dust.screen.cells": {
+      "bytes": 19664,
+      "fnv": "a3b733ae5cb96804"
+    },
+    "stages.dust.screen.discs": {
+      "bytes": 12880,
+      "fnv": "156730553cc58ee4",
+      "sum": 244.5576819529524,
+      "max": 1.0
+    },
+    "stages.dust.screen.params": {
+      "bytes": 80,
+      "fnv": "fc3b115d7e507b9d"
+    },
+    "stages.dust.screen.segs": {
+      "bytes": 1280,
+      "fnv": "e8484dbe79a8d3bf",
+      "sum": 54.26142249915574,
+      "max": 1.1287649869918823
+    },
+    "stages.glare.halos": {
+      "bytes": 96,
+      "fnv": "16b6f7f54e8c35d9",
+      "sum": 24.33789622783661,
+      "max": 8.544208526611328
+    },
+    "stages.glare.kernel.data": {
+      "bytes": 4096,
+      "fnv": "d7efa915b8dd76ea",
+      "sum": 16.083385418257148,
+      "max": 0.07703643292188644
+    },
+    "stages.glare.params": {
+      "bytes": 48,
+      "fnv": "dceb3b763686135f"
+    },
+    "stages.lensBlur.atlas.data": {
+      "bytes": 257544,
+      "fnv": "2adb116bd94efb0c",
+      "sum": 189.00294721126556,
+      "max": 0.56494140625
+    },
+    "stages.lensBlur.taps": {
+      "bytes": 4088,
+      "fnv": "258b4f9ad556a044",
+      "sum": 4.0175226972192505e-42,
+      "max": 1.8216880036222622e-44
+    },
+    "stages.response.grainTable": {
+      "bytes": 1560,
+      "fnv": "f159e2fbe5354952",
+      "sum": 16.48921169541427,
+      "max": 0.36910519003868103
+    },
+    "stages.response.params": {
+      "bytes": 128,
+      "fnv": "bf3d76117839b474"
+    },
+    "stages.sensorDust.params": {
+      "bytes": 48,
+      "fnv": "ec698680750431a5"
+    },
+    "stages.sensorDust.particles": {
+      "bytes": 11680,
+      "fnv": "1ed02d8a1c8f2955",
+      "sum": -95.08441279549152,
+      "max": 17.907297134399414
+    },
+    "stages.sensorStage.bloom.core": {
+      "bytes": 64,
+      "fnv": "8b16d7b776587033",
+      "sum": 3253.719999987632,
+      "max": 1920.0
+    },
+    "stages.sensorStage.bloom.tail": {
+      "bytes": 64,
+      "fnv": "a6edf6e7a3db76bd",
+      "sum": 3256.320000011474,
+      "max": 1920.0
+    },
+    "stages.sensorStage.halation.params": {
+      "bytes": 16,
+      "fnv": "46029dd946b2451c"
+    },
+    "stages.sensorStage.halation.splats": {
+      "bytes": 144,
+      "fnv": "395ddca9f305c69e",
+      "sum": 3.0763229401782155,
+      "max": 3.8631248474121094
+    },
+    "stages.starburst.billboards": {
+      "bytes": 192,
+      "fnv": "5e9a26da076e7c2f"
+    },
+    "stages.starburst.fields.0.levels.0": {
+      "bytes": 2097152,
+      "fnv": "62a7aa2618d0989f",
+      "sum": 415427.7728571892,
+      "max": 16384.0
+    },
+    "stages.starburst.fields.0.levels.1": {
+      "bytes": 524288,
+      "fnv": "f578e6087fde4b7e",
+      "sum": 103859.9989284873,
+      "max": 13720.0
+    },
+    "stages.starburst.fields.0.levels.2": {
+      "bytes": 131072,
+      "fnv": "66dd96eb25172104",
+      "sum": 25963.60584795475,
+      "max": 7160.0
+    },
+    "stages.starburst.fields.0.levels.3": {
+      "bytes": 32768,
+      "fnv": "508bdd7a227470c4",
+      "sum": 6490.577553629875,
+      "max": 2138.0
+    },
+    "stages.starburst.fields.0.levels.4": {
+      "bytes": 8192,
+      "fnv": "1b0f159504e4b259",
+      "sum": 1622.489781677723,
+      "max": 546.0
+    },
+    "stages.starburst.fields.0.levels.5": {
+      "bytes": 2048,
+      "fnv": "a89047a9764e64fc",
+      "sum": 405.6559939980507,
+      "max": 137.75
+    },
+    "stages.starburst.fields.0.levels.6": {
+      "bytes": 512,
+      "fnv": "b84624735fc14df3",
+      "sum": 101.4111179113388,
+      "max": 34.5625
+    },
+    "stages.starburst.fields.0.levels.7": {
+      "bytes": 128,
+      "fnv": "15b886c291ef46a4",
+      "sum": 25.35766303539276,
+      "max": 8.65625
+    },
+    "stages.starburst.fields.0.levels.8": {
+      "bytes": 32,
+      "fnv": "7433050c39a789c2",
+      "sum": 6.3392333984375,
+      "max": 2.1640625
+    },
+    "stages.starburst.fields.0.levels.9": {
+      "bytes": 8,
+      "fnv": "01d6cea40c498299",
+      "sum": 1.584716796875,
+      "max": 1.115234375
+    },
+    "stages.starburst.fields.1.levels.0": {
+      "bytes": 2097152,
+      "fnv": "7e908fe91a67316a",
+      "sum": 728319.0992224813,
+      "max": 16384.0
+    },
+    "stages.starburst.fields.1.levels.1": {
+      "bytes": 524288,
+      "fnv": "628d5dfb8b46fcbf",
+      "sum": 182082.1111819744,
+      "max": 14048.0
+    },
+    "stages.starburst.fields.1.levels.2": {
+      "bytes": 131072,
+      "fnv": "0ed153113ab4e3be",
+      "sum": 45519.53146249056,
+      "max": 6944.0
+    },
+    "stages.starburst.fields.1.levels.3": {
+      "bytes": 32768,
+      "fnv": "dfcb5e9b78e7fc41",
+      "sum": 11380.828126907349,
+      "max": 2098.0
+    },
+    "stages.starburst.fields.1.levels.4": {
+      "bytes": 8192,
+      "fnv": "985643ffbf7ac011",
+      "sum": 2845.3108852505684,
+      "max": 536.0
+    },
+    "stages.starburst.fields.1.levels.5": {
+      "bytes": 2048,
+      "fnv": "3c42cf7dfcf80ae3",
+      "sum": 711.25772356987,
+      "max": 135.25
+    },
+    "stages.starburst.fields.1.levels.6": {
+      "bytes": 512,
+      "fnv": "d164afb8123214b6",
+      "sum": 177.79431116580963,
+      "max": 33.9375
+    },
+    "stages.starburst.fields.1.levels.7": {
+      "bytes": 128,
+      "fnv": "7d7545d3e87c7753",
+      "sum": 44.454750299453735,
+      "max": 8.5
+    },
+    "stages.starburst.fields.1.levels.8": {
+      "bytes": 32,
+      "fnv": "99b83bbfcc75539f",
+      "sum": 11.114013671875,
+      "max": 2.125
+    },
+    "stages.starburst.fields.1.levels.9": {
+      "bytes": 8,
+      "fnv": "86916f1ebe0ddce9",
+      "sum": 2.77880859375,
+      "max": 1.0966796875
+    },
+    "stages.starburst.fields.2.levels.0": {
+      "bytes": 2097152,
+      "fnv": "2ba2b244a7decf29",
+      "sum": 665208.1326522231,
+      "max": 16384.0
+    },
+    "stages.starburst.fields.2.levels.1": {
+      "bytes": 524288,
+      "fnv": "e851f6f22c36ba23",
+      "sum": 166298.4978106618,
+      "max": 14016.0
+    },
+    "stages.starburst.fields.2.levels.2": {
+      "bytes": 131072,
+      "fnv": "07f98e358ab086f2",
+      "sum": 41573.12358343601,
+      "max": 6740.0
+    },
+    "stages.starburst.fields.2.levels.3": {
+      "bytes": 32768,
+      "fnv": "e6fb50554c1a8a7d",
+      "sum": 10394.299140393734,
+      "max": 1961.0
+    },
+    "stages.starburst.fields.2.levels.4": {
+      "bytes": 8192,
+      "fnv": "e8fd024a5fd941c6",
+      "sum": 2598.503554403782,
+      "max": 500.0
+    },
+    "stages.starburst.fields.2.levels.5": {
+      "bytes": 2048,
+      "fnv": "f072833f54b9eb7a",
+      "sum": 649.6375774145126,
+      "max": 126.0625
+    },
+    "stages.starburst.fields.2.levels.6": {
+      "bytes": 512,
+      "fnv": "7ee7ddc819807ca2",
+      "sum": 162.41039139032364,
+      "max": 31.625
+    },
+    "stages.starburst.fields.2.levels.7": {
+      "bytes": 128,
+      "fnv": "4fbc906d07b0a4a9",
+      "sum": 40.60338753461838,
+      "max": 7.9140625
+    },
+    "stages.starburst.fields.2.levels.8": {
+      "bytes": 32,
+      "fnv": "b83deed898b05f11",
+      "sum": 10.150390625,
+      "max": 1.978515625
+    },
+    "stages.starburst.fields.2.levels.9": {
+      "bytes": 8,
+      "fnv": "430eab2feaaaa027",
+      "sum": 2.537109375,
+      "max": 1.0126953125
+    },
+    "stages.starburst.outlines": {
+      "bytes": 16,
+      "fnv": "88201fb960ff6465"
+    },
+    "stages.starburst.params": {
+      "bytes": 32,
+      "fnv": "4c2e7c48b490cfce"
+    },
+    "stages.starburst.texture.levels.0": {
+      "bytes": 2097152,
+      "fnv": "9bf533ede5708ba7",
+      "sum": 603799.4744644761,
+      "max": 16384.0
+    },
+    "stages.starburst.texture.levels.1": {
+      "bytes": 524288,
+      "fnv": "cc32917b865f0413",
+      "sum": 150957.07082349062,
+      "max": 13208.0
+    },
+    "stages.starburst.texture.levels.2": {
+      "bytes": 131072,
+      "fnv": "5485dd64dbf1a855",
+      "sum": 37734.45087361336,
+      "max": 5468.0
+    },
+    "stages.starburst.texture.levels.3": {
+      "bytes": 32768,
+      "fnv": "960e4b1767eb06ed",
+      "sum": 9433.726133227348,
+      "max": 1525.0
+    },
+    "stages.starburst.texture.levels.4": {
+      "bytes": 8192,
+      "fnv": "fa151c6f8c00d87a",
+      "sum": 2358.74741178751,
+      "max": 387.75
+    },
+    "stages.starburst.texture.levels.5": {
+      "bytes": 2048,
+      "fnv": "2be7871226836958",
+      "sum": 589.6845189332962,
+      "max": 97.6875
+    },
+    "stages.starburst.texture.levels.6": {
+      "bytes": 512,
+      "fnv": "5114777b21f4db5f",
+      "sum": 147.40386831760406,
+      "max": 24.484375
+    },
+    "stages.starburst.texture.levels.7": {
+      "bytes": 128,
+      "fnv": "2d59fe91edc7f2e5",
+      "sum": 36.85445016622543,
+      "max": 6.12890625
+    },
+    "stages.starburst.texture.levels.8": {
+      "bytes": 32,
+      "fnv": "c70c679c5cae048d",
+      "sum": 9.213623046875,
+      "max": 1.5322265625
+    },
+    "stages.starburst.texture.levels.9": {
+      "bytes": 8,
+      "fnv": "e1c2af5fd4487b2a",
+      "sum": 2.30322265625,
+      "max": 0.7685546875
+    },
+    "trace.encounters": {
+      "bytes": 4464,
+      "fnv": "c7041231394f4715"
+    },
+    "trace.lensInfo": {
+      "bytes": 96,
+      "fnv": "59a48cc2282fa171"
+    },
+    "trace.media": {
+      "bytes": 432,
+      "fnv": "0e084a95b00cb5f2"
+    },
+    "trace.surfaces": {
+      "bytes": 1760,
+      "fnv": "4bf5751c382616f5"
+    },
+    "trace.waves": {
+      "bytes": 48,
+      "fnv": "385cee90e059c3ee",
+      "sum": 4950.0,
+      "max": 700.0
+    },
+    "uniforms.gridParams": {
+      "bytes": 48,
+      "fnv": "3684304069a7ccfb"
+    },
+    "uniforms.irisParams": {
+      "bytes": 32,
+      "fnv": "7c12d45a8e5933ea"
+    }
+  },
+  "field": {
+    "emitters.kernels": {
+      "bytes": 288,
+      "fnv": "4e550e83a40e7ec4"
+    },
+    "emitters.table": {
+      "bytes": 256,
+      "fnv": "54d502520d96178a"
+    },
+    "meshes.table": {
+      "bytes": 66960,
+      "fnv": "1dd7fb0d6cd8940b"
+    },
+    "paths.table": {
+      "bytes": 896,
+      "fnv": "b4424510e9ea7243"
+    },
+    "stages.dust.lens.fractions": {
+      "bytes": 24992,
+      "fnv": "40c000979b8d6ede",
+      "sum": 1.5721856918447972,
+      "max": 0.026709118857979774
+    },
+    "stages.dust.lens.haloParams": {
+      "bytes": 32,
+      "fnv": "f5a9233bfea78e5d"
+    },
+    "stages.dust.lens.halos": {
+      "bytes": 192,
+      "fnv": "2173f197032360d8",
+      "sum": 36.56028342247009,
+      "max": 10.633965492248535
+    },
+    "stages.dust.lens.kernel.data": {
+      "bytes": 49152,
+      "fnv": "23ca6d8badba119a",
+      "sum": 13.669649806851563,
+      "max": 0.005117721389979124
+    },
+    "stages.dust.lens.scatter": {
+      "bytes": 55840,
+      "fnv": "d8f5b14257e5bbb9"
+    },
+    "stages.dust.lens.scatterParams": {
+      "bytes": 32,
+      "fnv": "fba8961aac2b5135"
+    },
+    "stages.dust.lens.waves": {
+      "bytes": 144,
+      "fnv": "f7fca2ed827ce28e",
+      "sum": 4952.999999989435,
+      "max": 700.0
+    },
+    "stages.dust.screen.cells": {
+      "bytes": 19664,
+      "fnv": "a3b733ae5cb96804"
+    },
+    "stages.dust.screen.discs": {
+      "bytes": 12880,
+      "fnv": "156730553cc58ee4",
+      "sum": 244.5576819529524,
+      "max": 1.0
+    },
+    "stages.dust.screen.params": {
+      "bytes": 80,
+      "fnv": "fc3b115d7e507b9d"
+    },
+    "stages.dust.screen.segs": {
+      "bytes": 1280,
+      "fnv": "e8484dbe79a8d3bf",
+      "sum": 54.26142249915574,
+      "max": 1.1287649869918823
+    },
+    "stages.glare.halos": {
+      "bytes": 96,
+      "fnv": "f1eda183bbde5067",
+      "sum": 19.998300075531006,
+      "max": 10.633965492248535
+    },
+    "stages.glare.kernel.data": {
+      "bytes": 4096,
+      "fnv": "d7efa915b8dd76ea",
+      "sum": 16.083385418257148,
+      "max": 0.07703643292188644
+    },
+    "stages.glare.params": {
+      "bytes": 48,
+      "fnv": "5a122f7fd01d0f8e"
+    },
+    "stages.lensBlur.atlas.data": {
+      "bytes": 257544,
+      "fnv": "2adb116bd94efb0c",
+      "sum": 189.00294721126556,
+      "max": 0.56494140625
+    },
+    "stages.lensBlur.taps": {
+      "bytes": 4088,
+      "fnv": "258b4f9ad556a044",
+      "sum": 4.0175226972192505e-42,
+      "max": 1.8216880036222622e-44
+    },
+    "stages.response.grainTable": {
+      "bytes": 1560,
+      "fnv": "f159e2fbe5354952",
+      "sum": 16.48921169541427,
+      "max": 0.36910519003868103
+    },
+    "stages.response.params": {
+      "bytes": 128,
+      "fnv": "bf3d76117839b474"
+    },
+    "stages.sensorDust.params": {
+      "bytes": 48,
+      "fnv": "ec698680750431a5"
+    },
+    "stages.sensorDust.particles": {
+      "bytes": 11680,
+      "fnv": "1ed02d8a1c8f2955",
+      "sum": -95.08441279549152,
+      "max": 17.907297134399414
+    },
+    "stages.sensorStage.bloom.core": {
+      "bytes": 64,
+      "fnv": "8b16d7b776587033",
+      "sum": 3253.719999987632,
+      "max": 1920.0
+    },
+    "stages.sensorStage.bloom.tail": {
+      "bytes": 64,
+      "fnv": "a6edf6e7a3db76bd",
+      "sum": 3256.320000011474,
+      "max": 1920.0
+    },
+    "stages.sensorStage.halation.params": {
+      "bytes": 16,
+      "fnv": "46029dd946b2451c"
+    },
+    "stages.sensorStage.halation.splats": {
+      "bytes": 144,
+      "fnv": "d8ff6dcce406e21c",
+      "sum": 6.439965046476573,
+      "max": 10.633965492248535
+    },
+    "stages.starburst.billboards": {
+      "bytes": 768,
+      "fnv": "d3dd1963a6cdcb15"
+    },
+    "stages.starburst.fields.0.levels.0": {
+      "bytes": 2097152,
+      "fnv": "2f8e188a1e284c95",
+      "sum": 662835.468352139,
+      "max": 16384.0
+    },
+    "stages.starburst.fields.0.levels.1": {
+      "bytes": 524288,
+      "fnv": "99b84fb2b7569831",
+      "sum": 165710.8561335206,
+      "max": 13496.0
+    },
+    "stages.starburst.fields.0.levels.2": {
+      "bytes": 131072,
+      "fnv": "e9ae6afb540bd626",
+      "sum": 41428.5519605875,
+      "max": 5772.0
+    },
+    "stages.starburst.fields.0.levels.3": {
+      "bytes": 32768,
+      "fnv": "1c46dd11ec9577f1",
+      "sum": 10355.916646182537,
+      "max": 1621.0
+    },
+    "stages.starburst.fields.0.levels.4": {
+      "bytes": 8192,
+      "fnv": "250b5ac4d7d8d9a5",
+      "sum": 2589.205683171749,
+      "max": 413.5
+    },
+    "stages.starburst.fields.0.levels.5": {
+      "bytes": 2048,
+      "fnv": "40eb6e4c666f2616",
+      "sum": 647.3540668487549,
+      "max": 104.25
+    },
+    "stages.starburst.fields.0.levels.6": {
+      "bytes": 512,
+      "fnv": "2d3e9c4600c65eab",
+      "sum": 161.82752472162247,
+      "max": 26.15625
+    },
+    "stages.starburst.fields.0.levels.7": {
+      "bytes": 128,
+      "fnv": "db543d02a4aa5286",
+      "sum": 40.457042813301086,
+      "max": 6.54296875
+    },
+    "stages.starburst.fields.0.levels.8": {
+      "bytes": 32,
+      "fnv": "b0ba5f6901235d8f",
+      "sum": 10.11376953125,
+      "max": 1.6357421875
+    },
+    "stages.starburst.fields.0.levels.9": {
+      "bytes": 8,
+      "fnv": "c369737ec4b7b505",
+      "sum": 2.5283203125,
+      "max": 0.84375
+    },
+    "stages.starburst.fields.1.levels.0": {
+      "bytes": 2097152,
+      "fnv": "d026734e90a2f76b",
+      "sum": 662013.7416514158,
+      "max": 16384.0
+    },
+    "stages.starburst.fields.1.levels.1": {
+      "bytes": 524288,
+      "fnv": "2c3cf43df5968639",
+      "sum": 165509.46028143167,
+      "max": 13544.0
+    },
+    "stages.starburst.fields.1.levels.2": {
+      "bytes": 131072,
+      "fnv": "c4e461a61b3cc32a",
+      "sum": 41375.65079885721,
+      "max": 5832.0
+    },
+    "stages.starburst.fields.1.levels.3": {
+      "bytes": 32768,
+      "fnv": "957d13894ade2a7d",
+      "sum": 10344.59262919426,
+      "max": 1640.0
+    },
+    "stages.starburst.fields.1.levels.4": {
+      "bytes": 8192,
+      "fnv": "00cc098990e2e094",
+      "sum": 2585.905879020691,
+      "max": 418.25
+    },
+    "stages.starburst.fields.1.levels.5": {
+      "bytes": 2048,
+      "fnv": "bf350ee4423926ae",
+      "sum": 646.5296165347099,
+      "max": 105.5
+    },
+    "stages.starburst.fields.1.levels.6": {
+      "bytes": 512,
+      "fnv": "a86e6e8102a7dd09",
+      "sum": 161.62776309251785,
+      "max": 26.453125
+    },
+    "stages.starburst.fields.1.levels.7": {
+      "bytes": 128,
+      "fnv": "1ca2e555735ec517",
+      "sum": 40.41024446487427,
+      "max": 6.62109375
+    },
+    "stages.starburst.fields.1.levels.8": {
+      "bytes": 32,
+      "fnv": "6d7bad6abb555275",
+      "sum": 10.102783203125,
+      "max": 1.6552734375
+    },
+    "stages.starburst.fields.1.levels.9": {
+      "bytes": 8,
+      "fnv": "caecf56314743dbf",
+      "sum": 2.525390625,
+      "max": 0.8427734375
+    },
+    "stages.starburst.fields.10.levels.0": {
+      "bytes": 2097152,
+      "fnv": "08b6fc8c873524dc",
+      "sum": 1058855.2745266557,
+      "max": 16384.0
+    },
+    "stages.starburst.fields.10.levels.1": {
+      "bytes": 524288,
+      "fnv": "d5d5d6f7a54788a7",
+      "sum": 264708.6407173276,
+      "max": 14848.0
+    },
+    "stages.starburst.fields.10.levels.2": {
+      "bytes": 131072,
+      "fnv": "88e4e1106f6555eb",
+      "sum": 66173.54385650158,
+      "max": 8304.0
+    },
+    "stages.starburst.fields.10.levels.3": {
+      "bytes": 32768,
+      "fnv": "1f1828f22c0ac291",
+      "sum": 16543.653005480766,
+      "max": 2386.0
+    },
+    "stages.starburst.fields.10.levels.4": {
+      "bytes": 8192,
+      "fnv": "a98f5694f83f24c9",
+      "sum": 4135.859928369522,
+      "max": 626.0
+    },
+    "stages.starburst.fields.10.levels.5": {
+      "bytes": 2048,
+      "fnv": "0ef80757e8fc76e5",
+      "sum": 1033.9424218535423,
+      "max": 159.125
+    },
+    "stages.starburst.fields.10.levels.6": {
+      "bytes": 512,
+      "fnv": "e00586b8952a46fc",
+      "sum": 258.5384296178818,
+      "max": 40.03125
+    },
+    "stages.starburst.fields.10.levels.7": {
+      "bytes": 128,
+      "fnv": "e164466c572b4aee",
+      "sum": 64.62962365150452,
+      "max": 10.0234375
+    },
+    "stages.starburst.fields.10.levels.8": {
+      "bytes": 32,
+      "fnv": "55b5ca94936abc80",
+      "sum": 16.15625,
+      "max": 2.505859375
+    },
+    "stages.starburst.fields.10.levels.9": {
+      "bytes": 8,
+      "fnv": "677f16e3fc10184c",
+      "sum": 4.0390625,
+      "max": 1.3486328125
+    },
+    "stages.starburst.fields.11.levels.0": {
+      "bytes": 2097152,
+      "fnv": "d3f4930a36d5842f",
+      "sum": 1049109.5489256382,
+      "max": 16384.0
+    },
+    "stages.starburst.fields.11.levels.1": {
+      "bytes": 524288,
+      "fnv": "d1620c3772007206",
+      "sum": 262275.00186783075,
+      "max": 14728.0
+    },
+    "stages.starburst.fields.11.levels.2": {
+      "bytes": 131072,
+      "fnv": "17ceefcfdbbd3b4e",
+      "sum": 65568.87915354967,
+      "max": 8328.0
+    },
+    "stages.starburst.fields.11.levels.3": {
+      "bytes": 32768,
+      "fnv": "9614bb14897f82af",
+      "sum": 16392.453209996223,
+      "max": 2398.0
+    },
+    "stages.starburst.fields.11.levels.4": {
+      "bytes": 8192,
+      "fnv": "e1057a6f29e24f51",
+      "sum": 4097.675672292709,
+      "max": 629.0
+    },
+    "stages.starburst.fields.11.levels.5": {
+      "bytes": 2048,
+      "fnv": "ab919cfc70d33c80",
+      "sum": 1024.5765219330788,
+      "max": 159.875
+    },
+    "stages.starburst.fields.11.levels.6": {
+      "bytes": 512,
+      "fnv": "24535611eb19806f",
+      "sum": 256.11377143859863,
+      "max": 40.21875
+    },
+    "stages.starburst.fields.11.levels.7": {
+      "bytes": 128,
+      "fnv": "04099c1855de78ca",
+      "sum": 64.02422887086868,
+      "max": 10.0703125
+    },
+    "stages.starburst.fields.11.levels.8": {
+      "bytes": 32,
+      "fnv": "8d2febdc6b51029a",
+      "sum": 16.008056640625,
+      "max": 2.51953125
+    },
+    "stages.starburst.fields.11.levels.9": {
+      "bytes": 8,
+      "fnv": "c7fba7b6d53f99ac",
+      "sum": 4.001953125,
+      "max": 1.3359375
+    },
+    "stages.starburst.fields.2.levels.0": {
+      "bytes": 2097152,
+      "fnv": "88bef143c93bf771",
+      "sum": 680031.2044677138,
+      "max": 16384.0
+    },
+    "stages.starburst.fields.2.levels.1": {
+      "bytes": 524288,
+      "fnv": "56eba3f7647d6afa",
+      "sum": 170010.42866241932,
+      "max": 13632.0
+    },
+    "stages.starburst.fields.2.levels.2": {
+      "bytes": 131072,
+      "fnv": "8a44f2d34dab61c4",
+      "sum": 42499.647999703884,
+      "max": 5916.0
+    },
+    "stages.starburst.fields.2.levels.3": {
+      "bytes": 32768,
+      "fnv": "1a6fcd13fe26bae1",
+      "sum": 10625.182516932487,
+      "max": 1666.0
+    },
+    "stages.starburst.fields.2.levels.4": {
+      "bytes": 8192,
+      "fnv": "3c91e3319090bf38",
+      "sum": 2656.388053536415,
+      "max": 425.25
+    },
+    "stages.starburst.fields.2.levels.5": {
+      "bytes": 2048,
+      "fnv": "ea9ff628a72d7426",
+      "sum": 664.0829876065254,
+      "max": 107.25
+    },
+    "stages.starburst.fields.2.levels.6": {
+      "bytes": 512,
+      "fnv": "8f88a733dfb13742",
+      "sum": 166.0235617160797,
+      "max": 26.90625
+    },
+    "stages.starburst.fields.2.levels.7": {
+      "bytes": 128,
+      "fnv": "25104e9826465620",
+      "sum": 41.50599354505539,
+      "max": 6.734375
+    },
+    "stages.starburst.fields.2.levels.8": {
+      "bytes": 32,
+      "fnv": "53613324784c9ffd",
+      "sum": 10.37646484375,
+      "max": 1.68359375
+    },
+    "stages.starburst.fields.2.levels.9": {
+      "bytes": 8,
+      "fnv": "174665d0dc548488",
+      "sum": 2.59423828125,
+      "max": 0.86572265625
+    },
+    "stages.starburst.fields.3.levels.0": {
+      "bytes": 2097152,
+      "fnv": "408a7070d3751327",
+      "sum": 678667.0329007506,
+      "max": 16384.0
+    },
+    "stages.starburst.fields.3.levels.1": {
+      "bytes": 524288,
+      "fnv": "578deb38ba54b52e",
+      "sum": 169671.5420523882,
+      "max": 13688.0
+    },
+    "stages.starburst.fields.3.levels.2": {
+      "bytes": 131072,
+      "fnv": "158a930d407b6ea3",
+      "sum": 42414.44464081526,
+      "max": 5976.0
+    },
+    "stages.starburst.fields.3.levels.3": {
+      "bytes": 32768,
+      "fnv": "e0cac67e00aaef4d",
+      "sum": 10603.056222617626,
+      "max": 1684.0
+    },
+    "stages.starburst.fields.3.levels.4": {
+      "bytes": 8192,
+      "fnv": "c943b26d50592f47",
+      "sum": 2650.776190340519,
+      "max": 430.0
+    },
+    "stages.starburst.fields.3.levels.5": {
+      "bytes": 2048,
+      "fnv": "361efbb49f819958",
+      "sum": 662.7182196378708,
+      "max": 108.5
+    },
+    "stages.starburst.fields.3.levels.6": {
+      "bytes": 512,
+      "fnv": "39fec796d4ba02ac",
+      "sum": 165.68384909629822,
+      "max": 27.21875
+    },
+    "stages.starburst.fields.3.levels.7": {
+      "bytes": 128,
+      "fnv": "f8d46f05c1f09615",
+      "sum": 41.42209368944168,
+      "max": 6.80859375
+    },
+    "stages.starburst.fields.3.levels.8": {
+      "bytes": 32,
+      "fnv": "62afac41255dcc98",
+      "sum": 10.35498046875,
+      "max": 1.7021484375
+    },
+    "stages.starburst.fields.3.levels.9": {
+      "bytes": 8,
+      "fnv": "ad1f52b9fbbdffec",
+      "sum": 2.58837890625,
+      "max": 0.86376953125
+    },
+    "stages.starburst.fields.4.levels.0": {
+      "bytes": 2097152,
+      "fnv": "13d1f907dff720a9",
+      "sum": 807730.2605847716,
+      "max": 16384.0
+    },
+    "stages.starburst.fields.4.levels.1": {
+      "bytes": 524288,
+      "fnv": "57c47ebf8b74eac1",
+      "sum": 201929.7071658373,
+      "max": 14312.0
+    },
+    "stages.starburst.fields.4.levels.2": {
+      "bytes": 131072,
+      "fnv": "a32ed7c0e4ab9401",
+      "sum": 50483.73027175665,
+      "max": 6776.0
+    },
+    "stages.starburst.fields.4.levels.3": {
+      "bytes": 32768,
+      "fnv": "8e6ccb4b547290a5",
+      "sum": 12620.117229938507,
+      "max": 1920.0
+    },
+    "stages.starburst.fields.4.levels.4": {
+      "bytes": 8192,
+      "fnv": "6b24e6d7ba5ba3ce",
+      "sum": 3155.152158856392,
+      "max": 493.75
+    },
+    "stages.starburst.fields.4.levels.5": {
+      "bytes": 2048,
+      "fnv": "62e4c8f5b9345edd",
+      "sum": 788.8333225846291,
+      "max": 124.875
+    },
+    "stages.starburst.fields.4.levels.6": {
+      "bytes": 512,
+      "fnv": "99937773db99870b",
+      "sum": 197.2076706290245,
+      "max": 31.34375
+    },
+    "stages.starburst.fields.4.levels.7": {
+      "bytes": 128,
+      "fnv": "58175a0435a97bd5",
+      "sum": 49.30765253305435,
+      "max": 7.84765625
+    },
+    "stages.starburst.fields.4.levels.8": {
+      "bytes": 32,
+      "fnv": "70a396cac445d710",
+      "sum": 12.325927734375,
+      "max": 1.9619140625
+    },
+    "stages.starburst.fields.4.levels.9": {
+      "bytes": 8,
+      "fnv": "928d945e6a7e46a2",
+      "sum": 3.0810546875,
+      "max": 1.0283203125
+    },
+    "stages.starburst.fields.5.levels.0": {
+      "bytes": 2097152,
+      "fnv": "1b2f53b6a1fa32b5",
+      "sum": 806967.1007495522,
+      "max": 16384.0
+    },
+    "stages.starburst.fields.5.levels.1": {
+      "bytes": 524288,
+      "fnv": "80298a5ade43a55b",
+      "sum": 201745.26948595047,
+      "max": 14384.0
+    },
+    "stages.starburst.fields.5.levels.2": {
+      "bytes": 131072,
+      "fnv": "5f425125d1c4feb4",
+      "sum": 50435.93965822458,
+      "max": 6864.0
+    },
+    "stages.starburst.fields.5.levels.3": {
+      "bytes": 32768,
+      "fnv": "7551b22294dc5967",
+      "sum": 12609.62822407484,
+      "max": 1946.0
+    },
+    "stages.starburst.fields.5.levels.4": {
+      "bytes": 8192,
+      "fnv": "d4c7167f91533906",
+      "sum": 3152.3157928586006,
+      "max": 500.75
+    },
+    "stages.starburst.fields.5.levels.5": {
+      "bytes": 2048,
+      "fnv": "e006d549b5283976",
+      "sum": 788.0266491174698,
+      "max": 126.625
+    },
+    "stages.starburst.fields.5.levels.6": {
+      "bytes": 512,
+      "fnv": "05ae41bdd633f0e9",
+      "sum": 197.01297628879547,
+      "max": 31.796875
+    },
+    "stages.starburst.fields.5.levels.7": {
+      "bytes": 128,
+      "fnv": "f24b96ba404aa2d0",
+      "sum": 49.255020678043365,
+      "max": 7.9609375
+    },
+    "stages.starburst.fields.5.levels.8": {
+      "bytes": 32,
+      "fnv": "5d0600eb5713646d",
+      "sum": 12.313232421875,
+      "max": 1.990234375
+    },
+    "stages.starburst.fields.5.levels.9": {
+      "bytes": 8,
+      "fnv": "ef85ff233b14af37",
+      "sum": 3.078125,
+      "max": 1.02734375
+    },
+    "stages.starburst.fields.6.levels.0": {
+      "bytes": 2097152,
+      "fnv": "83c8a663f5449674",
+      "sum": 846355.210332334,
+      "max": 16384.0
+    },
+    "stages.starburst.fields.6.levels.1": {
+      "bytes": 524288,
+      "fnv": "6eff87bce398a8d3",
+      "sum": 211575.5939155221,
+      "max": 14472.0
+    },
+    "stages.starburst.fields.6.levels.2": {
+      "bytes": 131072,
+      "fnv": "6bea143333eee9ea",
+      "sum": 52895.60945892334,
+      "max": 7024.0
+    },
+    "stages.starburst.fields.6.levels.3": {
+      "bytes": 32768,
+      "fnv": "b49f544654afdb93",
+      "sum": 13224.996717631817,
+      "max": 1993.0
+    },
+    "stages.starburst.fields.6.levels.4": {
+      "bytes": 8192,
+      "fnv": "959f08b84a8da364",
+      "sum": 3305.8795697689056,
+      "max": 513.5
+    },
+    "stages.starburst.fields.6.levels.5": {
+      "bytes": 2048,
+      "fnv": "35dea2666aa63190",
+      "sum": 826.4740248918533,
+      "max": 130.0
+    },
+    "stages.starburst.fields.6.levels.6": {
+      "bytes": 512,
+      "fnv": "5d8d3629fc84a71a",
+      "sum": 206.63542705774307,
+      "max": 32.65625
+    },
+    "stages.starburst.fields.6.levels.7": {
+      "bytes": 128,
+      "fnv": "2d48570cd9299584",
+      "sum": 51.66443693637848,
+      "max": 8.171875
+    },
+    "stages.starburst.fields.6.levels.8": {
+      "bytes": 32,
+      "fnv": "ce4a06f58a3f6b9e",
+      "sum": 12.91552734375,
+      "max": 2.04296875
+    },
+    "stages.starburst.fields.6.levels.9": {
+      "bytes": 8,
+      "fnv": "52bc61b4eb9dafcc",
+      "sum": 3.2275390625,
+      "max": 1.0771484375
+    },
+    "stages.starburst.fields.7.levels.0": {
+      "bytes": 2097152,
+      "fnv": "aadf04a58a6623c3",
+      "sum": 845637.5794353485,
+      "max": 16384.0
+    },
+    "stages.starburst.fields.7.levels.1": {
+      "bytes": 524288,
+      "fnv": "83532a72a9adb5ad",
+      "sum": 211413.51036065817,
+      "max": 14544.0
+    },
+    "stages.starburst.fields.7.levels.2": {
+      "bytes": 131072,
+      "fnv": "67d084e7124d1268",
+      "sum": 52855.51281166077,
+      "max": 7124.0
+    },
+    "stages.starburst.fields.7.levels.3": {
+      "bytes": 32768,
+      "fnv": "2e6b62f5d0308d28",
+      "sum": 13213.146671831608,
+      "max": 2023.0
+    },
+    "stages.starburst.fields.7.levels.4": {
+      "bytes": 8192,
+      "fnv": "c05f270604ef9fda",
+      "sum": 3303.2449739575386,
+      "max": 521.5
+    },
+    "stages.starburst.fields.7.levels.5": {
+      "bytes": 2048,
+      "fnv": "8f5ae4e081bce627",
+      "sum": 825.9596595168114,
+      "max": 132.0
+    },
+    "stages.starburst.fields.7.levels.6": {
+      "bytes": 512,
+      "fnv": "05d66d8ece2fd8ee",
+      "sum": 206.4452052116394,
+      "max": 33.15625
+    },
+    "stages.starburst.fields.7.levels.7": {
+      "bytes": 128,
+      "fnv": "bff5aff0ab0d3d3d",
+      "sum": 51.6176700592041,
+      "max": 8.296875
+    },
+    "stages.starburst.fields.7.levels.8": {
+      "bytes": 32,
+      "fnv": "af5f5456fd6d21f7",
+      "sum": 12.904296875,
+      "max": 2.07421875
+    },
+    "stages.starburst.fields.7.levels.9": {
+      "bytes": 8,
+      "fnv": "f32874c0df92c767",
+      "sum": 3.2265625,
+      "max": 1.0771484375
+    },
+    "stages.starburst.fields.8.levels.0": {
+      "bytes": 2097152,
+      "fnv": "e91053ca01e9a927",
+      "sum": 1003323.5558873415,
+      "max": 16384.0
+    },
+    "stages.starburst.fields.8.levels.1": {
+      "bytes": 524288,
+      "fnv": "3fa37a382311b6b3",
+      "sum": 250834.80721533298,
+      "max": 14944.0
+    },
+    "stages.starburst.fields.8.levels.2": {
+      "bytes": 131072,
+      "fnv": "507c7cd175ed1536",
+      "sum": 62701.387794435024,
+      "max": 8008.0
+    },
+    "stages.starburst.fields.8.levels.3": {
+      "bytes": 32768,
+      "fnv": "372244d1ba0e573b",
+      "sum": 15675.909633219242,
+      "max": 2288.0
+    },
+    "stages.starburst.fields.8.levels.4": {
+      "bytes": 8192,
+      "fnv": "a1257df1abdc8988",
+      "sum": 3919.3621344566345,
+      "max": 596.5
+    },
+    "stages.starburst.fields.8.levels.5": {
+      "bytes": 2048,
+      "fnv": "c3602fcb6b309180",
+      "sum": 979.7662981152534,
+      "max": 151.375
+    },
+    "stages.starburst.fields.8.levels.6": {
+      "bytes": 512,
+      "fnv": "bec8675b3fc783f0",
+      "sum": 244.93863677978516,
+      "max": 38.0625
+    },
+    "stages.starburst.fields.8.levels.7": {
+      "bytes": 128,
+      "fnv": "14af47d10b2e7bc6",
+      "sum": 61.23226618766785,
+      "max": 9.53125
+    },
+    "stages.starburst.fields.8.levels.8": {
+      "bytes": 32,
+      "fnv": "a25e9fe9dc6f9264",
+      "sum": 15.3076171875,
+      "max": 2.3828125
+    },
+    "stages.starburst.fields.8.levels.9": {
+      "bytes": 8,
+      "fnv": "faaf7dd4b8429161",
+      "sum": 3.8271484375,
+      "max": 1.27734375
+    },
+    "stages.starburst.fields.9.levels.0": {
+      "bytes": 2097152,
+      "fnv": "a9997e552c61cb72",
+      "sum": 992309.4744727612,
+      "max": 16384.0
+    },
+    "stages.starburst.fields.9.levels.1": {
+      "bytes": 524288,
+      "fnv": "541bc66783c304a4",
+      "sum": 248079.5794404745,
+      "max": 14816.0
+    },
+    "stages.starburst.fields.9.levels.2": {
+      "bytes": 131072,
+      "fnv": "c628cd79e3f23cd9",
+      "sum": 62018.936700463295,
+      "max": 8028.0
+    },
+    "stages.starburst.fields.9.levels.3": {
+      "bytes": 32768,
+      "fnv": "37577161f631655e",
+      "sum": 15503.238427221775,
+      "max": 2298.0
+    },
+    "stages.starburst.fields.9.levels.4": {
+      "bytes": 8192,
+      "fnv": "3cf3c28551a881da",
+      "sum": 3876.2470104694366,
+      "max": 599.5
+    },
+    "stages.starburst.fields.9.levels.5": {
+      "bytes": 2048,
+      "fnv": "3085888cc656d2c0",
+      "sum": 969.0770568847656,
+      "max": 152.125
+    },
+    "stages.starburst.fields.9.levels.6": {
+      "bytes": 512,
+      "fnv": "72407ec935552236",
+      "sum": 242.27299469709396,
+      "max": 38.28125
+    },
+    "stages.starburst.fields.9.levels.7": {
+      "bytes": 128,
+      "fnv": "354bdea337c4a544",
+      "sum": 60.568423807621,
+      "max": 9.578125
+    },
+    "stages.starburst.fields.9.levels.8": {
+      "bytes": 32,
+      "fnv": "a9b26116c225d914",
+      "sum": 15.140625,
+      "max": 2.39453125
+    },
+    "stages.starburst.fields.9.levels.9": {
+      "bytes": 8,
+      "fnv": "6ab9f428102aa406",
+      "sum": 3.78515625,
+      "max": 1.263671875
+    },
+    "stages.starburst.outlines": {
+      "bytes": 16,
+      "fnv": "88201fb960ff6465"
+    },
+    "stages.starburst.params": {
+      "bytes": 32,
+      "fnv": "4c2e7c48b490cfce"
+    },
+    "stages.starburst.texture.levels.0": {
+      "bytes": 2097152,
+      "fnv": "9bf533ede5708ba7",
+      "sum": 603799.4744644761,
+      "max": 16384.0
+    },
+    "stages.starburst.texture.levels.1": {
+      "bytes": 524288,
+      "fnv": "cc32917b865f0413",
+      "sum": 150957.07082349062,
+      "max": 13208.0
+    },
+    "stages.starburst.texture.levels.2": {
+      "bytes": 131072,
+      "fnv": "5485dd64dbf1a855",
+      "sum": 37734.45087361336,
+      "max": 5468.0
+    },
+    "stages.starburst.texture.levels.3": {
+      "bytes": 32768,
+      "fnv": "960e4b1767eb06ed",
+      "sum": 9433.726133227348,
+      "max": 1525.0
+    },
+    "stages.starburst.texture.levels.4": {
+      "bytes": 8192,
+      "fnv": "fa151c6f8c00d87a",
+      "sum": 2358.74741178751,
+      "max": 387.75
+    },
+    "stages.starburst.texture.levels.5": {
+      "bytes": 2048,
+      "fnv": "2be7871226836958",
+      "sum": 589.6845189332962,
+      "max": 97.6875
+    },
+    "stages.starburst.texture.levels.6": {
+      "bytes": 512,
+      "fnv": "5114777b21f4db5f",
+      "sum": 147.40386831760406,
+      "max": 24.484375
+    },
+    "stages.starburst.texture.levels.7": {
+      "bytes": 128,
+      "fnv": "2d59fe91edc7f2e5",
+      "sum": 36.85445016622543,
+      "max": 6.12890625
+    },
+    "stages.starburst.texture.levels.8": {
+      "bytes": 32,
+      "fnv": "c70c679c5cae048d",
+      "sum": 9.213623046875,
+      "max": 1.5322265625
+    },
+    "stages.starburst.texture.levels.9": {
+      "bytes": 8,
+      "fnv": "e1c2af5fd4487b2a",
+      "sum": 2.30322265625,
+      "max": 0.7685546875
+    },
+    "trace.encounters": {
+      "bytes": 4464,
+      "fnv": "c7041231394f4715"
+    },
+    "trace.lensInfo": {
+      "bytes": 96,
+      "fnv": "59a48cc2282fa171"
+    },
+    "trace.media": {
+      "bytes": 432,
+      "fnv": "0e084a95b00cb5f2"
+    },
+    "trace.surfaces": {
+      "bytes": 1760,
+      "fnv": "4bf5751c382616f5"
+    },
+    "trace.waves": {
+      "bytes": 48,
+      "fnv": "385cee90e059c3ee",
+      "sum": 4950.0,
+      "max": 700.0
+    },
+    "uniforms.gridParams": {
+      "bytes": 48,
+      "fnv": "3684304069a7ccfb"
+    },
+    "uniforms.irisParams": {
+      "bytes": 32,
+      "fnv": "7c12d45a8e5933ea"
+    }
+  },
+  "edge": {
+    "emitters.kernels": {
+      "bytes": 256,
+      "fnv": "b9fe4f9177da3b65"
+    },
+    "emitters.table": {
+      "bytes": 256,
+      "fnv": "0408e9147e84b1ed"
+    },
+    "meshes.table": {
+      "bytes": 41472,
+      "fnv": "99def124d3af4332"
+    },
+    "paths.table": {
+      "bytes": 1008,
+      "fnv": "55a5b3cce307aef6"
+    },
+    "stages.dust.lens.fractions": {
+      "bytes": 1120,
+      "fnv": "b5294187166b91a9",
+      "sum": 0.6909353860664851,
+      "max": 0.03396950289607048
+    },
+    "stages.dust.lens.haloParams": {
+      "bytes": 32,
+      "fnv": "f5a9233bfea78e5d"
+    },
+    "stages.dust.lens.halos": {
+      "bytes": 64,
+      "fnv": "65f6e53d1fa59f21",
+      "sum": 6.161838531494141,
+      "max": 4.846474647521973
+    },
+    "stages.dust.lens.kernel.data": {
+      "bytes": 16384,
+      "fnv": "36239b6277fe775c",
+      "sum": 4.595524193833764,
+      "max": 0.004544530529528856
+    },
+    "stages.dust.lens.scatter": {
+      "bytes": 2480,
+      "fnv": "9feba16c334e6488"
+    },
+    "stages.dust.lens.scatterParams": {
+      "bytes": 32,
+      "fnv": "fba8961aac2b5135"
+    },
+    "stages.dust.lens.waves": {
+      "bytes": 144,
+      "fnv": "f7fca2ed827ce28e",
+      "sum": 4952.999999989435,
+      "max": 700.0
+    },
+    "stages.dust.screen.cells": {
+      "bytes": 19664,
+      "fnv": "a3b733ae5cb96804"
+    },
+    "stages.dust.screen.discs": {
+      "bytes": 12880,
+      "fnv": "156730553cc58ee4",
+      "sum": 244.5576819529524,
+      "max": 1.0
+    },
+    "stages.dust.screen.params": {
+      "bytes": 80,
+      "fnv": "dc4e79623617e83a"
+    },
+    "stages.dust.screen.segs": {
+      "bytes": 1280,
+      "fnv": "e8484dbe79a8d3bf",
+      "sum": 54.26142249915574,
+      "max": 1.1287649869918823
+    },
+    "stages.edgeScatter.params": {
+      "bytes": 16,
+      "fnv": "c67454470b4d92f5"
+    },
+    "stages.edgeScatter.splats": {
+      "bytes": 6592,
+      "fnv": "81a5130c62e641c8",
+      "sum": 1838.7035328755665,
+      "max": 23.410572052001953
+    },
+    "stages.glare.halos": {
+      "bytes": 64,
+      "fnv": "86bee81cff5bfc0c",
+      "sum": 9.065339803695679,
+      "max": 14.409730911254883
+    },
+    "stages.glare.kernel.data": {
+      "bytes": 4096,
+      "fnv": "d7efa915b8dd76ea",
+      "sum": 16.083385418257148,
+      "max": 0.07703643292188644
+    },
+    "stages.glare.params": {
+      "bytes": 48,
+      "fnv": "ce8ba9ccd609bd6c"
+    },
+    "stages.lensBlur.atlas.data": {
+      "bytes": 170856,
+      "fnv": "7fb01de09a003acf",
+      "sum": 188.99936866760254,
+      "max": 0.8603515625
+    },
+    "stages.lensBlur.taps": {
+      "bytes": 2712,
+      "fnv": "cfa51784a1c2ada2",
+      "sum": 2.6568618883598532e-42,
+      "max": 1.961817850054744e-44
+    },
+    "stages.response.grainTable": {
+      "bytes": 1560,
+      "fnv": "f159e2fbe5354952",
+      "sum": 16.48921169541427,
+      "max": 0.36910519003868103
+    },
+    "stages.response.params": {
+      "bytes": 128,
+      "fnv": "bf3d76117839b474"
+    },
+    "stages.sensorDust.params": {
+      "bytes": 48,
+      "fnv": "424db876d5b538d6"
+    },
+    "stages.sensorDust.particles": {
+      "bytes": 11680,
+      "fnv": "1ed02d8a1c8f2955",
+      "sum": -95.08441279549152,
+      "max": 17.907297134399414
+    },
+    "stages.sensorStage.bloom.core": {
+      "bytes": 64,
+      "fnv": "8b16d7b776587033",
+      "sum": 3253.719999987632,
+      "max": 1920.0
+    },
+    "stages.sensorStage.bloom.tail": {
+      "bytes": 64,
+      "fnv": "a6edf6e7a3db76bd",
+      "sum": 3256.320000011474,
+      "max": 1920.0
+    },
+    "stages.sensorStage.halation.params": {
+      "bytes": 16,
+      "fnv": "46029dd946b2451c"
+    },
+    "stages.sensorStage.halation.splats": {
+      "bytes": 48,
+      "fnv": "f5c335f8ef68d706",
+      "sum": -6.0263464115560055,
+      "max": 3.8631248474121094
+    },
+    "stages.starburst.billboards": {
+      "bytes": 64,
+      "fnv": "e7925a3d6a610f1c"
+    },
+    "stages.starburst.outlines": {
+      "bytes": 16,
+      "fnv": "88201fb960ff6465"
+    },
+    "stages.starburst.params": {
+      "bytes": 32,
+      "fnv": "1391d7bff2e6993c"
+    },
+    "stages.starburst.texture.levels.0": {
+      "bytes": 2097152,
+      "fnv": "fda7aac2ddbe44fd",
+      "sum": 485271.47867643833,
+      "max": 16384.0
+    },
+    "stages.starburst.texture.levels.1": {
+      "bytes": 524288,
+      "fnv": "6ea376cf96a49098",
+      "sum": 121313.59933054447,
+      "max": 9808.0
+    },
+    "stages.starburst.texture.levels.2": {
+      "bytes": 131072,
+      "fnv": "e26c14cbf5b34201",
+      "sum": 30329.560991823673,
+      "max": 3130.0
+    },
+    "stages.starburst.texture.levels.3": {
+      "bytes": 32768,
+      "fnv": "19e27a66bf09eb80",
+      "sum": 7582.513656318188,
+      "max": 831.0
+    },
+    "stages.starburst.texture.levels.4": {
+      "bytes": 8192,
+      "fnv": "f5e72a029f909d4a",
+      "sum": 1895.7081136703491,
+      "max": 212.625
+    },
+    "stages.starburst.texture.levels.5": {
+      "bytes": 2048,
+      "fnv": "2aa7ff529cfdc65b",
+      "sum": 473.9406026005745,
+      "max": 53.71875
+    },
+    "stages.starburst.texture.levels.6": {
+      "bytes": 512,
+      "fnv": "ed96363812b20ae7",
+      "sum": 118.47577226161957,
+      "max": 13.5
+    },
+    "stages.starburst.texture.levels.7": {
+      "bytes": 128,
+      "fnv": "1239fb7127d7e2c7",
+      "sum": 29.62043070793152,
+      "max": 3.37890625
+    },
+    "stages.starburst.texture.levels.8": {
+      "bytes": 32,
+      "fnv": "61248532d2cf78e4",
+      "sum": 7.40478515625,
+      "max": 0.8447265625
+    },
+    "stages.starburst.texture.levels.9": {
+      "bytes": 8,
+      "fnv": "90580ecb8c86d022",
+      "sum": 1.85107421875,
+      "max": 0.61767578125
+    },
+    "trace.encounters": {
+      "bytes": 4912,
+      "fnv": "4b67c8fc33184cae"
+    },
+    "trace.lensInfo": {
+      "bytes": 96,
+      "fnv": "79bf8f2b3d19e976"
+    },
+    "trace.media": {
+      "bytes": 432,
+      "fnv": "0e084a95b00cb5f2"
+    },
+    "trace.surfaces": {
+      "bytes": 2240,
+      "fnv": "6fef1ceef9a18a98"
+    },
+    "trace.waves": {
+      "bytes": 48,
+      "fnv": "385cee90e059c3ee",
+      "sum": 4950.0,
+      "max": 700.0
+    },
+    "uniforms.gridParams": {
+      "bytes": 48,
+      "fnv": "47ace81bc3dd8b36"
+    },
+    "uniforms.irisParams": {
+      "bytes": 32,
+      "fnv": "b763bad857b08029"
+    }
+  },
+  "many": {
+    "emitters.kernels": {
+      "bytes": 6144,
+      "fnv": "bfea130e401e8b25"
+    },
+    "emitters.table": {
+      "bytes": 3072,
+      "fnv": "fd50bcc6a0ecaa99"
+    },
+    "meshes.table": {
+      "bytes": 1429056,
+      "fnv": "89df1926ddebb215"
+    },
+    "paths.table": {
+      "bytes": 896,
+      "fnv": "b4424510e9ea7243"
+    },
+    "stages.dust.lens.fractions": {
+      "bytes": 527904,
+      "fnv": "1153df0abd44547c",
+      "sum": 29.55583149933817,
+      "max": 0.02647060714662075
+    },
+    "stages.dust.lens.haloParams": {
+      "bytes": 32,
+      "fnv": "f5a9233bfea78e5d"
+    },
+    "stages.dust.lens.halos": {
+      "bytes": 4096,
+      "fnv": "b788de4d57c1f46d",
+      "sum": 211.90175095945597,
+      "max": 15.170187950134277
+    },
+    "stages.dust.lens.kernel.data": {
+      "bytes": 1048576,
+      "fnv": "f63ec0a1e4a4110a",
+      "sum": 295.85201635002363,
+      "max": 0.005178029648959637
+    },
+    "stages.dust.lens.scatter": {
+      "bytes": 1183200,
+      "fnv": "4890366a6caed7ed"
+    },
+    "stages.dust.lens.scatterParams": {
+      "bytes": 32,
+      "fnv": "fba8961aac2b5135"
+    },
+    "stages.dust.lens.waves": {
+      "bytes": 144,
+      "fnv": "f7fca2ed827ce28e",
+      "sum": 4952.999999989435,
+      "max": 700.0
+    },
+    "stages.dust.screen.cells": {
+      "bytes": 19664,
+      "fnv": "a3b733ae5cb96804"
+    },
+    "stages.dust.screen.discs": {
+      "bytes": 12880,
+      "fnv": "156730553cc58ee4",
+      "sum": 244.5576819529524,
+      "max": 1.0
+    },
+    "stages.dust.screen.params": {
+      "bytes": 80,
+      "fnv": "fc3b115d7e507b9d"
+    },
+    "stages.dust.screen.segs": {
+      "bytes": 1280,
+      "fnv": "e8484dbe79a8d3bf",
+      "sum": 54.26142249915574,
+      "max": 1.1287649869918823
+    },
+    "stages.glare.halos": {
+      "bytes": 2048,
+      "fnv": "c89ebcbdff8a49a0",
+      "sum": 113.0234100855887,
+      "max": 15.170187950134277
+    },
+    "stages.glare.kernel.data": {
+      "bytes": 4096,
+      "fnv": "d7efa915b8dd76ea",
+      "sum": 16.083385418257148,
+      "max": 0.07703643292188644
+    },
+    "stages.glare.params": {
+      "bytes": 48,
+      "fnv": "049608c713314a8d"
+    },
+    "stages.lensBlur.atlas.data": {
+      "bytes": 257544,
+      "fnv": "2adb116bd94efb0c",
+      "sum": 189.00294721126556,
+      "max": 0.56494140625
+    },
+    "stages.lensBlur.taps": {
+      "bytes": 4088,
+      "fnv": "258b4f9ad556a044",
+      "sum": 4.0175226972192505e-42,
+      "max": 1.8216880036222622e-44
+    },
+    "stages.response.grainTable": {
+      "bytes": 1560,
+      "fnv": "f159e2fbe5354952",
+      "sum": 16.48921169541427,
+      "max": 0.36910519003868103
+    },
+    "stages.response.params": {
+      "bytes": 128,
+      "fnv": "bf3d76117839b474"
+    },
+    "stages.sensorDust.params": {
+      "bytes": 48,
+      "fnv": "ec698680750431a5"
+    },
+    "stages.sensorDust.particles": {
+      "bytes": 11680,
+      "fnv": "1ed02d8a1c8f2955",
+      "sum": -95.08441279549152,
+      "max": 17.907297134399414
+    },
+    "stages.sensorStage.bloom.core": {
+      "bytes": 64,
+      "fnv": "8b16d7b776587033",
+      "sum": 3253.719999987632,
+      "max": 1920.0
+    },
+    "stages.sensorStage.bloom.tail": {
+      "bytes": 64,
+      "fnv": "a6edf6e7a3db76bd",
+      "sum": 3256.320000011474,
+      "max": 1920.0
+    },
+    "stages.sensorStage.halation.params": {
+      "bytes": 16,
+      "fnv": "46029dd946b2451c"
+    },
+    "stages.sensorStage.halation.splats": {
+      "bytes": 3072,
+      "fnv": "c17d7e4441569f2b",
+      "sum": 333.81153066584375,
+      "max": 15.170187950134277
+    },
+    "stages.starburst.billboards": {
+      "bytes": 4096,
+      "fnv": "5edd74d4fb9118bb"
+    },
+    "stages.starburst.outlines": {
+      "bytes": 16,
+      "fnv": "88201fb960ff6465"
+    },
+    "stages.starburst.params": {
+      "bytes": 32,
+      "fnv": "4c2e7c48b490cfce"
+    },
+    "stages.starburst.texture.levels.0": {
+      "bytes": 2097152,
+      "fnv": "9bf533ede5708ba7",
+      "sum": 603799.4744644761,
+      "max": 16384.0
+    },
+    "stages.starburst.texture.levels.1": {
+      "bytes": 524288,
+      "fnv": "cc32917b865f0413",
+      "sum": 150957.07082349062,
+      "max": 13208.0
+    },
+    "stages.starburst.texture.levels.2": {
+      "bytes": 131072,
+      "fnv": "5485dd64dbf1a855",
+      "sum": 37734.45087361336,
+      "max": 5468.0
+    },
+    "stages.starburst.texture.levels.3": {
+      "bytes": 32768,
+      "fnv": "960e4b1767eb06ed",
+      "sum": 9433.726133227348,
+      "max": 1525.0
+    },
+    "stages.starburst.texture.levels.4": {
+      "bytes": 8192,
+      "fnv": "fa151c6f8c00d87a",
+      "sum": 2358.74741178751,
+      "max": 387.75
+    },
+    "stages.starburst.texture.levels.5": {
+      "bytes": 2048,
+      "fnv": "2be7871226836958",
+      "sum": 589.6845189332962,
+      "max": 97.6875
+    },
+    "stages.starburst.texture.levels.6": {
+      "bytes": 512,
+      "fnv": "5114777b21f4db5f",
+      "sum": 147.40386831760406,
+      "max": 24.484375
+    },
+    "stages.starburst.texture.levels.7": {
+      "bytes": 128,
+      "fnv": "2d59fe91edc7f2e5",
+      "sum": 36.85445016622543,
+      "max": 6.12890625
+    },
+    "stages.starburst.texture.levels.8": {
+      "bytes": 32,
+      "fnv": "c70c679c5cae048d",
+      "sum": 9.213623046875,
+      "max": 1.5322265625
+    },
+    "stages.starburst.texture.levels.9": {
+      "bytes": 8,
+      "fnv": "e1c2af5fd4487b2a",
+      "sum": 2.30322265625,
+      "max": 0.7685546875
+    },
+    "trace.encounters": {
+      "bytes": 4464,
+      "fnv": "c7041231394f4715"
+    },
+    "trace.lensInfo": {
+      "bytes": 96,
+      "fnv": "59a48cc2282fa171"
+    },
+    "trace.media": {
+      "bytes": 432,
+      "fnv": "0e084a95b00cb5f2"
+    },
+    "trace.surfaces": {
+      "bytes": 1760,
+      "fnv": "4bf5751c382616f5"
+    },
+    "trace.waves": {
+      "bytes": 48,
+      "fnv": "385cee90e059c3ee",
+      "sum": 4950.0,
+      "max": 700.0
+    },
+    "uniforms.gridParams": {
+      "bytes": 48,
+      "fnv": "3684304069a7ccfb"
+    },
+    "uniforms.irisParams": {
+      "bytes": 32,
+      "fnv": "7c12d45a8e5933ea"
+    }
+  },
+  "textured": {
+    "emitters.kernels": {
+      "bytes": 256,
+      "fnv": "00f66ee201072184"
+    },
+    "emitters.table": {
+      "bytes": 256,
+      "fnv": "e6f34b346693123f"
+    },
+    "meshes.table": {
+      "bytes": 25920,
+      "fnv": "eed255ebff879ba3"
+    },
+    "paths.table": {
+      "bytes": 896,
+      "fnv": "b4424510e9ea7243"
+    },
+    "stages.dust.lens.fractions": {
+      "bytes": 8864,
+      "fnv": "87dbeb538e4bccd7",
+      "sum": 1.221317948231373,
+      "max": 0.032568056136369705
+    },
+    "stages.dust.lens.haloParams": {
+      "bytes": 32,
+      "fnv": "f5a9233bfea78e5d"
+    },
+    "stages.dust.lens.halos": {
+      "bytes": 32,
+      "fnv": "9320ede75234dfb2",
+      "sum": -2.1379432678222656,
+      "max": 2.216026782989502
+    },
+    "stages.dust.lens.kernel.data": {
+      "bytes": 8192,
+      "fnv": "de29840d15d97170",
+      "sum": 2.4068430761918806,
+      "max": 0.004629632458090782
+    },
+    "stages.dust.lens.scatter": {
+      "bytes": 19680,
+      "fnv": "41fd9392356d3705"
+    },
+    "stages.dust.lens.scatterParams": {
+      "bytes": 32,
+      "fnv": "fba8961aac2b5135"
+    },
+    "stages.dust.lens.waves": {
+      "bytes": 144,
+      "fnv": "f7fca2ed827ce28e",
+      "sum": 4952.999999989435,
+      "max": 700.0
+    },
+    "stages.dust.screen.cells": {
+      "bytes": 12224,
+      "fnv": "d4722d50b71b81d5"
+    },
+    "stages.dust.screen.composed.data": {
+      "bytes": 1048576,
+      "fnv": "7d56c600fae8b529",
+      "sum": 152880.5260207206,
+      "max": 0.8944819569587708
+    },
+    "stages.dust.screen.discs": {
+      "bytes": 4368,
+      "fnv": "c55da5cb8e7788e1",
+      "sum": 239.51486487337388,
+      "max": 1.0
+    },
+    "stages.dust.screen.params": {
+      "bytes": 80,
+      "fnv": "fb074286b72b4177"
+    },
+    "stages.dust.screen.segs": {
+      "bytes": 640,
+      "fnv": "e46c9530873bf7b3",
+      "sum": 19.633248146317783,
+      "max": 1.1148707866668701
+    },
+    "stages.glare.halos": {
+      "bytes": 32,
+      "fnv": "46ed4bac8ed3bf01",
+      "sum": -1.0073721408843994,
+      "max": 2.592883825302124
+    },
+    "stages.glare.kernel.data": {
+      "bytes": 4096,
+      "fnv": "d7efa915b8dd76ea",
+      "sum": 16.083385418257148,
+      "max": 0.07703643292188644
+    },
+    "stages.glare.params": {
+      "bytes": 48,
+      "fnv": "0f102ec84cf3b21c"
+    },
+    "stages.lensBlur.atlas.data": {
+      "bytes": 257544,
+      "fnv": "2adb116bd94efb0c",
+      "sum": 189.00294721126556,
+      "max": 0.56494140625
+    },
+    "stages.lensBlur.taps": {
+      "bytes": 4088,
+      "fnv": "258b4f9ad556a044",
+      "sum": 4.0175226972192505e-42,
+      "max": 1.8216880036222622e-44
+    },
+    "stages.sensorDust.image.data": {
+      "bytes": 16384,
+      "fnv": "ec368b18ca7731ed",
+      "sum": 3181.729459375143,
+      "max": 1.0
+    },
+    "stages.sensorDust.params": {
+      "bytes": 48,
+      "fnv": "ec698680750431a5"
+    },
+    "stages.sensorDust.particles": {
+      "bytes": 16,
+      "fnv": "88201fb960ff6465",
+      "sum": 0.0,
+      "max": 0.0
+    },
+    "stages.sensorStage.bloom.core": {
+      "bytes": 64,
+      "fnv": "8b16d7b776587033",
+      "sum": 3253.719999987632,
+      "max": 1920.0
+    },
+    "stages.sensorStage.bloom.tail": {
+      "bytes": 64,
+      "fnv": "a6edf6e7a3db76bd",
+      "sum": 3256.320000011474,
+      "max": 1920.0
+    },
+    "stages.sensorStage.halation.params": {
+      "bytes": 16,
+      "fnv": "46029dd946b2451c"
+    },
+    "stages.sensorStage.halation.splats": {
+      "bytes": 48,
+      "fnv": "76656885b258a151",
+      "sum": -3.395863651065156,
+      "max": 3.8631248474121094
+    },
+    "stages.starburst.billboards": {
+      "bytes": 64,
+      "fnv": "09f8bb684adabe73"
+    },
+    "stages.starburst.outlines": {
+      "bytes": 16,
+      "fnv": "88201fb960ff6465"
+    },
+    "stages.starburst.params": {
+      "bytes": 32,
+      "fnv": "4c2e7c48b490cfce"
+    },
+    "stages.starburst.texture.levels.0": {
+      "bytes": 2097152,
+      "fnv": "fbf43f4279cf05d0",
+      "sum": 596481.8272101283,
+      "max": 16384.0
+    },
+    "stages.starburst.texture.levels.1": {
+      "bytes": 524288,
+      "fnv": "0380088a3acb5964",
+      "sum": 149112.88999015093,
+      "max": 9896.0
+    },
+    "stages.starburst.texture.levels.2": {
+      "bytes": 131072,
+      "fnv": "eee849407810047c",
+      "sum": 37281.878263533115,
+      "max": 3350.0
+    },
+    "stages.starburst.texture.levels.3": {
+      "bytes": 32768,
+      "fnv": "e5d9a4f2634e3ae6",
+      "sum": 9319.981345236301,
+      "max": 926.5
+    },
+    "stages.starburst.texture.levels.4": {
+      "bytes": 8192,
+      "fnv": "05445d555f760fe8",
+      "sum": 2330.202523648739,
+      "max": 242.25
+    },
+    "stages.starburst.texture.levels.5": {
+      "bytes": 2048,
+      "fnv": "e180ecf9ec3ad9ba",
+      "sum": 582.4784919023514,
+      "max": 61.5625
+    },
+    "stages.starburst.texture.levels.6": {
+      "bytes": 512,
+      "fnv": "006905fcd53c664c",
+      "sum": 145.6303307414055,
+      "max": 15.5078125
+    },
+    "stages.starburst.texture.levels.7": {
+      "bytes": 128,
+      "fnv": "993fe91e65a83a76",
+      "sum": 36.408168494701385,
+      "max": 3.884765625
+    },
+    "stages.starburst.texture.levels.8": {
+      "bytes": 32,
+      "fnv": "9cd3d0f1b43af4eb",
+      "sum": 9.1015625,
+      "max": 0.97119140625
+    },
+    "stages.starburst.texture.levels.9": {
+      "bytes": 8,
+      "fnv": "f652c6bb0a463e51",
+      "sum": 2.275390625,
+      "max": 0.759765625
+    },
+    "trace.encounters": {
+      "bytes": 4464,
+      "fnv": "c7041231394f4715"
+    },
+    "trace.lensInfo": {
+      "bytes": 96,
+      "fnv": "59a48cc2282fa171"
+    },
+    "trace.media": {
+      "bytes": 432,
+      "fnv": "0e084a95b00cb5f2"
+    },
+    "trace.surfaces": {
+      "bytes": 1760,
+      "fnv": "4bf5751c382616f5"
+    },
+    "trace.waves": {
+      "bytes": 48,
+      "fnv": "385cee90e059c3ee",
+      "sum": 4950.0,
+      "max": 700.0
+    },
+    "uniforms.gridParams": {
+      "bytes": 48,
+      "fnv": "3684304069a7ccfb"
+    },
+    "uniforms.irisParams": {
+      "bytes": 32,
+      "fnv": "7c12d45a8e5933ea"
+    }
+  },
+  "os": "windows"
+}

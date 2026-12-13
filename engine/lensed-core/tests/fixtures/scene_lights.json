@@ -1,0 +1,9120 @@
+[
+ {
+  "name": "every-type",
+  "scene": {
+   "camera": {
+    "path": "/World/cam",
+    "cameraToWorld": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "focalLengthMm": 35.0,
+    "horizontalApertureMm": 36.0,
+    "verticalApertureMm": 24.0,
+    "fNumber": 2.8,
+    "focusDistance": 500.0,
+    "projection": "perspective",
+    "clippingRange": [
+     1.0,
+     1000000.0
+    ]
+   },
+   "lights": [
+    {
+     "path": "/World/sphere",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      20.0,
+      5.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      0.8,
+      0.6
+     ],
+     "intensity": 40.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 3.0
+    },
+    {
+     "path": "/World/sphereInside",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -2.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 2.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 5.0
+    },
+    {
+     "path": "/World/disk",
+     "type": "DiskLight",
+     "isGeometryLight": false,
+     "position": [
+      -30.0,
+      10.0,
+      -200.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 25.0,
+     "exposure": 1.5,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 4.0
+    },
+    {
+     "path": "/World/rect",
+     "type": "RectLight",
+     "isGeometryLight": false,
+     "position": [
+      10.0,
+      -20.0,
+      -150.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      0.2,
+      0.4,
+      1.0
+     ],
+     "intensity": 30.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "width": 6.0,
+     "height": 2.0
+    },
+    {
+     "path": "/World/cylinder",
+     "type": "CylinderLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      30.0,
+      -120.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 60.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "length": 8.0,
+     "radius": 0.5
+    },
+    {
+     "path": "/World/sunAhead",
+     "type": "DistantLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      -0.1,
+      0.2,
+      0.97
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 50000.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "angleDeg": 0.53
+    },
+    {
+     "path": "/World/sunBehind",
+     "type": "DistantLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 50000.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "angleDeg": 1.0
+    },
+    {
+     "path": "/World/sunNoAngle",
+     "type": "DistantLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.3,
+      -0.1,
+      0.9
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 10.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/behind",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      50.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 100.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 1.0
+    },
+    {
+     "path": "/World/onPlane",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      40.0,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 100.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 1.0
+    },
+    {
+     "path": "/World/dome",
+     "type": "DomeLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 2.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/dome1",
+     "type": "DomeLight_1",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 2.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/portal",
+     "type": "PortalLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "width": 1.0,
+     "height": 1.0
+    },
+    {
+     "path": "/World/geometryLight",
+     "type": "GeometryLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/plugin",
+     "type": "PluginLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/mesh",
+     "type": "Mesh",
+     "isGeometryLight": true,
+     "position": [
+      0.0,
+      0.0,
+      -50.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 5.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/unknownType",
+     "type": "PointLight",
+     "isGeometryLight": false,
+     "position": [
+      5.0,
+      5.0,
+      -80.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 7.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/warm",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      -10.0,
+      -10.0,
+      -90.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 8.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 0.5,
+     "colorTemperature": 3200.0
+    },
+    {
+     "path": "/World/bare",
+     "type": "SphereLight",
+     "position": [
+      3.0,
+      -4.0,
+      -60.0
+     ]
+    }
+   ],
+   "metersPerUnit": 0.01,
+   "metersPerUnitAuthored": true,
+   "upAxis": "Y",
+   "timeCode": null
+  },
+  "rig": {
+   "camera": {
+    "sceneUnitToMm": 10.0
+   },
+   "render": {
+    "colorspace": "rec709"
+   },
+   "sources": {
+    "mode": "usd",
+    "maxEmitters": 512,
+    "assumedDistanceMm": 1000000000.0,
+    "usd": {
+     "lights": {},
+     "includeDome": false
+    }
+   }
+  },
+  "unitToMm": 10.0,
+  "expected": [
+   {
+    "dir": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "distanceMm": 20.0,
+    "radiance": [
+     2.0,
+     2.0,
+     2.0
+    ],
+    "angularRadius": 1.5707963267948966,
+    "lightPath": "/World/sphereInside"
+   },
+   {
+    "dir": [
+     0.10045812911315204,
+     -0.20091625822630407,
+     -0.9744438523975747
+    ],
+    "distanceMm": 1000000000.0,
+    "radiance": [
+     50000.0,
+     50000.0,
+     50000.0
+    ],
+    "angularRadius": 0.0046251225177849735,
+    "lightPath": "/World/sunAhead"
+   },
+   {
+    "dir": [
+     0.1958808427497567,
+     0.048970210687439175,
+     -0.9794042137487835
+    ],
+    "distanceMm": 1021.0288928331069,
+    "radiance": [
+     40.0,
+     32.0,
+     24.0
+    ],
+    "angularRadius": 0.029386355699790218,
+    "lightPath": "/World/sphere"
+   },
+   {
+    "dir": [
+     -0.14815943949743843,
+     0.04938647983247948,
+     -0.9877295966495896
+    ],
+    "distanceMm": 2024.8456731316587,
+    "radiance": [
+     70.71067811865476,
+     70.71067811865476,
+     70.71067811865476
+    ],
+    "angularRadius": 0.019752022831495013,
+    "lightPath": "/World/disk"
+   },
+   {
+    "dir": [
+     0.0,
+     0.24253562503633297,
+     -0.9701425001453319
+    ],
+    "distanceMm": 1236.9316876852981,
+    "radiance": [
+     60.0,
+     60.0,
+     60.0
+    ],
+    "angularRadius": 0.01290031304800889,
+    "lightPath": "/World/cylinder"
+   },
+   {
+    "dir": [
+     0.0659380473395787,
+     -0.1318760946791574,
+     -0.9890707100936805
+    ],
+    "distanceMm": 1516.57508881031,
+    "radiance": [
+     6.0,
+     12.0,
+     30.0
+    ],
+    "angularRadius": 0.012886284893560643,
+    "lightPath": "/World/rect"
+   },
+   {
+    "dir": [
+     -0.10976425998969035,
+     -0.10976425998969035,
+     -0.9878783399072132
+    ],
+    "distanceMm": 911.0433579144299,
+    "radiance": [
+     8.0,
+     8.0,
+     8.0
+    ],
+    "angularRadius": 0.005488240551128038,
+    "lightPath": "/World/warm"
+   },
+   {
+    "dir": [
+     -0.3144854510165755,
+     0.10482848367219183,
+     -0.9434563530497265
+    ],
+    "distanceMm": 1000000000.0,
+    "radiance": [
+     10.0,
+     10.0,
+     10.0
+    ],
+    "angularRadius": 0.0,
+    "lightPath": "/World/sunNoAngle"
+   },
+   {
+    "dir": [
+     0.062257280636469035,
+     0.062257280636469035,
+     -0.9961164901835046
+    ],
+    "distanceMm": 803.1189202104505,
+    "radiance": [
+     7.0,
+     7.0,
+     7.0
+    ],
+    "angularRadius": 0.0,
+    "lightPath": "/World/unknownType"
+   },
+   {
+    "dir": [
+     0.04982728791224398,
+     -0.06643638388299197,
+     -0.9965457582448796
+    ],
+    "distanceMm": 602.0797289396148,
+    "radiance": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "angularRadius": 0.0,
+    "lightPath": "/World/bare"
+   }
+  ]
+ },
+ {
+  "name": "dome-included",
+  "scene": {
+   "camera": {
+    "path": "/World/cam",
+    "cameraToWorld": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "focalLengthMm": 35.0,
+    "horizontalApertureMm": 36.0,
+    "verticalApertureMm": 24.0,
+    "fNumber": 2.8,
+    "focusDistance": 500.0,
+    "projection": "perspective",
+    "clippingRange": [
+     1.0,
+     1000000.0
+    ]
+   },
+   "lights": [
+    {
+     "path": "/World/sphere",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      20.0,
+      5.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      0.8,
+      0.6
+     ],
+     "intensity": 40.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 3.0
+    },
+    {
+     "path": "/World/sphereInside",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -2.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 2.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 5.0
+    },
+    {
+     "path": "/World/disk",
+     "type": "DiskLight",
+     "isGeometryLight": false,
+     "position": [
+      -30.0,
+      10.0,
+      -200.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 25.0,
+     "exposure": 1.5,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 4.0
+    },
+    {
+     "path": "/World/rect",
+     "type": "RectLight",
+     "isGeometryLight": false,
+     "position": [
+      10.0,
+      -20.0,
+      -150.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      0.2,
+      0.4,
+      1.0
+     ],
+     "intensity": 30.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "width": 6.0,
+     "height": 2.0
+    },
+    {
+     "path": "/World/cylinder",
+     "type": "CylinderLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      30.0,
+      -120.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 60.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "length": 8.0,
+     "radius": 0.5
+    },
+    {
+     "path": "/World/sunAhead",
+     "type": "DistantLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      -0.1,
+      0.2,
+      0.97
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 50000.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "angleDeg": 0.53
+    },
+    {
+     "path": "/World/sunBehind",
+     "type": "DistantLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 50000.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "angleDeg": 1.0
+    },
+    {
+     "path": "/World/sunNoAngle",
+     "type": "DistantLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.3,
+      -0.1,
+      0.9
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 10.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/behind",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      50.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 100.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 1.0
+    },
+    {
+     "path": "/World/onPlane",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      40.0,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 100.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 1.0
+    },
+    {
+     "path": "/World/dome",
+     "type": "DomeLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 2.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/dome1",
+     "type": "DomeLight_1",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 2.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/portal",
+     "type": "PortalLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "width": 1.0,
+     "height": 1.0
+    },
+    {
+     "path": "/World/geometryLight",
+     "type": "GeometryLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/plugin",
+     "type": "PluginLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/mesh",
+     "type": "Mesh",
+     "isGeometryLight": true,
+     "position": [
+      0.0,
+      0.0,
+      -50.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 5.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/unknownType",
+     "type": "PointLight",
+     "isGeometryLight": false,
+     "position": [
+      5.0,
+      5.0,
+      -80.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 7.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/warm",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      -10.0,
+      -10.0,
+      -90.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 8.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 0.5,
+     "colorTemperature": 3200.0
+    },
+    {
+     "path": "/World/bare",
+     "type": "SphereLight",
+     "position": [
+      3.0,
+      -4.0,
+      -60.0
+     ]
+    }
+   ],
+   "metersPerUnit": 0.01,
+   "metersPerUnitAuthored": true,
+   "upAxis": "Y",
+   "timeCode": null
+  },
+  "rig": {
+   "camera": {
+    "sceneUnitToMm": 10.0
+   },
+   "render": {
+    "colorspace": "rec709"
+   },
+   "sources": {
+    "mode": "usd",
+    "maxEmitters": 512,
+    "assumedDistanceMm": 1000000000.0,
+    "usd": {
+     "lights": {},
+     "includeDome": true
+    }
+   }
+  },
+  "unitToMm": 10.0,
+  "expected": [
+   {
+    "dir": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "distanceMm": 20.0,
+    "radiance": [
+     2.0,
+     2.0,
+     2.0
+    ],
+    "angularRadius": 1.5707963267948966,
+    "lightPath": "/World/sphereInside"
+   },
+   {
+    "dir": [
+     0.10045812911315204,
+     -0.20091625822630407,
+     -0.9744438523975747
+    ],
+    "distanceMm": 1000000000.0,
+    "radiance": [
+     50000.0,
+     50000.0,
+     50000.0
+    ],
+    "angularRadius": 0.0046251225177849735,
+    "lightPath": "/World/sunAhead"
+   },
+   {
+    "dir": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "distanceMm": 1000000000.0,
+    "radiance": [
+     2.0,
+     2.0,
+     2.0
+    ],
+    "angularRadius": 3.141592653589793,
+    "lightPath": "/World/dome"
+   },
+   {
+    "dir": [
+     0.1958808427497567,
+     0.048970210687439175,
+     -0.9794042137487835
+    ],
+    "distanceMm": 1021.0288928331069,
+    "radiance": [
+     40.0,
+     32.0,
+     24.0
+    ],
+    "angularRadius": 0.029386355699790218,
+    "lightPath": "/World/sphere"
+   },
+   {
+    "dir": [
+     -0.14815943949743843,
+     0.04938647983247948,
+     -0.9877295966495896
+    ],
+    "distanceMm": 2024.8456731316587,
+    "radiance": [
+     70.71067811865476,
+     70.71067811865476,
+     70.71067811865476
+    ],
+    "angularRadius": 0.019752022831495013,
+    "lightPath": "/World/disk"
+   },
+   {
+    "dir": [
+     0.0,
+     0.24253562503633297,
+     -0.9701425001453319
+    ],
+    "distanceMm": 1236.9316876852981,
+    "radiance": [
+     60.0,
+     60.0,
+     60.0
+    ],
+    "angularRadius": 0.01290031304800889,
+    "lightPath": "/World/cylinder"
+   },
+   {
+    "dir": [
+     0.0659380473395787,
+     -0.1318760946791574,
+     -0.9890707100936805
+    ],
+    "distanceMm": 1516.57508881031,
+    "radiance": [
+     6.0,
+     12.0,
+     30.0
+    ],
+    "angularRadius": 0.012886284893560643,
+    "lightPath": "/World/rect"
+   },
+   {
+    "dir": [
+     -0.10976425998969035,
+     -0.10976425998969035,
+     -0.9878783399072132
+    ],
+    "distanceMm": 911.0433579144299,
+    "radiance": [
+     8.0,
+     8.0,
+     8.0
+    ],
+    "angularRadius": 0.005488240551128038,
+    "lightPath": "/World/warm"
+   },
+   {
+    "dir": [
+     -0.3144854510165755,
+     0.10482848367219183,
+     -0.9434563530497265
+    ],
+    "distanceMm": 1000000000.0,
+    "radiance": [
+     10.0,
+     10.0,
+     10.0
+    ],
+    "angularRadius": 0.0,
+    "lightPath": "/World/sunNoAngle"
+   },
+   {
+    "dir": [
+     0.062257280636469035,
+     0.062257280636469035,
+     -0.9961164901835046
+    ],
+    "distanceMm": 803.1189202104505,
+    "radiance": [
+     7.0,
+     7.0,
+     7.0
+    ],
+    "angularRadius": 0.0,
+    "lightPath": "/World/unknownType"
+   },
+   {
+    "dir": [
+     0.04982728791224398,
+     -0.06643638388299197,
+     -0.9965457582448796
+    ],
+    "distanceMm": 602.0797289396148,
+    "radiance": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "angularRadius": 0.0,
+    "lightPath": "/World/bare"
+   }
+  ]
+ },
+ {
+  "name": "selection",
+  "scene": {
+   "camera": {
+    "path": "/World/cam",
+    "cameraToWorld": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "focalLengthMm": 35.0,
+    "horizontalApertureMm": 36.0,
+    "verticalApertureMm": 24.0,
+    "fNumber": 2.8,
+    "focusDistance": 500.0,
+    "projection": "perspective",
+    "clippingRange": [
+     1.0,
+     1000000.0
+    ]
+   },
+   "lights": [
+    {
+     "path": "/World/sphere",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      20.0,
+      5.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      0.8,
+      0.6
+     ],
+     "intensity": 40.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 3.0
+    },
+    {
+     "path": "/World/sphereInside",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -2.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 2.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 5.0
+    },
+    {
+     "path": "/World/disk",
+     "type": "DiskLight",
+     "isGeometryLight": false,
+     "position": [
+      -30.0,
+      10.0,
+      -200.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 25.0,
+     "exposure": 1.5,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 4.0
+    },
+    {
+     "path": "/World/rect",
+     "type": "RectLight",
+     "isGeometryLight": false,
+     "position": [
+      10.0,
+      -20.0,
+      -150.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      0.2,
+      0.4,
+      1.0
+     ],
+     "intensity": 30.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "width": 6.0,
+     "height": 2.0
+    },
+    {
+     "path": "/World/cylinder",
+     "type": "CylinderLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      30.0,
+      -120.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 60.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "length": 8.0,
+     "radius": 0.5
+    },
+    {
+     "path": "/World/sunAhead",
+     "type": "DistantLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      -0.1,
+      0.2,
+      0.97
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 50000.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "angleDeg": 0.53
+    },
+    {
+     "path": "/World/sunBehind",
+     "type": "DistantLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 50000.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "angleDeg": 1.0
+    },
+    {
+     "path": "/World/sunNoAngle",
+     "type": "DistantLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.3,
+      -0.1,
+      0.9
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 10.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/behind",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      50.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 100.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 1.0
+    },
+    {
+     "path": "/World/onPlane",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      40.0,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 100.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 1.0
+    },
+    {
+     "path": "/World/dome",
+     "type": "DomeLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 2.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/dome1",
+     "type": "DomeLight_1",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 2.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/portal",
+     "type": "PortalLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "width": 1.0,
+     "height": 1.0
+    },
+    {
+     "path": "/World/geometryLight",
+     "type": "GeometryLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/plugin",
+     "type": "PluginLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/mesh",
+     "type": "Mesh",
+     "isGeometryLight": true,
+     "position": [
+      0.0,
+      0.0,
+      -50.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 5.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/unknownType",
+     "type": "PointLight",
+     "isGeometryLight": false,
+     "position": [
+      5.0,
+      5.0,
+      -80.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 7.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/warm",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      -10.0,
+      -10.0,
+      -90.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 8.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 0.5,
+     "colorTemperature": 3200.0
+    },
+    {
+     "path": "/World/bare",
+     "type": "SphereLight",
+     "position": [
+      3.0,
+      -4.0,
+      -60.0
+     ]
+    }
+   ],
+   "metersPerUnit": 0.01,
+   "metersPerUnitAuthored": true,
+   "upAxis": "Y",
+   "timeCode": null
+  },
+  "rig": {
+   "camera": {
+    "sceneUnitToMm": 10.0
+   },
+   "render": {
+    "colorspace": "rec709"
+   },
+   "sources": {
+    "mode": "usd",
+    "maxEmitters": 512,
+    "assumedDistanceMm": 1000000000.0,
+    "usd": {
+     "lights": {
+      "/World/sphere": {
+       "enabled": false,
+       "gain": 1.0
+      },
+      "/World/disk": {
+       "enabled": true,
+       "gain": 3.0
+      },
+      "/World/rect": {
+       "gain": 0.5
+      },
+      "/World/dome": {
+       "enabled": true
+      },
+      "/World/notInScene": {
+       "enabled": false
+      }
+     },
+     "includeDome": true
+    }
+   }
+  },
+  "unitToMm": 10.0,
+  "expected": [
+   {
+    "dir": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "distanceMm": 20.0,
+    "radiance": [
+     2.0,
+     2.0,
+     2.0
+    ],
+    "angularRadius": 1.5707963267948966,
+    "lightPath": "/World/sphereInside"
+   },
+   {
+    "dir": [
+     0.10045812911315204,
+     -0.20091625822630407,
+     -0.9744438523975747
+    ],
+    "distanceMm": 1000000000.0,
+    "radiance": [
+     50000.0,
+     50000.0,
+     50000.0
+    ],
+    "angularRadius": 0.0046251225177849735,
+    "lightPath": "/World/sunAhead"
+   },
+   {
+    "dir": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "distanceMm": 1000000000.0,
+    "radiance": [
+     2.0,
+     2.0,
+     2.0
+    ],
+    "angularRadius": 3.141592653589793,
+    "lightPath": "/World/dome"
+   },
+   {
+    "dir": [
+     -0.14815943949743843,
+     0.04938647983247948,
+     -0.9877295966495896
+    ],
+    "distanceMm": 2024.8456731316587,
+    "radiance": [
+     212.13203435596427,
+     212.13203435596427,
+     212.13203435596427
+    ],
+    "angularRadius": 0.019752022831495013,
+    "lightPath": "/World/disk"
+   },
+   {
+    "dir": [
+     0.0,
+     0.24253562503633297,
+     -0.9701425001453319
+    ],
+    "distanceMm": 1236.9316876852981,
+    "radiance": [
+     60.0,
+     60.0,
+     60.0
+    ],
+    "angularRadius": 0.01290031304800889,
+    "lightPath": "/World/cylinder"
+   },
+   {
+    "dir": [
+     0.0659380473395787,
+     -0.1318760946791574,
+     -0.9890707100936805
+    ],
+    "distanceMm": 1516.57508881031,
+    "radiance": [
+     3.0,
+     6.0,
+     15.0
+    ],
+    "angularRadius": 0.012886284893560643,
+    "lightPath": "/World/rect"
+   },
+   {
+    "dir": [
+     -0.10976425998969035,
+     -0.10976425998969035,
+     -0.9878783399072132
+    ],
+    "distanceMm": 911.0433579144299,
+    "radiance": [
+     8.0,
+     8.0,
+     8.0
+    ],
+    "angularRadius": 0.005488240551128038,
+    "lightPath": "/World/warm"
+   },
+   {
+    "dir": [
+     -0.3144854510165755,
+     0.10482848367219183,
+     -0.9434563530497265
+    ],
+    "distanceMm": 1000000000.0,
+    "radiance": [
+     10.0,
+     10.0,
+     10.0
+    ],
+    "angularRadius": 0.0,
+    "lightPath": "/World/sunNoAngle"
+   },
+   {
+    "dir": [
+     0.062257280636469035,
+     0.062257280636469035,
+     -0.9961164901835046
+    ],
+    "distanceMm": 803.1189202104505,
+    "radiance": [
+     7.0,
+     7.0,
+     7.0
+    ],
+    "angularRadius": 0.0,
+    "lightPath": "/World/unknownType"
+   },
+   {
+    "dir": [
+     0.04982728791224398,
+     -0.06643638388299197,
+     -0.9965457582448796
+    ],
+    "distanceMm": 602.0797289396148,
+    "radiance": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "angularRadius": 0.0,
+    "lightPath": "/World/bare"
+   }
+  ]
+ },
+ {
+  "name": "meters-not-authored",
+  "scene": {
+   "camera": {
+    "path": "/World/cam",
+    "cameraToWorld": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "focalLengthMm": 35.0,
+    "horizontalApertureMm": 36.0,
+    "verticalApertureMm": 24.0,
+    "fNumber": 2.8,
+    "focusDistance": 500.0,
+    "projection": "perspective",
+    "clippingRange": [
+     1.0,
+     1000000.0
+    ]
+   },
+   "lights": [
+    {
+     "path": "/World/sphere",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      20.0,
+      5.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      0.8,
+      0.6
+     ],
+     "intensity": 40.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 3.0
+    },
+    {
+     "path": "/World/sphereInside",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -2.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 2.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 5.0
+    },
+    {
+     "path": "/World/disk",
+     "type": "DiskLight",
+     "isGeometryLight": false,
+     "position": [
+      -30.0,
+      10.0,
+      -200.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 25.0,
+     "exposure": 1.5,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 4.0
+    },
+    {
+     "path": "/World/rect",
+     "type": "RectLight",
+     "isGeometryLight": false,
+     "position": [
+      10.0,
+      -20.0,
+      -150.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      0.2,
+      0.4,
+      1.0
+     ],
+     "intensity": 30.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "width": 6.0,
+     "height": 2.0
+    },
+    {
+     "path": "/World/cylinder",
+     "type": "CylinderLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      30.0,
+      -120.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 60.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "length": 8.0,
+     "radius": 0.5
+    },
+    {
+     "path": "/World/sunAhead",
+     "type": "DistantLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      -0.1,
+      0.2,
+      0.97
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 50000.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "angleDeg": 0.53
+    },
+    {
+     "path": "/World/sunBehind",
+     "type": "DistantLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 50000.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "angleDeg": 1.0
+    },
+    {
+     "path": "/World/sunNoAngle",
+     "type": "DistantLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.3,
+      -0.1,
+      0.9
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 10.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/behind",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      50.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 100.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 1.0
+    },
+    {
+     "path": "/World/onPlane",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      40.0,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 100.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 1.0
+    },
+    {
+     "path": "/World/dome",
+     "type": "DomeLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 2.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/dome1",
+     "type": "DomeLight_1",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 2.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/portal",
+     "type": "PortalLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "width": 1.0,
+     "height": 1.0
+    },
+    {
+     "path": "/World/geometryLight",
+     "type": "GeometryLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/plugin",
+     "type": "PluginLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/mesh",
+     "type": "Mesh",
+     "isGeometryLight": true,
+     "position": [
+      0.0,
+      0.0,
+      -50.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 5.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/unknownType",
+     "type": "PointLight",
+     "isGeometryLight": false,
+     "position": [
+      5.0,
+      5.0,
+      -80.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 7.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/warm",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      -10.0,
+      -10.0,
+      -90.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 8.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 0.5,
+     "colorTemperature": 3200.0
+    },
+    {
+     "path": "/World/bare",
+     "type": "SphereLight",
+     "position": [
+      3.0,
+      -4.0,
+      -60.0
+     ]
+    }
+   ],
+   "metersPerUnit": 0.01,
+   "metersPerUnitAuthored": false,
+   "upAxis": "Y",
+   "timeCode": null
+  },
+  "rig": {
+   "camera": {
+    "sceneUnitToMm": 25.4
+   },
+   "render": {
+    "colorspace": "rec709"
+   },
+   "sources": {
+    "mode": "usd",
+    "maxEmitters": 512,
+    "assumedDistanceMm": 1000000000.0,
+    "usd": {
+     "lights": {},
+     "includeDome": false
+    }
+   }
+  },
+  "unitToMm": 25.4,
+  "expected": [
+   {
+    "dir": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "distanceMm": 50.8,
+    "radiance": [
+     2.0,
+     2.0,
+     2.0
+    ],
+    "angularRadius": 1.5707963267948966,
+    "lightPath": "/World/sphereInside"
+   },
+   {
+    "dir": [
+     0.10045812911315204,
+     -0.20091625822630407,
+     -0.9744438523975747
+    ],
+    "distanceMm": 1000000000.0,
+    "radiance": [
+     50000.0,
+     50000.0,
+     50000.0
+    ],
+    "angularRadius": 0.0046251225177849735,
+    "lightPath": "/World/sunAhead"
+   },
+   {
+    "dir": [
+     0.19588084274975673,
+     0.04897021068743918,
+     -0.9794042137487836
+    ],
+    "distanceMm": 2593.4133877960912,
+    "radiance": [
+     40.0,
+     32.0,
+     24.0
+    ],
+    "angularRadius": 0.029386355699790218,
+    "lightPath": "/World/sphere"
+   },
+   {
+    "dir": [
+     -0.14815943949743846,
+     0.049386479832479485,
+     -0.9877295966495897
+    ],
+    "distanceMm": 5143.108009754413,
+    "radiance": [
+     70.71067811865476,
+     70.71067811865476,
+     70.71067811865476
+    ],
+    "angularRadius": 0.019752022831495013,
+    "lightPath": "/World/disk"
+   },
+   {
+    "dir": [
+     0.0,
+     0.242535625036333,
+     -0.970142500145332
+    ],
+    "distanceMm": 3141.806486720657,
+    "radiance": [
+     60.0,
+     60.0,
+     60.0
+    ],
+    "angularRadius": 0.01290031304800889,
+    "lightPath": "/World/cylinder"
+   },
+   {
+    "dir": [
+     0.0659380473395787,
+     -0.1318760946791574,
+     -0.9890707100936804
+    ],
+    "distanceMm": 3852.100725578188,
+    "radiance": [
+     6.0,
+     12.0,
+     30.0
+    ],
+    "angularRadius": 0.012886284893560642,
+    "lightPath": "/World/rect"
+   },
+   {
+    "dir": [
+     -0.10976425998969033,
+     -0.10976425998969033,
+     -0.9878783399072131
+    ],
+    "distanceMm": 2314.050129102652,
+    "radiance": [
+     8.0,
+     8.0,
+     8.0
+    ],
+    "angularRadius": 0.0054882405511280374,
+    "lightPath": "/World/warm"
+   },
+   {
+    "dir": [
+     -0.3144854510165755,
+     0.10482848367219183,
+     -0.9434563530497265
+    ],
+    "distanceMm": 1000000000.0,
+    "radiance": [
+     10.0,
+     10.0,
+     10.0
+    ],
+    "angularRadius": 0.0,
+    "lightPath": "/World/sunNoAngle"
+   },
+   {
+    "dir": [
+     0.06225728063646903,
+     0.06225728063646903,
+     -0.9961164901835045
+    ],
+    "distanceMm": 2039.9220573345444,
+    "radiance": [
+     7.0,
+     7.0,
+     7.0
+    ],
+    "angularRadius": 0.0,
+    "lightPath": "/World/unknownType"
+   },
+   {
+    "dir": [
+     0.04982728791224397,
+     -0.06643638388299197,
+     -0.9965457582448796
+    ],
+    "distanceMm": 1529.2825115066216,
+    "radiance": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "angularRadius": 0.0,
+    "lightPath": "/World/bare"
+   }
+  ]
+ },
+ {
+  "name": "meters-authored-1",
+  "scene": {
+   "camera": {
+    "path": "/World/cam",
+    "cameraToWorld": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "focalLengthMm": 35.0,
+    "horizontalApertureMm": 36.0,
+    "verticalApertureMm": 24.0,
+    "fNumber": 2.8,
+    "focusDistance": 500.0,
+    "projection": "perspective",
+    "clippingRange": [
+     1.0,
+     1000000.0
+    ]
+   },
+   "lights": [
+    {
+     "path": "/World/sphere",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      20.0,
+      5.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      0.8,
+      0.6
+     ],
+     "intensity": 40.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 3.0
+    },
+    {
+     "path": "/World/sphereInside",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -2.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 2.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 5.0
+    },
+    {
+     "path": "/World/disk",
+     "type": "DiskLight",
+     "isGeometryLight": false,
+     "position": [
+      -30.0,
+      10.0,
+      -200.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 25.0,
+     "exposure": 1.5,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 4.0
+    },
+    {
+     "path": "/World/rect",
+     "type": "RectLight",
+     "isGeometryLight": false,
+     "position": [
+      10.0,
+      -20.0,
+      -150.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      0.2,
+      0.4,
+      1.0
+     ],
+     "intensity": 30.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "width": 6.0,
+     "height": 2.0
+    },
+    {
+     "path": "/World/cylinder",
+     "type": "CylinderLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      30.0,
+      -120.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 60.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "length": 8.0,
+     "radius": 0.5
+    },
+    {
+     "path": "/World/sunAhead",
+     "type": "DistantLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      -0.1,
+      0.2,
+      0.97
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 50000.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "angleDeg": 0.53
+    },
+    {
+     "path": "/World/sunBehind",
+     "type": "DistantLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 50000.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "angleDeg": 1.0
+    },
+    {
+     "path": "/World/sunNoAngle",
+     "type": "DistantLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.3,
+      -0.1,
+      0.9
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 10.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/behind",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      50.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 100.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 1.0
+    },
+    {
+     "path": "/World/onPlane",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      40.0,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 100.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 1.0
+    },
+    {
+     "path": "/World/dome",
+     "type": "DomeLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 2.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/dome1",
+     "type": "DomeLight_1",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 2.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/portal",
+     "type": "PortalLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "width": 1.0,
+     "height": 1.0
+    },
+    {
+     "path": "/World/geometryLight",
+     "type": "GeometryLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/plugin",
+     "type": "PluginLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/mesh",
+     "type": "Mesh",
+     "isGeometryLight": true,
+     "position": [
+      0.0,
+      0.0,
+      -50.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 5.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/unknownType",
+     "type": "PointLight",
+     "isGeometryLight": false,
+     "position": [
+      5.0,
+      5.0,
+      -80.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 7.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/warm",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      -10.0,
+      -10.0,
+      -90.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 8.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 0.5,
+     "colorTemperature": 3200.0
+    },
+    {
+     "path": "/World/bare",
+     "type": "SphereLight",
+     "position": [
+      3.0,
+      -4.0,
+      -60.0
+     ]
+    }
+   ],
+   "metersPerUnit": 1.0,
+   "metersPerUnitAuthored": true,
+   "upAxis": "Y",
+   "timeCode": null
+  },
+  "rig": {
+   "camera": {
+    "sceneUnitToMm": 25.4
+   },
+   "render": {
+    "colorspace": "rec709"
+   },
+   "sources": {
+    "mode": "usd",
+    "maxEmitters": 512,
+    "assumedDistanceMm": 1000000000.0,
+    "usd": {
+     "lights": {},
+     "includeDome": false
+    }
+   }
+  },
+  "unitToMm": 1000.0,
+  "expected": [
+   {
+    "dir": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "distanceMm": 2000.0,
+    "radiance": [
+     2.0,
+     2.0,
+     2.0
+    ],
+    "angularRadius": 1.5707963267948966,
+    "lightPath": "/World/sphereInside"
+   },
+   {
+    "dir": [
+     0.10045812911315204,
+     -0.20091625822630407,
+     -0.9744438523975747
+    ],
+    "distanceMm": 1000000000.0,
+    "radiance": [
+     50000.0,
+     50000.0,
+     50000.0
+    ],
+    "angularRadius": 0.0046251225177849735,
+    "lightPath": "/World/sunAhead"
+   },
+   {
+    "dir": [
+     0.19588084274975673,
+     0.04897021068743918,
+     -0.9794042137487836
+    ],
+    "distanceMm": 102102.88928331068,
+    "radiance": [
+     40.0,
+     32.0,
+     24.0
+    ],
+    "angularRadius": 0.02938635569979022,
+    "lightPath": "/World/sphere"
+   },
+   {
+    "dir": [
+     -0.14815943949743843,
+     0.04938647983247948,
+     -0.9877295966495896
+    ],
+    "distanceMm": 202484.56731316587,
+    "radiance": [
+     70.71067811865476,
+     70.71067811865476,
+     70.71067811865476
+    ],
+    "angularRadius": 0.019752022831495013,
+    "lightPath": "/World/disk"
+   },
+   {
+    "dir": [
+     0.0,
+     0.242535625036333,
+     -0.970142500145332
+    ],
+    "distanceMm": 123693.16876852981,
+    "radiance": [
+     60.0,
+     60.0,
+     60.0
+    ],
+    "angularRadius": 0.012900313048008892,
+    "lightPath": "/World/cylinder"
+   },
+   {
+    "dir": [
+     0.0659380473395787,
+     -0.1318760946791574,
+     -0.9890707100936805
+    ],
+    "distanceMm": 151657.508881031,
+    "radiance": [
+     6.0,
+     12.0,
+     30.0
+    ],
+    "angularRadius": 0.012886284893560643,
+    "lightPath": "/World/rect"
+   },
+   {
+    "dir": [
+     -0.10976425998969035,
+     -0.10976425998969035,
+     -0.9878783399072131
+    ],
+    "distanceMm": 91104.335791443,
+    "radiance": [
+     8.0,
+     8.0,
+     8.0
+    ],
+    "angularRadius": 0.0054882405511280374,
+    "lightPath": "/World/warm"
+   },
+   {
+    "dir": [
+     -0.3144854510165755,
+     0.10482848367219183,
+     -0.9434563530497265
+    ],
+    "distanceMm": 1000000000.0,
+    "radiance": [
+     10.0,
+     10.0,
+     10.0
+    ],
+    "angularRadius": 0.0,
+    "lightPath": "/World/sunNoAngle"
+   },
+   {
+    "dir": [
+     0.06225728063646903,
+     0.06225728063646903,
+     -0.9961164901835045
+    ],
+    "distanceMm": 80311.89202104506,
+    "radiance": [
+     7.0,
+     7.0,
+     7.0
+    ],
+    "angularRadius": 0.0,
+    "lightPath": "/World/unknownType"
+   },
+   {
+    "dir": [
+     0.04982728791224398,
+     -0.06643638388299197,
+     -0.9965457582448796
+    ],
+    "distanceMm": 60207.97289396148,
+    "radiance": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "angularRadius": 0.0,
+    "lightPath": "/World/bare"
+   }
+  ]
+ },
+ {
+  "name": "camera-transform",
+  "scene": {
+   "camera": {
+    "path": "/World/cam",
+    "cameraToWorld": [
+     0.8660254037844387,
+     -0.10395584540887966,
+     0.4890738003669028,
+     40.0,
+     0.0,
+     0.9781476007338057,
+     0.20791169081775934,
+     15.0,
+     -0.49999999999999994,
+     -0.18005680599195542,
+     0.847100670886274,
+     250.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "focalLengthMm": 35.0,
+    "horizontalApertureMm": 36.0,
+    "verticalApertureMm": 24.0,
+    "fNumber": 2.8,
+    "focusDistance": 500.0,
+    "projection": "perspective",
+    "clippingRange": [
+     1.0,
+     1000000.0
+    ]
+   },
+   "lights": [
+    {
+     "path": "/World/sphere",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      20.0,
+      5.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      0.8,
+      0.6
+     ],
+     "intensity": 40.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 3.0
+    },
+    {
+     "path": "/World/sphereInside",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -2.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 2.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 5.0
+    },
+    {
+     "path": "/World/disk",
+     "type": "DiskLight",
+     "isGeometryLight": false,
+     "position": [
+      -30.0,
+      10.0,
+      -200.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 25.0,
+     "exposure": 1.5,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 4.0
+    },
+    {
+     "path": "/World/rect",
+     "type": "RectLight",
+     "isGeometryLight": false,
+     "position": [
+      10.0,
+      -20.0,
+      -150.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      0.2,
+      0.4,
+      1.0
+     ],
+     "intensity": 30.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "width": 6.0,
+     "height": 2.0
+    },
+    {
+     "path": "/World/cylinder",
+     "type": "CylinderLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      30.0,
+      -120.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 60.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "length": 8.0,
+     "radius": 0.5
+    },
+    {
+     "path": "/World/sunAhead",
+     "type": "DistantLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      -0.1,
+      0.2,
+      0.97
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 50000.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "angleDeg": 0.53
+    },
+    {
+     "path": "/World/sunBehind",
+     "type": "DistantLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 50000.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "angleDeg": 1.0
+    },
+    {
+     "path": "/World/sunNoAngle",
+     "type": "DistantLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.3,
+      -0.1,
+      0.9
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 10.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/behind",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      50.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 100.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 1.0
+    },
+    {
+     "path": "/World/onPlane",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      40.0,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 100.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 1.0
+    },
+    {
+     "path": "/World/dome",
+     "type": "DomeLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 2.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/dome1",
+     "type": "DomeLight_1",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 2.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/portal",
+     "type": "PortalLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "width": 1.0,
+     "height": 1.0
+    },
+    {
+     "path": "/World/geometryLight",
+     "type": "GeometryLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/plugin",
+     "type": "PluginLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/mesh",
+     "type": "Mesh",
+     "isGeometryLight": true,
+     "position": [
+      0.0,
+      0.0,
+      -50.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 5.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/unknownType",
+     "type": "PointLight",
+     "isGeometryLight": false,
+     "position": [
+      5.0,
+      5.0,
+      -80.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 7.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/warm",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      -10.0,
+      -10.0,
+      -90.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 8.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 0.5,
+     "colorTemperature": 3200.0
+    },
+    {
+     "path": "/World/bare",
+     "type": "SphereLight",
+     "position": [
+      3.0,
+      -4.0,
+      -60.0
+     ]
+    }
+   ],
+   "metersPerUnit": 0.01,
+   "metersPerUnitAuthored": true,
+   "upAxis": "Y",
+   "timeCode": null
+  },
+  "rig": {
+   "camera": {
+    "sceneUnitToMm": 10.0
+   },
+   "render": {
+    "colorspace": "rec709"
+   },
+   "sources": {
+    "mode": "usd",
+    "maxEmitters": 512,
+    "assumedDistanceMm": 5000000.0,
+    "usd": {
+     "lights": {},
+     "includeDome": false
+    }
+   }
+  },
+  "unitToMm": 10.0,
+  "expected": [
+   {
+    "dir": [
+     0.5742212180274341,
+     -0.031513717991421476,
+     -0.818093441084481
+    ],
+    "distanceMm": 5000000.0,
+    "radiance": [
+     50000.0,
+     50000.0,
+     50000.0
+    ],
+    "angularRadius": 0.0046251225177849735,
+    "lightPath": "/World/sunAhead"
+   },
+   {
+    "dir": [
+     0.36092231016205395,
+     0.18314564645906078,
+     -0.9144357594770552
+    ],
+    "distanceMm": 4554.39348322035,
+    "radiance": [
+     70.71067811865476,
+     70.71067811865476,
+     70.71067811865476
+    ],
+    "angularRadius": 0.0087825023706831,
+    "lightPath": "/World/disk"
+   },
+   {
+    "dir": [
+     0.4495962251156964,
+     0.15772849860906807,
+     -0.8791956295889132
+    ],
+    "distanceMm": 3507.1355833500356,
+    "radiance": [
+     40.0,
+     32.0,
+     24.0
+    ],
+    "angularRadius": 0.008554093548059794,
+    "lightPath": "/World/sphere"
+   },
+   {
+    "dir": [
+     0.31958568403094206,
+     0.12467448955373073,
+     -0.9393195740625186
+    ],
+    "distanceMm": 2045.116133621756,
+    "radiance": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "angularRadius": 0.004889717353749878,
+    "lightPath": "/World/behind"
+   },
+   {
+    "dir": [
+     0.4991024227328893,
+     0.12115007572226888,
+     -0.8580323017081867
+    ],
+    "distanceMm": 2504.495957273639,
+    "radiance": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "angularRadius": 0.003992829991264011,
+    "lightPath": "/World/onPlane"
+   },
+   {
+    "dir": [
+     0.4036937403071376,
+     0.22942574536760885,
+     -0.8856608783272243
+    ],
+    "distanceMm": 3724.5805132927385,
+    "radiance": [
+     60.0,
+     60.0,
+     60.0
+    ],
+    "angularRadius": 0.00428440022137784,
+    "lightPath": "/World/cylinder"
+   },
+   {
+    "dir": [
+     0.3574359702593343,
+     0.13638875028064298,
+     -0.9239251246511552
+    ],
+    "distanceMm": 2555.95383369888,
+    "radiance": [
+     2.0,
+     2.0,
+     2.0
+    ],
+    "angularRadius": 0.019563416551991283,
+    "lightPath": "/World/sphereInside"
+   },
+   {
+    "dir": [
+     0.4321875656849536,
+     0.10159316250840016,
+     -0.8960428211859384
+    ],
+    "distanceMm": 4026.474885057648,
+    "radiance": [
+     6.0,
+     12.0,
+     30.0
+    ],
+    "angularRadius": 0.004853860398415413,
+    "lightPath": "/World/rect"
+   },
+   {
+    "dir": [
+     0.36770638555999036,
+     0.12178666788969274,
+     -0.921932764111751
+    ],
+    "distanceMm": 3445.64943080401,
+    "radiance": [
+     8.0,
+     8.0,
+     8.0
+    ],
+    "angularRadius": 0.0014511057654493732,
+    "lightPath": "/World/warm"
+   },
+   {
+    "dir": [
+     0.19937578682390203,
+     0.3051060682446907,
+     -0.9312140370229693
+    ],
+    "distanceMm": 5000000.0,
+    "radiance": [
+     10.0,
+     10.0,
+     10.0
+    ],
+    "angularRadius": 0.0,
+    "lightPath": "/World/sunNoAngle"
+   },
+   {
+    "dir": [
+     0.4056882526886934,
+     0.16046832195995953,
+     -0.8998149583540772
+    ],
+    "distanceMm": 3320.0150602068056,
+    "radiance": [
+     7.0,
+     7.0,
+     7.0
+    ],
+    "angularRadius": 0.0,
+    "lightPath": "/World/unknownType"
+   },
+   {
+    "dir": [
+     0.3931130342509274,
+     0.13133656443101854,
+     -0.910062002912706
+    ],
+    "distanceMm": 3127.778764554808,
+    "radiance": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "angularRadius": 0.0,
+    "lightPath": "/World/bare"
+   }
+  ]
+ },
+ {
+  "name": "camera-transform-row-layout",
+  "scene": {
+   "camera": {
+    "path": "/World/cam",
+    "cameraToWorld": [
+     0.8660254037844387,
+     0.0,
+     -0.49999999999999994,
+     0.0,
+     -0.10395584540887966,
+     0.9781476007338057,
+     -0.18005680599195542,
+     0.0,
+     0.4890738003669028,
+     0.20791169081775934,
+     0.847100670886274,
+     0.0,
+     40.0,
+     15.0,
+     250.0,
+     1.0
+    ],
+    "focalLengthMm": 35.0,
+    "horizontalApertureMm": 36.0,
+    "verticalApertureMm": 24.0,
+    "fNumber": 2.8,
+    "focusDistance": 500.0,
+    "projection": "perspective",
+    "clippingRange": [
+     1.0,
+     1000000.0
+    ]
+   },
+   "lights": [
+    {
+     "path": "/World/sphere",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      20.0,
+      5.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      0.8,
+      0.6
+     ],
+     "intensity": 40.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 3.0
+    },
+    {
+     "path": "/World/sphereInside",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -2.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 2.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 5.0
+    },
+    {
+     "path": "/World/disk",
+     "type": "DiskLight",
+     "isGeometryLight": false,
+     "position": [
+      -30.0,
+      10.0,
+      -200.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 25.0,
+     "exposure": 1.5,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 4.0
+    },
+    {
+     "path": "/World/rect",
+     "type": "RectLight",
+     "isGeometryLight": false,
+     "position": [
+      10.0,
+      -20.0,
+      -150.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      0.2,
+      0.4,
+      1.0
+     ],
+     "intensity": 30.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "width": 6.0,
+     "height": 2.0
+    },
+    {
+     "path": "/World/cylinder",
+     "type": "CylinderLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      30.0,
+      -120.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 60.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "length": 8.0,
+     "radius": 0.5
+    },
+    {
+     "path": "/World/sunAhead",
+     "type": "DistantLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      -0.1,
+      0.2,
+      0.97
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 50000.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "angleDeg": 0.53
+    },
+    {
+     "path": "/World/sunBehind",
+     "type": "DistantLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 50000.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "angleDeg": 1.0
+    },
+    {
+     "path": "/World/sunNoAngle",
+     "type": "DistantLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.3,
+      -0.1,
+      0.9
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 10.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/behind",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      50.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 100.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 1.0
+    },
+    {
+     "path": "/World/onPlane",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      40.0,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 100.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 1.0
+    },
+    {
+     "path": "/World/dome",
+     "type": "DomeLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 2.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/dome1",
+     "type": "DomeLight_1",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 2.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/portal",
+     "type": "PortalLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "width": 1.0,
+     "height": 1.0
+    },
+    {
+     "path": "/World/geometryLight",
+     "type": "GeometryLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/plugin",
+     "type": "PluginLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/mesh",
+     "type": "Mesh",
+     "isGeometryLight": true,
+     "position": [
+      0.0,
+      0.0,
+      -50.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 5.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/unknownType",
+     "type": "PointLight",
+     "isGeometryLight": false,
+     "position": [
+      5.0,
+      5.0,
+      -80.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 7.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/warm",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      -10.0,
+      -10.0,
+      -90.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 8.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 0.5,
+     "colorTemperature": 3200.0
+    },
+    {
+     "path": "/World/bare",
+     "type": "SphereLight",
+     "position": [
+      3.0,
+      -4.0,
+      -60.0
+     ]
+    }
+   ],
+   "metersPerUnit": 0.01,
+   "metersPerUnitAuthored": true,
+   "upAxis": "Y",
+   "timeCode": null
+  },
+  "rig": {
+   "camera": {
+    "sceneUnitToMm": 10.0
+   },
+   "render": {
+    "colorspace": "rec709"
+   },
+   "sources": {
+    "mode": "usd",
+    "maxEmitters": 512,
+    "assumedDistanceMm": 1000000000.0,
+    "usd": {
+     "lights": {},
+     "includeDome": false
+    }
+   }
+  },
+  "unitToMm": 10.0,
+  "expected": [
+   {
+    "dir": [
+     0.5742212180274341,
+     -0.031513717991421476,
+     -0.818093441084481
+    ],
+    "distanceMm": 1000000000.0,
+    "radiance": [
+     50000.0,
+     50000.0,
+     50000.0
+    ],
+    "angularRadius": 0.0046251225177849735,
+    "lightPath": "/World/sunAhead"
+   },
+   {
+    "dir": [
+     0.36092231016205395,
+     0.18314564645906078,
+     -0.9144357594770552
+    ],
+    "distanceMm": 4554.39348322035,
+    "radiance": [
+     70.71067811865476,
+     70.71067811865476,
+     70.71067811865476
+    ],
+    "angularRadius": 0.0087825023706831,
+    "lightPath": "/World/disk"
+   },
+   {
+    "dir": [
+     0.4495962251156964,
+     0.15772849860906807,
+     -0.8791956295889132
+    ],
+    "distanceMm": 3507.1355833500356,
+    "radiance": [
+     40.0,
+     32.0,
+     24.0
+    ],
+    "angularRadius": 0.008554093548059794,
+    "lightPath": "/World/sphere"
+   },
+   {
+    "dir": [
+     0.31958568403094206,
+     0.12467448955373073,
+     -0.9393195740625186
+    ],
+    "distanceMm": 2045.116133621756,
+    "radiance": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "angularRadius": 0.004889717353749878,
+    "lightPath": "/World/behind"
+   },
+   {
+    "dir": [
+     0.4991024227328893,
+     0.12115007572226888,
+     -0.8580323017081867
+    ],
+    "distanceMm": 2504.495957273639,
+    "radiance": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "angularRadius": 0.003992829991264011,
+    "lightPath": "/World/onPlane"
+   },
+   {
+    "dir": [
+     0.4036937403071376,
+     0.22942574536760885,
+     -0.8856608783272243
+    ],
+    "distanceMm": 3724.5805132927385,
+    "radiance": [
+     60.0,
+     60.0,
+     60.0
+    ],
+    "angularRadius": 0.00428440022137784,
+    "lightPath": "/World/cylinder"
+   },
+   {
+    "dir": [
+     0.3574359702593343,
+     0.13638875028064298,
+     -0.9239251246511552
+    ],
+    "distanceMm": 2555.95383369888,
+    "radiance": [
+     2.0,
+     2.0,
+     2.0
+    ],
+    "angularRadius": 0.019563416551991283,
+    "lightPath": "/World/sphereInside"
+   },
+   {
+    "dir": [
+     0.4321875656849536,
+     0.10159316250840016,
+     -0.8960428211859384
+    ],
+    "distanceMm": 4026.474885057648,
+    "radiance": [
+     6.0,
+     12.0,
+     30.0
+    ],
+    "angularRadius": 0.004853860398415413,
+    "lightPath": "/World/rect"
+   },
+   {
+    "dir": [
+     0.36770638555999036,
+     0.12178666788969274,
+     -0.921932764111751
+    ],
+    "distanceMm": 3445.64943080401,
+    "radiance": [
+     8.0,
+     8.0,
+     8.0
+    ],
+    "angularRadius": 0.0014511057654493732,
+    "lightPath": "/World/warm"
+   },
+   {
+    "dir": [
+     0.19937578682390203,
+     0.3051060682446907,
+     -0.9312140370229693
+    ],
+    "distanceMm": 1000000000.0,
+    "radiance": [
+     10.0,
+     10.0,
+     10.0
+    ],
+    "angularRadius": 0.0,
+    "lightPath": "/World/sunNoAngle"
+   },
+   {
+    "dir": [
+     0.4056882526886934,
+     0.16046832195995953,
+     -0.8998149583540772
+    ],
+    "distanceMm": 3320.0150602068056,
+    "radiance": [
+     7.0,
+     7.0,
+     7.0
+    ],
+    "angularRadius": 0.0,
+    "lightPath": "/World/unknownType"
+   },
+   {
+    "dir": [
+     0.3931130342509274,
+     0.13133656443101854,
+     -0.910062002912706
+    ],
+    "distanceMm": 3127.778764554808,
+    "radiance": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "angularRadius": 0.0,
+    "lightPath": "/World/bare"
+   }
+  ]
+ },
+ {
+  "name": "acescg",
+  "scene": {
+   "camera": {
+    "path": "/World/cam",
+    "cameraToWorld": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "focalLengthMm": 35.0,
+    "horizontalApertureMm": 36.0,
+    "verticalApertureMm": 24.0,
+    "fNumber": 2.8,
+    "focusDistance": 500.0,
+    "projection": "perspective",
+    "clippingRange": [
+     1.0,
+     1000000.0
+    ]
+   },
+   "lights": [
+    {
+     "path": "/World/sphere",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      20.0,
+      5.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      0.8,
+      0.6
+     ],
+     "intensity": 40.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 3.0
+    },
+    {
+     "path": "/World/sphereInside",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -2.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 2.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 5.0
+    },
+    {
+     "path": "/World/disk",
+     "type": "DiskLight",
+     "isGeometryLight": false,
+     "position": [
+      -30.0,
+      10.0,
+      -200.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 25.0,
+     "exposure": 1.5,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 4.0
+    },
+    {
+     "path": "/World/rect",
+     "type": "RectLight",
+     "isGeometryLight": false,
+     "position": [
+      10.0,
+      -20.0,
+      -150.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      0.2,
+      0.4,
+      1.0
+     ],
+     "intensity": 30.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "width": 6.0,
+     "height": 2.0
+    },
+    {
+     "path": "/World/cylinder",
+     "type": "CylinderLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      30.0,
+      -120.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 60.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "length": 8.0,
+     "radius": 0.5
+    },
+    {
+     "path": "/World/sunAhead",
+     "type": "DistantLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      -0.1,
+      0.2,
+      0.97
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 50000.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "angleDeg": 0.53
+    },
+    {
+     "path": "/World/sunBehind",
+     "type": "DistantLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 50000.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "angleDeg": 1.0
+    },
+    {
+     "path": "/World/sunNoAngle",
+     "type": "DistantLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.3,
+      -0.1,
+      0.9
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 10.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/behind",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      50.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 100.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 1.0
+    },
+    {
+     "path": "/World/onPlane",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      40.0,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 100.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 1.0
+    },
+    {
+     "path": "/World/dome",
+     "type": "DomeLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 2.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/dome1",
+     "type": "DomeLight_1",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 2.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/portal",
+     "type": "PortalLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "width": 1.0,
+     "height": 1.0
+    },
+    {
+     "path": "/World/geometryLight",
+     "type": "GeometryLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/plugin",
+     "type": "PluginLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/mesh",
+     "type": "Mesh",
+     "isGeometryLight": true,
+     "position": [
+      0.0,
+      0.0,
+      -50.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 5.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/unknownType",
+     "type": "PointLight",
+     "isGeometryLight": false,
+     "position": [
+      5.0,
+      5.0,
+      -80.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 7.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/warm",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      -10.0,
+      -10.0,
+      -90.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 8.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 0.5,
+     "colorTemperature": 3200.0
+    },
+    {
+     "path": "/World/bare",
+     "type": "SphereLight",
+     "position": [
+      3.0,
+      -4.0,
+      -60.0
+     ]
+    }
+   ],
+   "metersPerUnit": 0.01,
+   "metersPerUnitAuthored": true,
+   "upAxis": "Y",
+   "timeCode": null
+  },
+  "rig": {
+   "camera": {
+    "sceneUnitToMm": 10.0
+   },
+   "render": {
+    "colorspace": "acescg"
+   },
+   "sources": {
+    "mode": "usd",
+    "maxEmitters": 512,
+    "assumedDistanceMm": 1000000000.0,
+    "usd": {
+     "lights": {},
+     "includeDome": true
+    }
+   }
+  },
+  "unitToMm": 10.0,
+  "expected": [
+   {
+    "dir": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "distanceMm": 20.0,
+    "radiance": [
+     2.0,
+     2.0,
+     2.0
+    ],
+    "angularRadius": 1.5707963267948966,
+    "lightPath": "/World/sphereInside"
+   },
+   {
+    "dir": [
+     0.10045812911315204,
+     -0.20091625822630407,
+     -0.9744438523975747
+    ],
+    "distanceMm": 1000000000.0,
+    "radiance": [
+     50000.0,
+     50000.0,
+     50000.0
+    ],
+    "angularRadius": 0.0046251225177849735,
+    "lightPath": "/World/sunAhead"
+   },
+   {
+    "dir": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "distanceMm": 1000000000.0,
+    "radiance": [
+     2.0,
+     2.0,
+     2.0
+    ],
+    "angularRadius": 3.141592653589793,
+    "lightPath": "/World/dome"
+   },
+   {
+    "dir": [
+     0.1958808427497567,
+     0.048970210687439175,
+     -0.9794042137487835
+    ],
+    "distanceMm": 1021.0288928331069,
+    "radiance": [
+     40.0,
+     32.0,
+     24.0
+    ],
+    "angularRadius": 0.029386355699790218,
+    "lightPath": "/World/sphere"
+   },
+   {
+    "dir": [
+     -0.14815943949743843,
+     0.04938647983247948,
+     -0.9877295966495896
+    ],
+    "distanceMm": 2024.8456731316587,
+    "radiance": [
+     70.71067811865476,
+     70.71067811865476,
+     70.71067811865476
+    ],
+    "angularRadius": 0.019752022831495013,
+    "lightPath": "/World/disk"
+   },
+   {
+    "dir": [
+     0.0,
+     0.24253562503633297,
+     -0.9701425001453319
+    ],
+    "distanceMm": 1236.9316876852981,
+    "radiance": [
+     60.0,
+     60.0,
+     60.0
+    ],
+    "angularRadius": 0.01290031304800889,
+    "lightPath": "/World/cylinder"
+   },
+   {
+    "dir": [
+     0.0659380473395787,
+     -0.1318760946791574,
+     -0.9890707100936805
+    ],
+    "distanceMm": 1516.57508881031,
+    "radiance": [
+     6.0,
+     12.0,
+     30.0
+    ],
+    "angularRadius": 0.012886284893560643,
+    "lightPath": "/World/rect"
+   },
+   {
+    "dir": [
+     -0.10976425998969035,
+     -0.10976425998969035,
+     -0.9878783399072132
+    ],
+    "distanceMm": 911.0433579144299,
+    "radiance": [
+     8.0,
+     8.0,
+     8.0
+    ],
+    "angularRadius": 0.005488240551128038,
+    "lightPath": "/World/warm"
+   },
+   {
+    "dir": [
+     -0.3144854510165755,
+     0.10482848367219183,
+     -0.9434563530497265
+    ],
+    "distanceMm": 1000000000.0,
+    "radiance": [
+     10.0,
+     10.0,
+     10.0
+    ],
+    "angularRadius": 0.0,
+    "lightPath": "/World/sunNoAngle"
+   },
+   {
+    "dir": [
+     0.062257280636469035,
+     0.062257280636469035,
+     -0.9961164901835046
+    ],
+    "distanceMm": 803.1189202104505,
+    "radiance": [
+     7.0,
+     7.0,
+     7.0
+    ],
+    "angularRadius": 0.0,
+    "lightPath": "/World/unknownType"
+   },
+   {
+    "dir": [
+     0.04982728791224398,
+     -0.06643638388299197,
+     -0.9965457582448796
+    ],
+    "distanceMm": 602.0797289396148,
+    "radiance": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "angularRadius": 0.0,
+    "lightPath": "/World/bare"
+   }
+  ]
+ },
+ {
+  "name": "capped",
+  "scene": {
+   "camera": {
+    "path": "/World/cam",
+    "cameraToWorld": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "focalLengthMm": 35.0,
+    "horizontalApertureMm": 36.0,
+    "verticalApertureMm": 24.0,
+    "fNumber": 2.8,
+    "focusDistance": 500.0,
+    "projection": "perspective",
+    "clippingRange": [
+     1.0,
+     1000000.0
+    ]
+   },
+   "lights": [
+    {
+     "path": "/World/many00",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      -10.0,
+      -6.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 10.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 0.2
+    },
+    {
+     "path": "/World/many01",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      -5.0,
+      -6.0,
+      -103.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 11.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 0.30000000000000004
+    },
+    {
+     "path": "/World/many02",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      -6.0,
+      -106.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 12.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 0.4
+    },
+    {
+     "path": "/World/many03",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      5.0,
+      -6.0,
+      -109.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 13.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 0.5
+    },
+    {
+     "path": "/World/many04",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      10.0,
+      -6.0,
+      -112.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 14.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 0.2
+    },
+    {
+     "path": "/World/many05",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      -10.0,
+      -2.0,
+      -115.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 15.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 0.30000000000000004
+    },
+    {
+     "path": "/World/many06",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      -5.0,
+      -2.0,
+      -118.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 16.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 0.4
+    },
+    {
+     "path": "/World/many07",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      -2.0,
+      -121.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 17.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 0.5
+    },
+    {
+     "path": "/World/many08",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      5.0,
+      -2.0,
+      -124.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 18.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 0.2
+    },
+    {
+     "path": "/World/many09",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      10.0,
+      -2.0,
+      -127.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 19.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 0.30000000000000004
+    },
+    {
+     "path": "/World/many10",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      -10.0,
+      2.0,
+      -130.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 20.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 0.4
+    },
+    {
+     "path": "/World/many11",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      -5.0,
+      2.0,
+      -133.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 21.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 0.5
+    },
+    {
+     "path": "/World/twinA",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      1.0,
+      1.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 50.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 2.0
+    },
+    {
+     "path": "/World/twinB",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      -1.0,
+      -1.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 50.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 2.0
+    },
+    {
+     "path": "/World/dimDistant",
+     "type": "DistantLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.05,
+      0.0,
+      1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 0.5,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/pointA",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      2.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 9.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/pointB",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      -2.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 9.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    }
+   ],
+   "metersPerUnit": 0.01,
+   "metersPerUnitAuthored": true,
+   "upAxis": "Y",
+   "timeCode": null
+  },
+  "rig": {
+   "camera": {
+    "sceneUnitToMm": 10.0
+   },
+   "render": {
+    "colorspace": "rec709"
+   },
+   "sources": {
+    "mode": "usd",
+    "maxEmitters": 7,
+    "assumedDistanceMm": 1000000000.0,
+    "usd": {
+     "lights": {},
+     "includeDome": false
+    }
+   }
+  },
+  "unitToMm": 10.0,
+  "expected": [
+   {
+    "dir": [
+     0.009999000149975004,
+     0.009999000149975004,
+     -0.9999000149975005
+    ],
+    "distanceMm": 1000.0999950004999,
+    "radiance": [
+     50.0,
+     50.0,
+     50.0
+    ],
+    "angularRadius": 0.019999333473320478,
+    "lightPath": "/World/twinA"
+   },
+   {
+    "dir": [
+     -0.009999000149975004,
+     -0.009999000149975004,
+     -0.9999000149975005
+    ],
+    "distanceMm": 1000.0999950004999,
+    "radiance": [
+     50.0,
+     50.0,
+     50.0
+    ],
+    "angularRadius": 0.019999333473320478,
+    "lightPath": "/World/twinB"
+   },
+   {
+    "dir": [
+     -0.03756320631817366,
+     0.015025282527269465,
+     -0.9991812880634194
+    ],
+    "distanceMm": 1331.089779090802,
+    "radiance": [
+     21.0,
+     21.0,
+     21.0
+    ],
+    "angularRadius": 0.003756329465452847,
+    "lightPath": "/World/many11"
+   },
+   {
+    "dir": [
+     0.0,
+     -0.016526668186661136,
+     -0.9998634252929987
+    ],
+    "distanceMm": 1210.1652779682618,
+    "radiance": [
+     17.0,
+     17.0,
+     17.0
+    ],
+    "angularRadius": 0.0041316788018114815,
+    "lightPath": "/World/many07"
+   },
+   {
+    "dir": [
+     0.045754253169898354,
+     -0.05490510380387802,
+     -0.997442719103784
+    ],
+    "distanceMm": 1092.7945827098522,
+    "radiance": [
+     13.0,
+     13.0,
+     13.0
+    ],
+    "angularRadius": 0.004575441281193278,
+    "lightPath": "/World/many03"
+   },
+   {
+    "dir": [
+     -0.07668747735922389,
+     0.01533749547184478,
+     -0.9969372056699106
+    ],
+    "distanceMm": 1303.993865016243,
+    "radiance": [
+     20.0,
+     20.0,
+     20.0
+    ],
+    "angularRadius": 0.0030675039050206978,
+    "lightPath": "/World/many10"
+   },
+   {
+    "dir": [
+     -0.04232882442491013,
+     -0.01693152976996405,
+     -0.998960256427879
+    ],
+    "distanceMm": 1181.2281744015422,
+    "radiance": [
+     16.0,
+     16.0,
+     16.0
+    ],
+    "angularRadius": 0.0033863124258596547,
+    "lightPath": "/World/many06"
+   }
+  ]
+ },
+ {
+  "name": "capped-one",
+  "scene": {
+   "camera": {
+    "path": "/World/cam",
+    "cameraToWorld": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "focalLengthMm": 35.0,
+    "horizontalApertureMm": 36.0,
+    "verticalApertureMm": 24.0,
+    "fNumber": 2.8,
+    "focusDistance": 500.0,
+    "projection": "perspective",
+    "clippingRange": [
+     1.0,
+     1000000.0
+    ]
+   },
+   "lights": [
+    {
+     "path": "/World/many00",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      -10.0,
+      -6.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 10.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 0.2
+    },
+    {
+     "path": "/World/many01",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      -5.0,
+      -6.0,
+      -103.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 11.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 0.30000000000000004
+    },
+    {
+     "path": "/World/many02",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      -6.0,
+      -106.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 12.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 0.4
+    },
+    {
+     "path": "/World/many03",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      5.0,
+      -6.0,
+      -109.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 13.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 0.5
+    },
+    {
+     "path": "/World/many04",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      10.0,
+      -6.0,
+      -112.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 14.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 0.2
+    },
+    {
+     "path": "/World/many05",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      -10.0,
+      -2.0,
+      -115.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 15.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 0.30000000000000004
+    },
+    {
+     "path": "/World/many06",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      -5.0,
+      -2.0,
+      -118.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 16.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 0.4
+    },
+    {
+     "path": "/World/many07",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      -2.0,
+      -121.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 17.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 0.5
+    },
+    {
+     "path": "/World/many08",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      5.0,
+      -2.0,
+      -124.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 18.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 0.2
+    },
+    {
+     "path": "/World/many09",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      10.0,
+      -2.0,
+      -127.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 19.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 0.30000000000000004
+    },
+    {
+     "path": "/World/many10",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      -10.0,
+      2.0,
+      -130.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 20.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 0.4
+    },
+    {
+     "path": "/World/many11",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      -5.0,
+      2.0,
+      -133.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 21.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 0.5
+    },
+    {
+     "path": "/World/twinA",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      1.0,
+      1.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 50.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 2.0
+    },
+    {
+     "path": "/World/twinB",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      -1.0,
+      -1.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 50.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 2.0
+    },
+    {
+     "path": "/World/dimDistant",
+     "type": "DistantLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.05,
+      0.0,
+      1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 0.5,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/pointA",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      2.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 9.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/pointB",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      -2.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 9.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    }
+   ],
+   "metersPerUnit": 0.01,
+   "metersPerUnitAuthored": true,
+   "upAxis": "Y",
+   "timeCode": null
+  },
+  "rig": {
+   "camera": {
+    "sceneUnitToMm": 10.0
+   },
+   "render": {
+    "colorspace": "rec709"
+   },
+   "sources": {
+    "mode": "usd",
+    "maxEmitters": 1,
+    "assumedDistanceMm": 1000000000.0,
+    "usd": {
+     "lights": {},
+     "includeDome": false
+    }
+   }
+  },
+  "unitToMm": 10.0,
+  "expected": [
+   {
+    "dir": [
+     0.009999000149975004,
+     0.009999000149975004,
+     -0.9999000149975005
+    ],
+    "distanceMm": 1000.0999950004999,
+    "radiance": [
+     50.0,
+     50.0,
+     50.0
+    ],
+    "angularRadius": 0.019999333473320478,
+    "lightPath": "/World/twinA"
+   }
+  ]
+ },
+ {
+  "name": "occlusion",
+  "scene": {
+   "camera": {
+    "path": "/World/cam",
+    "cameraToWorld": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "focalLengthMm": 35.0,
+    "horizontalApertureMm": 36.0,
+    "verticalApertureMm": 24.0,
+    "fNumber": 2.8,
+    "focusDistance": 500.0,
+    "projection": "perspective",
+    "clippingRange": [
+     1.0,
+     1000000.0
+    ]
+   },
+   "lights": [
+    {
+     "path": "/World/full",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      20.0,
+      5.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 40.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 3.0,
+     "visibleFraction": 1.0
+    },
+    {
+     "path": "/World/quarter",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      20.0,
+      5.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 40.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 3.0,
+     "visibleFraction": 0.25,
+     "visiblePosition": [
+      22.0,
+      6.0,
+      -100.0
+     ]
+    },
+    {
+     "path": "/World/gone",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      10.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 40.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 3.0,
+     "visibleFraction": 0.0,
+     "visiblePosition": [
+      0.0,
+      10.0,
+      -100.0
+     ]
+    },
+    {
+     "path": "/World/overOne",
+     "type": "DiskLight",
+     "isGeometryLight": false,
+     "position": [
+      -30.0,
+      10.0,
+      -200.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 25.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 4.0,
+     "visibleFraction": 1.5
+    },
+    {
+     "path": "/World/negative",
+     "type": "RectLight",
+     "isGeometryLight": false,
+     "position": [
+      10.0,
+      -20.0,
+      -150.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "width": 6.0,
+     "height": 2.0,
+     "visibleFraction": -0.5
+    },
+    {
+     "path": "/World/halfRect",
+     "type": "RectLight",
+     "isGeometryLight": false,
+     "position": [
+      10.0,
+      -20.0,
+      -150.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "width": 6.0,
+     "height": 2.0,
+     "visibleFraction": 0.5,
+     "visiblePosition": [
+      11.0,
+      -20.0,
+      -150.0
+     ]
+    },
+    {
+     "path": "/World/sunHalf",
+     "type": "DistantLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      -0.1,
+      0.2,
+      0.97
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 50000.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "angleDeg": 0.53,
+     "visibleFraction": 0.5
+    },
+    {
+     "path": "/World/sunGone",
+     "type": "DistantLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      -0.1,
+      0.2,
+      0.97
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "angleDeg": 0.53,
+     "visibleFraction": 0.0
+    },
+    {
+     "path": "/World/behindVisible",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      50.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 1.0,
+     "visibleFraction": 0.5,
+     "visiblePosition": [
+      0.0,
+      0.0,
+      -50.0
+     ]
+    },
+    {
+     "path": "/World/absent",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      -10.0,
+      -10.0,
+      -90.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 8.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 0.5
+    }
+   ],
+   "metersPerUnit": 0.01,
+   "metersPerUnitAuthored": true,
+   "upAxis": "Y",
+   "timeCode": null
+  },
+  "rig": {
+   "camera": {
+    "sceneUnitToMm": 10.0
+   },
+   "render": {
+    "colorspace": "rec709"
+   },
+   "sources": {
+    "mode": "usd",
+    "maxEmitters": 512,
+    "assumedDistanceMm": 1000000000.0,
+    "usd": {
+     "lights": {},
+     "includeDome": false
+    }
+   }
+  },
+  "unitToMm": 10.0,
+  "expected": [
+   {
+    "dir": [
+     0.10045812911315204,
+     -0.20091625822630407,
+     -0.9744438523975747
+    ],
+    "distanceMm": 1000000000.0,
+    "radiance": [
+     50000.0,
+     50000.0,
+     50000.0
+    ],
+    "angularRadius": 0.0032704554961443533,
+    "lightPath": "/World/sunHalf"
+   },
+   {
+    "dir": [
+     0.1958808427497567,
+     0.048970210687439175,
+     -0.9794042137487835
+    ],
+    "distanceMm": 1021.0288928331069,
+    "radiance": [
+     40.0,
+     40.0,
+     40.0
+    ],
+    "angularRadius": 0.029386355699790218,
+    "lightPath": "/World/full"
+   },
+   {
+    "dir": [
+     -0.14815943949743843,
+     0.04938647983247948,
+     -0.9877295966495896
+    ],
+    "distanceMm": 2024.8456731316587,
+    "radiance": [
+     25.0,
+     25.0,
+     25.0
+    ],
+    "angularRadius": 0.019752022831495013,
+    "lightPath": "/World/overOne"
+   },
+   {
+    "dir": [
+     0.21449383339093375,
+     0.05849831819752739,
+     -0.9749719699587899
+    ],
+    "distanceMm": 1025.6705123966467,
+    "radiance": [
+     40.0,
+     40.0,
+     40.0
+    ],
+    "angularRadius": 0.014626665606311966,
+    "lightPath": "/World/quarter"
+   },
+   {
+    "dir": [
+     -0.10976425998969035,
+     -0.10976425998969035,
+     -0.9878783399072132
+    ],
+    "distanceMm": 911.0433579144299,
+    "radiance": [
+     8.0,
+     8.0,
+     8.0
+    ],
+    "angularRadius": 0.005488240551128038,
+    "lightPath": "/World/absent"
+   },
+   {
+    "dir": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "distanceMm": 500.0,
+    "radiance": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "angularRadius": 0.014143078602518578,
+    "lightPath": "/World/behindVisible"
+   },
+   {
+    "dir": [
+     0.07249876236382007,
+     -0.13181593157058194,
+     -0.9886194867793645
+    ],
+    "distanceMm": 1517.2672803431833,
+    "radiance": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "angularRadius": 0.009107822922109581,
+    "lightPath": "/World/halfRect"
+   }
+  ]
+ },
+ {
+  "name": "occlusion-camera-transform",
+  "scene": {
+   "camera": {
+    "path": "/World/cam",
+    "cameraToWorld": [
+     0.8660254037844387,
+     -0.10395584540887966,
+     0.4890738003669028,
+     40.0,
+     0.0,
+     0.9781476007338057,
+     0.20791169081775934,
+     15.0,
+     -0.49999999999999994,
+     -0.18005680599195542,
+     0.847100670886274,
+     250.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "focalLengthMm": 35.0,
+    "horizontalApertureMm": 36.0,
+    "verticalApertureMm": 24.0,
+    "fNumber": 2.8,
+    "focusDistance": 500.0,
+    "projection": "perspective",
+    "clippingRange": [
+     1.0,
+     1000000.0
+    ]
+   },
+   "lights": [
+    {
+     "path": "/World/full",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      20.0,
+      5.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 40.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 3.0,
+     "visibleFraction": 1.0
+    },
+    {
+     "path": "/World/quarter",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      20.0,
+      5.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 40.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 3.0,
+     "visibleFraction": 0.25,
+     "visiblePosition": [
+      22.0,
+      6.0,
+      -100.0
+     ]
+    },
+    {
+     "path": "/World/gone",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      10.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 40.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 3.0,
+     "visibleFraction": 0.0,
+     "visiblePosition": [
+      0.0,
+      10.0,
+      -100.0
+     ]
+    },
+    {
+     "path": "/World/overOne",
+     "type": "DiskLight",
+     "isGeometryLight": false,
+     "position": [
+      -30.0,
+      10.0,
+      -200.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 25.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 4.0,
+     "visibleFraction": 1.5
+    },
+    {
+     "path": "/World/negative",
+     "type": "RectLight",
+     "isGeometryLight": false,
+     "position": [
+      10.0,
+      -20.0,
+      -150.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "width": 6.0,
+     "height": 2.0,
+     "visibleFraction": -0.5
+    },
+    {
+     "path": "/World/halfRect",
+     "type": "RectLight",
+     "isGeometryLight": false,
+     "position": [
+      10.0,
+      -20.0,
+      -150.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "width": 6.0,
+     "height": 2.0,
+     "visibleFraction": 0.5,
+     "visiblePosition": [
+      11.0,
+      -20.0,
+      -150.0
+     ]
+    },
+    {
+     "path": "/World/sunHalf",
+     "type": "DistantLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      -0.1,
+      0.2,
+      0.97
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 50000.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "angleDeg": 0.53,
+     "visibleFraction": 0.5
+    },
+    {
+     "path": "/World/sunGone",
+     "type": "DistantLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      -100.0
+     ],
+     "direction": [
+      -0.1,
+      0.2,
+      0.97
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "angleDeg": 0.53,
+     "visibleFraction": 0.0
+    },
+    {
+     "path": "/World/behindVisible",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      0.0,
+      0.0,
+      50.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 1.0,
+     "visibleFraction": 0.5,
+     "visiblePosition": [
+      0.0,
+      0.0,
+      -50.0
+     ]
+    },
+    {
+     "path": "/World/absent",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      -10.0,
+      -10.0,
+      -90.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 8.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 0.5
+    }
+   ],
+   "metersPerUnit": 0.01,
+   "metersPerUnitAuthored": true,
+   "upAxis": "Y",
+   "timeCode": null
+  },
+  "rig": {
+   "camera": {
+    "sceneUnitToMm": 10.0
+   },
+   "render": {
+    "colorspace": "rec709"
+   },
+   "sources": {
+    "mode": "usd",
+    "maxEmitters": 512,
+    "assumedDistanceMm": 5000000.0,
+    "usd": {
+     "lights": {},
+     "includeDome": false
+    }
+   }
+  },
+  "unitToMm": 10.0,
+  "expected": [
+   {
+    "dir": [
+     0.5742212180274341,
+     -0.031513717991421476,
+     -0.818093441084481
+    ],
+    "distanceMm": 5000000.0,
+    "radiance": [
+     50000.0,
+     50000.0,
+     50000.0
+    ],
+    "angularRadius": 0.0032704554961443533,
+    "lightPath": "/World/sunHalf"
+   },
+   {
+    "dir": [
+     0.4495962251156964,
+     0.15772849860906807,
+     -0.8791956295889132
+    ],
+    "distanceMm": 3507.1355833500356,
+    "radiance": [
+     40.0,
+     40.0,
+     40.0
+    ],
+    "angularRadius": 0.008554093548059794,
+    "lightPath": "/World/full"
+   },
+   {
+    "dir": [
+     0.36092231016205395,
+     0.18314564645906078,
+     -0.9144357594770552
+    ],
+    "distanceMm": 4554.39348322035,
+    "radiance": [
+     25.0,
+     25.0,
+     25.0
+    ],
+    "angularRadius": 0.0087825023706831,
+    "lightPath": "/World/overOne"
+   },
+   {
+    "dir": [
+     0.45471050660435247,
+     0.15998649050293512,
+     -0.8761522002712585
+    ],
+    "distanceMm": 3505.780940104501,
+    "radiance": [
+     40.0,
+     40.0,
+     40.0
+    ],
+    "angularRadius": 0.004278699476815877,
+    "lightPath": "/World/quarter"
+   },
+   {
+    "dir": [
+     0.36770638555999036,
+     0.12178666788969274,
+     -0.921932764111751
+    ],
+    "distanceMm": 3445.64943080401,
+    "radiance": [
+     8.0,
+     8.0,
+     8.0
+    ],
+    "angularRadius": 0.0014511057654493732,
+    "lightPath": "/World/absent"
+   },
+   {
+    "dir": [
+     0.4344174465461913,
+     0.10135342550333311,
+     -0.894991042008258
+    ],
+    "distanceMm": 4025.7421676009008,
+    "radiance": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "angularRadius": 0.0034328222804095765,
+    "lightPath": "/World/halfRect"
+   },
+   {
+    "dir": [
+     0.38068954810993905,
+     0.14356195166171123,
+     -0.9134907957910309
+    ],
+    "distanceMm": 3030.2640149003514,
+    "radiance": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "angularRadius": 0.0023334866570956076,
+    "lightPath": "/World/behindVisible"
+   }
+  ]
+ },
+ {
+  "name": "no-lights",
+  "scene": {
+   "camera": {
+    "path": "/World/cam",
+    "cameraToWorld": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "focalLengthMm": 35.0,
+    "horizontalApertureMm": 36.0,
+    "verticalApertureMm": 24.0,
+    "fNumber": 2.8,
+    "focusDistance": 500.0,
+    "projection": "perspective",
+    "clippingRange": [
+     1.0,
+     1000000.0
+    ]
+   },
+   "lights": [],
+   "metersPerUnit": 0.01,
+   "metersPerUnitAuthored": true,
+   "upAxis": "Y",
+   "timeCode": null
+  },
+  "rig": {
+   "camera": {
+    "sceneUnitToMm": 10.0
+   },
+   "render": {
+    "colorspace": "rec709"
+   },
+   "sources": {
+    "mode": "usd",
+    "maxEmitters": 512,
+    "assumedDistanceMm": 1000000000.0,
+    "usd": {
+     "lights": {},
+     "includeDome": false
+    }
+   }
+  },
+  "unitToMm": 10.0,
+  "expected": []
+ },
+ {
+  "name": "geometry-sources",
+  "scene": {
+   "camera": {
+    "path": "/World/cam",
+    "cameraToWorld": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "focalLengthMm": 35.0,
+    "horizontalApertureMm": 36.0,
+    "verticalApertureMm": 24.0,
+    "fNumber": 2.8,
+    "focusDistance": 500.0,
+    "projection": "perspective",
+    "clippingRange": [
+     1.0,
+     1000000.0
+    ]
+   },
+   "lights": [
+    {
+     "path": "/World/panel",
+     "type": "Mesh",
+     "isGeometryLight": true,
+     "position": [
+      12.0,
+      4.0,
+      -80.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      0.9,
+      0.7
+     ],
+     "intensity": 60.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 3.5
+    },
+    {
+     "path": "/World/panelNoCamera",
+     "type": "Mesh",
+     "isGeometryLight": true,
+     "position": [
+      0.0,
+      0.0,
+      -50.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 5.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/wall",
+     "type": "GeometrySource",
+     "isGeometryLight": false,
+     "position": [
+      -15.0,
+      2.0,
+      -120.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "primType": "Mesh",
+     "radius": 8.0
+    },
+    {
+     "path": "/World/marker",
+     "type": "GeometrySource",
+     "isGeometryLight": false,
+     "position": [
+      3.0,
+      9.0,
+      -60.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "primType": "Xform",
+     "radius": 0.0
+    },
+    {
+     "path": "/World/markerBig",
+     "type": "GeometrySource",
+     "isGeometryLight": false,
+     "position": [
+      -3.0,
+      -9.0,
+      -60.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "primType": "Xform",
+     "radius": 2.0,
+     "visibleFraction": 0.25,
+     "visiblePosition": [
+      -3.5,
+      -9.0,
+      -60.0
+     ]
+    }
+   ],
+   "metersPerUnit": 0.01,
+   "metersPerUnitAuthored": true,
+   "upAxis": "Y",
+   "timeCode": null
+  },
+  "rig": {
+   "camera": {
+    "sceneUnitToMm": 10.0
+   },
+   "render": {
+    "colorspace": "rec709"
+   },
+   "sources": {
+    "mode": "usd",
+    "maxEmitters": 512,
+    "assumedDistanceMm": 1000000000.0,
+    "usd": {
+     "lights": {},
+     "includeDome": false
+    }
+   }
+  },
+  "unitToMm": 10.0,
+  "expected": [
+   {
+    "dir": [
+     0.14815943949743843,
+     0.04938647983247948,
+     -0.9877295966495896
+    ],
+    "distanceMm": 809.9382692526635,
+    "radiance": [
+     60.0,
+     54.0,
+     42.0
+    ],
+    "angularRadius": 0.043186301509413674,
+    "lightPath": "/World/panel"
+   },
+   {
+    "dir": [
+     -0.12401777605281676,
+     0.0165357034737089,
+     -0.9921422084225341
+    ],
+    "distanceMm": 1209.5040305844375,
+    "radiance": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "angularRadius": 0.06604661085003223,
+    "lightPath": "/World/wall"
+   },
+   {
+    "dir": [
+     -0.0575922029666395,
+     -0.14809423619993015,
+     -0.9872949079995342
+    ],
+    "distanceMm": 607.7211531615466,
+    "radiance": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "angularRadius": 0.016448978454092673,
+    "lightPath": "/World/markerBig"
+   },
+   {
+    "dir": [
+     0.049386479832479485,
+     0.14815943949743846,
+     -0.9877295966495896
+    ],
+    "distanceMm": 607.4537019394976,
+    "radiance": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "angularRadius": 0.0,
+    "lightPath": "/World/marker"
+   }
+  ]
+ },
+ {
+  "name": "geometry-sources-tuned",
+  "scene": {
+   "camera": {
+    "path": "/World/cam",
+    "cameraToWorld": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "focalLengthMm": 35.0,
+    "horizontalApertureMm": 36.0,
+    "verticalApertureMm": 24.0,
+    "fNumber": 2.8,
+    "focusDistance": 500.0,
+    "projection": "perspective",
+    "clippingRange": [
+     1.0,
+     1000000.0
+    ]
+   },
+   "lights": [
+    {
+     "path": "/World/panel",
+     "type": "Mesh",
+     "isGeometryLight": true,
+     "position": [
+      12.0,
+      4.0,
+      -80.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      0.9,
+      0.7
+     ],
+     "intensity": 60.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 3.5
+    },
+    {
+     "path": "/World/panelNoCamera",
+     "type": "Mesh",
+     "isGeometryLight": true,
+     "position": [
+      0.0,
+      0.0,
+      -50.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 5.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default"
+    },
+    {
+     "path": "/World/wall",
+     "type": "GeometrySource",
+     "isGeometryLight": false,
+     "position": [
+      -15.0,
+      2.0,
+      -120.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "primType": "Mesh",
+     "radius": 8.0
+    },
+    {
+     "path": "/World/marker",
+     "type": "GeometrySource",
+     "isGeometryLight": false,
+     "position": [
+      3.0,
+      9.0,
+      -60.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "primType": "Xform",
+     "radius": 0.0
+    },
+    {
+     "path": "/World/markerBig",
+     "type": "GeometrySource",
+     "isGeometryLight": false,
+     "position": [
+      -3.0,
+      -9.0,
+      -60.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "primType": "Xform",
+     "radius": 2.0,
+     "visibleFraction": 0.25,
+     "visiblePosition": [
+      -3.5,
+      -9.0,
+      -60.0
+     ]
+    },
+    {
+     "path": "/World/sphere",
+     "type": "SphereLight",
+     "isGeometryLight": false,
+     "position": [
+      20.0,
+      5.0,
+      -100.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      0.8,
+      0.6
+     ],
+     "intensity": 40.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 3.0
+    }
+   ],
+   "metersPerUnit": 0.01,
+   "metersPerUnitAuthored": true,
+   "upAxis": "Y",
+   "timeCode": null
+  },
+  "rig": {
+   "camera": {
+    "sceneUnitToMm": 10.0
+   },
+   "render": {
+    "colorspace": "rec709"
+   },
+   "sources": {
+    "mode": "usd",
+    "maxEmitters": 512,
+    "assumedDistanceMm": 1000000000.0,
+    "usd": {
+     "lights": {
+      "/World/panel": {
+       "color": [
+        0.0,
+        1.0,
+        0.0
+       ],
+       "gain": 2.0
+      },
+      "/World/wall": {
+       "color": [
+        1.0,
+        0.5,
+        0.25
+       ],
+       "intensity": 4.0,
+       "exposure": 1.0,
+       "gain": 0.5
+      },
+      "/World/marker": {
+       "intensity": 9.0
+      },
+      "/World/sphere": {
+       "exposure": -1.0,
+       "intensity": 3.0
+      },
+      "/World/markerBig": {
+       "enabled": false
+      }
+     },
+     "includeDome": false
+    }
+   }
+  },
+  "unitToMm": 10.0,
+  "expected": [
+   {
+    "dir": [
+     0.14815943949743843,
+     0.04938647983247948,
+     -0.9877295966495896
+    ],
+    "distanceMm": 809.9382692526635,
+    "radiance": [
+     0.0,
+     120.0,
+     0.0
+    ],
+    "angularRadius": 0.043186301509413674,
+    "lightPath": "/World/panel"
+   },
+   {
+    "dir": [
+     -0.12401777605281676,
+     0.0165357034737089,
+     -0.9921422084225341
+    ],
+    "distanceMm": 1209.5040305844375,
+    "radiance": [
+     4.0,
+     2.0,
+     1.0
+    ],
+    "angularRadius": 0.06604661085003223,
+    "lightPath": "/World/wall"
+   },
+   {
+    "dir": [
+     0.1958808427497567,
+     0.048970210687439175,
+     -0.9794042137487835
+    ],
+    "distanceMm": 1021.0288928331069,
+    "radiance": [
+     1.5,
+     1.2000000000000002,
+     0.8999999999999999
+    ],
+    "angularRadius": 0.029386355699790218,
+    "lightPath": "/World/sphere"
+   },
+   {
+    "dir": [
+     0.049386479832479485,
+     0.14815943949743846,
+     -0.9877295966495896
+    ],
+    "distanceMm": 607.4537019394976,
+    "radiance": [
+     9.0,
+     9.0,
+     9.0
+    ],
+    "angularRadius": 0.0,
+    "lightPath": "/World/marker"
+   }
+  ]
+ },
+ {
+  "name": "geometry-candidates",
+  "scene": {
+   "camera": {
+    "path": "/World/cam",
+    "cameraToWorld": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "focalLengthMm": 35.0,
+    "horizontalApertureMm": 36.0,
+    "verticalApertureMm": 24.0,
+    "fNumber": 2.8,
+    "focusDistance": 500.0,
+    "projection": "perspective",
+    "clippingRange": [
+     1.0,
+     1000000.0
+    ]
+   },
+   "lights": [
+    {
+     "path": "/World/lamp",
+     "type": "Mesh",
+     "isGeometryLight": true,
+     "position": [
+      0.0,
+      0.0,
+      -90.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 40.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 2.0,
+     "origin": [
+      0.0,
+      0.0,
+      -90.0
+     ],
+     "bounds": {
+      "center": [
+       1.0,
+       2.0,
+       -100.0
+      ],
+      "radius": 4.0
+     },
+     "subsetBounds": {
+      "lens": {
+       "center": [
+        6.0,
+        -3.0,
+        -101.0
+       ],
+       "radius": 0.7
+      },
+      "housing": {
+       "center": [
+        -4.0,
+        2.0,
+        -99.0
+       ],
+       "radius": 3.0
+      }
+     }
+    },
+    {
+     "path": "/World/lampNoSubsets",
+     "type": "Mesh",
+     "isGeometryLight": true,
+     "position": [
+      5.0,
+      5.0,
+      -70.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 1.0,
+     "origin": [
+      5.0,
+      5.0,
+      -70.0
+     ],
+     "bounds": {
+      "center": [
+       5.5,
+       4.0,
+       -72.0
+      ],
+      "radius": 1.5
+     }
+    },
+    {
+     "path": "/World/marker",
+     "type": "GeometrySource",
+     "isGeometryLight": false,
+     "position": [
+      3.0,
+      9.0,
+      -60.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "primType": "Xform",
+     "radius": 0.0,
+     "origin": [
+      3.0,
+      9.0,
+      -60.0
+     ],
+     "bounds": {
+      "center": [
+       2.0,
+       8.0,
+       -65.0
+      ],
+      "radius": 5.0
+     }
+    },
+    {
+     "path": "/World/bare",
+     "type": "GeometrySource",
+     "isGeometryLight": false,
+     "position": [
+      -3.0,
+      -9.0,
+      -60.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "primType": "Xform",
+     "radius": 0.0,
+     "origin": [
+      -3.0,
+      -9.0,
+      -60.0
+     ]
+    },
+    {
+     "path": "/World/occluded",
+     "type": "Mesh",
+     "isGeometryLight": true,
+     "position": [
+      8.0,
+      1.0,
+      -80.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 1.0,
+     "origin": [
+      8.0,
+      1.0,
+      -80.0
+     ],
+     "bounds": {
+      "center": [
+       8.0,
+       1.0,
+       -80.0
+      ],
+      "radius": 1.0
+     },
+     "visibleFraction": 0.5,
+     "visiblePosition": [
+      8.5,
+      1.0,
+      -80.0
+     ]
+    }
+   ],
+   "metersPerUnit": 0.01,
+   "metersPerUnitAuthored": true,
+   "upAxis": "Y",
+   "timeCode": null
+  },
+  "rig": {
+   "camera": {
+    "sceneUnitToMm": 10.0
+   },
+   "render": {
+    "colorspace": "rec709"
+   },
+   "sources": {
+    "mode": "usd",
+    "maxEmitters": 512,
+    "assumedDistanceMm": 1000000000.0,
+    "usd": {
+     "lights": {},
+     "includeDome": false
+    }
+   }
+  },
+  "unitToMm": 10.0,
+  "expected": [
+   {
+    "dir": [
+     0.009997500937109546,
+     0.01999500187421909,
+     -0.9997500937109546
+    ],
+    "distanceMm": 1000.24996875781,
+    "radiance": [
+     40.0,
+     40.0,
+     40.0
+    ],
+    "angularRadius": 0.039968706836197285,
+    "lightPath": "/World/lamp"
+   },
+   {
+    "dir": [
+     0.03052456976637534,
+     0.12209827906550136,
+     -0.9920485174071985
+    ],
+    "distanceMm": 655.2098900352466,
+    "radiance": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "angularRadius": 0.07616380835138753,
+    "lightPath": "/World/marker"
+   },
+   {
+    "dir": [
+     0.0760503934824541,
+     0.05530937707814844,
+     -0.9955687874066719
+    ],
+    "distanceMm": 723.2046736574647,
+    "radiance": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "angularRadius": 0.02073804298078312,
+    "lightPath": "/World/lampNoSubsets"
+   },
+   {
+    "dir": [
+     0.10564713782521888,
+     0.012429075038261045,
+     -0.9943260030608837
+    ],
+    "distanceMm": 804.5650999142332,
+    "radiance": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "angularRadius": 0.008788230721193535,
+    "lightPath": "/World/occluded"
+   },
+   {
+    "dir": [
+     -0.049386479832479485,
+     -0.14815943949743846,
+     -0.9877295966495896
+    ],
+    "distanceMm": 607.4537019394976,
+    "radiance": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "angularRadius": 0.0,
+    "lightPath": "/World/bare"
+   }
+  ]
+ },
+ {
+  "name": "geometry-candidates-chosen",
+  "scene": {
+   "camera": {
+    "path": "/World/cam",
+    "cameraToWorld": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "focalLengthMm": 35.0,
+    "horizontalApertureMm": 36.0,
+    "verticalApertureMm": 24.0,
+    "fNumber": 2.8,
+    "focusDistance": 500.0,
+    "projection": "perspective",
+    "clippingRange": [
+     1.0,
+     1000000.0
+    ]
+   },
+   "lights": [
+    {
+     "path": "/World/lamp",
+     "type": "Mesh",
+     "isGeometryLight": true,
+     "position": [
+      0.0,
+      0.0,
+      -90.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 40.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 2.0,
+     "origin": [
+      0.0,
+      0.0,
+      -90.0
+     ],
+     "bounds": {
+      "center": [
+       1.0,
+       2.0,
+       -100.0
+      ],
+      "radius": 4.0
+     },
+     "subsetBounds": {
+      "lens": {
+       "center": [
+        6.0,
+        -3.0,
+        -101.0
+       ],
+       "radius": 0.7
+      },
+      "housing": {
+       "center": [
+        -4.0,
+        2.0,
+        -99.0
+       ],
+       "radius": 3.0
+      }
+     }
+    },
+    {
+     "path": "/World/lampNoSubsets",
+     "type": "Mesh",
+     "isGeometryLight": true,
+     "position": [
+      5.0,
+      5.0,
+      -70.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 1.0,
+     "origin": [
+      5.0,
+      5.0,
+      -70.0
+     ],
+     "bounds": {
+      "center": [
+       5.5,
+       4.0,
+       -72.0
+      ],
+      "radius": 1.5
+     }
+    },
+    {
+     "path": "/World/marker",
+     "type": "GeometrySource",
+     "isGeometryLight": false,
+     "position": [
+      3.0,
+      9.0,
+      -60.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "primType": "Xform",
+     "radius": 0.0,
+     "origin": [
+      3.0,
+      9.0,
+      -60.0
+     ],
+     "bounds": {
+      "center": [
+       2.0,
+       8.0,
+       -65.0
+      ],
+      "radius": 5.0
+     }
+    },
+    {
+     "path": "/World/bare",
+     "type": "GeometrySource",
+     "isGeometryLight": false,
+     "position": [
+      -3.0,
+      -9.0,
+      -60.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "primType": "Xform",
+     "radius": 0.0,
+     "origin": [
+      -3.0,
+      -9.0,
+      -60.0
+     ]
+    },
+    {
+     "path": "/World/occluded",
+     "type": "Mesh",
+     "isGeometryLight": true,
+     "position": [
+      8.0,
+      1.0,
+      -80.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 1.0,
+     "origin": [
+      8.0,
+      1.0,
+      -80.0
+     ],
+     "bounds": {
+      "center": [
+       8.0,
+       1.0,
+       -80.0
+      ],
+      "radius": 1.0
+     },
+     "visibleFraction": 0.5,
+     "visiblePosition": [
+      8.5,
+      1.0,
+      -80.0
+     ]
+    }
+   ],
+   "metersPerUnit": 0.01,
+   "metersPerUnitAuthored": true,
+   "upAxis": "Y",
+   "timeCode": null
+  },
+  "rig": {
+   "camera": {
+    "sceneUnitToMm": 10.0
+   },
+   "render": {
+    "colorspace": "rec709"
+   },
+   "sources": {
+    "mode": "usd",
+    "maxEmitters": 512,
+    "assumedDistanceMm": 1000000000.0,
+    "usd": {
+     "lights": {
+      "/World/lamp": {
+       "subset": "lens"
+      },
+      "/World/lampNoSubsets": {
+       "subset": "lens",
+       "radius": 0.25
+      },
+      "/World/marker": {
+       "shape": "point",
+       "radius": 0.5
+      },
+      "/World/bare": {
+       "radius": 1.5
+      },
+      "/World/occluded": {
+       "shape": "point"
+      }
+     },
+     "includeDome": false
+    }
+   }
+  },
+  "unitToMm": 10.0,
+  "expected": [
+   {
+    "dir": [
+     0.05927534284813383,
+     -0.029637671424066914,
+     -0.9978016046102528
+    ],
+    "distanceMm": 1012.2252713699653,
+    "radiance": [
+     40.0,
+     40.0,
+     40.0
+    ],
+    "angularRadius": 0.0069153464282372115,
+    "lightPath": "/World/lamp"
+   },
+   {
+    "dir": [
+     -0.049386479832479485,
+     -0.14815943949743846,
+     -0.9877295966495896
+    ],
+    "distanceMm": 607.4537019394976,
+    "radiance": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "angularRadius": 0.024688222800439554,
+    "lightPath": "/World/bare"
+   },
+   {
+    "dir": [
+     0.049386479832479485,
+     0.14815943949743846,
+     -0.9877295966495896
+    ],
+    "distanceMm": 607.4537019394976,
+    "radiance": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "angularRadius": 0.008230894092554359,
+    "lightPath": "/World/marker"
+   },
+   {
+    "dir": [
+     0.0760503934824541,
+     0.05530937707814844,
+     -0.9955687874066719
+    ],
+    "distanceMm": 723.2046736574647,
+    "radiance": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "angularRadius": 0.0034568222980803777,
+    "lightPath": "/World/lampNoSubsets"
+   },
+   {
+    "dir": [
+     0.10564713782521888,
+     0.012429075038261045,
+     -0.9943260030608837
+    ],
+    "distanceMm": 804.5650999142332,
+    "radiance": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "angularRadius": 0.0,
+    "lightPath": "/World/occluded"
+   }
+  ]
+ },
+ {
+  "name": "geometry-candidates-housing",
+  "scene": {
+   "camera": {
+    "path": "/World/cam",
+    "cameraToWorld": [
+     0.8660254037844387,
+     -0.10395584540887966,
+     0.4890738003669028,
+     40.0,
+     0.0,
+     0.9781476007338057,
+     0.20791169081775934,
+     15.0,
+     -0.49999999999999994,
+     -0.18005680599195542,
+     0.847100670886274,
+     250.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "focalLengthMm": 35.0,
+    "horizontalApertureMm": 36.0,
+    "verticalApertureMm": 24.0,
+    "fNumber": 2.8,
+    "focusDistance": 500.0,
+    "projection": "perspective",
+    "clippingRange": [
+     1.0,
+     1000000.0
+    ]
+   },
+   "lights": [
+    {
+     "path": "/World/lamp",
+     "type": "Mesh",
+     "isGeometryLight": true,
+     "position": [
+      0.0,
+      0.0,
+      -90.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 40.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 2.0,
+     "origin": [
+      0.0,
+      0.0,
+      -90.0
+     ],
+     "bounds": {
+      "center": [
+       1.0,
+       2.0,
+       -100.0
+      ],
+      "radius": 4.0
+     },
+     "subsetBounds": {
+      "lens": {
+       "center": [
+        6.0,
+        -3.0,
+        -101.0
+       ],
+       "radius": 0.7
+      },
+      "housing": {
+       "center": [
+        -4.0,
+        2.0,
+        -99.0
+       ],
+       "radius": 3.0
+      }
+     }
+    },
+    {
+     "path": "/World/lampNoSubsets",
+     "type": "Mesh",
+     "isGeometryLight": true,
+     "position": [
+      5.0,
+      5.0,
+      -70.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 1.0,
+     "origin": [
+      5.0,
+      5.0,
+      -70.0
+     ],
+     "bounds": {
+      "center": [
+       5.5,
+       4.0,
+       -72.0
+      ],
+      "radius": 1.5
+     }
+    },
+    {
+     "path": "/World/marker",
+     "type": "GeometrySource",
+     "isGeometryLight": false,
+     "position": [
+      3.0,
+      9.0,
+      -60.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "primType": "Xform",
+     "radius": 0.0,
+     "origin": [
+      3.0,
+      9.0,
+      -60.0
+     ],
+     "bounds": {
+      "center": [
+       2.0,
+       8.0,
+       -65.0
+      ],
+      "radius": 5.0
+     }
+    },
+    {
+     "path": "/World/bare",
+     "type": "GeometrySource",
+     "isGeometryLight": false,
+     "position": [
+      -3.0,
+      -9.0,
+      -60.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "primType": "Xform",
+     "radius": 0.0,
+     "origin": [
+      -3.0,
+      -9.0,
+      -60.0
+     ]
+    },
+    {
+     "path": "/World/occluded",
+     "type": "Mesh",
+     "isGeometryLight": true,
+     "position": [
+      8.0,
+      1.0,
+      -80.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "color": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "intensity": 1.0,
+     "exposure": 0.0,
+     "visibility": "inherited",
+     "purpose": "default",
+     "radius": 1.0,
+     "origin": [
+      8.0,
+      1.0,
+      -80.0
+     ],
+     "bounds": {
+      "center": [
+       8.0,
+       1.0,
+       -80.0
+      ],
+      "radius": 1.0
+     },
+     "visibleFraction": 0.5,
+     "visiblePosition": [
+      8.5,
+      1.0,
+      -80.0
+     ]
+    }
+   ],
+   "metersPerUnit": 0.01,
+   "metersPerUnitAuthored": true,
+   "upAxis": "Y",
+   "timeCode": null
+  },
+  "rig": {
+   "camera": {
+    "sceneUnitToMm": 10.0
+   },
+   "render": {
+    "colorspace": "rec709"
+   },
+   "sources": {
+    "mode": "usd",
+    "maxEmitters": 512,
+    "assumedDistanceMm": 1000000000.0,
+    "usd": {
+     "lights": {
+      "/World/lamp": {
+       "subset": "housing",
+       "radius": 9.0
+      }
+     },
+     "includeDome": false
+    }
+   }
+  },
+  "unitToMm": 10.0,
+  "expected": [
+   {
+    "dir": [
+     0.387482333624553,
+     0.15539068815513196,
+     -0.9086865109395789
+    ],
+    "distanceMm": 3520.028408976268,
+    "radiance": [
+     40.0,
+     40.0,
+     40.0
+    ],
+    "angularRadius": 0.025562406206211714,
+    "lightPath": "/World/lamp"
+   },
+   {
+    "dir": [
+     0.39258458767394644,
+     0.16958978564594876,
+     -0.9039450459654274
+    ],
+    "distanceMm": 3173.6099319229515,
+    "radiance": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "angularRadius": 0.01575362591030451,
+    "lightPath": "/World/marker"
+   },
+   {
+    "dir": [
+     0.40466081156383465,
+     0.15679162662194318,
+     -0.9009250875659662
+    ],
+    "distanceMm": 3240.297054283758,
+    "radiance": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "angularRadius": 0.004629172141437804,
+    "lightPath": "/World/lampNoSubsets"
+   },
+   {
+    "dir": [
+     0.41507555759602827,
+     0.1476791865701347,
+     -0.8977210810381638
+    ],
+    "distanceMm": 3317.954942430654,
+    "radiance": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "angularRadius": 0.002131145999378994,
+    "lightPath": "/World/occluded"
+   },
+   {
+    "dir": [
+     0.37516984386918617,
+     0.11727844065961267,
+     -0.9195071264583108
+    ],
+    "distanceMm": 3138.8692231439018,
+    "radiance": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "angularRadius": 0.0,
+    "lightPath": "/World/bare"
+   }
+  ]
+ }
+]
