@@ -2,6 +2,7 @@
 
 The FFmpeg libraries here are stand-in files holding the configuration and license strings a real build stores; one test reads the PyAV wheel this environment runs.
 host/web/THIRD_PARTY_NOTICES.txt names the crates the WebAssembly modules link, read from the local cargo registry.
+The staging cleanup of tools/stage_python.py removes the files that name the build machine's folders, and its last check finds any that remain.
 """
 
 import shutil
@@ -17,6 +18,7 @@ sys.path.insert(0, str(REPO_ROOT / "tools"))
 import check_release_files  # noqa: E402
 import notices  # noqa: E402
 import package  # noqa: E402
+import stage_python  # noqa: E402
 
 LGPL_CONFIG = "--disable-static --enable-shared --enable-version3 --enable-libdav1d --enable-libopus --enable-zlib"
 GPL_CONFIG = LGPL_CONFIG + " --enable-libx265 --enable-libx264"
@@ -224,3 +226,56 @@ def test_the_web_notices_are_current():
     assert notices.WEB_NOTICES.read_text(encoding="utf-8") == text, "run python tools/notices.py web"
     for crate, path in notices.WASM_MODULES:
         assert path in text and (REPO_ROOT / path).is_file(), path
+
+
+def _dist_info(site, name, record_lines):
+    info = site / name
+    info.mkdir(parents=True)
+    (info / "RECORD").write_text("".join(line + "\n" for line in record_lines), encoding="utf-8")
+    return info
+
+
+def test_staging_removes_direct_urls_and_their_record_lines(tmp_path):
+    site = tmp_path / "Lib" / "site-packages"
+    av = _dist_info(site, "av-19.0.1.dist-info", ["av/__init__.py,sha256=x,1", "av-19.0.1.dist-info/direct_url.json,sha256=y,2", "av-19.0.1.dist-info/RECORD,,"])
+    (av / "direct_url.json").write_text('{"url": "file:///D:/wheels/av.whl"}', encoding="utf-8")
+    numpy = _dist_info(site, "numpy-2.0.dist-info", ["numpy/__init__.py,sha256=z,3", "numpy-2.0.dist-info/RECORD,,"])
+    removed = stage_python.remove_direct_urls(site)
+    assert removed == [av / "direct_url.json"] and not (av / "direct_url.json").exists()
+    assert (av / "RECORD").read_text(encoding="utf-8") == "av/__init__.py,sha256=x,1\nav-19.0.1.dist-info/RECORD,,\n"
+    assert (numpy / "RECORD").read_text(encoding="utf-8") == "numpy/__init__.py,sha256=z,3\nnumpy-2.0.dist-info/RECORD,,\n"
+
+
+def test_staging_removes_installed_scripts_and_their_record_lines(tmp_path):
+    site = tmp_path / "Lib" / "site-packages"
+    scripts = tmp_path / "Scripts"
+    scripts.mkdir()
+    (scripts / "f2py.exe").write_bytes(b"MZ")
+    info = _dist_info(site, "numpy-2.0.dist-info", ["../../Scripts/f2py.exe,sha256=a,2", "numpy/__init__.py,sha256=z,3"])
+    stage_python.remove_installed(site, [scripts / "f2py.exe"])
+    assert not (scripts / "f2py.exe").exists()
+    assert (info / "RECORD").read_text(encoding="utf-8") == "numpy/__init__.py,sha256=z,3\n"
+
+
+def test_staging_removes_every_bytecode_folder(tmp_path):
+    for folder in ("Lib/__pycache__", "Lib/json/__pycache__", "Lib/site-packages/numpy/__pycache__/__pycache__"):
+        (tmp_path / folder).mkdir(parents=True, exist_ok=True)
+        (tmp_path / folder / "x.cpython-312.pyc").write_bytes(b"\0")
+    (tmp_path / "Lib" / "json" / "decoder.py").write_text("", encoding="utf-8")
+    assert len(stage_python.remove_bytecode(tmp_path)) == 4
+    assert not [p for p in tmp_path.rglob("*") if p.name == "__pycache__"]
+    assert (tmp_path / "Lib" / "json" / "decoder.py").is_file()
+
+
+def test_the_staging_check_finds_a_path_in_any_spelling(tmp_path):
+    stage = Path("D:\\Build\\pyenv-stage\\python")
+    files = {
+        "backslash.pyc": b"\0" + b"D:\\Build\\pyenv-stage\\python\\Lib\\os.py" + b"\0",
+        "slash.json": b'{"url": "file:///d:/build/pyenv-stage/python/x"}',
+        "wide.exe": "MZ C:\\x D:\\Build\\pyenv-stage\\python\\python.exe".encode("utf-16-le"),
+        "clean.txt": b"D:\\Build\\other D:/Build/pyenv-stage/site",
+    }
+    for name, data in files.items():
+        (tmp_path / name).write_bytes(data)
+    leaks = stage_python.path_leaks(sorted(tmp_path.iterdir()), [stage])
+    assert sorted(p.name for p in leaks) == ["backslash.pyc", "slash.json", "wide.exe"]

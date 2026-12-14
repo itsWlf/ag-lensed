@@ -7,10 +7,14 @@ On macOS that Python is a relocatable build, such as the one `uv python install 
 It then installs the packages of host/py/uv.lock without the dev group into the copy with uv (uv export, then uv pip install).
 `--pyav-wheel` installs the PyAV wheel given (tools/build_pyav_lgpl.py) in place of the locked PyAV, whose FFmpeg build carries GPL components that tools/package.py refuses.
 The copy runs from any folder: python.exe finds its standard library beside itself, and no file names the source installation.
-The script then imports every sidecar package with the copy, isolated from the environment, and ends by writing the app's third party notices to THIRD_PARTY_NOTICES.txt beside the copy (tools/notices.py), which the installer carries.
+After installing, it removes the scripts the install wrote, each package's direct_url.json, and their lines in the packages' RECORD files.
+The script then imports every sidecar package with the copy, isolated from the environment and writing no bytecode, and removes every __pycache__ folder of the copy.
+It writes the app's third party notices to THIRD_PARTY_NOTICES.txt beside the copy (tools/notices.py), which the installer carries.
+It ends by failing when a file of the copy or the notices holds the path of the copy or of the PyAV wheel, as text or as UTF-16, with either slash direction, in any letter case.
 """
 
 import argparse
+import csv
 import os
 import shutil
 import subprocess
@@ -56,6 +60,61 @@ def ignore(src, names):
     return skipped
 
 
+def scripts_folder(root):
+    """The folder an install writes console scripts to: Scripts on Windows, bin elsewhere."""
+    return Path(root) / "Scripts" if os.name == "nt" else Path(root) / "bin"
+
+
+def remove_installed(site, paths):
+    """Deletes installed files and drops their lines from the RECORD file of every dist-info folder under site."""
+    site = Path(site)
+    gone = {os.path.normcase(os.path.abspath(p)) for p in paths}
+    for path in paths:
+        Path(path).unlink()
+    for record in site.glob("*.dist-info/RECORD"):
+        lines = record.read_text(encoding="utf-8").splitlines(keepends=True)
+        kept = [line for line in lines if not line.strip() or os.path.normcase(os.path.abspath(site / next(csv.reader([line]))[0])) not in gone]
+        if len(kept) != len(lines):
+            record.write_text("".join(kept), encoding="utf-8", newline="")
+
+
+def remove_direct_urls(site):
+    """Removes the direct_url.json of every dist-info folder under site, which names the local file a package was installed from."""
+    found = sorted(Path(site).glob("*.dist-info/direct_url.json"))
+    remove_installed(site, found)
+    return found
+
+
+def remove_bytecode(root):
+    """Removes every __pycache__ folder under root."""
+    found = sorted((p for p in Path(root).rglob("*") if p.is_dir() and p.name.lower() == "__pycache__"), key=lambda p: len(p.parts), reverse=True)
+    for folder in found:
+        shutil.rmtree(folder)
+    return found
+
+
+def path_forms(paths):
+    """The byte strings that spell each path: both slash directions, lowercased, in UTF-8 and UTF-16 little endian."""
+    forms = set()
+    for path in paths:
+        text = str(path)
+        for spelled in (text, text.replace("\\", "/"), text.replace("/", "\\")):
+            forms.add(spelled.lower().encode("utf-8"))
+            forms.add(spelled.lower().encode("utf-16-le"))
+    return sorted(forms)
+
+
+def path_leaks(files, paths):
+    """The files among files whose bytes, lowercased, hold any spelling of any of paths."""
+    forms = path_forms(paths)
+    leaks = []
+    for file in files:
+        data = Path(file).read_bytes().lower()
+        if any(form in data for form in forms):
+            leaks.append(Path(file))
+    return leaks
+
+
 def run(args, **kw):
     print("+ " + " ".join(str(a) for a in args), flush=True)
     return subprocess.run(args, check=True, **kw)
@@ -79,6 +138,8 @@ def main():
     (stdlib(dest) / "site-packages").mkdir(parents=True, exist_ok=True)
 
     exe = dest / ("python.exe" if os.name == "nt" else "bin/python3")
+    scripts = scripts_folder(dest)
+    before = set(scripts.iterdir()) if scripts.is_dir() else set()
     with tempfile.TemporaryDirectory() as tmp:
         reqs = Path(tmp) / "requirements.txt"
         run(["uv", "export", "--frozen", "--no-dev", "--no-hashes", "--no-emit-project", "--format", "requirements-txt", "--output-file", str(reqs)], cwd=HOST_PY)
@@ -88,10 +149,19 @@ def main():
             reqs.write_text("\n".join([line for line in lines if not line.startswith("av==")] + [str(wheel)]) + "\n", encoding="utf-8")
         run(["uv", "pip", "install", "--python", str(exe), "--break-system-packages", "--link-mode", "copy", "--no-deps", "-r", str(reqs)], cwd=tmp)
 
+    site = stdlib(dest) / "site-packages"
+    # The console scripts the install wrote name the copy's interpreter by its full path.
+    added = sorted(p for p in (scripts.iterdir() if scripts.is_dir() else []) if p not in before and p.is_file())
+    remove_installed(site, added)
+    print(f"removed {len(added)} installed scripts", flush=True)
+    removed = remove_direct_urls(site)
+    print(f"removed {len(removed)} direct_url.json files", flush=True)
+
     # Isolated from PYTHONPATH, the user site, and the current folder, so only the copy's own packages count.
     code = "import sys, importlib; [importlib.import_module(m) for m in sys.argv[1:]]; print(sys.version.split()[0], sys.prefix)"
     env = {k: v for k, v in os.environ.items() if not k.upper().startswith("PYTHON")}
-    run([str(exe), "-I", "-c", code, *IMPORTS], cwd=tempfile.gettempdir(), env=env)
+    run([str(exe), "-I", "-B", "-c", code, *IMPORTS], cwd=tempfile.gettempdir(), env=env)
+    print(f"removed {len(remove_bytecode(dest))} __pycache__ folders", flush=True)
     size = sum(f.stat().st_size for f in dest.rglob("*") if f.is_file())
     print(f"staged {dest}, {size / 1e6:.1f} MB")
     sys.path.insert(0, str(REPO / "tools"))
@@ -99,6 +169,13 @@ def main():
     notices = dest.parent / "THIRD_PARTY_NOTICES.txt"
     notices.write_text(app_notices(dest, host_target()), encoding="utf-8", newline="\n")
     print(f"wrote {notices}")
+
+    paths = [dest] + ([wheel] if wheel is not None else [])
+    leaks = path_leaks([f for f in dest.rglob("*") if f.is_file()] + [notices], paths)
+    if leaks:
+        names = "\n  ".join(str(f) for f in leaks[:10])
+        sys.exit(f"{len(leaks)} staged files hold the path of {' or '.join(str(p) for p in paths)}, among them:\n  {names}")
+    print("no staged file holds the path of the copy or the wheel")
 
 
 if __name__ == "__main__":

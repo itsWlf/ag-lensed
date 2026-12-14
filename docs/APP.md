@@ -591,9 +591,11 @@ python tools/stage_python.py
 - On macOS that Python is the relocatable build `uv python install 3.12` installs, since the copy runs from inside the app bundle.
 - It installs the packages of `host/py/uv.lock`, without the dev group, into the copy with `uv export` and `uv pip install`, run from `PATH`.
 - `--pyav-wheel <wheel>` installs that PyAV wheel in place of the locked one. `tools/build_pyav_lgpl.py` builds it on Windows from pinned sources: a minimal LGPL FFmpeg 9.1 with dav1d, and PyAV's source release linked against it, with the FFmpeg libraries in the wheel's `av.libs/` and their source named in `FFmpeg-SOURCE.txt`.
-- It imports every sidecar package with the copy, isolated from the environment.
+- It removes the console scripts the install writes and each package's `direct_url.json`, with their lines in the packages' `RECORD` files.
+- It imports every sidecar package with the copy, isolated from the environment and writing no bytecode, and removes every `__pycache__` folder of the copy.
 - It writes `app/src-tauri/pyenv-stage/THIRD_PARTY_NOTICES.txt` with `tools/notices.py`: the license files of the app's Rust crates, of the staged Python and its packages, and of the libraries the PyAV wheel bundles, each named with its license and the texts of `tools/licenses/` it needs.
 - The FFmpeg section states the license and configuration the FFmpeg libraries report, read from the library files, and the GPL components the build carries; `tools/notices.py` warns on a GPL or nonfree component and on a license text `tools/licenses/` lacks.
+- It fails when a file of the copy or the notices holds the path of the copy or of the PyAV wheel, naming the first files.
 
 `bundle.resources` of `tauri.conf.json` copies into the bundle's `repo/` folder:
 
