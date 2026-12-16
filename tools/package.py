@@ -45,7 +45,7 @@ from notices import ffmpeg_problems, ffmpeg_source_note, missing_texts, pyav_ent
 ENGINE = REPO / "engine"
 BUNDLE = REPO / "plugins" / "ofx" / "build" / "cmake" / "lensed.ofx.bundle"
 NSIS = REPO / "app" / "src-tauri" / "target" / "release" / "bundle" / "nsis"
-NUKE_FILES = ["lensed_nuke.py", "lensed_nuke_build.py", "lensed_nuke_lights.py", "lensed_nuke_tabs.py", "lensed_rig.py", "lensed_link.py", "lensed_rig_data.json", "menu.py", "lensed.png"]
+NUKE_FILES = ["lensed_nuke.py", "lensed_nuke_build.py", "lensed_nuke_lights.py", "lensed_nuke_tabs.py", "lensed_nuke_condition.py", "lensed_nuke_focus.py", "lensed_condition.py", "lensed_depth_split.py", "lensed_rig.py", "lensed_link.py", "lensed_rig_data.json", "menu.py", "lensed.png"]
 STAMP = (1980, 1, 1, 0, 0, 0)
 # Folders of a working copy that link to a local lens collection, which no release file carries.
 COLLECTIONS = {"p2p", "anamorphic-patents"}
