@@ -7,6 +7,9 @@
 - The Open button of the desktop app opens files by their path, so macOS no longer converts an EXR to a PNG.
 - A failed native frame is drawn again before the viewport switches to the browser engine, and an error of the depth of field keeps the native viewport on.
 - After Effects 2025 no longer stops responding when it renders two frames of the effect at once.
+- Open in Lensed in the After Effects plugin sends the frame at the current time with its depth layer. It sent no depth, and could send another frame or none.
+- A focus, scene unit, or plate squeeze changed in the app comes back to the After Effects controls.
+- A frame After Effects stops early no longer shows a No depth layer warning.
 - A change made while depth of field sets up a frame stops that frame, and a blur too wide to draw is reported at once. A wrong depth unit could hold the viewport for minutes.
 - A plate opened while the app starts keeps its frame size, and sources read from a plate that was closed meanwhile are left out.
 - About shows the version.

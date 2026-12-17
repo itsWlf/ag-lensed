@@ -1141,8 +1141,10 @@ Open in Lensed opens the effect's frame, lens, and look in the Lensed app, and a
 
 | Step | The plugin |
 |---|---|
-| the rig | merges the rig file, the rig overrides, the rig patch, and the view rows of the last render (`lensed_ffi::state::merged_rig`), then sets `sources.mode`, `sources.threshold`, `sources.gain`, `sources.track.enabled`, `render.exposure`, `render.flareTint`, and `render.ghostScale` from the parameters |
-| the plate | writes the plate of the last render as a 32 bit float EXR, in the linear space the engine took it in; an effect that has not rendered sends no plate |
+| the frame | reads the layer, the Depth layer, and the parameters at the current time, as a render does |
+| the rig | merges the rig file, the rig overrides, the rig patch, and the view rows of the frame (`lensed_ffi::state::merged_rig`), then sets `sources.mode`, `sources.threshold`, `sources.gain`, `sources.track.enabled`, `render.exposure`, `render.flareTint`, and `render.ghostScale` from the parameters |
+| the plate | writes the layer as a 32 bit float EXR, in the linear space the engine takes it in |
+| the depth layer | writes the Depth layer as a 32 bit float EXR, this layer's RGBA with the depth in mm in `depth.Z`, and names it in `inputs.depth`; without a Depth layer the scene has none |
 | the link file | writes the scene with the rig, the plate, the scene schema's default manual emitter switched as Add manual source, the Layers rows as the app's layer rows (a gain in stops), and a link block: host `After Effects`, node `lensed`, the project path, the frame, the Sources choice, and the manual source in plate pixels from the bottom left |
 | the app | starts it with `--link <link file>`, or opens the link on a running server in the default browser |
 | the wait | shows a window with Stop waiting, and reads the return file a few times a second |
@@ -1151,11 +1153,12 @@ Open in Lensed opens the effect's frame, lens, and look in the Lensed app, and a
 |---|---|
 | `lensed_<effect>_<time>.lensedlink.json` | the scene the app opens |
 | `lensed_<effect>_<time>.plate.exr` | the plate |
+| `lensed_<effect>_<time>.depth.exr` | the depth layer |
 | `lensed_<effect>_<time>.lensedreturn.json` | the app's answer |
 | `lensed_<effect>.<hash>.rig.json` | a rig the app sent back, named by its content |
 
 - `<effect>` is the low 32 bits of the instance's engine id in hexadecimal, and `<time>` the seconds since 1970 at the press.
-- A press removes the link, plate, and return files of the effect's earlier presses.
+- A press removes the link, plate, depth, and return files of the effect's earlier presses.
 
 | The app is found from | In this order |
 |---|---|
@@ -1179,12 +1182,16 @@ Open in Lensed opens the effect's frame, lens, and look in the Lensed app, and a
 | `render.ghostScale`, when `link.ghostScaleEdited` | Ghost resolution |
 | `render.flareTint` | Flare tint, Flare tint color |
 | `camera.fit` | Lens fit |
+| `sensor.focusDistanceMm`, when the app changed it and Focus from is not Rig | Focus (mm), and Focus from to Distance |
+| `camera.sceneUnitToMm`, when the app changed it and Scene unit is above 0 | Scene unit |
+| `sources.plateSqueeze`, when the app changed it | Plate |
 | `flicker` | the flicker parameters |
 | `sources.track` | Track sources and the tracking parameters |
 | `link.manualPx` | Add manual source, Position, Brightness, Size |
 | `view.layers.rows` | each row's gain; a row that switches an effect follows the rig, Plate and Response the row, and a soloed row leaves them off |
 
-- Sources, Output, Colorspace, and Plate keep their values.
+- Sources, Output, and Colorspace keep their values.
+- A parameter with keyframes takes the value at the current time.
 - The link is built for Windows; on another system the button reports that it is not available.
 #### Tracking
 

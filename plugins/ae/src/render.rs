@@ -414,6 +414,7 @@ pub fn smart_render(id: u64, doc: &RigDoc, in_data: InData, params: &mut ae::Par
     let source = match cb.checkout_layer_pixels(0) {
         Ok(Some(l)) => l,
         Ok(None) => return Ok(()),
+        Err(Error::InterruptCancel) => return Err(Failure::Cancel),
         Err(e) => return Err(Failure::Error(format!("the layer could not be read ({e:?})"))),
     };
     let mut output = match cb.checkout_output() {
@@ -421,8 +422,20 @@ pub fn smart_render(id: u64, doc: &RigDoc, in_data: InData, params: &mut ae::Par
         Ok(None) => return Ok(()),
         Err(e) => return Err(Failure::Error(format!("the output could not be written ({e:?})"))),
     };
-    let mut has_depth = false;
-    let result = draw(id, doc, in_data, params, &cb, &source, &mut output, plate_origin, start, &mut has_depth);
+    // The depth layer is checked out before the engine is locked: while a checkout runs, After Effects may call the effect for another frame on another thread, and that frame waits for the engine.
+    // A render stopped during the checkout is a canceled one; any other error is that of no layer chosen, which has nothing checked out.
+    let depth_layer = match cb.checkout_layer_pixels(DEPTH_CHECKOUT as u32) {
+        Ok(layer) => layer,
+        Err(Error::InterruptCancel) => {
+            let _ = cb.checkin_layer_pixels(0);
+            return Err(Failure::Cancel);
+        }
+        Err(e) => {
+            debug_log(|| format!("depth layer not read: {e:?}"));
+            None
+        }
+    };
+    let result = draw(id, doc, in_data, params, &source, depth_layer.as_ref(), Some(&mut output), plate_origin, start);
     if let Err(Failure::Skip(message)) = &result {
         pass_through(&source, &mut output);
         if let Ok(mut s) = slot(id).lock() {
@@ -431,25 +444,45 @@ pub fn smart_render(id: u64, doc: &RigDoc, in_data: InData, params: &mut ae::Par
         }
     }
     let _ = cb.checkin_layer_pixels(0);
-    if has_depth {
+    if depth_layer.is_some() {
         let _ = cb.checkin_layer_pixels(DEPTH_CHECKOUT as u32);
     }
     result
 }
 
-// Draws the frame into the output; has_depth is set when the depth layer is checked out.
+// Reads the layer, the depth layer, and the parameters at the current time into the effect's slot as a render does, without drawing, for the app link (link.rs).
+// The slot's last render can be of another frame, or gone: After Effects shows cached frames without calling the effect.
+pub fn load_frame(id: u64, doc: &RigDoc, in_data: InData, params: &mut ae::Parameters<Pk>) -> Result<(), Failure> {
+    let layer_at = |index: i32| ae::ParamDef::checkout(in_data, index, in_data.current_time(), in_data.time_step(), in_data.time_scale(), None);
+    let unread = |e: Error| Failure::Error(format!("the layer could not be read ({e:?})"));
+    let source_param = layer_at(0).map_err(unread)?;
+    let source_def = source_param.as_layer().map_err(unread)?;
+    let Some(source) = source_def.value() else { return Err(Failure::Skip("the layer has no picture at this time".to_string())) };
+    let depth_param = match params.index(P_DEPTH_LAYER) {
+        Some(i) => Some(layer_at(i as i32).map_err(|e| Failure::Error(format!("the depth layer could not be read ({e:?})")))?),
+        None => None,
+    };
+    let depth_def = depth_param.as_ref().and_then(|p| p.as_layer().ok());
+    let depth = depth_def.as_ref().and_then(|d| d.value());
+    debug_log(|| {
+        let size = |l: &Layer| format!("{} by {} at {} bpc", l.width(), l.height(), l.bit_depth());
+        format!("load: time {} step {}, layer {}, depth layer {}", in_data.current_time(), in_data.time_step(), size(&source), depth.as_ref().map(size).unwrap_or("none".to_string()))
+    });
+    draw(id, doc, in_data, params, &source, depth.as_ref(), None, Plate::default(), Instant::now())
+}
+
+// Draws the frame into the output; without an output it stops once the slot holds the frame's inputs.
 #[allow(clippy::too_many_arguments)]
 fn draw(
     id: u64,
     doc: &RigDoc,
     in_data: InData,
     params: &mut ae::Parameters<Pk>,
-    cb: &ae::SmartRenderCallbacks,
     source: &Layer,
-    output: &mut Layer,
+    depth_layer: Option<&Layer>,
+    output: Option<&mut Layer>,
     plate_origin: Plate,
     start: Instant,
-    has_depth_out: &mut bool,
 ) -> Result<(), Failure> {
     let g = globals();
     let colorspace_choice = popup_at(params, P_COLORSPACE);
@@ -553,18 +586,12 @@ fn draw(
     // The rig file is read on every render, so a file written again under the same path takes effect; a lens that is missing stops the frame before the engine starts.
     let rig_path = doc.resolved_rig_path().map_err(Failure::Skip)?;
     let rig_text = std::fs::read_to_string(&rig_path).map_err(|_| Failure::Skip(format!("cannot read the rig file {rig_path}")))?;
-    // The depth layer is checked out before the engine is locked: while a checkout runs, After Effects may call the effect for another frame on another thread, and that frame waits for the engine.
-    let depth_layer = match cb.checkout_layer_pixels(DEPTH_CHECKOUT as u32) {
-        Ok(Some(l)) => Some(l),
-        _ => None,
-    };
     let has_depth = depth_layer.is_some();
-    *has_depth_out = has_depth;
     let arc = slot(id);
     let mut guard = arc.lock().unwrap();
     let s = &mut *guard;
     let locked = Instant::now();
-    if in_data.interact().abort().is_err() {
+    if output.is_some() && in_data.interact().abort().is_err() {
         return Err(Failure::Cancel);
     }
     if s.engine.is_null() {
@@ -626,7 +653,7 @@ fn draw(
 
     // The depth plate: this layer's pixels with the chosen channel of the depth layer as their depth; a plate the engine holds already is not set again.
     let mut warnings: Vec<String> = Vec::new();
-    if let Some(dl) = depth_layer.as_ref() {
+    if let Some(dl) = depth_layer {
         let unit_mm = DEPTH_UNIT_MM[(popup_at(params, P_DEPTH_UNIT).max(0) as usize).min(DEPTH_UNIT_MM.len() - 1)];
         let depth_transfer = if check_at(params, P_DEPTH_RAW) { Transfer::Linear } else { transfer };
         let Some((rgba, mm)) = depth_plate(source, dl, popup_at(params, P_DEPTH_CHANNEL), transfer, depth_transfer, unit_mm, check_at(params, P_DEPTH_INVERSE)) else {
@@ -796,6 +823,7 @@ fn draw(
     s.plate_frame = frame;
     s.plate_scale = ds;
     s.plate_colorspace = colorspace;
+    let Some(output) = output else { return Ok(()) };
     check!(lf::lensed_scene_set_frame(e, frame as u32), "frame");
 
     if sources == SOURCES_MANUAL {

@@ -1,7 +1,7 @@
 // The Open in Lensed button: hands the effect's frame, lens, and look to the Lensed app and takes them back, by the host link of docs/SCENE.md.
 // The Nuke node's side of the same link is plugins/nuke/lensed_link.py, which this file follows field by field.
 //
-// The button writes the last rendered plate to an EXR and a link file, `<name>.lensedlink.json`, beside it: a scene document with the rig the effect renders with, the plate, the layer switches and gains, and a link block.
+// The button reads the frame at the current time (render::load_frame) and writes its plate to an EXR, the depth layer to another, and a link file, `<name>.lensedlink.json`, beside them: a scene document with the rig the effect renders with, the plate, the depth layer, the layer switches and gains, and a link block.
 // It starts the app on the link file (`--link <path>`), or opens a running server in a browser when no app is found, and waits in a small window.
 // The app's Accept or Cancel writes `<name>.lensedreturn.json` beside the link file; an accepted scene is applied to the effect's parameters and rig state.
 // Files go in `<project folder>/<project name>_lensed/`, or in the temp folder for a project that is not saved.
@@ -15,6 +15,8 @@ use serde_json::{Map, Value, json};
 
 const LINK_SUFFIX: &str = ".lensedlink.json";
 const RETURN_SUFFIX: &str = ".lensedreturn.json";
+const PLATE_SUFFIX: &str = ".plate.exr";
+const DEPTH_SUFFIX: &str = ".depth.exr";
 const DEFAULT_URL: &str = "http://127.0.0.1:8190";
 // The host name the app shows beside the node.
 const HOST: &str = "After Effects";
@@ -78,7 +80,7 @@ fn layer_rows(params: &ae::Parameters<Pk>) -> Map<String, Value> {
     rows
 }
 
-// What the engine slot holds of the last render: the rig inputs as they were sent, and the plate.
+// What the engine slot holds of the frame: the rig inputs as they were sent, the plate, and the depth plate, empty without a depth layer.
 struct Rendered {
     rig_text: String,
     overrides: String,
@@ -89,6 +91,9 @@ struct Rendered {
     frame: i64,
     scale: (f64, f64),
     colorspace: i32,
+    depth_rgba: Vec<f32>,
+    depth_mm: Vec<f32>,
+    depth_size: (usize, usize),
 }
 
 fn rendered(id: u64, doc: &RigDoc) -> Rendered {
@@ -106,11 +111,14 @@ fn rendered(id: u64, doc: &RigDoc) -> Rendered {
         frame: s.plate_frame,
         scale: s.plate_scale,
         colorspace: s.plate_colorspace,
+        depth_rgba: if s.depth_set { s.depth_rgba.clone() } else { Vec::new() },
+        depth_mm: if s.depth_set { s.depth_mm.clone() } else { Vec::new() },
+        depth_size: s.depth_size,
     }
 }
 
-// The scene document the app opens: the rig the effect renders with and the parameter values the engine takes apart from the rig, the plate, and the layer switches and gains.
-fn build_scene(doc: &RigDoc, params: &ae::Parameters<Pk>, in_data: &InData, r: &Rendered, plate_path: Option<&str>, project: &str) -> Result<Value, String> {
+// The scene document the app opens: the rig the effect renders with and the parameter values the engine takes apart from the rig, the plate, the depth layer, and the layer switches and gains.
+fn build_scene(doc: &RigDoc, params: &ae::Parameters<Pk>, in_data: &InData, r: &Rendered, plate_path: Option<&str>, depth_path: Option<&str>, project: &str) -> Result<Value, String> {
     let merged = lf::state::merged_rig(&r.rig_text, &r.overrides, &r.patch, &r.view_rows)?;
     let mut rig: Value = serde_json::from_str(&merged).map_err(|e| format!("the rig does not read ({e})."))?;
     let choice = popup_value(params, P_SOURCES).clamp(0, 3) as usize;
@@ -173,12 +181,41 @@ fn build_scene(doc: &RigDoc, params: &ae::Parameters<Pk>, in_data: &InData, r: &
         "kind": "scene",
         "name": NODE,
         "rig": rig,
-        "inputs": plate_path.map(|p| json!({ "plate": { "path": p, "colorspace": colorspace } })),
+        "inputs": scene_inputs(plate_path, depth_path, colorspace),
         "emitters": { "mode": "manual", "manual": [manual], "track": null, "plate": reads_plate(choice as i32), "enabled": true },
         "frame": null,
         "view": { "exposure": exposure, "layers": { "rows": layer_rows(params) } },
         "link": link,
     }))
+}
+
+// The scene's inputs (docs/SCENE.md): the plate, and the depth layer with its depth in mm, or null without either.
+fn scene_inputs(plate_path: Option<&str>, depth_path: Option<&str>, colorspace: &str) -> Value {
+    let mut inputs = Map::new();
+    if let Some(p) = plate_path {
+        inputs.insert("plate".to_string(), json!({ "path": p, "colorspace": colorspace }));
+    }
+    if let Some(p) = depth_path {
+        inputs.insert(
+            "depth".to_string(),
+            json!({ "layers": [{ "path": p, "depthChannel": "depth.Z" }], "depthUnit": "mm", "depthFrom": "custom", "depthInverse": false, "colorspace": colorspace }),
+        );
+    }
+    if inputs.is_empty() { Value::Null } else { Value::Object(inputs) }
+}
+
+// Writes the depth layer as the engine takes it, rows top first: the premultiplied RGBA, and the depth in mm in depth.Z, as a 32 bit float EXR.
+fn write_depth(path: &str, rgba: &[f32], mm: &[f32], w: usize, h: usize) -> bool {
+    use exr::prelude::{AnyChannel, AnyChannels, FlatSamples, Image, SmallVec, WritableImage};
+    if w == 0 || h == 0 || mm.len() != w * h || rgba.len() != w * h * 4 {
+        return false;
+    }
+    let mut list: SmallVec<[AnyChannel<FlatSamples>; 4]> = SmallVec::new();
+    for (c, name) in ["R", "G", "B", "A"].into_iter().enumerate() {
+        list.push(AnyChannel::new(name, FlatSamples::F32(rgba.iter().skip(c).step_by(4).copied().collect())));
+    }
+    list.push(AnyChannel::new("depth.Z", FlatSamples::F32(mm.to_vec())));
+    Image::from_channels((w, h), AnyChannels::sort(list)).write().to_file(path).is_ok()
 }
 
 // Writes the plate, rows top first and three floats per pixel, as a 32 bit float EXR.
@@ -218,7 +255,14 @@ fn bool_at(v: &Value, path: &str) -> Option<bool> {
 
 // Applies a scene the app sent back: the look, the sources, the manual source, and the layers, plus the rig as a rig file and the ghost resolution when they were edited in the app.
 // The Sources choice stays the effect's: the app shows what the effect reads and does not change it.
-fn apply_return(scene: &Value, doc: &mut RigDoc, params: &mut ae::Parameters<Pk>, r: &Rendered, folder: &str, stem: &str) -> Result<(), String> {
+// A number of the rig the app sent back, when it differs from the one it was sent.
+fn edited_number(sent: &Value, rig: &Value, path: &str) -> Option<f64> {
+    let v = number_at(rig, path)?;
+    let same = number_at(sent, path).is_some_and(|s| (v - s).abs() <= 1e-9 * s.abs().max(v.abs()));
+    (!same).then_some(v)
+}
+
+fn apply_return(scene: &Value, sent: &Value, doc: &mut RigDoc, params: &mut ae::Parameters<Pk>, r: &Rendered, folder: &str, stem: &str) -> Result<(), String> {
     let g = globals();
     let rig = scene.get("rig").filter(|v| v.is_object());
     let lens_edited = bool_at(scene, "/link/lensEdited").unwrap_or(true);
@@ -257,6 +301,18 @@ fn apply_return(scene: &Value, doc: &mut RigDoc, params: &mut ae::Parameters<Pk>
     }
     if let Some(i) = rig.pointer("/camera/fit").and_then(Value::as_str).and_then(|fit| CAMERA_FIT_VALUES.iter().position(|v| *v == fit)) {
         set_popup(params, P_CAMERA_FIT, i as i32);
+    }
+    // The focus, the plate's squeeze, and the scene unit of a parameter replace the rig's at every render, so an edit of one in the app goes to the parameter.
+    let sent_rig = sent.get("rig").unwrap_or(&empty);
+    if let Some(v) = edited_number(sent_rig, rig, "/sensor/focusDistanceMm").filter(|_| popup_value(params, P_FOCUS_FROM) != FOCUS_RIG) {
+        set_popup(params, P_FOCUS_FROM, FOCUS_DISTANCE);
+        set_float(params, P_FOCUS_DISTANCE, v.clamp(1e-6, FOCUS_INFINITY_MM));
+    }
+    if let Some(v) = edited_number(sent_rig, rig, "/camera/sceneUnitToMm").filter(|v| *v > 0.0 && float_value(params, P_SCENE_UNIT) > 0.0) {
+        set_float(params, P_SCENE_UNIT, v);
+    }
+    if let Some(v) = rig.pointer("/sources/plateSqueeze").filter(|v| sent_rig.pointer("/sources/plateSqueeze") != Some(v)).and_then(Value::as_str) {
+        set_popup(params, P_PLATE_SQUEEZE, if v == "squeezed" { 2 } else { 1 });
     }
     for f in FLICKER_PARAMS {
         let Some(v) = rig.pointer(&format!("/flicker/{}", f.field.replace('.', "/"))) else { continue };
@@ -534,13 +590,13 @@ mod windows {
     }
 }
 
-// Removes the link, return, and plate files of an effect's earlier presses; its rig files stay, since the project names them.
+// Removes the link, return, plate, and depth files of an effect's earlier presses; its rig files stay, since the project names them.
 fn remove_earlier(folder: &str, effect: &str) {
     let Ok(entries) = std::fs::read_dir(folder) else { return };
     let prefix = format!("{effect}_");
     for entry in entries.flatten() {
         let name = entry.file_name().to_string_lossy().into_owned();
-        if name.starts_with(&prefix) && (name.ends_with(LINK_SUFFIX) || name.ends_with(RETURN_SUFFIX) || name.ends_with(".plate.exr")) {
+        if name.starts_with(&prefix) && ([LINK_SUFFIX, RETURN_SUFFIX, PLATE_SUFFIX, DEPTH_SUFFIX].iter().any(|s| name.ends_with(s))) {
             let _ = std::fs::remove_file(entry.path());
         }
     }
@@ -555,6 +611,11 @@ fn read_return(path: &str) -> Option<Value> {
 // Hands the effect's frame and look to the app, waits for its answer, and applies an accepted one; an error is a sentence for the user.
 #[cfg(windows)]
 pub fn open_in_app(id: u64, doc: &mut RigDoc, params: &mut ae::Parameters<Pk>, in_data: InData) -> Result<(), String> {
+    match crate::render::load_frame(id, doc, in_data, params) {
+        Ok(()) => {}
+        Err(Failure::Cancel) => return Ok(()),
+        Err(Failure::Skip(message) | Failure::Error(message)) => return Err(format!("the frame could not be sent to the app: {message}.")),
+    }
     let r = rendered(id, doc);
     if r.rig_text.is_empty() {
         return Err("the rig file was not found. Choose a lens first.".to_string());
@@ -567,14 +628,16 @@ pub fn open_in_app(id: u64, doc: &mut RigDoc, params: &mut ae::Parameters<Pk>, i
     let stem = format!("{effect}_{seconds}");
     let link_path = format!("{folder}/{stem}{LINK_SUFFIX}");
     let return_path = format!("{folder}/{stem}{RETURN_SUFFIX}");
-    let plate_path = format!("{folder}/{stem}.plate.exr");
+    let plate_path = format!("{folder}/{stem}{PLATE_SUFFIX}");
+    let depth_path = format!("{folder}/{stem}{DEPTH_SUFFIX}");
     let plate = write_plate(&plate_path, &r.plate, r.size.0, r.size.1).then_some(plate_path.as_str());
+    let depth = write_depth(&depth_path, &r.depth_rgba, &r.depth_mm, r.depth_size.0, r.depth_size.1).then_some(depth_path.as_str());
     let project = ae::aegp::suites::Project::new().and_then(|s| s.project_by_index(0).and_then(|h| s.project_path(h))).unwrap_or_default().replace('\\', "/");
-    let scene = build_scene(doc, params, &in_data, &r, plate, &project)?;
+    let sent = build_scene(doc, params, &in_data, &r, plate, depth, &project)?;
     let _ = std::fs::remove_file(&return_path);
-    let text = serde_json::to_string_pretty(&lensed_core::with_written_by(&scene, WRITER)).map_err(|e| e.to_string())?;
+    let text = serde_json::to_string_pretty(&lensed_core::with_written_by(&sent, WRITER)).map_err(|e| e.to_string())?;
     std::fs::write(&link_path, text).map_err(|e| format!("the link file {link_path} could not be written ({e})."))?;
-    debug_log(|| format!("link: wrote {link_path}, plate {}", plate.unwrap_or("none")));
+    debug_log(|| format!("link: wrote {link_path}, plate {}, depth {}", plate.unwrap_or("none"), depth.unwrap_or("none")));
 
     let started = match find_app() {
         Some(app) => windows::shell_open(&app, &format!("--link \"{link_path}\"")).ok_or_else(|| format!("the app {app} could not be started."))?,
@@ -616,7 +679,7 @@ pub fn open_in_app(id: u64, doc: &mut RigDoc, params: &mut ae::Parameters<Pk>, i
     if scene.pointer("/link/action").and_then(Value::as_str).unwrap_or("accept") != "accept" {
         return Ok(());
     }
-    apply_return(&scene, doc, params, &r, &folder, &effect)?;
+    apply_return(&scene, &sent, doc, params, &r, &folder, &effect)?;
     params::sync(params, doc);
     Ok(())
 }
@@ -624,4 +687,40 @@ pub fn open_in_app(id: u64, doc: &mut RigDoc, params: &mut ae::Parameters<Pk>, i
 #[cfg(not(windows))]
 pub fn open_in_app(_id: u64, _doc: &mut RigDoc, _params: &mut ae::Parameters<Pk>, _in_data: InData) -> Result<(), String> {
     Err("opening the Lensed app is not available on this system.".to_string())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn a_number_the_app_left_alone_is_not_edited() {
+        let sent = json!({ "sensor": { "focusDistanceMm": 435.0 } });
+        let path = "/sensor/focusDistanceMm";
+        assert_eq!(edited_number(&sent, &json!({ "sensor": { "focusDistanceMm": 435 } }), path), None);
+        assert_eq!(edited_number(&sent, &json!({ "sensor": { "focusDistanceMm": 2235 } }), path), Some(2235.0));
+        assert_eq!(edited_number(&sent, &json!({}), path), None);
+        assert_eq!(edited_number(&json!({}), &sent, path), Some(435.0));
+    }
+
+    #[test]
+    fn the_depth_layer_goes_to_the_app_with_its_depth_in_mm() {
+        let path = std::env::temp_dir().join(format!("lensed_ae_depth_{}.exr", std::process::id())).to_string_lossy().replace('\\', "/");
+        let rgba: Vec<f32> = (0..2 * 2 * 4).map(|i| i as f32 * 0.25).collect();
+        let mm = [505.0f32, 2301.0, 4961.0, f32::INFINITY];
+        assert!(!write_depth(&path, &rgba, &[], 2, 2));
+        assert!(write_depth(&path, &rgba, &mm, 2, 2));
+        let image = exr::prelude::read_first_flat_layer_from_file(&path).unwrap();
+        let _ = std::fs::remove_file(&path);
+        let values = |name: &str| {
+            let c = image.layer_data.channel_data.list.iter().find(|c| c.name.to_string() == name).unwrap();
+            c.sample_data.values_as_f32().collect::<Vec<f32>>()
+        };
+        assert_eq!(values("depth.Z"), mm);
+        assert_eq!(values("G"), [0.25, 1.25, 2.25, 3.25]);
+        let inputs = scene_inputs(Some("p.exr"), Some(&path), "rec709");
+        assert_eq!(inputs["depth"]["layers"][0]["path"], json!(path));
+        assert_eq!(inputs["depth"]["depthUnit"], "mm");
+        assert_eq!(inputs["plate"]["path"], "p.exr");
+        assert!(scene_inputs(None, None, "rec709").is_null());
+    }
 }
