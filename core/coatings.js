@@ -206,6 +206,71 @@ export function coatingErrors(c) {
   return JSON.parse(wasm().coatings_errors(JSON.stringify(c) ?? 'undefined'));
 }
 
+// Largest reflectance a {type: "table"} coating may hold, MAX_TABLE_REFLECTANCE in engine/lensed-core/src/coatings.rs.
+export const MAX_TABLE_REFLECTANCE = 0.99;
+
+// Returns the equivalent quarter wave layer {n, thicknessNm} of a {type: "table"} coating at a wavelength in nanometers on a substrate of index ns.
+// The table's reflectance R is interpolated linearly in wavelength with its end values held, and the layer index is n^2 = ns (1 + sqrt R) / (1 - sqrt R), the root at or above sqrt(ns), with thickness lambda / (4 n) (Macleod, Thin-Film Optical Filters, 4th ed., chapter 2).
+export function tableLayer(coating, ns, lambdaNm) {
+  const [n, thicknessNm] = wasm().coatings_table_layer(Float64Array.from(coating.wavelengthsNm), Float64Array.from(coating.reflectance), ns, lambdaNm);
+  return { n, thicknessNm };
+}
+
+// A number cell of a reflectance file: digits with an optional sign, decimal point, and exponent.
+const NUMBER_CELL = /^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/;
+
+// Returns the number in a cell, with a decimal comma read as a point when `decimalComma`, or NaN.
+function cellNumber(cell, decimalComma) {
+  let t = cell.trim().replace(/^"(.*)"$/, '$1').trim();
+  if (decimalComma) t = t.replace(',', '.');
+  return NUMBER_CELL.test(t) ? Number(t) : NaN;
+}
+
+// Parses the text of a CSV file of reflectance against wavelength into {wavelengthsNm, reflectance}, sorted by wavelength, or throws an Error that names the row.
+// Columns are separated by tabs, semicolons, or commas, whichever the first row holds first in that order; with semicolons a decimal comma is read as a point.
+// The first row may be a header; a header containing % or any reflectance above 1 means the values are percent.
+// A header whose columns after the first are numbers is a table of angles, which is not supported.
+// Blank rows are skipped, and every other row holds a wavelength in nanometers and a reflectance.
+export function parseReflectanceCsv(text) {
+  const lines = String(text).replace(/^\uFEFF/, '').split(/\r\n|\r|\n/);
+  const first = lines.find((l) => l.trim() !== '');
+  if (first === undefined) throw new Error('the file has no rows');
+  const sep = first.includes('\t') ? '\t' : first.includes(';') ? ';' : ',';
+  const decimalComma = sep === ';';
+  let percent = false;
+  const rows = [];
+  let headerSeen = false;
+  lines.forEach((line, i) => {
+    if (line.trim() === '') return;
+    const row = i + 1;
+    const cells = line.split(sep);
+    const values = cells.map((c) => cellNumber(c, decimalComma));
+    if (!headerSeen && rows.length === 0 && Number.isNaN(values[0])) {
+      headerSeen = true;
+      if (cells.length > 2 && values.slice(1).every((v) => !Number.isNaN(v))) throw new Error(`row ${row}: angle columns are not supported yet`);
+      percent = line.includes('%');
+      return;
+    }
+    headerSeen = true;
+    if (cells.length !== 2) throw new Error(`row ${row}: must hold a wavelength and a reflectance`);
+    if (values.some((v) => Number.isNaN(v))) throw new Error(`row ${row}: must hold two numbers`);
+    if (!(values[0] > 0)) throw new Error(`row ${row}: the wavelength must be above 0`);
+    rows.push({ row, wavelength: values[0], reflectance: values[1] });
+  });
+  if (rows.length === 0) throw new Error('the file has no data rows');
+  if (rows.some((r) => r.reflectance > 1)) percent = true;
+  rows.sort((a, b) => a.wavelength - b.wavelength);
+  for (let k = 1; k < rows.length; k++) {
+    if (rows[k].wavelength === rows[k - 1].wavelength) throw new Error(`row ${Math.max(rows[k].row, rows[k - 1].row)}: repeats the wavelength ${rows[k].wavelength} nm`);
+  }
+  const scale = percent ? 0.01 : 1;
+  for (const r of rows) {
+    const value = r.reflectance * scale;
+    if (!(value >= 0 && value <= MAX_TABLE_REFLECTANCE)) throw new Error(`row ${r.row}: the reflectance must be from 0 to ${percent ? MAX_TABLE_REFLECTANCE * 100 + ' %' : MAX_TABLE_REFLECTANCE}`);
+  }
+  return { wavelengthsNm: rows.map((r) => r.wavelength), reflectance: rows.map((r) => r.reflectance * scale) };
+}
+
 // Preset for each coatingEra value of core/tags.js.
 // The nano era gets the graded index preset only when the title names a structured coating; otherwise it gets the modern broadband preset.
 export const ERA_PRESET = {

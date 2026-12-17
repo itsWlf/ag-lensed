@@ -1,0 +1,57 @@
+{
+  "about": "Cases of the depth channel rule (docs/SCENE.md, Depth channel), run by engine/lensed-pack/tests/depth_channel.rs, host/py/tests/test_depth_channel.py, and tests/depthchannel.test.js. parts lists the channel names of each part, the part of the RGB first; expect is [part index, channel] or null.",
+  "cases": [
+    { "name": "bare Z", "parts": [["A", "B", "G", "R", "Z"]], "prefix": "", "named": null, "expect": [0, "Z"] },
+    { "name": "the RGB layer's own Z first", "parts": [["Z", "beauty.B", "beauty.G", "beauty.R", "beauty.Z"]], "prefix": "beauty", "named": null, "expect": [0, "beauty.Z"] },
+    { "name": "Nuke depth.Z", "parts": [["A", "B", "G", "R", "depth.Z"]], "prefix": "", "named": null, "expect": [0, "depth.Z"] },
+    { "name": "bare depth", "parts": [["B", "G", "R", "depth"]], "prefix": "", "named": null, "expect": [0, "depth"] },
+    { "name": "exact names in order", "parts": [["B", "G", "R", "Depth.Z", "Pz", "depth"]], "prefix": "", "named": null, "expect": [0, "depth"] },
+    {
+      "name": "Blender multilayer",
+      "parts": [["ViewLayer.Combined.A", "ViewLayer.Combined.B", "ViewLayer.Combined.G", "ViewLayer.Combined.R", "ViewLayer.Depth.Z", "ViewLayer.Mist.Z", "ViewLayer.Normal.X", "ViewLayer.Normal.Y", "ViewLayer.Normal.Z", "ViewLayer.Position.X", "ViewLayer.Position.Y", "ViewLayer.Position.Z", "ViewLayer.Vector.W", "ViewLayer.Vector.X", "ViewLayer.Vector.Y", "ViewLayer.Vector.Z"]],
+      "prefix": "ViewLayer.Combined", "named": null, "expect": [0, "ViewLayer.Depth.Z"]
+    },
+    {
+      "name": "Blender two view layers take the RGB layer's sibling",
+      "parts": [["Bg.Combined.B", "Bg.Combined.G", "Bg.Combined.R", "Bg.Depth.Z", "Fg.Combined.B", "Fg.Combined.G", "Fg.Combined.R", "Fg.Depth.Z"]],
+      "prefix": "Fg.Combined", "named": null, "expect": [0, "Fg.Depth.Z"]
+    },
+    {
+      "name": "Blender two view layers, the first by name without a sibling",
+      "parts": [["Bg.Depth.Z", "Fg.Depth.Z", "Main.Combined.B", "Main.Combined.G", "Main.Combined.R"]],
+      "prefix": "Main.Combined", "named": null, "expect": [0, "Bg.Depth.Z"]
+    },
+    { "name": "Arnold Z beside P and N", "parts": [["A", "B", "G", "N.B", "N.G", "N.R", "P.B", "P.G", "P.R", "R", "Z"]], "prefix": "", "named": null, "expect": [0, "Z"] },
+    { "name": "Redshift Z layer", "parts": [["B", "G", "R", "Z.Z"]], "prefix": "", "named": null, "expect": [0, "Z.Z"] },
+    { "name": "RenderMan z", "parts": [["B", "G", "R", "z"]], "prefix": "", "named": null, "expect": [0, "z"] },
+    { "name": "RenderMan __depth", "parts": [["B", "G", "R", "__depth.b", "__depth.g", "__depth.r"]], "prefix": "", "named": null, "expect": [0, "__depth.r"] },
+    { "name": "Mantra Pz", "parts": [["C.A", "C.B", "C.G", "C.R", "P.B", "P.G", "P.R", "Pz"]], "prefix": "C", "named": null, "expect": [0, "Pz"] },
+    { "name": "Karma depth", "parts": [["A", "B", "G", "P.x", "P.y", "P.z", "R", "depth"]], "prefix": "", "named": null, "expect": [0, "depth"] },
+    { "name": "Karma depth.z", "parts": [["A", "B", "G", "P.x", "P.y", "P.z", "R", "depth.z"]], "prefix": "", "named": null, "expect": [0, "depth.z"] },
+    { "name": "V-Ray ZDepth element", "parts": [["A", "B", "G", "R", "VRayZDepth.B", "VRayZDepth.G", "VRayZDepth.R"]], "prefix": "", "named": null, "expect": [0, "VRayZDepth.R"] },
+    { "name": "Octane Z-depth", "parts": [["A", "B", "G", "R", "Z-depth.A", "Z-depth.Y"]], "prefix": "", "named": null, "expect": [0, "Z-depth.Y"] },
+    { "name": "Corona ZDepth element", "parts": [["B", "CGeometry_ZDepth.B", "CGeometry_ZDepth.G", "CGeometry_ZDepth.R", "G", "R"]], "prefix": "", "named": null, "expect": [0, "CGeometry_ZDepth.R"] },
+    {
+      "name": "Unreal world depth beside world position",
+      "parts": [["FinalImage.A", "FinalImage.B", "FinalImage.G", "FinalImage.R", "FinalImageMovieRenderQueue_WorldDepth.B", "FinalImageMovieRenderQueue_WorldDepth.G", "FinalImageMovieRenderQueue_WorldDepth.R", "FinalImageMovieRenderQueue_WorldPosition.B", "FinalImageMovieRenderQueue_WorldPosition.G", "FinalImageMovieRenderQueue_WorldPosition.R"]],
+      "prefix": "FinalImage", "named": null, "expect": [0, "FinalImageMovieRenderQueue_WorldDepth.R"]
+    },
+    { "name": "Z before Y before R in a depth layer", "parts": [["B", "Depth.R", "Depth.Y", "G", "R"]], "prefix": "", "named": null, "expect": [0, "Depth.Y"] },
+    { "name": "names in byte order within a rank", "parts": [["B", "G", "R", "zdepth.Z", "Adepth.Z"]], "prefix": "", "named": null, "expect": [0, "Adepth.Z"] },
+    { "name": "the RGB part before another part", "parts": [["B", "G", "R", "Z"], ["Z"]], "prefix": "", "named": null, "expect": [0, "Z"] },
+    { "name": "another part when the RGB part has none", "parts": [["B", "G", "R"], ["depth.Z"]], "prefix": "", "named": null, "expect": [1, "depth.Z"] },
+    { "name": "a part order before rank", "parts": [["B", "G", "R", "Depth.R"], ["zDepth"]], "prefix": "", "named": null, "expect": [0, "Depth.R"] },
+    {
+      "name": "positions, normals, motion, and mist are not depth",
+      "parts": [["B", "G", "N.X", "N.Y", "N.Z", "Normal.Z", "Normals.Z", "P.X", "P.Y", "P.Z", "Position.Z", "R", "Vector.Z", "ViewLayer.Mist.Z", "ViewLayer.Position.Z", "WorldPosition.Z", "world_position.Z", "P.Depth.Z", "N.depth"]],
+      "prefix": "", "named": null, "expect": null
+    },
+    { "name": "the RGB layer's own channels are not depth", "parts": [["Depth.A", "Depth.B", "Depth.G", "Depth.R"]], "prefix": "Depth", "named": null, "expect": null },
+    { "name": "no depth", "parts": [["A", "B", "G", "R"]], "prefix": "", "named": null, "expect": null },
+    { "name": "a named channel exactly", "parts": [["B", "G", "R", "Z", "zdepth"]], "prefix": "", "named": "zdepth", "expect": [0, "zdepth"] },
+    { "name": "a named channel that is absent", "parts": [["B", "G", "R", "Z"]], "prefix": "", "named": "zdepth", "expect": null },
+    { "name": "a named channel is case sensitive", "parts": [["B", "G", "R", "depth.z"]], "prefix": "", "named": "depth.Z", "expect": null },
+    { "name": "a named position channel is read as named", "parts": [["B", "G", "P.Z", "R"]], "prefix": "", "named": "P.Z", "expect": [0, "P.Z"] },
+    { "name": "a named channel in another part", "parts": [["B", "G", "R"], ["depth.Z"]], "prefix": "", "named": "depth.Z", "expect": [1, "depth.Z"] }
+  ]
+}

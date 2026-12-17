@@ -1,6 +1,6 @@
 [package]
 name = "lensed-gpu"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Native GPU engine of Lensed: the WGSL kernels of kernels/ run on wgpu, stage by stage as host/web/gpu."
 license = "Apache-2.0"

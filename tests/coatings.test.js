@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { fresnel, stackReflectanceSP, traceRay } from '../core/trace.js';
 import {
   MAX_COATING_LAYERS, MATERIALS, COATING_PRESETS, COATING_PRESET_NAMES, materialIndex, quarterWaveNm, resolveCoating, coatingErrors,
+  MAX_TABLE_REFLECTANCE, parseReflectanceCsv, tableLayer,
 } from '../core/coatings.js';
 import { indexAt } from '../core/glass.js';
 import { cmf } from '../core/color.js';
@@ -279,4 +280,97 @@ test('coating validation names the field', () => {
     assert.equal(v.ok, false);
     assert.ok(v.errors.some((e) => e.startsWith('lens.surfaces[1].coating') && pattern.test(e)), v.errors.join('; '));
   }
+});
+
+// A measured reflectance table: a broadband curve with a rise to the blue and the red.
+const TABLE = { type: 'table', wavelengthsNm: [400, 450, 550, 650, 700], reflectance: [0.025, 0.006, 0.002, 0.008, 0.03], source: 'test curve' };
+
+test('parseReflectanceCsv reads comma, semicolon, and tab files, with or without a header', () => {
+  const want = { wavelengthsNm: [400, 550, 700], reflectance: [0.02, 0.004, 0.03] };
+  assert.deepEqual(parseReflectanceCsv('400,0.02\n550,0.004\n700,0.03\n'), want);
+  assert.deepEqual(parseReflectanceCsv('wavelength (nm),R\r\n400,0.02\r\n550,0.004\r\n\r\n700,0.03'), want);
+  assert.deepEqual(parseReflectanceCsv('nm;R\n400;0,02\n550;0,004\n700;0,03'), want);
+  assert.deepEqual(parseReflectanceCsv('nm\tR\n400\t0.02\n550\t0.004\n700\t0.03'), want);
+  assert.deepEqual(parseReflectanceCsv('\uFEFF"nm","R"\n"400","0.02"\n"550","0.004"\n"700","0.03"'), want);
+  assert.deepEqual(parseReflectanceCsv('550,0.004'), { wavelengthsNm: [550], reflectance: [0.004] });
+});
+
+test('parseReflectanceCsv reads percent from a header with % or a value above 1, and sorts the rows', () => {
+  const near = (got, want) => got.forEach((v, i) => assert.ok(Math.abs(v - want[i]) < 1e-15, `${v} against ${want[i]}`));
+  const a = parseReflectanceCsv('nm,R (%)\n700,3\n400,2\n550,0.4');
+  assert.deepEqual(a.wavelengthsNm, [400, 550, 700]);
+  near(a.reflectance, [0.02, 0.004, 0.03]);
+  const b = parseReflectanceCsv('700,3\n400,2\n550,0.4');
+  near(b.reflectance, [0.02, 0.004, 0.03]);
+  const c = parseReflectanceCsv('nm;R %\n400;0,5\n550;0,25');
+  near(c.reflectance, [0.005, 0.0025]);
+});
+
+test('parseReflectanceCsv rejects bad rows with their row number', () => {
+  const bad = [
+    ['400,0.02\n400,0.03', /row 2: repeats the wavelength 400 nm$/],
+    ['400,0.02\n550,abc\n700,0.03', /row 2: must hold two numbers$/],
+    ['nm,R\n400,0.02\nnote,here', /row 3: must hold two numbers$/],
+    ['400,0.02,0.03', /row 1: must hold a wavelength and a reflectance$/],
+    ['nm,0,30,60\n400,0.02,0.03,0.05', /row 1: angle columns are not supported yet$/],
+    ['0,0.02', /row 1: the wavelength must be above 0$/],
+    ['400,-0.02', /row 1: the reflectance must be from 0 to 0.99$/],
+    ['nm,R %\n400,99.5', /row 2: the reflectance must be from 0 to 99 %$/],
+    ['', /the file has no rows$/],
+    ['nm,R', /the file has no data rows$/],
+  ];
+  for (const [text, pattern] of bad) assert.throws(() => parseReflectanceCsv(text), pattern, JSON.stringify(text));
+});
+
+test('a table coating validates, and validation names its fields', () => {
+  assert.deepEqual(coatingErrors(TABLE), []);
+  assert.equal(MAX_TABLE_REFLECTANCE, 0.99);
+  const bad = [
+    [{ ...TABLE, anglesDeg: [0, 45] }, /anglesDeg: angle columns are not supported yet/],
+    [{ ...TABLE, wavelengthsNm: [400, 400, 550, 650, 700] }, /wavelengthsNm\[1\]: must be greater than the one before/],
+    [{ ...TABLE, reflectance: [0.025, 0.006, 0.002, 0.008, 1] }, /reflectance\[4\]: must be a number from 0 to 0.99/],
+    [{ ...TABLE, reflectance: [0.025] }, /reflectance: must have one value per wavelength/],
+    [{ type: 'table', wavelengthsNm: [], reflectance: [0.01] }, /wavelengthsNm: must be an array of one or more numbers/],
+  ];
+  for (const [coating, pattern] of bad) {
+    const rig = defaultRig();
+    rig.lens.surfaces[1].coating = coating;
+    const v = validateRig(rig);
+    assert.equal(v.ok, false);
+    assert.ok(v.errors.some((e) => e.startsWith('lens.surfaces[1].coating') && pattern.test(e)), v.errors.join('; '));
+  }
+});
+
+test('a table coating round trips through normalizeRig and traces', () => {
+  const rig = defaultRig();
+  rig.lens.surfaces[1].coating = structuredClone(TABLE);
+  const n = normalizeRig(rig);
+  assert.deepEqual(n.lens.surfaces[1].coating, TABLE);
+  assert.deepEqual(normalizeRig(JSON.parse(JSON.stringify(n))).lens.surfaces, n.lens.surfaces);
+  const r = traceRay(n.lens, [1, 0.5, -10], [0, 0, 1], 550);
+  assert.ok(r.alive && r.throughput > 0.9 && r.throughput < 1);
+});
+
+test('the equivalent layer of a table gives its reflectance at normal incidence from air and from the glass', () => {
+  for (const ns of [1.45, 1.5168, 1.9]) {
+    for (const lambda of [380, 420, 500, 550, 600, 690, 760]) {
+      const lo = TABLE.wavelengthsNm.findLastIndex((w) => w <= lambda);
+      const r = lo < 0 ? TABLE.reflectance[0] : lo === TABLE.wavelengthsNm.length - 1 ? TABLE.reflectance[lo]
+        : TABLE.reflectance[lo] + ((lambda - TABLE.wavelengthsNm[lo]) / (TABLE.wavelengthsNm[lo + 1] - TABLE.wavelengthsNm[lo])) * (TABLE.reflectance[lo + 1] - TABLE.reflectance[lo]);
+      const layer = tableLayer(TABLE, ns, lambda);
+      const rho = Math.sqrt(r);
+      assert.ok(Math.abs(layer.n - Math.sqrt((ns * (1 + rho)) / (1 - rho))) < 1e-12);
+      assert.ok(Math.abs(layer.thicknessNm - lambda / (4 * layer.n)) < 1e-12);
+      assert.ok(Math.abs(R(TABLE, 1, ns, 0, lambda, true) - r) < 1e-12, `${ns} ${lambda}`);
+      assert.ok(Math.abs(R(TABLE, ns, 1, 0, lambda, false) - r) < 1e-12, `from the glass ${ns} ${lambda}`);
+    }
+  }
+});
+
+test('a table edited in place is traced with its new values', () => {
+  const c = { type: 'table', wavelengthsNm: [550], reflectance: [0.01] };
+  const a = R(c, 1, 1.5168, 0, 550);
+  c.reflectance[0] = 0.02;
+  const b = R(c, 1, 1.5168, 0, 550);
+  assert.ok(Math.abs(a - 0.01) < 1e-12 && Math.abs(b - 0.02) < 1e-12, `${a} ${b}`);
 });

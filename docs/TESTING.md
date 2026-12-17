@@ -413,7 +413,7 @@ The web startup scene `host/web/web.lensedscene.json` is answered with 404 throu
 A page exception or `console.error` fails the step it happened in.
 It prints one line per step, ok, FAIL with the reason, or skip with the reason, and exits 0 only when every step passed.
 The focus picker steps run in a second tab on a `serve.py` of their own, started with `LENSED_PYTHON` or the interpreter of `host/py/.venv` on a free port, since the sidecar reads EXR plates and answers `POST /api/depth/sample`.
-The scene file steps save through the page's downloads into a temporary folder, open saved files by dropping them on the page, and answer the page's dialogs as each step sets.
+The scene file steps save through the page's downloads into a temporary folder, open saved files through `app.openFiles`, and answer the page's dialogs as each step sets.
 The lens pack steps run in a third tab on a `serve.py` whose `APPDATA`, `HOME`, and `XDG_DATA_HOME` name a temporary folder, so the user lens folder of the machine is not read or written; they install `tests/fixtures/packs/lensed-test.fixture-1.0.0.zip` through the library's Install button and print skip without `engine/target/release/lensed`.
 The focus picker and footage steps read the EXR files of the folder named by `LENSED_DEPTH_SAMPLES` and print skip without it: `attic_shot01_depth.exr` (RGBA and Z in meters, with sky at 1e10 m), and `depth_near.exr`, `depth_mid.exr`, and `depth_far.exr`, three layers whose nearest lies at about 0.8 m.
 The sample files are not distributed with the repository; the tests of `app/src-tauri/tests/` that read `LENSED_DEPTH_SAMPLES` skip without it as well.
@@ -441,7 +441,7 @@ The sample files are not distributed with the repository; the tests of `app/src-
 | sensor presets | the noise and grain preset menus of the Sensor response group fill, the first preset of each switches its section on and shows in its menu, and a hand edit makes the menu read custom |
 | Render and Library | each opens from the top bar and closes with Escape |
 | Docs | a search for "ghost" lists results, Escape closes the overlay, and F1 over `ghosts.gridSize` opens its entry |
-| PNG sequence | 8 frames of 96 x 54 pixels built in the page and dropped on the page open as a sequence with the transport bar |
+| PNG sequence | 8 frames of 96 x 54 pixels built in the page and opened through `app.openFiles` open as a sequence with the transport bar |
 | play and pause | the play button advances frames, the pause button stops them, and space does both with the viewport focused |
 | background fill | with the fill set to full, every sample of the frame progress while frames are uncached reads `<ready>/<total> cached` with the bar at that share, and the fill ends with all 8 frames cached and the frame text |
 | frame progress | a 1920 x 1280 frame after a change of `render.wavelengths` shows a work label with an indeterminate bar while it runs and ends on the frame time with no draft or stale tag |
@@ -468,7 +468,7 @@ The sample files are not distributed with the repository; the tests of `app/src-
 | lens pack install | Install with the fixture zip writes `packs/lensed-test.fixture/` into the temporary user folder, the status line reads the install summary, and the library lists the pack's group |
 | lens pack lens | the pack group's lens opens with its reference in `meta.file` and `meta.pack`, draws a frame, and a saved scene keeps `meta.pack` |
 | lens pack remove | Remove on the pack group's head deletes the pack folder, the status line reads the remove summary, and the group leaves the library |
-| missing pack | the saved scene dropped after the remove opens from its inline rig and the status line ends with "Lens from Lensed Test Fixture 1.0.0, which is not installed." |
+| missing pack | the saved scene opened after the remove opens from its inline rig and the status line ends with "Lens from Lensed Test Fixture 1.0.0, which is not installed." |
 | refused zip | a file that is not a zip, chosen with Install, puts the refusal in the status line and installs nothing |
 
 | Setting | Value |

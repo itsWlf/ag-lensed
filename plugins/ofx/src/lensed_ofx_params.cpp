@@ -599,6 +599,12 @@ OfxStatus describeInContext(OfxImageEffectHandle effect, OfxPropertySetHandle in
     gProp->propSetInt(p, kOfxParamPropDefault, 0, 0);
     gProp->propSetInt(p, kOfxParamPropSecret, 0, 1);
     gProp->propSetInt(p, kOfxParamPropAnimates, 0, 0);
+    // The Fractions placed marker is hidden: placeFractionDefaults sets it once the manual source and Focus point hold canonical pixels.
+    p = defineParam(set, kOfxParamTypeBoolean, kParamFractionsPlaced, "Fractions placed", "Holds whether the default positions are placed in the frame.", kParamLayers);
+    gProp->propSetInt(p, kOfxParamPropDefault, 0, 0);
+    gProp->propSetInt(p, kOfxParamPropSecret, 0, 1);
+    gProp->propSetInt(p, kOfxParamPropAnimates, 0, 0);
+    gProp->propSetInt(p, kOfxParamPropEvaluateOnChange, 0, 0);
 
     // Defines the rig field parameters of the sections of a tab, each under its section's group.
     auto rigSections = [&](const char *tab, const char *tabName) {
@@ -945,26 +951,83 @@ void switchRow(OfxImageEffectHandle effect, Instance &inst, const std::string &k
     if (key == "contamination" && !component) mergeOverrides(effect, inst, kContaminationWearPatch);
 }
 
-// Sets the positions whose default is a fraction of the frame (the manual source and Focus point) to canonical pixels of the project, on a host that hands the default over as it is: a value that still equals the fraction exactly.
-// A host that converts the default (Nuke) holds pixels already, and a host that gives no project size leaves them as they are.
-void placeFractionDefaults(OfxImageEffectHandle effect, Instance &inst) {
+// Whether a coordinate read from the host is the default fraction `f`, also when the host holds the default at float precision (0.68f is 0.68000000715...).
+bool isFraction(double v, double f) {
+    return std::fabs(v - f) <= 1e-6;
+}
+
+// The canonical rectangle the default fractions are fractions of: the project's, else the source clip's region of definition at its first frame.
+// False when the host gives neither, or gives an empty one.
+bool fractionFrame(OfxImageEffectHandle effect, double origin[2], double size[2], const char *&from) {
     OfxPropertySetHandle props = nullptr;
     gEffect->getPropertySet(effect, &props);
-    double size[2] = {0.0, 0.0}, offset[2] = {0.0, 0.0};
-    if (!props || gProp->propGetDoubleN(props, kOfxImageEffectPropProjectSize, 2, size) != kOfxStatOK || !(size[0] > 0.0 && size[1] > 0.0)) return;
-    if (gProp->propGetDoubleN(props, kOfxImageEffectPropProjectOffset, 2, offset) != kOfxStatOK) offset[0] = offset[1] = 0.0;
+    double s[2] = {0.0, 0.0}, o[2] = {0.0, 0.0};
+    if (props && gProp->propGetDoubleN(props, kOfxImageEffectPropProjectSize, 2, s) == kOfxStatOK && s[0] > 0.0 && s[1] > 0.0) {
+        if (gProp->propGetDoubleN(props, kOfxImageEffectPropProjectOffset, 2, o) != kOfxStatOK) o[0] = o[1] = 0.0;
+        origin[0] = o[0], origin[1] = o[1], size[0] = s[0], size[1] = s[1];
+        from = "project";
+        return true;
+    }
+    OfxImageClipHandle source = nullptr;
+    OfxPropertySetHandle clipProps = nullptr;
+    if (gEffect->clipGetHandle(effect, kOfxImageEffectSimpleSourceClipName, &source, &clipProps) != kOfxStatOK || !source) return false;
+    double range[2] = {0.0, 0.0};
+    if (!clipProps || gProp->propGetDoubleN(clipProps, kOfxImageEffectPropFrameRange, 2, range) != kOfxStatOK || !std::isfinite(range[0])) range[0] = 0.0;
+    OfxRectD rod{0.0, 0.0, 0.0, 0.0};
+    if (gEffect->clipGetRegionOfDefinition(source, range[0], &rod) != kOfxStatOK || !(rod.x2 > rod.x1 && rod.y2 > rod.y1)) return false;
+    origin[0] = rod.x1, origin[1] = rod.y1, size[0] = rod.x2 - rod.x1, size[1] = rod.y2 - rod.y1;
+    from = "source region of definition";
+    return true;
+}
+
+// Sets the positions whose default is a fraction of the frame (the manual source and Focus point) to canonical pixels, on a host that hands the default over unconverted.
+// A position that holds anything but its fraction (a host that converts the default, such as Nuke, or a user's value) or that has keys stays as it is.
+// The hidden Fractions placed marker is set once every position is placed or kept; without a frame size or after a failed set it stays unset, and the next create instance, instance changed, or sync private data tries again.
+void placeFractionDefaults(OfxImageEffectHandle effect, Instance &inst) {
+    OfxParamHandle marker = param(effect, kParamFractionsPlaced);
+    if (!marker || intParam(effect, kParamFractionsPlaced) != 0) return;
     const struct {
         const char *name;
         const double *fraction;
     } positions[] = {{kParamLightPosition, kFirstLookManualFrame}, {kParamFocusPoint, kFocusPointDefault}};
+    double origin[2] = {0.0, 0.0}, size[2] = {0.0, 0.0};
+    const char *from = "";
+    int haveFrame = -1;
+    bool settled = true;
     for (const auto &at : positions) {
         OfxParamHandle h = param(effect, at.name);
+        if (!h) continue;
         double x = 0.0, y = 0.0;
-        if (!h || gParam->paramGetValue(h, &x, &y) != kOfxStatOK || x != at.fraction[0] || y != at.fraction[1]) continue;
+        if (gParam->paramGetValue(h, &x, &y) != kOfxStatOK) {
+            settled = false;
+            continue;
+        }
+        unsigned int keys = 0;
+        if (gParam->paramGetNumKeys && gParam->paramGetNumKeys(h, &keys) == kOfxStatOK && keys > 0) {
+            debugLog("kept %s, which has %u keys", at.name, keys);
+            continue;
+        }
+        if (!isFraction(x, at.fraction[0]) || !isFraction(y, at.fraction[1])) {
+            debugLog("kept %s at %.17g %.17g, not the default fraction %.17g %.17g", at.name, x, y, at.fraction[0], at.fraction[1]);
+            continue;
+        }
+        if (haveFrame < 0) haveFrame = fractionFrame(effect, origin, size, from) ? 1 : 0;
+        if (!haveFrame) {
+            debugLog("no frame size to place %s at %.17g %.17g yet", at.name, x, y);
+            settled = false;
+            continue;
+        }
         Syncing guard(inst);
-        gParam->paramSetValue(h, offset[0] + at.fraction[0] * size[0], offset[1] + at.fraction[1] * size[1]);
-        debugLog("placed %s at %g %g of a project of %g by %g", at.name, at.fraction[0], at.fraction[1], size[0], size[1]);
+        if (gParam->paramSetValue(h, origin[0] + at.fraction[0] * size[0], origin[1] + at.fraction[1] * size[1]) != kOfxStatOK) {
+            debugLog("the host refused to place %s", at.name);
+            settled = false;
+            continue;
+        }
+        debugLog("placed %s, read as %.17g %.17g, at %g %g of a %s of %g by %g", at.name, x, y, at.fraction[0], at.fraction[1], from, size[0], size[1]);
     }
+    if (!settled) return;
+    Syncing guard(inst);
+    if (gParam->paramSetValue(marker, 1) != kOfxStatOK) debugLog("the host refused to set %s", kParamFractionsPlaced);
 }
 
 void convertRows(OfxImageEffectHandle effect, Instance &inst, const char *keep) {
@@ -997,7 +1060,6 @@ void convertRows(OfxImageEffectHandle effect, Instance &inst, const char *keep) 
     }
     setIntParam(effect, inst, kParamRowsVersion, kRowsVersion);
     if (!fresh) return;
-    placeFractionDefaults(effect, inst);
     // The first look switches its rows on over the lens's own, writing what switching each on writes.
     for (int i = 0; i < kFirstLookRowsOnCount; i++) {
         const std::string key = kFirstLookRowsOn[i];
@@ -1076,6 +1138,8 @@ OfxStatus instanceChanged(OfxImageEffectHandle effect, OfxPropertySetHandle inAr
     if (inst->syncing) return kOfxStatOK;
     // An instance whose rows are not converted yet (a host that set no parameter on create instance) is converted before the change, keeping the user's own edit.
     convertRows(effect, *inst, user ? name : nullptr);
+    // Positions still at their default fractions are placed once the host gives a frame size.
+    placeFractionDefaults(effect, *inst);
     if (std::strcmp(name, kParamRig) == 0 || std::strcmp(name, kParamRigOverrides) == 0) {
         syncRig(effect, *inst);
         return kOfxStatOK;

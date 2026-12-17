@@ -54,6 +54,8 @@ const SURFACE_WALL: u32 = 6u;
 const COATING_NONE: u32 = 0u;
 const COATING_QUARTERWAVE: u32 = 1u;
 const COATING_STACK: u32 = 2u;
+// A measured reflectance table (core/coatings.js), traced as one equivalent quarter wave layer per spectral sample.
+const COATING_TABLE: u32 = 3u;
 
 // Largest layer count of a stack coating, MAX_COATING_LAYERS in core/coatings.js.
 const COATING_MAX_LAYERS: u32 = 16u;
@@ -89,7 +91,7 @@ const BESSEL_SAMPLES: u32 = 48u;
 // odd0, odd1, and odd2 hold asphereOddTerms in core/trace.js, the normalized odd coefficients C3 to C21 in millimeters: odd0 is (C3, C5, C7, C9), odd1 is (C11, C13, C15, C17), and odd2 is (C19, C21).
 // a2 holds asphereA2Term in core/trace.js, the normalized A2 term B2 in millimeters.
 // A biconic surface holds radiusX in radius, conicX in conic, its frame rotation in axisCos and axisSin, and radiusY and conicY in terms0.x and terms0.y.
-// coatingIndex is the entry of a stack coating (coatingKind COATING_STACK) in the coatings table.
+// coatingIndex is the entry of a stack or table coating (coatingKind COATING_STACK or COATING_TABLE) in the coatings table.
 struct Surface {
   kind: u32,
   radius: f32,
@@ -507,6 +509,7 @@ fn amplitudes(na: f32, ca: f32, nb: f32, cb: f32) -> vec2f {
 // Word c is the offset o of entry c; entry c holds the layer count L at o, 1 at o + 1 when the substrate is the medium after the surface (else 0), the layer thicknesses in nanometers at o + 2 + l, and the layer index at spectral sample w at o + 2 + L + w * L + l.
 // Counts, offsets, and flags are whole numbers stored as f32, exact below 2^24.
 // Layers are listed from the outer medium to the substrate, as in core/coatings.js.
+// A table coating's entry holds at o + w the offset of a one layer stack entry for spectral sample w, the equivalent layer of the table at that wavelength.
 fn coatingWord(i: u32) -> f32 {
   return media[lensInfo.waveCount * (lensInfo.surfaceCount + 1u) + i];
 }
@@ -527,8 +530,12 @@ fn stackR(m: vec4f, eIn: f32, eOut: f32) -> f32 {
 
 // The s and p reflectances of the stack coating of surface s by the characteristic matrix method, as stackReflectanceSP in core/trace.js.
 // forward is the direction of travel; the ray arrives from the outer medium when it equals the substrate flag of the entry.
+// A table coating reads the one layer stack entry of spectral sample `wave`.
 fn stackReflectanceSP(n1: f32, n2: f32, ci: f32, ct: f32, sin2I: f32, s: Surface, lambdaNm: f32, wave: u32, forward: bool) -> vec2f {
-  let o = u32(coatingWord(s.coatingIndex));
+  var o = u32(coatingWord(s.coatingIndex));
+  if (s.coatingKind == COATING_TABLE) {
+    o = u32(coatingWord(o + wave));
+  }
   let count = min(u32(coatingWord(o)), COATING_MAX_LAYERS);
   let fromOuter = forward == (coatingWord(o + 1u) != 0.0);
   let s2 = n1 * n1 * sin2I;
@@ -564,6 +571,7 @@ fn stackReflectanceSP(n1: f32, n2: f32, ci: f32, ct: f32, sin2I: f32, s: Surface
 // Uncoated: the exact Fresnel equations.
 // Quarter wave coating: the two beam model of Hullin et al. 2011 section 4.2.
 // Stack coating: the characteristic matrix method of stackReflectanceSP, with the layer indices of spectral sample `wave`.
+// Table coating: the same, with the equivalent layer of spectral sample `wave`.
 fn fresnelSP(n1: f32, n2: f32, cosIn: f32, s: Surface, lambdaNm: f32, wave: u32, forward: bool) -> vec2f {
   let ci = min(1.0, abs(cosIn));
   let sin2I = max(0.0, 1.0 - ci * ci);
@@ -572,7 +580,7 @@ fn fresnelSP(n1: f32, n2: f32, cosIn: f32, s: Surface, lambdaNm: f32, wave: u32,
     return vec2f(1.0);
   }
   let ct = sqrt(1.0 - sin2T);
-  if (s.coatingKind == COATING_STACK) {
+  if (s.coatingKind == COATING_STACK || s.coatingKind == COATING_TABLE) {
     return stackReflectanceSP(n1, n2, ci, ct, sin2I, s, lambdaNm, wave, forward);
   }
   if (s.coatingKind == COATING_QUARTERWAVE && n1 != n2) {

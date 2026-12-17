@@ -1,6 +1,6 @@
 [package]
 name = "lensed-core"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Physics core of Lensed: rig schema, glass, color, trace, ghosts, paraxial optics, field cutoff, and source extraction."
 license = "Apache-2.0"

@@ -84,7 +84,7 @@ The engine takes the first high performance adapter in wgpu's order (Vulkan befo
 | Variable | Does |
 |---|---|
 | `LENSED_BACKEND` | Lists the allowed backends, comma separated: `vulkan`, `dx12`, `metal`, `gl`. |
-| `WGPU_BACKEND` | Lists the allowed backends when `LENSED_BACKEND` is unset. With both unset every backend is allowed. |
+| `WGPU_BACKEND` | Lists the allowed backends when `LENSED_BACKEND` is unset. With both unset every backend is allowed, except in the app, the plugins, and `lensed render` (lensed-session), which open Vulkan (Metal on macOS) alone, and DirectX 12 where no adapter has Vulkan. |
 | `LENSED_DXC` | Names the `dxcompiler.dll` DirectX 12 compiles shaders with. Without it the `PATH` and then the newest Windows SDK are searched. |
 | `WGPU_DX12_COMPILER` | Chooses the DirectX 12 shader compiler in place of the DXC search. |
 

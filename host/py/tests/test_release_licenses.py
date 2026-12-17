@@ -279,3 +279,11 @@ def test_the_staging_check_finds_a_path_in_any_spelling(tmp_path):
         (tmp_path / name).write_bytes(data)
     leaks = stage_python.path_leaks(sorted(tmp_path.iterdir()), [stage])
     assert sorted(p.name for p in leaks) == ["backslash.pyc", "slash.json", "wide.exe"]
+
+
+def test_only_linux_release_binaries_are_stripped(tmp_path):
+    plain = tmp_path / "lenslib.py"
+    plain.write_bytes(b"text")
+    assert package.release_bytes("windows-x64") is Path.read_bytes
+    assert package.release_bytes("macos-arm64") is Path.read_bytes
+    assert package.release_bytes("linux-x64")(plain) == b"text"

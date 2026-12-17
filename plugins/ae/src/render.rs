@@ -49,9 +49,8 @@ const DEPTH_CHECKOUT: i32 = 1;
 // The side in pixels of the area asked of the depth layer, which After Effects cuts to the layer.
 const DEPTH_REQUEST_PX: i32 = 1 << 15;
 
-// The depth plate of one layer from the source layer and a depth layer: the source's premultiplied RGBA decoded by its transfer, and the depth layer's channel stretched to the source's size, decoded as the source is, in mm.
-// A channel of 0 to 4 is red, green, blue, alpha, or the Rec. 709 luminance of the decoded red, green, and blue (ITU-R BT.709); inverse reads it as 1 / depth.
-fn depth_plate(source: &Layer, depth: &Layer, channel: i32, transfer: Transfer, unit_mm: f64, inverse: bool) -> Option<(Vec<f32>, Vec<f32>)> {
+// The depth plate of one layer from the source layer and a depth layer: the source's premultiplied RGBA decoded by its transfer, and the depth layer's channel decoded by depth_transfer and stretched to the source's size, in mm.
+fn depth_plate(source: &Layer, depth: &Layer, channel: i32, transfer: Transfer, depth_transfer: Transfer, unit_mm: f64, inverse: bool) -> Option<(Vec<f32>, Vec<f32>)> {
     let (w, h) = (source.width(), source.height());
     let (dw, dh) = (depth.width(), depth.height());
     let (src, dsrc) = (Rows::of(source), Rows::of(depth));
@@ -71,18 +70,25 @@ fn depth_plate(source: &Layer, depth: &Layer, channel: i32, transfer: Transfer, 
             rgba[i * 4 + 3] = finite(p[0]);
             let dx = (((x as f64 + 0.5) * dw as f64 / w as f64) as usize).min(dw - 1);
             let q = argb(&dsrc, dx, dy);
-            let d = |c: usize| decode_transfer(q[c], transfer) as f64;
-            let v = match channel {
-                1 => d(2),
-                2 => d(3),
-                3 => q[0] as f64,
-                4 => 0.2126 * d(1) + 0.7152 * d(2) + 0.0722 * d(3),
-                _ => d(1),
-            };
-            mm[i] = (if inverse { unit_mm / v } else { v * unit_mm }) as f32;
+            mm[i] = depth_mm(q, channel, depth_transfer, unit_mm, inverse);
         }
     }
     Some((rgba, mm))
+}
+
+// The depth in mm of a depth layer's pixel (alpha, red, green, blue), its red, green, and blue decoded by the transfer: After Effects hands a depth layer over with the curve it puts on the footage's colors.
+// A channel of 0 to 4 is red, green, blue, alpha, or the Rec. 709 luminance of the decoded red, green, and blue (ITU-R BT.709); inverse reads it as 1 / depth.
+fn depth_mm(p: [f32; 4], channel: i32, transfer: Transfer, unit_mm: f64, inverse: bool) -> f32 {
+    let a = p[0] as f64;
+    let [r, g, b] = [p[1], p[2], p[3]].map(|c| decode_transfer(c, transfer) as f64);
+    let v = match channel {
+        1 => g,
+        2 => b,
+        3 => a,
+        4 => 0.2126 * r + 0.7152 * g + 0.0722 * b,
+        _ => r,
+    };
+    (if inverse { unit_mm / v } else { v * unit_mm }) as f32
 }
 
 // True when two float slices hold the same bits in every value, the comparison the session makes of a depth plate it holds (lensed-session same_depth_plate).
@@ -547,6 +553,13 @@ fn draw(
     // The rig file is read on every render, so a file written again under the same path takes effect; a lens that is missing stops the frame before the engine starts.
     let rig_path = doc.resolved_rig_path().map_err(Failure::Skip)?;
     let rig_text = std::fs::read_to_string(&rig_path).map_err(|_| Failure::Skip(format!("cannot read the rig file {rig_path}")))?;
+    // The depth layer is checked out before the engine is locked: while a checkout runs, After Effects may call the effect for another frame on another thread, and that frame waits for the engine.
+    let depth_layer = match cb.checkout_layer_pixels(DEPTH_CHECKOUT as u32) {
+        Ok(Some(l)) => Some(l),
+        _ => None,
+    };
+    let has_depth = depth_layer.is_some();
+    *has_depth_out = has_depth;
     let arc = slot(id);
     let mut guard = arc.lock().unwrap();
     let s = &mut *guard;
@@ -613,15 +626,10 @@ fn draw(
 
     // The depth plate: this layer's pixels with the chosen channel of the depth layer as their depth; a plate the engine holds already is not set again.
     let mut warnings: Vec<String> = Vec::new();
-    let depth_layer = match cb.checkout_layer_pixels(DEPTH_CHECKOUT as u32) {
-        Ok(Some(l)) => Some(l),
-        _ => None,
-    };
-    let has_depth = depth_layer.is_some();
-    *has_depth_out = has_depth;
     if let Some(dl) = depth_layer.as_ref() {
         let unit_mm = DEPTH_UNIT_MM[(popup_at(params, P_DEPTH_UNIT).max(0) as usize).min(DEPTH_UNIT_MM.len() - 1)];
-        let Some((rgba, mm)) = depth_plate(source, dl, popup_at(params, P_DEPTH_CHANNEL), transfer, unit_mm, check_at(params, P_DEPTH_INVERSE)) else {
+        let depth_transfer = if check_at(params, P_DEPTH_RAW) { Transfer::Linear } else { transfer };
+        let Some((rgba, mm)) = depth_plate(source, dl, popup_at(params, P_DEPTH_CHANNEL), transfer, depth_transfer, unit_mm, check_at(params, P_DEPTH_INVERSE)) else {
             return Err(Failure::Skip("the depth layer's pixel format is not 8, 16, or 32 bit".to_string()));
         };
         let same = s.depth_set && s.depth_size == (w, h) && s.depth_colorspace == colorspace && same_bits(&s.depth_rgba, &rgba) && same_bits(&s.depth_mm, &mm);
@@ -919,8 +927,10 @@ fn draw(
         debug_log(|| format!("frame {frame}: tracked sources {}, carried {carried}, frames read {read_frames}", list.len()));
     }
 
-    // Only the output layer is read back from the GPU; beauty and a layer alone are the engine's composite with the other gains at zero.
+    // Only the output layer is read back from the GPU; beauty, the plate, and a light layer alone are the engine's composite with the other gains at zero.
+    // Response, noise, and grain come from the sum the composite adds them to, plate included, so each is read as it is with the composite's gains and takes its own gain here.
     let mut layer = "composite".to_string();
+    let mut layer_gain = 1.0f32;
     if output_mode == 1 {
         for (i, gain) in gains.iter_mut().enumerate() {
             if g.layer_mix[i] == "plate" {
@@ -930,7 +940,10 @@ fn draw(
     } else if output_mode >= 2 && output_mode - 2 < g.layers.len() {
         let k = output_mode - 2;
         let mix = g.layer_mix[k].as_str();
-        if mix == "light" || mix == "difference" || mix == "plate" {
+        if mix == "difference" {
+            layer_gain = float_at(params, gain_key(&g.layers[k])) as f32;
+            layer = g.layers[k].clone();
+        } else if mix == "light" || mix == "plate" {
             let gain = float_at(params, gain_key(&g.layers[k])) as f32;
             for (i, gn) in gains.iter_mut().enumerate() {
                 gn.gain = if i == k { gain } else { 0.0 };
@@ -978,6 +991,9 @@ fn draw(
             s.pixels = pixels;
             return Err(engine_failure(&layer));
         }
+        if layer_gain != 1.0 {
+            pixels.iter_mut().for_each(|v| *v *= layer_gain);
+        }
     }
     if lw as usize != w || lh as usize != h {
         s.pixels = pixels;
@@ -1021,4 +1037,27 @@ fn draw(
         )
     });
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_raw_depth_value_is_read_as_stored() {
+        let p = [0.5, 5.0, 10.0, 20.0];
+        assert_eq!([0, 1, 2, 3].map(|c| depth_mm(p, c, Transfer::Linear, 1000.0, false)), [5000.0, 10000.0, 20000.0, 500.0]);
+        assert!((depth_mm(p, 4, Transfer::Linear, 1.0, false) - 9.659).abs() < 1e-5);
+        assert_eq!(depth_mm([1.0, 0.2, 0.0, 0.0], 0, Transfer::Linear, 1000.0, true), 5000.0);
+        assert_eq!(depth_mm([1.0, 0.0, 0.0, 0.0], 0, Transfer::Linear, 1000.0, true), f32::INFINITY);
+    }
+
+    #[test]
+    fn a_depth_value_is_decoded_as_the_plate_is() {
+        // A depth of 5 m as a project without a working space hands it over, and an alpha, which holds no curve.
+        let stored = 5.0f32.powf(1.0 / 2.4);
+        let p = [0.5, stored, 0.0, 0.0];
+        assert!((depth_mm(p, 0, transfer_of(COLORSPACE_DEFAULT), 1000.0, false) - 5000.0).abs() < 0.01);
+        assert_eq!(depth_mm(p, 3, transfer_of(COLORSPACE_DEFAULT), 1000.0, false), 500.0);
+    }
 }

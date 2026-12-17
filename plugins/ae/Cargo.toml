@@ -1,6 +1,6 @@
 [package]
 name = "lensed-ae"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "After Effects effect of Lensed: the layer is the plate, and the engine draws the lens artifacts through lensed-ffi."
 license = "Apache-2.0"

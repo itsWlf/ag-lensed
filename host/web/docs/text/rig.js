@@ -24,7 +24,7 @@ export const TEXT = {
   'rig.surfaces.remove': 'Removes the selected surface.',
   'rig.surfaces.moveUp': 'Moves the selected surface toward the scene.',
   'rig.surfaces.moveDown': 'Moves the selected surface toward the sensor.',
-  'rig.coatAll': 'Chooses a coating for every air to glass surface: none, QW for the quarter wave model, or a multilayer preset; shows mixed when they differ.',
+  'rig.coatAll': 'Chooses a coating for every air to glass surface: none, QW for the quarter wave model, a multilayer preset, or measured; mixed when they differ.',
   'rig.coatAll.apply': 'Applies this coating to every surface between air and glass, the stop excluded.',
 
   // Surface table, one row per surface.
@@ -35,7 +35,7 @@ export const TEXT = {
   'lens.surfaces[].thickness': 'Sets the distance to the next vertex in mm.',
   'lens.surfaces[].glass': 'Sets the medium after this surface: air, a catalog glass, custom n, v for an index and Abbe number, or Sellmeier coefficients.',
   'lens.surfaces[].semiDiameter': 'Sets the semi diameter, the clear radius of the surface, in mm.',
-  'lens.surfaces[].coating': 'Sets the coating of the surface: none, QW for the quarter wave model, or a multilayer preset.',
+  'lens.surfaces[].coating': 'Sets the coating of the surface: none, QW for the quarter wave model, a multilayer preset, or measured for an imported reflectance table.',
 
   // Detail of the selected surface.
   'lens.surfaces[].glass.n': 'Sets the refractive index at 587.6 nm.',
@@ -65,6 +65,7 @@ export const TEXT = {
   'rig.figure.allSeed': 'Seeds every surface at once, surface k taking this seed plus k.',
   'rig.figure.reset': 'Removes the figure error of this surface.',
   'rig.figure.resetAll': 'Removes the figure error of every surface.',
+  'rig.surfaces.importCoating': "Imports a CSV of reflectance against wavelength in nm as this surface's coating.",
   'rig.surfaces.rimLoss':'Reads the light of the current sources lost at the rim of this surface, as a fraction of the light the lens passes on axis.',
 
   // Barrel and hood group.

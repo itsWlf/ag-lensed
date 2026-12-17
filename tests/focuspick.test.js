@@ -304,12 +304,13 @@ fakeDomTest('the quick panel row and the rig panel group say no depth while dept
 // The FG layer an EXR plate with a depth channel fills (host/web/panes/sourcesDepth.js).
 const { autoFillSpec, depthAfterPlate, headerPlateFocal } = await import('../host/web/panes/sourcesDepth.js');
 
-test('a plate with a depth channel offers one layer of its file with the channel the readers find', () => {
+test('a plate with a depth channel offers one layer of its file, naming the channel the readers find under Custom', () => {
   const plate = { path: 'D:/shots/attic.exr', info: { channels: ['R', 'G', 'B', 'A', 'Z'] }, color: null };
-  assert.deepEqual(autoFillSpec(plate), { layers: [{ path: 'D:/shots/attic.exr', layer: null, depthChannel: 'Z' }], depthUnit: 'm', depthInverse: false });
+  assert.deepEqual(autoFillSpec(plate), { layers: [{ path: 'D:/shots/attic.exr', layer: null, depthChannel: null }], depthUnit: 'm', depthInverse: false, depthFrom: 'auto' });
+  assert.deepEqual(autoFillSpec(plate, { depthFrom: 'custom', depthInverse: true }), { layers: [{ path: 'D:/shots/attic.exr', layer: null, depthChannel: 'Z' }], depthUnit: 'm', depthInverse: true, depthFrom: 'custom' });
   // A layered file without bare color channels reads its first color layer and that layer's Z.
   const layered = { path: 'a.exr', info: { channels: ['beauty.R', 'beauty.G', 'beauty.B', 'beauty.Z', 'Z'] }, color: null };
-  assert.deepEqual(autoFillSpec(layered, { depthUnit: 'cm' }).layers[0], { path: 'a.exr', layer: 'beauty', depthChannel: 'beauty.Z' });
+  assert.deepEqual(autoFillSpec(layered, { depthUnit: 'cm', depthFrom: 'custom' }).layers[0], { path: 'a.exr', layer: 'beauty', depthChannel: 'beauty.Z' });
   assert.equal(autoFillSpec(layered, { depthUnit: 'cm' }).depthUnit, 'cm');
   // A sequence offers its frame pattern.
   assert.equal(autoFillSpec({ ...plate, path: 'D:/shots/attic.%04d.exr' }).layers[0].path, 'D:/shots/attic.%04d.exr');

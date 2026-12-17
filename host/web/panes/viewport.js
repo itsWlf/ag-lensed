@@ -27,6 +27,8 @@ import { isNative, onAction, createNativeViewport } from '../io/native.js';
 import { createFrameProgress, mountFrameProgress, TICK_MS } from '../ui/frameProgress.js';
 import { QUALITY_DRAFT, QUALITY_FULL } from '../play/keys.js';
 import { stageToFrame } from './focusPick.js';
+import { depthReadError } from './sourcesDepth.js';
+import { dofError, nativeFailureAction } from './nativeFailure.js';
 
 // Milliseconds an exposure must rest before the native scene is packed again at it, since ghost culling (ghosts.minEnergy) reads render.exposure.
 const NATIVE_SETTLE_MS = 250;
@@ -159,6 +161,8 @@ export function createViewport(root, app) {
   // The native viewport (host/web/io/native.js) once its engine has started, whether it draws, what it was last sent, the size and times of its last frame, and the exposure last seen with the time it changed.
   let native = null;
   let nativeMode = false;
+  // Native frames that failed since the last one painted (nativeFailureAction).
+  let nativeFailures = 0;
   let nativeSent = {};
   let nativeShown = { width: 0, height: 0 };
   let nativeStats = null;
@@ -553,10 +557,13 @@ export function createViewport(root, app) {
     const paint = request.then(({ arrived }) => arrived).then((f) => paintNative(f, seq, ticket, q));
     const previous = nativeArriving;
     nativeArriving = paint;
+    // A frame drawn at another frame number after a depth layers read failed asks for the layers again, so a frame whose files read clears the error.
+    const moved = !!scene && 'frame' in scene;
     paint.then(
       () => {
         nativeTickets.delete(serverSeq);
         if (nativeArriving === paint) nativeArriving = null;
+        if (moved && app.depthError) loadDepth();
       },
       (err) => {
         nativeTickets.delete(serverSeq);
@@ -592,6 +599,8 @@ export function createViewport(root, app) {
       return;
     }
     nativePainted = seq;
+    nativeFailures = 0;
+    app.status.clear('native');
     if (nativeCanvas.width !== f.width || nativeCanvas.height !== f.height) {
       nativeCanvas.width = f.width;
       nativeCanvas.height = f.height;
@@ -612,14 +621,42 @@ export function createViewport(root, app) {
     return app.rig?.depthOfField?.enabled ? ' Depth of field is not drawn.' : '';
   }
 
-  // A native frame failed: the browser engine takes over, and the native toggle switches back.
+  // Has the next native frame send the whole scene again.
+  function resendNative() {
+    nativeSent = {};
+    dirtyRig = true;
+    dirtyEmitters = true;
+  }
+
+  // A native frame failed: what follows is nativeFailureAction's, and after "browser" the native toggle switches back.
+  // A depth layers read that failed (depthReadError) is reported in the status bar and the depth notes instead, and the next frame draws without the layers.
   function nativeFailed(err, ticket = null) {
+    const depthError = depthReadError(err);
+    if (depthError !== null) {
+      progress.dropped(ticket);
+      depthFailed(depthError);
+      if (nativeActive()) requestFrame();
+      return;
+    }
     console.error(err);
     if (!nativeActive()) {
       progress.dropped(ticket);
       return;
     }
     progress.failed(ticket, err.message);
+    const action = nativeFailureAction(err, ++nativeFailures);
+    if (action === 'keep') {
+      nativeFailures = 0;
+      resendNative();
+      app.status(`Depth of field was not drawn: ${dofError(err)}`, true, 'native');
+      return;
+    }
+    if (action === 'retry') {
+      resendNative();
+      app.status(`The native viewport failed and starts again (${err.message})`, true, 'native');
+      requestFrame();
+      return;
+    }
     app.status(`The native viewport failed (${err.message}); the viewport draws with the browser engine. The native toggle switches back.${noDepthOfField()}`, true);
     setNativeMode(false);
   }
@@ -630,9 +667,8 @@ export function createViewport(root, app) {
     nativeBtn.classList.toggle('on', nativeMode);
     native?.setMode(nativeMode);
     gpuIndicator.textContent = nativeMode ? 'native' : 'WebGPU';
-    nativeSent = {};
-    dirtyRig = true;
-    dirtyEmitters = true;
+    nativeFailures = 0;
+    resendNative();
     // A native frame still in flight when the native engine is switched off is not shown.
     if (!nativeMode) {
       for (const ticket of nativeTickets.values()) progress.canceled(ticket);
@@ -766,6 +802,7 @@ export function createViewport(root, app) {
   }
 
   // Sends the depth layers (app.depth) to the native engine, which reads them at its frame; the browser engine does not render them.
+  // A read that fails leaves the native engine without the layers, which the status bar and the depth notes report (depthFailed).
   async function loadDepth() {
     if (!native) return;
     const spec = app.depth;
@@ -773,14 +810,20 @@ export function createViewport(root, app) {
     try {
       if (spec) app.status(`Reading ${spec.layers.length} depth layers`, false, 'depth');
       await native.setDepth(spec);
+      if (app.depth === spec) app.setDepthError?.(null);
       if (spec && app.depth === spec) app.status(`Depth layers: ${spec.layers.length}`, false, 'depth');
     } catch (err) {
-      if (app.depth === spec) app.status(`Depth layers: ${err.message}`, true, 'depth');
-      return;
+      if (app.depth === spec) depthFailed(depthReadError(err) ?? err.message);
     } finally {
       progress.loaded('depth');
     }
     requestFrame();
+  }
+
+  // Reports a depth layers read that failed: the status bar's "Depth layers:" line and app.depthError, which the depth notes read (panes/sourcesDepth.js depthMissing).
+  function depthFailed(message) {
+    app.setDepthError?.(message);
+    app.status(`Depth layers: ${message}`, true, 'depth');
   }
 
   // Reads the frame back once the view has been idle for a moment and shows its brightest pixel value.

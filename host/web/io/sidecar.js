@@ -265,6 +265,12 @@ export const sidecar = {
     return request('POST', '/api/depth/sample', body);
   },
 
+  // The evidence of each depth layer's reading for the Depth layers readout: body is {depth, frame}, depth a scene's inputs.depth.
+  // Resolves with {layers: [{attributes, channel, stats} or {error}]} (docs/SCENE.md, Depth from).
+  depthReading(body) {
+    return request('POST', '/api/depth/reading', body);
+  },
+
   // options.lights is {lightPath: {enabled, gain}}, options.includeDome a boolean, options.time a time code for an animated stage.
   // Occlusion follows the rig (usdEmittersBody).
   // Resolves with {camera, lights, emitters, skipped, timeCode}.

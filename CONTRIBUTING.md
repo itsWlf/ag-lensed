@@ -10,10 +10,10 @@ An issue says what was done, what happened, and what was expected, with:
 |---|---|
 | The build | Help > About in the desktop app, or the commit of a clone (`git rev-parse HEAD`) |
 | The host and its version | the app, Nuke, DaVinci Resolve, Natron, After Effects, or `lensed render` |
-| The operating system, GPU, and driver version | |
+| The operating system, GPU, and driver version | Help > Copy diagnostics in the desktop app, which Help > Report a problem fills into a new issue |
 | The lens | its name in the library, or the rig file |
 | The scene | a scene file saved from the app (`docs/SCENE.md`), or the steps in the host |
-| Logs | `%LOCALAPPDATA%\com.lensed.app\logs\sidecar.log` for the app (`docs/APP.md`, Log); the file `LENSED_OFX_LOG` names for the OpenFX plugin (`docs/PLUGINS.md`); the file `LENSED_AE_LOG` names for the After Effects plugin |
+| Logs | `lensed.log` and `sidecar.log` in `%LOCALAPPDATA%\com.lensed.app\logs` for the app (`docs/APP.md`, Log); the file `LENSED_OFX_LOG` names for the OpenFX plugin (`docs/PLUGINS.md`); the file `LENSED_AE_LOG` names for the After Effects plugin |
 
 Attach a frame or a crop that shows the problem. Plates and lens files attached to an issue are public.
 

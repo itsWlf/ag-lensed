@@ -210,7 +210,7 @@ fn rig_scene(args: &Args, rig_arg: &Path, session: &mut Session) -> Result<(), S
             .collect();
         let unit = args.depth_unit.as_deref().unwrap_or("m");
         let unit_mm = depth_unit_mm(unit).ok_or_else(|| format!("--depth-unit {unit}: expected mm, cm, m, in, or ft"))?;
-        let options = DepthPlateOptions { colorspace: args.plate_colorspace.clone(), unit_mm, inverse: args.depth_inverse };
+        let options = DepthPlateOptions { colorspace: args.plate_colorspace.clone(), unit_mm, inverse: args.depth_inverse, ..Default::default() };
         session.read_depth_plate(&files, &options)?;
         if args.plate.is_none() {
             let flat = session.depth_plate().map(flatten_depth_plate);

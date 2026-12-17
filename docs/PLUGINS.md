@@ -189,6 +189,8 @@ composite = (2^e (g_primary primary + g_ghosts ghosts + g_barrel barrel + g_star
 
 - This is the sum of `docs/ENGINE.md` (Layers).
 - With unit gains and no plate it equals the beauty frame.
+- `response`, `noise`, and `grain` come from the sensor response of the sum the composite adds them to: the plate at `g_plate`, and the primary, ghost, and pattern layers at `2^e`. With the light layer gains at 1 the composite equals the response image at every exposure.
+- The response sum does not take the light layer gains: a `g` other than 1 on a light layer changes the composite but not the response.
 - In relensed mode (`render.primarySource` "relensed") the plate is in the primary layer, and the plate term is left out.
 
 ### Color
@@ -422,10 +424,13 @@ For each frame the plugin:
 
 Frames read while tracking:
 
-- The plugin asks for the frames from the first of the source up to the one rendered, and with Backward up to the last (`kOfxImageEffectActionGetFramesNeeded`), and reads only those the tracker is missing.
+- The plugin asks for the frames before the one rendered, and with Backward those after it (`kOfxImageEffectActionGetFramesNeeded`), and reads only those the tracker is missing.
+- It reads at most Carry frames and 10 more before the rendered frame. With Backward it reads at least as many after it and fewer than twice as many. Both stop at the ends of the source.
+- A frame with the same pixels as the one read before it, such as each frame of a still, is not extracted again.
+- On a source longer than that, a frame rendered out of order numbers its tracks from the first frame read, so the flicker of a source can differ from a render in order.
 - Rendered in order, each frame reads only itself.
 - The first frame rendered out of order reads the frames before it once, and every frame after that reads none.
-- With Backward, the plugin reads and steps the frames from the one before the earliest the pass holds, or from the last frame, down to the frame rendered.
+- With Backward, the plugin reads and steps the frames from the one before the earliest the pass holds, or from the last frame read, down to the frame rendered.
 
 | Frame of a 48 frame 1080p plate in Nuke | Time |
 |---|---|
@@ -443,7 +448,7 @@ The parameters are arranged as the Lensed node's panel in Nuke (`docs/NUKE.md`).
 | Focus | `section_focus` | Focus from, Focus (mm), Focus depth (mm), Focus point | yes |
 | Look | `section_look` | Exposure, Output, Ghost resolution, GPU memory share | yes |
 | Sources | `section_sources` | Sources, Threshold, Gain, Add manual source, Track sources, Show tracks, Position, Brightness, Size | yes |
-| Layers | `layersGroup` | the layer rows in the Nuke node's order, then the hidden Switch sections and Rows version | yes |
+| Layers | `layersGroup` | the layer rows in the Nuke node's order, then the hidden Switch sections, Rows version, and Fractions placed | yes |
 | Sources | `tab_sources` | Input, Depth layers, 3D scene, Tracking, Detection, Scene lights | no |
 | Input | `section_input` | Plate, Colorspace | no |
 | Depth layers | `section_depth` | Depth unit, Inverse depth | no |
@@ -507,6 +512,7 @@ A rig field section's group is `section_<tab>_<section>`, lower case with spaces
 | Sensor response | `sensorResponseEnable` | boolean | on | | Switches the sensor response (OLPF, mosaic, highlights) on or off in the rig. |
 | Switch sections | `viewRows` | boolean, hidden | off | | Holds the value of a saved project, read once by the conversion of its rows. |
 | Rows version | `rowsVersion` | integer, hidden | 0 | | Holds 1 once the rows are converted. |
+| Fractions placed | `fractionsPlaced` | boolean, hidden | off | | Holds on once Position and Focus point are placed in canonical pixels or kept. |
 | Frame f-number | `frameFNumber` | double, hidden, animates | 0 | 0 to 1e6 | Sets the f-number at each frame over the rig's `iris.fNumber`; 0 keeps the rig's. |
 | Frame zoom | `frameZoom` | double, hidden, animates | -1 | -1 to 1 | Sets the zoom position at each frame over the rig's `lens.zoom.position`; below 0 keeps the rig's. |
 | Barrel preset | `barrelPreset` | choice | the default rig's match | the barrel presets of `core/barrels.js`, then custom | Sets the barrel's fields and the Barrel row to a preset. |
@@ -518,7 +524,9 @@ A rig field section's group is `section_<tab>_<section>`, lower case with spaces
 | sRGB | decoded with the sRGB curve (IEC 61966-2-1) to linear Rec. 709 | encoded with the inverse curve |
 | Rec. 709 (BT.1886) | decoded with a 2.4 power (ITU-R BT.1886, black level 0) to linear Rec. 709 | encoded with the inverse power |
 
-- Position and Focus point have a default in fractions of the frame (`kOfxParamCoordinatesNormalised`). On a new instance whose host hands the fractions over unconverted (DaVinci Resolve), create instance sets them to canonical pixels of the project size and offset; a host that converts them (Nuke), and a saved project, keep their values.
+- Position and Focus point have a default in fractions of the frame (`kOfxParamCoordinatesNormalised`). While Fractions placed is off, create instance, instance changed, and sync private data set a position that holds its fraction (within 1e-6, so a host that keeps the default as a float matches) to canonical pixels of the project size and offset, else of the source clip's region of definition at its first frame.
+- A position with keys, or with any value but its fraction (a host that converts the default, such as Nuke, or a user's value), keeps its value. Fractions placed turns on once each position is placed or kept; with no project size and no source region, or a set the host refuses, it stays off and the next of those actions tries again. A position at its fraction after that is a user's value and stays.
+- The debug log names each position placed or kept with the values read, at 17 significant digits.
 - The curves continue above 1 with the same formula, and negative values pass through, so nothing is clamped.
 - Extraction, the tracker's earlier and later frames, and the composite read the decoded plate. Threshold and the manual source's brightness are linear values.
 
@@ -645,7 +653,7 @@ Hidden parameters that take no part in a render: `plateSources`, `moreLightsGrou
 |---|---|
 | Composite | the enabled layers at their gains over the plate |
 | Beauty | the composite without the plate |
-| A registry layer | that layer alone at its gain and the exposure, as it adds to the composite, whether or not it is enabled |
+| A registry layer | that layer alone at its gain and the exposure, as it adds to the composite, whether or not it is enabled; Response, Noise, and Grain come from the sum the composite adds them to, plate included |
 
 - The dust map is output as it is.
 - A layer whose section is off is output as the composite takes it: black, or 1 for the dust map.
@@ -676,6 +684,8 @@ Host behavior the parameters depend on:
 ```
 lensed.ofx.bundle/
   Contents/
+    Info.plist                (macOS)
+    _CodeSignature/           (macOS)
     Win64/lensed.ofx          (Windows)
     MacOS/lensed.ofx          (macOS, arm64)
     Linux-x86-64/lensed.ofx   (Linux)
@@ -690,8 +700,17 @@ lensed.ofx.bundle/
 - The architecture folders are those of the OpenFX Programming Reference (Installation Location). One build writes the folder of its platform.
 - `Resources/lenses` holds the lens files of the repository, without the stored gallery previews, which no host reads, and without the collection folders a working copy links (`plugins/ofx/cmake/copy_lenses.cmake`). `plugins/ofx/test.ps1` and `test.sh` fail when the bundle holds a lens file the repository does not track.
 - The plugin finds `Resources` from the path of its own binary (`GetModuleFileNameW` on Windows, `dladdr` elsewhere) and passes `Resources/kernels` to the engine.
-- On macOS and Linux the binary exports only `OfxGetPlugin` and `OfxGetNumberOfPlugins`.
+- The binary exports these symbols, and the symbols of the Rust static library and of the C++ runtime stay inside it:
+
+| Platform | Exported |
+|---|---|
+| Windows | `OfxGetPlugin`, `OfxGetNumberOfPlugins`, `LensedFocusForDepth`, `LensedFrameFocal`, `LensedFrameSensorHeight`, `LensedLensSqueeze`, `LensedLastError` |
+| Linux | the same seven, listed in `plugins/ofx/cmake/lensed_ofx.map` |
+| macOS | `OfxGetPlugin`, `OfxGetNumberOfPlugins` |
+
+- On Linux the binary links the C++ and GCC runtimes statically and needs only the libraries of glibc, 2.28 or later in the release files; the overlay finds its OpenGL functions at run time in the OpenGL library the host has loaded, and draws nothing without one.
 - On macOS the engine draws on Metal.
+- The macOS bundle is signed ad hoc and not notarized. macOS does not load a bundle that carries the quarantine attribute a browser gives a download.
 - The engine compiles WGSL for DirectX 12 with DXC (`engine/lensed-gpu/README.md`, Backend). When `LENSED_DXC` is unset and `Contents/Win64/dxcompiler.dll` exists, the plugin sets `LENSED_DXC` to it at load.
 - The plugin hands the host forward slash paths.
 - `Resources/python/lenslib.py` is `host/py/lensed_host/lenslib.py`, which the Nuke panel lists lens packs with (`docs/NUKE.md`).
@@ -729,7 +748,8 @@ The test host is a minimal OpenFX host:
 - It compares the beauty output with `lensed render` of that scene document within 1e-4 relative.
 - It checks the composite against the beauty frame plus the plate, layer outputs and the layer enables, tracking of a disc that disappears, rejection of byte and short images, cancellation, and that every fetched image is released.
 - It checks that Focus (mm) keyed at two frames with Focus from on Distance, and Frame f-number keyed at two frames, render a different picture at each key and write each frame's value to the log, and that Frame zoom keyed on a rig file without `lens.zoom` changes nothing.
-- It checks that a fresh instance of a host that hands the normalized defaults over unconverted starts its manual source at 0.68, 0.62 and Focus point at 0.5, 0.5 of the frame in pixels, rendering as the same position typed in pixels, and that a converted default and a saved project keep their positions.
+- It checks that a fresh instance of a host that hands the normalized defaults over unconverted starts its manual source at 0.68, 0.62 and Focus point at 0.5, 0.5 of the frame in pixels, rendering as the same position typed in pixels, and that a converted default and a saved project with Fractions placed on keep their positions.
+- It checks the placement of the defaults without rendering (`--placement <bundle dir>` runs these checks alone): a host that holds them as floats, a host with no frame size at create instance that reports a project at a later instance changed or sync private data, the source clip's region of definition with no project size, a position other than its fraction, and a position set to its fraction after the placement.
 - It checks the rig field parameters: each field of `lensed_fields.inc` with its label, tooltip, and section; a fresh instance showing its default rig; a user edit of the f-number becoming an override that changes the render; a new rig file moving the fields not edited; Reset to lens; the barrel and contamination presets and custom; and the Lens choice setting Rig file.
 - It checks that a lens reference whose pack is not installed and a lens the library lacks fail the render with their messages and write their log lines.
 - It checks that a plate encoded with sRGB and with BT.1886 gives, decoded, the beauty and ghosts sums of its linear original within 1e-4 relative, that a plate with infinite and NaN pixels renders with the infinite pixels as a source of 65504, and that every label is 22 characters or fewer.
@@ -911,11 +931,13 @@ Checked in DaVinci Resolve 21.2 on Windows, on the Color, Edit and Fusion pages,
 - Reopening a project restores the rig fields and the rig overrides, and the Lens choice follows the rig file.
 - It shows a parameter group as a collapsible section, nested groups included, and cuts a label off after about 22 characters.
 - It shows a file path string parameter as a text field with no file browser, so Lens is the way to choose a lens there.
-- It hands a 2D parameter's normalized default over as the fractions themselves, such as 0.68, 0.62 for Position, and shows typed values as pixels; the plugin places the fractions on a new instance (Parameters).
+- It hands a 2D parameter's normalized default over as the fractions themselves, such as 0.68, 0.62 for Position, and shows typed values as pixels; the plugin places the fractions in pixels until Fractions placed is on (Parameters).
 - It hands the plugin float images on the CPU, in the timeline's color space; Colorspace says which.
 - A pixel above the largest half float arrives as infinity, which the plugin reads as 65504.
-- The source clip reports its frame range, 0 to its last frame, and a render's time is the clip's frame.
-- Resolve delivers every frame of the clip the plugin reads, before and after the render frame, so tracking and its backward pass run as in Nuke.
+- A video clip reports its frame range, 0 to its last frame, and a render's time is the clip's frame. Before and after the clip Resolve delivers its first and last frame.
+- A still reports 0 to 1440000, and a render's time is its place on the timeline. Every frame is the still.
+- Resolve delivers every frame of a video clip the plugin reads, before and after the render frame, so tracking and its backward pass run as in Nuke.
+- On an adjustment clip, and on the Edit page for a clip with a Fusion composition, Resolve delivers the rendered frame and black for most others, so sources are found but not carried.
 - The overlay draws in the viewer's Open FX Overlay mode.
 - A parameter edit arrives as `OfxChangeUserEdited` and a value the plugin sets as `OfxChangePluginEdited`.
 - Resolve makes separate instances for the viewer and for its thumbnails (92 by 46 and 288 by 162 pixels), each with its own engine and its own tracker.
@@ -950,7 +972,7 @@ Checked in DaVinci Resolve 21.2 on Windows, on the Color, Edit and Fusion pages,
 - The DXC compiler on machines without the Windows SDK or a Vulkan adapter.
 - The Linux bundle (`Linux-x86-64`) on a Linux machine with a native GPU driver, and in Nuke or Resolve on Linux. It passes `test.sh` and renders in Natron on WSL2 with lavapipe and dozen.
 - The cause of the starburst layer's difference between lavapipe and dozen, 1.7e-3 of its sum, above the 1e-4 tolerance `engine/lensed-gpu/tests/backends.rs` holds between the backends of one machine.
-- The macOS bundle in Nuke, Resolve, or Natron. It passes `test.sh` and renders in Alchemist's host.
+- The macOS bundle in Nuke or Natron. It passes `test.sh` and renders in Alchemist's host and in DaVinci Resolve 21.2.
 
 ## After Effects plugin
 
@@ -1031,16 +1053,19 @@ The parameters are those of the OpenFX plugin, in its groups and with its labels
 | none | Warnings, a group under Open in Lensed whose three rows that cannot be edited are named after the warnings of the last render (Warnings below) |
 | FG, MG, BG and their depth clips | Depth layer, a layer of the comp, and Depth channel (Red, Green, Blue, Alpha, Luminance; default Red), in the Depth layers group with Depth unit and Inverse depth (Depth layer below) |
 | Focus point (canonical coordinates) | layer pixels from the top left, default the layer's center |
-| GPU memory share in Look | the last parameter, after Flicker |
+| GPU memory share in Look | after Flicker |
+| none | Raw depth, the last parameter: a checkbox, off by default (Depth layer below) |
 
 - A lens label of the library shows its category and name separated by a colon.
-- Rig fields, Lens, the preset choices, Output, Sources, Track sources, Plate, Colorspace, Lens fit, Focus from, Depth channel, Depth unit, Inverse depth, and the tracking parameters do not animate. Focus (mm), Focus depth (mm), and Focus point animate; they are parameters of the effect, not rig fields, and the rig state does not hold them.
+- Rig fields, Lens, the preset choices, Output, Sources, Track sources, Plate, Colorspace, Lens fit, Focus from, Depth channel, Depth unit, Inverse depth, Raw depth, and the tracking parameters do not animate. Focus (mm), Focus depth (mm), and Focus point animate; they are parameters of the effect, not rig fields, and the rig state does not hold them.
 
 #### Depth layer
 
 - The depth plate has one layer: this layer's pixels, decoded by Colorspace, with the Depth channel of the Depth layer as each pixel's depth, in Depth unit, or its inverse with Inverse depth.
 - The Depth layer is read at the render time and stretched to this layer's size, nearest pixel, as Displacement Map stretches its map; at half or quarter resolution both arrive downsampled.
-- The depth channel is decoded by Colorspace as the plate is; Luminance is the Rec. 709 luminance of the decoded red, green, and blue (ITU-R BT.709).
+- The red, green, and blue of the Depth layer are decoded by Colorspace as this layer's are, and its alpha is read as stored. Luminance is the Rec. 709 luminance of the decoded red, green, and blue (ITU-R BT.709).
+- Raw depth reads the Depth layer as After Effects hands it over, for a depth that arrives without the curve.
+- In a project with a working space, After Effects converts the colors of footage to it, which changes a depth pass; Preserve RGB in the footage's Interpret Footage keeps its values.
 - A layer parameter reads the chosen layer's source before its effects and masks unless it is precomposed, with the project's transfer and, at 8 and 16 bpc, its quantization (8 bit values over 255, 16 bit values over 32768); depth is supplied at 32 bpc.
 - A plate equal to the one the engine holds is not set again. Without a Depth layer the stage images this layer at Flat depth (mm) while Use depth is off.
 

@@ -36,7 +36,7 @@ import lensed_nuke as lnuke
 
 LINK_SUFFIX = ".lensedlink.json"
 # The version of this build of Lensed (core/version.js LENSED_VERSION), which a rig or scene this plugin writes records in meta.writtenBy.
-LENSED_VERSION = "0.1.0"
+LENSED_VERSION = "0.1.1"
 RETURN_SUFFIX = ".lensedreturn.json"
 POLL_MS = 500
 DEFAULT_URL = "http://127.0.0.1:8190"
@@ -159,7 +159,7 @@ def _render_depth(group, paths, frame):
             layers.append({"path": path})
     if not layers:
         return None
-    return {"layers": layers, "depthUnit": group["depth_unit"].value(), "depthInverse": bool(group["depth_inverse"].value())}
+    return {"layers": layers, "depthUnit": group["depth_unit"].value(), "depthInverse": bool(group["depth_inverse"].value()), "depthFrom": "custom"}
 
 
 def viewer_process():

@@ -349,7 +349,7 @@ fn exr_space_id(given: &Option<String>, hint: Option<&'static str>) -> String {
 pub struct DepthLayerFile {
     pub path: std::path::PathBuf,
     pub layer: Option<String>,
-    // The depth channel's name; None takes the first of <prefix>.Z, Z, depth.Z, and depth that the file has.
+    // The depth channel's name; None takes the channel find_depth_channel finds.
     pub depth_channel: Option<String>,
     // A depth in the plate's depth unit that every pixel takes in place of a depth channel, never read as an inverse.
     pub depth: Option<f64>,
@@ -362,13 +362,22 @@ pub struct DepthPlateOptions {
     pub colorspace: Option<String>,
     // Millimeters per unit of the depth channel.
     pub unit_mm: f64,
-    // True when the depth channel holds the inverse of the depth (1 / depth in its units), 0 at infinity.
+    // True when the depth channel holds the inverse of the depth (1 / depth in its units), 0 at infinity; read with from "custom".
     pub inverse: bool,
+    // The depth convention (docs/SCENE.md, Depth from): "auto", a DEPTH_CONVENTIONS id, or "custom", which reads inverse, normalized, and the unit as given.
+    pub from: String,
+    // True when the depth channel holds depth normalized between near and far; read with from "custom", in place of inverse.
+    pub normalized: bool,
+    // The depths in the depth unit where a normalized value is 0 and 1 (1 and 0 with white_near).
+    pub near: Option<f64>,
+    pub far: Option<f64>,
+    // True when a normalized value of 1 lies at near; read with from "custom".
+    pub white_near: bool,
 }
 
 impl Default for DepthPlateOptions {
     fn default() -> Self {
-        DepthPlateOptions { colorspace: None, unit_mm: 1000.0, inverse: false }
+        DepthPlateOptions { colorspace: None, unit_mm: 1000.0, inverse: false, from: "custom".into(), normalized: false, near: None, far: None, white_near: false }
     }
 }
 
@@ -378,6 +387,328 @@ pub const DEPTH_UNITS: [(&str, f64); 5] = [("mm", 1.0), ("cm", 10.0), ("m", 1000
 // Millimeters per unit of a depth unit name, None for a name not in DEPTH_UNITS.
 pub fn depth_unit_mm(unit: &str) -> Option<f64> {
     DEPTH_UNITS.iter().find(|(n, _)| *n == unit).map(|(_, mm)| *mm)
+}
+
+// The depth channel rule (docs/SCENE.md, Depth channel), shared with host/py/lensed_host/depth.py and host/web/panes/focusPick.js.
+// Exact names looked for after <layer>.Z, in this order.
+pub const DEPTH_CHANNEL_NAMES: [&str; 6] = ["Z", "depth.Z", "depth", "Depth.Z", "Pz", "z"];
+// Last components a channel of a depth layer may have, case insensitive, in order of preference.
+pub const DEPTH_LAYER_CHANNELS: [&str; 3] = ["z", "y", "r"];
+// Layer names that never hold depth, compared after normalize_depth_word; a name containing "position" or "normal" is left out as well.
+pub const NOT_DEPTH_LAYERS: [&str; 10] = ["p", "n", "pworld", "pref", "wp", "worldp", "vector", "motion", "velocity", "mist"];
+// The words of the error that says what was looked for.
+pub const DEPTH_RULE_TEXT: &str = "Z, depth.Z, depth, or a depth layer such as Depth.Z";
+
+// A name component lowercased with `_`, `-`, and spaces removed.
+fn normalize_depth_word(word: &str) -> String {
+    word.chars().filter(|c| !matches!(c, '_' | '-' | ' ')).flat_map(char::to_lowercase).collect()
+}
+
+// True for a layer or bare channel name that names depth: z, pz, or a word ending in depth (Depth, zDepth, Z-depth, WorldDepth).
+fn is_depth_word(word: &str) -> bool {
+    let w = normalize_depth_word(word);
+    w == "z" || w == "pz" || w.ends_with("depth")
+}
+
+// True for a layer name of a position, normal, motion, or mist pass.
+fn is_not_depth_layer(word: &str) -> bool {
+    let w = normalize_depth_word(word);
+    NOT_DEPTH_LAYERS.contains(&w.as_str()) || w.contains("position") || w.contains("normal")
+}
+
+// The rank of a channel the general pattern accepts, lower first, and the name of its parent layer; None for any other channel.
+// A bare name that is a depth word ranks 0; a layered name ranks by its last component in DEPTH_LAYER_CHANNELS when its layer is a depth word.
+fn depth_pattern(name: &str) -> Option<(usize, String)> {
+    let parts: Vec<&str> = name.split('.').collect();
+    if parts.len() == 1 {
+        return is_depth_word(name).then(|| (0, String::new()));
+    }
+    let (last, layer) = (parts[parts.len() - 1], parts[parts.len() - 2]);
+    let rank = DEPTH_LAYER_CHANNELS.iter().position(|c| last.eq_ignore_ascii_case(c))?;
+    is_depth_word(layer).then(|| (rank, parts[..parts.len() - 2].join(".")))
+}
+
+// Finds the depth channel of an EXR by the depth channel rule: parts holds the channel names of each part, the part of the RGB first; prefix is the RGB layer's prefix ("" for bare R, G, B); named is the depth channel field.
+// Returns the index into parts and the channel name.
+// Order: named exactly; <prefix>.Z; DEPTH_CHANNEL_NAMES in order; a channel of the pattern beside the RGB layer (with the same parent layer); a channel of the pattern anywhere.
+// Exact names are looked for in every part, the RGB part first; pattern matches of one step are ordered by part, then rank, then name.
+// A channel of the RGB layer and a channel under a position, normal, motion, or mist layer (NOT_DEPTH_LAYERS) is never taken unless named.
+pub fn find_depth_channel(parts: &[Vec<String>], prefix: &str, named: Option<&str>) -> Option<(usize, String)> {
+    let exact = |w: &str| parts.iter().enumerate().find_map(|(i, names)| names.iter().any(|n| n == w).then(|| (i, w.to_string())));
+    if let Some(n) = named {
+        return exact(n);
+    }
+    let own = |n: &str| !prefix.is_empty() && ["R", "G", "B", "A", "Y"].iter().any(|c| n == format!("{prefix}.{c}"));
+    let allowed = |n: &str| !own(n) && !n.split('.').rev().skip(1).any(is_not_depth_layer);
+    let mut wanted: Vec<String> = Vec::new();
+    if !prefix.is_empty() {
+        wanted.push(format!("{prefix}.Z"));
+    }
+    wanted.extend(DEPTH_CHANNEL_NAMES.iter().map(|s| s.to_string()));
+    if let Some(found) = wanted.iter().filter(|w| allowed(w.as_str())).find_map(|w| exact(w.as_str())) {
+        return Some(found);
+    }
+    let mut matches: Vec<(usize, usize, String, String)> = Vec::new();
+    for (i, names) in parts.iter().enumerate() {
+        for n in names.iter().filter(|n| allowed(n.as_str())) {
+            if let Some((rank, parent)) = depth_pattern(n) {
+                matches.push((i, rank, n.clone(), parent));
+            }
+        }
+    }
+    matches.sort_by(|a, b| (a.0, a.1, &a.2).cmp(&(b.0, b.1, &b.2)));
+    let parent = prefix.rsplit_once('.').map_or("", |(p, _)| p);
+    let beside = (!prefix.is_empty()).then(|| matches.iter().find(|m| m.3 == parent)).flatten();
+    beside.or(matches.first()).map(|m| (m.0, m.2.clone()))
+}
+
+// How a depth channel holds depth: the distance in the depth unit, its inverse (unit / value), or a value normalized between a near and a far depth.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum DepthEncoding {
+    Distance,
+    Inverse,
+    Normalized,
+}
+
+impl DepthEncoding {
+    pub fn name(self) -> &'static str {
+        match self {
+            DepthEncoding::Distance => "distance",
+            DepthEncoding::Inverse => "inverse",
+            DepthEncoding::Normalized => "normalized",
+        }
+    }
+}
+
+// The depth convention of a renderer (docs/SCENE.md, Depth from), shared with host/py/lensed_host/depth.py and host/web/panes/focusPick.js.
+#[derive(Clone, Copy, Debug)]
+pub struct DepthConvention {
+    // The value of inputs.depth.depthFrom.
+    pub id: &'static str,
+    // The name the dropdown and the readout show.
+    pub label: &'static str,
+    // The value of a software attribute (any case of the name) whose start, in any case, identifies the renderer; empty for none.
+    pub software: &'static str,
+    // The start of a header attribute name that identifies the renderer; empty for none.
+    pub attribute: &'static str,
+    // Lowercase text that identifies the renderer within a depth channel's name.
+    pub marks: &'static [&'static str],
+    // Channel names looked for first, exactly, when the convention is chosen by name.
+    pub channels: &'static [&'static str],
+    pub encoding: DepthEncoding,
+    // True when a normalized value of 1 lies at near.
+    pub white_near: bool,
+    // The depth unit Auto reads the channel in, and the unit choosing the convention sets; None leaves the depth unit as set.
+    pub unit: Option<&'static str>,
+}
+
+// The renderer conventions, in the order Auto looks for their stamps and marks.
+pub const DEPTH_CONVENTIONS: [DepthConvention; 7] = [
+    DepthConvention { id: "blender", label: "Blender", software: "blender", attribute: "", marks: &[], channels: &[], encoding: DepthEncoding::Distance, white_near: false, unit: Some("m") },
+    DepthConvention { id: "arnold", label: "Arnold", software: "", attribute: "arnold/", marks: &[], channels: &["Z"], encoding: DepthEncoding::Distance, white_near: false, unit: None },
+    DepthConvention { id: "karma", label: "Karma", software: "", attribute: "", marks: &[], channels: &["depth"], encoding: DepthEncoding::Distance, white_near: false, unit: None },
+    DepthConvention { id: "redshift", label: "Redshift", software: "", attribute: "rs/", marks: &[], channels: &[], encoding: DepthEncoding::Distance, white_near: false, unit: None },
+    DepthConvention { id: "vray", label: "V-Ray", software: "", attribute: "", marks: &["vrayzdepth"], channels: &[], encoding: DepthEncoding::Normalized, white_near: false, unit: None },
+    DepthConvention { id: "unreal", label: "Unreal", software: "", attribute: "unreal/", marks: &["movierenderqueue_worlddepth"], channels: &[], encoding: DepthEncoding::Distance, white_near: false, unit: Some("cm") },
+    DepthConvention { id: "nuke", label: "Nuke", software: "", attribute: "", marks: &[], channels: &["depth.Z"], encoding: DepthEncoding::Inverse, white_near: false, unit: None },
+];
+
+// The convention of a depthFrom id, None for "auto", "custom", and an unknown id.
+pub fn depth_convention(id: &str) -> Option<&'static DepthConvention> {
+    DEPTH_CONVENTIONS.iter().find(|c| c.id == id)
+}
+
+// The finite values of a depth channel over the display window: how many, the least, and the greatest.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct DepthStats {
+    pub finite: u64,
+    pub min: f64,
+    pub max: f64,
+}
+
+// The statistics of a depth channel's values, None when none is finite.
+pub fn depth_stats(values: impl IntoIterator<Item = f32>) -> Option<DepthStats> {
+    let mut s = DepthStats { finite: 0, min: f64::INFINITY, max: f64::NEG_INFINITY };
+    for v in values.into_iter().filter(|v| v.is_finite()) {
+        s.finite += 1;
+        s.min = s.min.min(v as f64);
+        s.max = s.max.max(v as f64);
+    }
+    (s.finite > 0).then_some(s)
+}
+
+// True when a channel's statistics agree with an encoding: a distance has a value above 1, a normalized depth lies within 0 to 1; no statistics agree with any encoding.
+fn depth_stats_agree(encoding: DepthEncoding, stats: Option<&DepthStats>) -> bool {
+    match (encoding, stats) {
+        (_, None) => true,
+        (DepthEncoding::Distance, Some(s)) => s.max > 1.0,
+        (DepthEncoding::Normalized, Some(s)) => s.min >= 0.0 && s.max <= 1.0,
+        (DepthEncoding::Inverse, Some(_)) => true,
+    }
+}
+
+// The name of a depth unit of DEPTH_UNITS by its millimeters, else the millimeters followed by "mm".
+pub fn depth_unit_name(unit_mm: f64) -> String {
+    DEPTH_UNITS.iter().find(|(_, mm)| *mm == unit_mm).map_or_else(|| format!("{unit_mm} mm"), |(n, _)| n.to_string())
+}
+
+// How a depth layer's channel is read, as depth_reading resolves it.
+#[derive(Clone, Debug, PartialEq)]
+pub struct DepthReading {
+    // The convention id in effect, None for a custom reading and for Auto without a confident convention.
+    pub convention: Option<&'static str>,
+    pub encoding: DepthEncoding,
+    pub white_near: bool,
+    pub unit_mm: f64,
+    pub near: Option<f64>,
+    pub far: Option<f64>,
+    // False when Auto found no convention, or evidence that disagrees, and reads a distance in the depth unit.
+    pub confident: bool,
+    // The text of the Depth layers readout, such as "Auto: Blender, m".
+    pub readout: String,
+}
+
+impl DepthReading {
+    // True unless a normalized depth lacks a near and a far depth that are finite, not negative, and different.
+    pub fn ready(&self) -> bool {
+        let ok = |v: Option<f64>| v.is_some_and(|x| x.is_finite() && x >= 0.0);
+        self.encoding != DepthEncoding::Normalized || (ok(self.near) && ok(self.far) && self.near != self.far)
+    }
+
+    // The depth in mm of a channel value, infinity where it is not finite or not positive.
+    pub fn depth_mm(&self, v: f64) -> f64 {
+        let d = match self.encoding {
+            DepthEncoding::Distance => v * self.unit_mm,
+            DepthEncoding::Inverse => self.unit_mm / v,
+            DepthEncoding::Normalized => {
+                let (near, far) = (self.near.unwrap_or(f64::NAN), self.far.unwrap_or(f64::NAN));
+                let t = if self.white_near { 1.0 - v } else { v };
+                (near + t * (far - near)) * self.unit_mm
+            }
+        };
+        if d.is_finite() && d > 0.0 {
+            d
+        } else {
+            f64::INFINITY
+        }
+    }
+}
+
+// Resolves how a depth layer's channel is read (docs/SCENE.md, Depth from).
+// attributes holds the EXR header's attributes as (name, text), a value that is not text as ""; channel is the depth channel found; stats those of its values.
+// Auto takes the convention whose software or attribute stamp the header carries, else the one whose mark the channel name holds; a stamp and a mark of two conventions disagree.
+// Auto is confident when a convention is found and the statistics agree with its encoding; otherwise it reads a distance in the depth unit and says it is unconfirmed.
+pub fn depth_reading(options: &DepthPlateOptions, attributes: &[(String, String)], channel: Option<&str>, stats: Option<&DepthStats>) -> DepthReading {
+    let auto = depth_convention(&options.from).is_none() && options.from != "custom";
+    let named = depth_convention(&options.from);
+    let (convention, confident) = if auto {
+        let stamped = DEPTH_CONVENTIONS.iter().find(|c| {
+            attributes.iter().any(|(n, v)| {
+                (!c.software.is_empty() && n.eq_ignore_ascii_case("software") && v.to_lowercase().starts_with(c.software))
+                    || (!c.attribute.is_empty() && n.starts_with(c.attribute))
+            })
+        });
+        let lower = channel.unwrap_or("").to_lowercase();
+        let marked = DEPTH_CONVENTIONS.iter().find(|c| c.marks.iter().any(|m| lower.contains(m)));
+        let found = match (stamped, marked) {
+            (Some(a), Some(b)) if a.id != b.id => None,
+            (a, b) => a.or(b),
+        };
+        match found {
+            Some(c) if depth_stats_agree(c.encoding, stats) => (Some(c), true),
+            _ => (None, false),
+        }
+    } else {
+        (named, true)
+    };
+    let (encoding, white_near) = match (convention, options.from.as_str()) {
+        (Some(c), _) => (c.encoding, c.white_near),
+        (None, "custom") if options.normalized => (DepthEncoding::Normalized, options.white_near),
+        (None, "custom") if options.inverse => (DepthEncoding::Inverse, false),
+        _ => (DepthEncoding::Distance, false),
+    };
+    let unit_mm = match (auto, convention.and_then(|c| c.unit)) {
+        (true, Some(u)) => depth_unit_mm(u).unwrap_or(options.unit_mm),
+        _ => options.unit_mm,
+    };
+    let mut reading = DepthReading { convention: convention.map(|c| c.id), encoding, white_near, unit_mm, near: options.near, far: options.far, confident, readout: String::new() };
+    reading.readout = depth_readout(&reading, auto);
+    reading
+}
+
+// The readout text of a reading: "Blender, m", "Nuke, inverse, m", "V-Ray, normalized: enter near and far", "distance, m", with "Auto: " before it under Auto and " (unconfirmed)" after it when not confident.
+fn depth_readout(r: &DepthReading, auto: bool) -> String {
+    let unit = depth_unit_name(r.unit_mm);
+    let body = if r.ready() { format!("{}, {unit}", r.encoding.name()) } else { "normalized: enter near and far".to_string() };
+    let label = r.convention.and_then(depth_convention).map(|c| c.label);
+    let text = match label {
+        Some(l) if r.encoding == DepthEncoding::Distance => format!("{l}, {unit}"),
+        Some(l) => format!("{l}, {body}"),
+        None => body,
+    };
+    format!("{}{text}{}", if auto { "Auto: " } else { "" }, if r.confident { "" } else { " (unconfirmed)" })
+}
+
+// The attributes of an EXR's headers as (name, text) for depth_reading, the part `first` first, each name once; the software attribute the exr crate parses is named "software".
+fn exr_attributes(meta: &MetaData, first: usize) -> Vec<(String, String)> {
+    let mut out: Vec<(String, String)> = Vec::new();
+    let order = std::iter::once(first).chain((0..meta.headers.len()).filter(|&i| i != first));
+    for i in order {
+        let h = &meta.headers[i];
+        if let Some(s) = &h.own_attributes.software_name {
+            out.push(("software".into(), s.to_string()));
+        }
+        for (name, value) in h.own_attributes.other.iter().chain(h.shared_attributes.other.iter()) {
+            let text = if let AttributeValue::Text(t) = value { t.to_string() } else { String::new() };
+            out.push((name.to_string(), text));
+        }
+    }
+    let mut seen = std::collections::HashSet::new();
+    out.retain(|(n, _)| seen.insert(n.clone()));
+    out
+}
+
+// The depth channel of a layer: the named one exactly, else under a convention chosen by name the first of its channels the file has, else the one find_depth_channel finds.
+pub fn find_layer_channel(parts: &[Vec<String>], prefix: &str, named: Option<&str>, from: &str) -> Option<(usize, String)> {
+    if named.is_none() {
+        let listed = depth_convention(from).map_or(&[][..], |c| c.channels);
+        let hit = listed.iter().find_map(|w| parts.iter().position(|names| names.iter().any(|n| n == w)).map(|i| (i, w.to_string())));
+        if hit.is_some() {
+            return hit;
+        }
+    }
+    find_depth_channel(parts, prefix, named)
+}
+
+// What depth_reading reads from one layer's file: the header attributes, the depth channel found, and the statistics of its values; None for each a layer with a depth of its own does not read.
+#[derive(Clone, Debug, PartialEq)]
+pub struct DepthEvidence {
+    pub attributes: Vec<(String, String)>,
+    pub channel: Option<String>,
+    pub stats: Option<DepthStats>,
+}
+
+// Reads the evidence of a depth layer's reading, decoding only its depth channel; a missing channel leaves channel and stats None.
+pub fn depth_layer_evidence(file: &DepthLayerFile, options: &DepthPlateOptions) -> Result<DepthEvidence, Error> {
+    let path = &file.path;
+    let shown = path.display();
+    let meta = exr_meta(path)?;
+    let pick = pick_rgb(&meta, file.layer.as_deref(), &shown)?;
+    let attributes = exr_attributes(&meta, pick.index);
+    if file.depth.is_some() {
+        return Ok(DepthEvidence { attributes, channel: None, stats: None });
+    }
+    let mut parts: Vec<usize> = vec![pick.index];
+    parts.extend((0..meta.headers.len()).filter(|&i| i != pick.index));
+    let names: Vec<Vec<String>> = parts.iter().map(|&i| meta.headers[i].channels.list.iter().map(|c| c.name.to_string()).collect()).collect();
+    let Some((k, name)) = find_layer_channel(&names, &pick.prefix, file.depth_channel.as_deref(), &options.from) else {
+        return Ok(DepthEvidence { attributes, channel: None, stats: None });
+    };
+    let part = parts[k];
+    let c = meta.headers[part].channels.list.iter().position(|c| c.name.to_string() == name).expect("a listed channel");
+    let planes = load_exr_channels(path, &meta, &[(part, c)])?;
+    let stats = depth_stats(place(&meta, &planes, part, Some(c), f32::INFINITY, f32::INFINITY));
+    Ok(DepthEvidence { attributes, channel: Some(name), stats })
 }
 
 // One layer of a depth plate as read: its size, premultiplied RGBA in the working space, and depth in mm.
@@ -399,21 +730,23 @@ fn read_depth_layer(file: &DepthLayerFile, options: &DepthPlateOptions, working:
     let q = |c: &str| if pick.prefix.is_empty() { c.to_string() } else { format!("{}.{c}", pick.prefix) };
     let channel_of = |part: usize, name: &str| meta.headers[part].channels.list.iter().position(|c| c.name.to_string() == name);
     let alpha = channel_of(pick.index, &q("A"));
-    // The depth channel is looked for in the RGB part first, then in every other part; a layer with a depth of its own reads none.
-    let wanted: Vec<String> = match &file.depth_channel {
-        Some(n) => vec![n.clone()],
-        None => vec![q("Z"), "Z".into(), "depth.Z".into(), "depth".into()],
-    };
+    // The depth channel is found by find_depth_channel, the RGB part first, then every other part; a layer with a depth of its own reads none.
     let mut parts: Vec<usize> = vec![pick.index];
     parts.extend((0..meta.headers.len()).filter(|&i| i != pick.index));
-    let depth = if file.depth.is_some() { None } else { wanted.iter().find_map(|w| parts.iter().find_map(|&i| channel_of(i, w).map(|c| (i, c)))) };
+    let names: Vec<Vec<String>> = parts.iter().map(|&i| meta.headers[i].channels.list.iter().map(|c| c.name.to_string()).collect()).collect();
+    let depth = if file.depth.is_some() { None } else { find_layer_channel(&names, &pick.prefix, file.depth_channel.as_deref(), &options.from).and_then(|(k, n)| channel_of(parts[k], &n).map(|c| (parts[k], c, n))) };
     if depth.is_none() && file.depth.is_none() {
-        return Err(Error::new(format!("{shown}: no depth channel (looked for {}); give the layer a depth to read it without one", wanted.join(", "))));
+        let looked = match &file.depth_channel {
+            Some(n) => n.clone(),
+            None if pick.prefix.is_empty() => DEPTH_RULE_TEXT.to_string(),
+            None => format!("{}, {DEPTH_RULE_TEXT}", q("Z")),
+        };
+        return Err(Error::new(format!("{shown}: no depth channel (looked for {looked}); give the layer a depth to read it without one")));
     }
     let space = input_space(&exr_space_id(&options.colorspace, meta.headers.get(pick.index).and_then(colorspace_hint)))?;
     // Only the RGB, the alpha, and the depth channel are decoded.
     let mut decode: Vec<(usize, usize)> = pick.rgb.iter().chain(alpha.iter()).map(|&c| (pick.index, c)).collect();
-    decode.extend(depth);
+    decode.extend(depth.as_ref().map(|d| (d.0, d.1)));
     let planes = load_exr_channels(path, &meta, &decode)?;
     let n = dw * dh;
     let mut data = vec![0.0f32; n * 3];
@@ -433,18 +766,13 @@ fn read_depth_layer(file: &DepthLayerFile, options: &DepthPlateOptions, working:
     if let Some(d) = file.depth {
         return Ok((dw as u32, dh as u32, rgba, vec![(d * options.unit_mm) as f32; n]));
     }
-    let (zi, zc) = depth.expect("a depth channel");
-    let depth_mm: Vec<f32> = place(&meta, &planes, zi, Some(zc), f32::INFINITY, f32::INFINITY)
-        .into_iter()
-        .map(|v| {
-            let mm = if options.inverse { options.unit_mm / v as f64 } else { v as f64 * options.unit_mm };
-            if mm.is_finite() && mm > 0.0 {
-                mm as f32
-            } else {
-                f32::INFINITY
-            }
-        })
-        .collect();
+    let (zi, zc, name) = depth.expect("a depth channel");
+    let values = place(&meta, &planes, zi, Some(zc), f32::INFINITY, f32::INFINITY);
+    let reading = depth_reading(options, &exr_attributes(&meta, pick.index), Some(&name), depth_stats(values.iter().copied()).as_ref());
+    if !reading.ready() {
+        return Err(Error::new(format!("{shown}: {}", reading.readout)));
+    }
+    let depth_mm: Vec<f32> = values.into_iter().map(|v| reading.depth_mm(v as f64) as f32).collect();
     Ok((dw as u32, dh as u32, rgba, depth_mm))
 }
 

@@ -1021,12 +1021,12 @@ function __wbg_get_imports() {
         __wbg_end_b57473834b877409: function(arg0) {
             arg0.end();
         },
+        __wbg_error_8bb8603b88e0ebbc: function(arg0, arg1) {
+            console.error(getStringFromWasm0(arg0, arg1));
+        },
         __wbg_error_8c8dff942c7c4f11: function(arg0) {
             const ret = arg0.error;
             return ret;
-        },
-        __wbg_error_b57d00d933969cb2: function(arg0, arg1) {
-            console.error(getStringFromWasm0(arg0, arg1));
         },
         __wbg_features_dec7bd2fd3d91bd6: function(arg0) {
             const ret = arg0.features;

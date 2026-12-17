@@ -32,3 +32,15 @@ test('an error of a command stays until the next command or error', () => {
   assert.deepEqual(last(), ['Uploading clip.mp4 to the sidecar', false]);
   assert.equal(status('Frame 7: 1 emitters (4 ms)', false, 'extract'), true);
 });
+
+test('clear empties the line only while it shows an error of the step', () => {
+  const { status, last } = line();
+  status('Depth of field was not drawn: 9000 depth bands', true, 'native');
+  status.clear('plate');
+  assert.deepEqual(last(), ['Depth of field was not drawn: 9000 depth bands', true]);
+  status.clear('native');
+  assert.deepEqual(last(), ['', false]);
+  status('Saved look.lensedscene.json');
+  status.clear('native');
+  assert.deepEqual(last(), ['Saved look.lensedscene.json', false]);
+});

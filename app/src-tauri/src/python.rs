@@ -48,6 +48,8 @@ type Launch = (u16, mpsc::Sender<Result<Child, String>>);
 pub struct Python {
     base: PathBuf,
     log_path: PathBuf,
+    // The project folder and output root passed to serve.py.
+    folders: crate::Folders,
     state: Mutex<State>,
     notify: Mutex<Option<Notify>>,
     // The thread every sidecar process is started from; it lives as long as this value.
@@ -67,7 +69,13 @@ pub struct Answer {
 impl Python {
     // The sidecar of an app whose repository or packaged resources are at `base`, logging to `log_path`; nothing is started.
     pub fn new(base: PathBuf, log_path: PathBuf) -> Python {
-        Python { base, log_path, state: Mutex::new(State::default()), notify: Mutex::new(None), launcher: Mutex::new(None), starts: AtomicU64::new(0) }
+        let folders = crate::Folders::of_repo(&base);
+        Python::with_folders(base, log_path, folders)
+    }
+
+    // The sidecar of an app at `base` that writes to `folders`.
+    pub fn with_folders(base: PathBuf, log_path: PathBuf, folders: crate::Folders) -> Python {
+        Python { base, log_path, folders, state: Mutex::new(State::default()), notify: Mutex::new(None), launcher: Mutex::new(None), starts: AtomicU64::new(0) }
     }
 
     // Sets the callback that receives each status.
@@ -86,12 +94,12 @@ impl Python {
         let mut launcher = self.launcher.lock().unwrap_or_else(|p| p.into_inner());
         if launcher.is_none() {
             let (requests, queue) = mpsc::channel::<Launch>();
-            let (base, log_path) = (self.base.clone(), self.log_path.clone());
+            let (base, log_path, folders) = (self.base.clone(), self.log_path.clone(), self.folders.clone());
             std::thread::Builder::new()
                 .name("lensed-sidecar-launcher".into())
                 .spawn(move || {
                     for (port, reply) in queue {
-                        let _ = reply.send(crate::spawn_sidecar(&base, port, &log_path));
+                        let _ = reply.send(crate::spawn_sidecar(&base, port, &log_path, &folders));
                     }
                 })
                 .map_err(|e| format!("Cannot start the sidecar's launcher thread: {e}"))?;

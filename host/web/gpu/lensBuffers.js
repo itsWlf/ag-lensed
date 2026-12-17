@@ -2,7 +2,7 @@
 // Glass dispersion stays in core/: indices are evaluated on the CPU per wavelength and uploaded.
 
 import { mediumIndices, asphereRhoScale, asphereTerms, asphereOddTerms, asphereA2Term, ASPHERE_MAX_COEFFICIENTS, ASPHERE_MAX_ODD_COEFFICIENTS } from '../../../core/trace.js';
-import { layerIndex, resolveCoating } from '../../../core/coatings.js';
+import { layerIndex, resolveCoating, tableLayer } from '../../../core/coatings.js';
 import { isAir } from '../../../core/glass.js';
 import { stopIndex } from '../../../core/prescription.js';
 import { WALL_SURFACE_DEFAULTS, wallCells } from '../../../core/wallsurface.js';
@@ -26,16 +26,16 @@ export const ENCOUNTER_ORDER_MASK = 0x7ff;
 // Surface kinds, SURFACE_SPHERE through SURFACE_WALL in trace.wgsl.
 const SURFACE_KIND = { sphere: 0, flat: 1, stop: 2, asphere: 3, cylinder: 4, biconic: 5, wall: 6 };
 
-// Coating kinds, COATING_NONE through COATING_STACK in trace.wgsl.
-const COATING_KIND = { none: 0, quarterwave: 1, stack: 2 };
+// Coating kinds, COATING_NONE through COATING_TABLE in trace.wgsl.
+const COATING_KIND = { none: 0, quarterwave: 1, stack: 2, table: 3 };
 
-// Returns the stack coatings of a lens in surface order as [{surface, coating}], with presets resolved.
-// Entry c of the coatings table belongs to the c-th surface with a stack coating.
+// Returns the stack and table coatings of a lens in surface order as [{surface, coating}], with presets resolved.
+// Entry c of the coatings table belongs to the c-th surface with a stack or table coating.
 function stackCoatings(lens) {
   const out = [];
   lens.surfaces.forEach((s, k) => {
     const c = resolveCoating(s.coating);
-    if (c && c.type === 'stack') out.push({ surface: k, coating: c });
+    if (c && (c.type === 'stack' || c.type === 'table')) out.push({ surface: k, coating: c });
   });
   return out;
 }
@@ -44,11 +44,13 @@ function stackCoatings(lens) {
 // Words 8 to 11 hold the asphere conic, the cylinder power direction (cos axis, sin axis), and the asphere rhoScale (asphereRhoScale in core/trace.js).
 // Words 12 to 21 hold the normalized asphere terms B4 to B22 (asphereTerms in core/trace.js), rounded to float32 from float64.
 // A biconic holds radiusX in word 1, conicX in word 8, its frame rotation (cos axis, sin axis) in words 9 and 10, and radiusY and conicY in words 12 and 13.
-// Word 22 holds the coatings table entry of a stack coating (packCoatings), and word 23 is zero.
+// Word 22 holds the coatings table entry of a stack or table coating (packCoatings), and word 23 is zero.
 // Words 24 to 33 hold the normalized odd asphere terms C3 to C21 (asphereOddTerms in core/trace.js), word 34 the normalized A2 term B2 (asphereA2Term), both rounded to float32 from float64, and word 35 is zero.
 // With lens.walls, entry surface count is a zero entry for the sensor plane (trace.wgsl reads it from LensInfo) and entry surface count + 1 + n is wall n, the encounter index of core/trace.js encounterSurface: kind 6, its radius in word 1, zStartMm in word 2, its length zEndMm - zStartMm in word 3, the index of its dielectric (from its normal incidence reflectance) in word 6, its rms roughness in nanometers in word 7, its surface (core/wallsurface.js) as wavinessRad, wavinessMm, grooveMm, and grooveDepthUm in words 12 to 15, its seed in word 22, and its lattice cell count around the circumference (wallCells) in word 23.
 export function packSurfaces(lens) {
-  const stackIndex = new Map(stackCoatings(lens).map((e, c) => [e.surface, c]));
+  const coated = stackCoatings(lens);
+  const stackIndex = new Map(coated.map((e, c) => [e.surface, c]));
+  const tables = new Set(coated.filter((e) => e.coating.type === 'table').map((e) => e.surface));
   const surfaces = lens.surfaces;
   const walls = lens.walls || [];
   const entries = surfaces.length + (walls.length ? 1 + walls.length : 0);
@@ -66,7 +68,7 @@ export function packSurfaces(lens) {
     f[o + 4] = s.semiDiameter;
     const quarter = s.coating && s.coating.type === 'quarterwave';
     const stack = stackIndex.has(k);
-    u[o + 5] = stack ? COATING_KIND.stack : (quarter ? COATING_KIND.quarterwave : COATING_KIND.none);
+    u[o + 5] = stack ? (tables.has(k) ? COATING_KIND.table : COATING_KIND.stack) : (quarter ? COATING_KIND.quarterwave : COATING_KIND.none);
     if (stack) u[o + 22] = stackIndex.get(k);
     f[o + 6] = quarter ? s.coating.n : 0;
     f[o + 7] = quarter ? (s.coating.lambda === undefined ? 550 : s.coating.lambda) : 0;
@@ -128,25 +130,41 @@ export function packSurfaces(lens) {
 
 // Returns the coatings table trace.wgsl reads through coatingWord as a Float32Array, with counts, offsets, and flags as whole numbers.
 // packMedia appends it to the medium indices, so the trace bind group keeps its five bindings and the ghost grid pipeline stays within the default limit of 8 storage buffers per shader stage.
-// Word c is the offset o of entry c, for each of the C stack coatings in surface order.
-// Entry c holds at o the layer count L, at o + 1 the value 1 when the substrate is the medium after the surface and 0 when it is the medium in front (core/trace.js arrivesFromOuter), at o + 2 + l the thickness of layer l in nanometers, and at o + 2 + L + w * L + l the index of layer l at lambdas[w].
-// A lens without stack coatings gets an empty table.
+// Word c is the offset o of entry c, for each of the C stack and table coatings in surface order.
+// A stack's entry holds at o the layer count L, at o + 1 the value 1 when the substrate is the medium after the surface and 0 when it is the medium in front (core/trace.js arrivesFromOuter), at o + 2 + l the thickness of layer l in nanometers, and at o + 2 + L + w * L + l the index of layer l at lambdas[w].
+// A table's entry holds at o + w the offset of a one layer stack entry for lambdas[w], which follow it in wavelength order: the equivalent layer of the table at lambdas[w] on the substrate's index there (tableLayer in core/coatings.js), its index in every index word.
+// A lens without stack or table coatings gets an empty table.
 export function packCoatings(lens, lambdas) {
   const stacks = stackCoatings(lens);
-  const sizes = stacks.map((e) => 2 + e.coating.layers.length * (1 + lambdas.length));
+  const waves = lambdas.length;
+  const sizes = stacks.map((e) => (e.coating.type === 'table' ? waves * (1 + 3 + waves) : 2 + e.coating.layers.length * (1 + waves)));
   const total = stacks.length + sizes.reduce((a, b) => a + b, 0);
   const f = new Float32Array(total);
   let o = stacks.length;
   stacks.forEach((e, c) => {
-    const layers = e.coating.layers;
-    const count = layers.length;
+    const flag = isAir(lens.surfaces[e.surface].glass) ? 0 : 1;
     f[c] = o;
-    f[o] = count;
-    f[o + 1] = isAir(lens.surfaces[e.surface].glass) ? 0 : 1;
-    layers.forEach((layer, l) => {
-      f[o + 2 + l] = layer.thicknessNm;
-      lambdas.forEach((lambda, w) => { f[o + 2 + count + w * count + l] = layerIndex(layer, lambda); });
-    });
+    if (e.coating.type === 'table') {
+      lambdas.forEach((lambda, w) => {
+        const sub = o + waves + w * (3 + waves);
+        const media = mediumIndices(lens, lambda);
+        const layer = tableLayer(e.coating, flag ? media[e.surface + 1] : media[e.surface], lambda);
+        f[o + w] = sub;
+        f[sub] = 1;
+        f[sub + 1] = flag;
+        f[sub + 2] = layer.thicknessNm;
+        f.fill(layer.n, sub + 3, sub + 3 + waves);
+      });
+    } else {
+      const layers = e.coating.layers;
+      const count = layers.length;
+      f[o] = count;
+      f[o + 1] = flag;
+      layers.forEach((layer, l) => {
+        f[o + 2 + l] = layer.thicknessNm;
+        lambdas.forEach((lambda, w) => { f[o + 2 + count + w * count + l] = layerIndex(layer, lambda); });
+      });
+    }
     o += sizes[c];
   });
   return f;

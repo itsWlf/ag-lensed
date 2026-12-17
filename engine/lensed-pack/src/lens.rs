@@ -1,7 +1,7 @@
 // Lens tables of kernels/trace.wgsl: the Surface array, the medium indices with the coatings table, LensInfo, and encounter codes (host/web/gpu/lensBuffers.js).
 // Glass dispersion stays on the CPU: indices are evaluated per wavelength and uploaded.
 
-use lensed_core::coatings::{resolve_coating_typed, Coating, CoatingLayer};
+use lensed_core::coatings::{equivalent_layer, resolve_coating_typed, table_reflectance, Coating, CoatingLayer};
 use lensed_core::trace::{
     asphere_a2_term, asphere_odd_terms, asphere_rho_scale, asphere_terms, medium_indices, Encounter, ASPHERE_MAX_COEFFICIENTS, ASPHERE_MAX_ODD_COEFFICIENTS,
 };
@@ -23,18 +23,27 @@ pub const ENCOUNTER_REFLECT: u32 = 0x8000_0000;
 pub const ENCOUNTER_ORDER_SHIFT: u32 = 20;
 pub const ENCOUNTER_ORDER_MASK: u32 = 0x7ff;
 
-// Coating kinds, COATING_NONE through COATING_STACK in trace.wgsl.
+// Coating kinds, COATING_NONE through COATING_TABLE in trace.wgsl.
 const COATING_NONE: u32 = 0;
 const COATING_QUARTERWAVE: u32 = 1;
 const COATING_STACK: u32 = 2;
+const COATING_TABLE: u32 = 3;
 
-// The stack coatings of a lens in surface order as (surface, layers), with presets resolved.
-// Entry c of the coatings table belongs to the c-th surface with a stack coating.
-fn stack_coatings(lens: &Lens) -> Vec<(usize, Vec<CoatingLayer>)> {
+// A coatings table entry: the layers of a stack, or the measured curve of a table.
+enum Entry {
+    Stack(Vec<CoatingLayer>),
+    Table(Vec<f64>, Vec<f64>),
+}
+
+// The stack and table coatings of a lens in surface order as (surface, entry), with presets resolved.
+// Entry c of the coatings table belongs to the c-th surface with a stack or table coating.
+fn stack_coatings(lens: &Lens) -> Vec<(usize, Entry)> {
     let mut out = vec![];
     for (k, s) in lens.surfaces.iter().enumerate() {
-        if let Coating::Stack { layers, .. } = resolve_coating_typed(&s.coating) {
-            out.push((k, layers));
+        match resolve_coating_typed(&s.coating) {
+            Coating::Stack { layers, .. } => out.push((k, Entry::Stack(layers))),
+            Coating::Table { wavelengths_nm, reflectance, .. } => out.push((k, Entry::Table(wavelengths_nm, reflectance))),
+            _ => {}
         }
     }
     out
@@ -44,7 +53,7 @@ fn stack_coatings(lens: &Lens) -> Vec<(usize, Vec<CoatingLayer>)> {
 // Words 8 to 11 hold the asphere conic, the cylinder power direction (cos axis, sin axis), and the asphere rhoScale.
 // Words 12 to 21 hold the normalized asphere terms B4 to B22, rounded to float32 from float64.
 // A biconic holds radiusX in word 1, conicX in word 8, its frame rotation in words 9 and 10, and radiusY and conicY in words 12 and 13.
-// Word 22 holds the coatings table entry of a stack coating, and word 23 is zero.
+// Word 22 holds the coatings table entry of a stack or table coating, and word 23 is zero.
 // Words 24 to 33 hold the normalized odd asphere terms C3 to C21, word 34 the normalized A2 term B2, both rounded to float32 from float64.
 // Word 35 holds the figure error's seed, and words 36 to 39 its ripple amplitude in mm, its ripple wavenumber 2 pi / period in 1 / mm, its irregularity amplitude (rms over FIGURE_NOISE_RMS) in mm, and the inverse of its cell length in 1 / mm, all zero for a perfect surface.
 pub fn pack_surfaces(lens: &Lens) -> Vec<u8> {
@@ -68,8 +77,11 @@ pub fn pack_surfaces(lens: &Lens) -> Vec<u8> {
         let stack = stacks.iter().position(|(surface, _)| *surface == k);
         w.u(
             o + 5,
-            if stack.is_some() {
-                COATING_STACK
+            if let Some(c) = stack {
+                match stacks[c].1 {
+                    Entry::Stack(_) => COATING_STACK,
+                    Entry::Table(..) => COATING_TABLE,
+                }
             } else if quarter.is_some() {
                 COATING_QUARTERWAVE
             } else {
@@ -143,22 +155,49 @@ pub fn pack_surfaces(lens: &Lens) -> Vec<u8> {
 const SURFACE_WALL: u32 = 6;
 
 // The coatings table trace.wgsl reads through coatingWord, packCoatings in host/web/gpu/lensBuffers.js.
-// Word c is the offset o of entry c; entry c holds at o the layer count L, at o + 1 whether the substrate is the medium after the surface, at o + 2 + l the thickness of layer l in nanometers, and at o + 2 + L + w * L + l the index of layer l at lambdas[w].
+// Word c is the offset o of entry c; a stack's entry holds at o the layer count L, at o + 1 whether the substrate is the medium after the surface, at o + 2 + l the thickness of layer l in nanometers, and at o + 2 + L + w * L + l the index of layer l at lambdas[w].
+// A table's entry holds at o + w the offset of a one layer stack entry for lambdas[w], which follow it in wavelength order: the equivalent layer of the table at lambdas[w] on the substrate's index there, its index in every index word.
 pub fn pack_coatings(lens: &Lens, lambdas: &[f64]) -> Vec<f64> {
     let stacks = stack_coatings(lens);
-    let sizes: Vec<usize> = stacks.iter().map(|(_, layers)| 2 + layers.len() * (1 + lambdas.len())).collect();
+    let waves = lambdas.len();
+    let sizes: Vec<usize> = stacks
+        .iter()
+        .map(|(_, entry)| match entry {
+            Entry::Stack(layers) => 2 + layers.len() * (1 + waves),
+            Entry::Table(..) => waves * (1 + 3 + waves),
+        })
+        .collect();
     let total = stacks.len() + sizes.iter().sum::<usize>();
     let mut f = vec![0.0; total];
     let mut o = stacks.len();
-    for (c, (surface, layers)) in stacks.iter().enumerate() {
-        let count = layers.len();
+    for (c, (surface, entry)) in stacks.iter().enumerate() {
+        let flag = if lens.surfaces[*surface].glass.is_air() { 0.0 } else { 1.0 };
         f[c] = o as f64;
-        f[o] = count as f64;
-        f[o + 1] = if lens.surfaces[*surface].glass.is_air() { 0.0 } else { 1.0 };
-        for (l, layer) in layers.iter().enumerate() {
-            f[o + 2 + l] = layer.thickness_nm;
-            for (wi, &lambda) in lambdas.iter().enumerate() {
-                f[o + 2 + count + wi * count + l] = layer.index_at(lambda);
+        match entry {
+            Entry::Stack(layers) => {
+                let count = layers.len();
+                f[o] = count as f64;
+                f[o + 1] = flag;
+                for (l, layer) in layers.iter().enumerate() {
+                    f[o + 2 + l] = layer.thickness_nm;
+                    for (wi, &lambda) in lambdas.iter().enumerate() {
+                        f[o + 2 + count + wi * count + l] = layer.index_at(lambda);
+                    }
+                }
+            }
+            Entry::Table(wavelengths, reflectance) => {
+                for (wi, &lambda) in lambdas.iter().enumerate() {
+                    let sub = o + waves + wi * (3 + waves);
+                    let ns = medium_indices(lens, lambda).map_or(f64::NAN, |m| if flag == 1.0 { m[surface + 1] } else { m[*surface] });
+                    let layer = equivalent_layer(table_reflectance(wavelengths, reflectance, lambda), ns, lambda);
+                    f[o + wi] = sub as f64;
+                    f[sub] = 1.0;
+                    f[sub + 1] = flag;
+                    f[sub + 2] = layer.thickness_nm;
+                    for slot in 0..waves {
+                        f[sub + 3 + slot] = layer.n.unwrap_or(f64::NAN);
+                    }
+                }
             }
         }
         o += sizes[c];

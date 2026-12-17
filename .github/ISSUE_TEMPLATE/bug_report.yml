@@ -1,0 +1,59 @@
+name: Problem report
+description: Report a problem with Lensed.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: In the desktop app, Help > Report a problem opens this form with the version, operating system, GPU, and diagnostics filled in.
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What happened
+      description: What you saw, and any error message.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the lens ...
+        2. Switch on ...
+        3. ...
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options:
+        - Desktop app
+        - OpenFX in Resolve
+        - OpenFX in Nuke
+        - After Effects
+        - Command line
+        - Other
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Help > About in the desktop app, or the plugin's version.
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU and driver
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: Paste from Help > Copy diagnostics.
+      render: text
+  - type: markdown
+    attributes:
+      value: If you can share the scene, rig, or plate, attach it to this issue.

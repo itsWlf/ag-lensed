@@ -1,6 +1,6 @@
 [package]
 name = "app"
-version = "0.1.0"
+version = "0.1.1"
 description = "Desktop shell of Lensed"
 authors = ["Seth Josephson", "Enrique De la Garza", "Jeff Hodges"]
 license = "Apache-2.0"
@@ -35,8 +35,9 @@ lensed-session = { path = "../../engine/lensed-session" }
 wgpu = "30"
 
 [dev-dependencies]
-# The tests read the EXR files a render wrote.
+# The tests read the EXR and PNG files a render wrote.
 exr = "1.74"
+image = { version = "0.25", default-features = false, features = ["png"] }
 
 # The engine crates and their dependencies pack and draw frames on the CPU and GPU, which needs optimized code in development builds too.
 [profile.dev]
@@ -47,7 +48,8 @@ opt-level = 3
 
 [target.'cfg(windows)'.dependencies]
 # A job object that ends the sidecar with the app, however the app ends (src/lib.rs tie_to_app_lifetime), the reset of an inherited DLL directory (clear_inherited_dll_directory), and the window's large icon (set_large_icon).
-windows-sys = { version = "0.60", features = ["Win32_Foundation", "Win32_System_JobObjects", "Win32_System_LibraryLoader", "Win32_System_Threading", "Win32_Security", "Win32_UI_WindowsAndMessaging"] }
+# The Windows version, the clipboard, and whether a process runs, for problem reports (src/report.rs).
+windows-sys = { version = "0.60", features = ["Win32_Foundation", "Win32_System_JobObjects", "Win32_System_LibraryLoader", "Win32_System_Threading", "Win32_Security", "Win32_UI_WindowsAndMessaging", "Win32_System_SystemInformation", "Win32_System_DataExchange", "Win32_System_Memory", "Wdk_System_SystemServices"] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
 # The main window's WebKitGTK settings (src/lib.rs enable_webkit_webgpu) and the signal that ends the sidecar with the app (end_with_parent).

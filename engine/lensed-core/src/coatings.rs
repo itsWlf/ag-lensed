@@ -142,6 +142,47 @@ pub enum Coating {
         #[serde(flatten)]
         extra: Map<String, Value>,
     },
+    /// A measured reflectance curve in air against wavelength, traced as its equivalent quarter wave layer (equivalent_layer).
+    Table {
+        #[serde(rename = "wavelengthsNm")]
+        wavelengths_nm: Vec<f64>,
+        reflectance: Vec<f64>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        source: Option<String>,
+        #[serde(flatten)]
+        extra: Map<String, Value>,
+    },
+}
+
+/// Largest reflectance a `{type: "table"}` coating may hold.
+pub const MAX_TABLE_REFLECTANCE: f64 = 0.99;
+
+/// Reflectance of a table at a wavelength: piecewise linear between the measured points, the end values held outside them.
+/// The wavelengths are strictly increasing and the two lists have the same length of one or more, as coating_errors checks.
+pub fn table_reflectance(wavelengths_nm: &[f64], reflectance: &[f64], lambda_nm: f64) -> f64 {
+    let count = wavelengths_nm.len().min(reflectance.len());
+    if count == 0 {
+        return 0.0;
+    }
+    if lambda_nm <= wavelengths_nm[0] {
+        return reflectance[0];
+    }
+    if lambda_nm >= wavelengths_nm[count - 1] {
+        return reflectance[count - 1];
+    }
+    let hi = wavelengths_nm[..count].partition_point(|&w| w <= lambda_nm);
+    let (w0, w1) = (wavelengths_nm[hi - 1], wavelengths_nm[hi]);
+    let t = (lambda_nm - w0) / (w1 - w0);
+    reflectance[hi - 1] + t * (reflectance[hi] - reflectance[hi - 1])
+}
+
+/// The single quarter wave layer at `lambda_nm` whose normal incidence reflectance from air onto a substrate of index `ns` is `r` (Macleod, Thin-Film Optical Filters, 4th ed., chapter 2).
+/// A quarter wave layer of index n_e gives R = ((ns - n_e^2) / (ns + n_e^2))^2 from air, so n_e^2 = ns (1 + sqrt R) / (1 - sqrt R), the root at or above sqrt(ns).
+/// Its physical thickness is lambda / (4 n_e).
+pub fn equivalent_layer(r: f64, ns: f64, lambda_nm: f64) -> CoatingLayer {
+    let rho = r.sqrt();
+    let n = (ns * (1.0 + rho) / (1.0 - rho)).sqrt();
+    CoatingLayer { material: None, n: Some(n), thickness_nm: lambda_nm / (4.0 * n), extra: Map::new() }
 }
 
 /// Physical thickness in nanometers of `qwot` quarter waves of optical thickness at `lambda_nm` in a material.
@@ -300,6 +341,57 @@ pub fn coating_errors(c: Option<&Value>) -> Vec<String> {
             }
             errs
         }
-        _ => vec!["type: must be none, quarterwave, preset, or stack".into()],
+        Some("table") => table_errors(m),
+        _ => vec!["type: must be none, quarterwave, preset, stack, or table".into()],
     }
+}
+
+// Problems with a `{type: "table"}` coating object.
+fn table_errors(m: &Map<String, Value>) -> Vec<String> {
+    let mut errs = vec![];
+    if m.contains_key("anglesDeg") {
+        errs.push("anglesDeg: angle columns are not supported yet".into());
+    }
+    if m.contains_key("source") && !matches!(m.get("source"), Some(Value::String(_))) {
+        errs.push("source: must be a string".into());
+    }
+    let list = |key: &str| match m.get(key) {
+        Some(Value::Array(a)) if !a.is_empty() => Some(a),
+        _ => None,
+    };
+    let wavelengths = list("wavelengthsNm");
+    let reflectance = list("reflectance");
+    match wavelengths {
+        None => errs.push("wavelengthsNm: must be an array of one or more numbers".into()),
+        Some(a) => {
+            let mut last = 0.0;
+            for (i, v) in a.iter().enumerate() {
+                match num(Some(v)) {
+                    Some(w) if w > last => last = w,
+                    Some(_) if i > 0 => {
+                        errs.push(format!("wavelengthsNm[{i}]: must be greater than the one before"));
+                        break;
+                    }
+                    _ => {
+                        errs.push(format!("wavelengthsNm[{i}]: must be a number > 0"));
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    match reflectance {
+        None => errs.push("reflectance: must be an array of one or more numbers".into()),
+        Some(a) => {
+            if let Some(i) = a.iter().position(|v| !num(Some(v)).is_some_and(|r| (0.0..=MAX_TABLE_REFLECTANCE).contains(&r))) {
+                errs.push(format!("reflectance[{i}]: must be a number from 0 to {MAX_TABLE_REFLECTANCE}"));
+            }
+        }
+    }
+    if let (Some(w), Some(r)) = (wavelengths, reflectance) {
+        if w.len() != r.len() {
+            errs.push("reflectance: must have one value per wavelength".into());
+        }
+    }
+    errs
 }

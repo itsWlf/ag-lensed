@@ -1,0 +1,13 @@
+/* The symbols lensed.ofx exports on Linux: the two OpenFX entry points and the functions the Nuke node calls through ctypes. */
+{
+  global:
+    OfxGetPlugin;
+    OfxGetNumberOfPlugins;
+    LensedFocusForDepth;
+    LensedFrameFocal;
+    LensedFrameSensorHeight;
+    LensedLensSqueeze;
+    LensedLastError;
+  local:
+    *;
+};

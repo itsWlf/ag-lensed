@@ -253,6 +253,8 @@ OfxStatus createInstance(OfxImageEffectHandle effect) {
     gProp->propSetInt(props, kOfxImageEffectPropSupportsTiles, 0, 0);
     // The layer rows of a saved project or a new instance are converted once, then the rig fields, the Lens choice and the preset choices follow the rig the instance was restored with, since a library of another size would leave the stored Lens choice on another lens.
     convertRows(effect, *instanceOf(effect));
+    // Positions still at their default fractions are placed in canonical pixels of the frame (placeFractionDefaults).
+    placeFractionDefaults(effect, *instanceOf(effect));
     syncRig(effect, *instanceOf(effect));
     return kOfxStatOK;
 }
@@ -340,6 +342,7 @@ OfxStatus mainEntry(const char *action, const void *handle, OfxPropertySetHandle
             InstancePtr inst = instanceOf(effect);
             if (inst && !inst->syncing) {
                 convertRows(effect, *inst);
+                placeFractionDefaults(effect, *inst);
                 syncRig(effect, *inst);
             }
             return kOfxStatOK;

@@ -136,6 +136,8 @@ const char *const kParamViewRows = "viewRows";
 // The hidden marker of the one time conversion of the layer rows: 0 before it, kRowsVersion after (convertRows).
 const char *const kParamRowsVersion = "rowsVersion";
 const int kRowsVersion = 1;
+// The hidden marker of the placement of the positions whose default is a fraction of the frame: 0 before it, 1 after (placeFractionDefaults).
+const char *const kParamFractionsPlaced = "fractionsPlaced";
 // The view rows the engine lets switch a rig section off but not on (VIEW_ROWS of lensed-session): a saved project with Switch sections on renders them as Enable and the rig's own.
 const char *const kOnlyOffRows[] = {"contamination", "edgeScatter", "noise", "grain", "sensorResponse"};
 
@@ -294,6 +296,8 @@ int rowIndex(const std::string &key);
 std::vector<int> convertedRows(const std::vector<int> &enable, bool switchSections, const std::vector<bool> &on);
 // Converts the layer rows of an instance once (the hidden Rows version marker): the rule for a saved project, then the first look for a new one; `keep` names a parameter the conversion leaves as it is.
 void convertRows(OfxImageEffectHandle effect, Instance &inst, const char *keep = nullptr);
+// Sets the manual source and Focus point from their default fractions to canonical pixels of the frame until the hidden Fractions placed marker is set.
+void placeFractionDefaults(OfxImageEffectHandle effect, Instance &inst);
 OfxStatus instanceChanged(OfxImageEffectHandle effect, OfxPropertySetHandle inArgs);
 
 // Render (lensed_ofx_render.cpp).

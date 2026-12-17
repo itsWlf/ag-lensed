@@ -234,7 +234,7 @@ fn load_host(path: &Path, w: usize, h: usize) -> Host {
     let img = file.image;
     let depth = lensed_pack::plate::read_depth_plate(
         &[lensed_pack::plate::DepthLayerFile { path: path.to_path_buf(), layer: None, depth_channel: Some("Z".into()), depth: None }],
-        &lensed_pack::plate::DepthPlateOptions { colorspace: Some("linear_rec709".into()), unit_mm: 1000.0, inverse: false },
+        &lensed_pack::plate::DepthPlateOptions { colorspace: Some("linear_rec709".into()), unit_mm: 1000.0, inverse: false, ..Default::default() },
         Default::default(),
     )
     .expect("depth");

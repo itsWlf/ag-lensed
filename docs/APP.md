@@ -37,7 +37,7 @@ The platform parts of `app/src-tauri/src/lib.rs` are behind `cfg` gates.
 | Web view environment | `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS` is `--enable-unsafe-webgpu --enable-features=WebGPU`, plus `--remote-debugging-port=<port>` | `WEBKIT_INSPECTOR_HTTP_SERVER` is `127.0.0.1:<port>` when remote debugging is on | none |
 | Environment interpreter | `host/py/.venv/Scripts/python.exe` | `host/py/.venv/bin/python` | `host/py/.venv/bin/python` |
 | Fallback command | `py` | `python3` | `python3` |
-| Sidecar ends with the process | job object | `PR_SET_PDEATHSIG` | on exit only |
+| Sidecar ends with the process | job object | `PR_SET_PDEATHSIG` | `serve.py --end-with` |
 | Open log folder | `explorer` | `xdg-open` | `open` |
 | Bundle targets | `nsis` (`tauri.conf.json`) | `deb`, `appimage` (`tauri.linux.conf.json`) | `app`, `dmg` (`tauri.macos.conf.json`) |
 
@@ -89,13 +89,26 @@ Measured on 2026-11-13 under WSL2 and Xvfb, where the native engine's adapter is
 
 ## Log
 
-`<app log dir>/sidecar.log` holds the sidecar's stdout and stderr. The log is overwritten on every start of the sidecar.
+The log folder holds the shell's log, the sidecar's log, and the files that record how the last run ended (`app/src-tauri/src/report.rs`).
 
-| Platform | Path |
+| Platform | Log folder |
 |---|---|
-| Windows | `%LOCALAPPDATA%\com.lensed.app\logs\sidecar.log` |
-| Linux | `~/.local/share/com.lensed.app/logs/sidecar.log` |
-| macOS | `~/Library/Logs/com.lensed.app/sidecar.log` |
+| Windows | `%LOCALAPPDATA%\com.lensed.app\logs` |
+| Linux | `~/.local/share/com.lensed.app/logs` |
+| macOS | `~/Library/Logs/com.lensed.app` |
+
+| File | Holds |
+|---|---|
+| `lensed.log` | The shell's log through `tauri_plugin_log`: warnings and errors of every module, and the shell's own information messages, with UTC times. A debug build also logs information messages of every module and copies the log to standard output. |
+| `lensed_<date>.log` | The rotated log: `lensed.log` moves here when it reaches 1 MB; one rotated file is kept. |
+| `sidecar.log` | The sidecar's stdout and stderr, overwritten on every start of the sidecar. |
+| `running-<process id>.txt` | The marker of a run in progress, written at start and removed on a clean exit. |
+| `crash.txt` | The crash note of the last panic: time, version, panic message, location, thread, and the native engine's adapter and backend. |
+| `crash-previous.txt` | The crash note of the run before, moved there at start. |
+
+- A marker whose process no longer runs is a run that did not exit cleanly: a panic, a kill, or a GPU driver crash. The marker of a process that still runs, another window of the app, is left alone.
+- A panic the native engine recovers from also writes a crash note; the run still exits cleanly.
+- The crash note and the diagnostics reduce every path to its file name.
 
 ## Native menu
 
@@ -103,7 +116,7 @@ Measured on 2026-11-13 under WSL2 and Xvfb, where the native engine's adapter is
 |---|---|
 | File | New, Open... (Ctrl+O), Save (Ctrl+S), Save As... (Ctrl+Shift+S), Open Lens..., Save Lens, Save Lens As..., Install Lens Pack..., Render, Quit (Ctrl+Q) |
 | View | Reload, Developer tools, Fit, Actual size, Native viewport (a check item) |
-| Help | Open log folder, About |
+| Help | Report a problem, Copy diagnostics, Open log folder, About |
 
 | Items | Handled by |
 |---|---|
@@ -111,10 +124,51 @@ Measured on 2026-11-13 under WSL2 and Xvfb, where the native engine's adapter is
 | New, Open, Save, Save As, Open Lens, Save Lens, Save Lens As, Render | a `native:action` Tauri event with the item's id (`new-scene`, `open`, `save`, `save-as`, `open-lens`, `save-lens`, `save-lens-as`, `render`), which `app.js` runs as the top bar's buttons |
 | Install Lens Pack | a `native:action` event (`install-pack`), which `app.js` runs as the library's Install button (`docs/PACKS.md`, Desktop app and `serve.py`) |
 | Fit, Actual size, Native viewport | a `native:action` event (`fit`, `actual-size`, `native-viewport`), which the viewport listens for |
+| Report a problem, Copy diagnostics | a `native:action` event (`report-problem`, `copy-diagnostics`), which `host/web/report.js` listens for (Problem reports) |
 
-About shows the git commit the shell was built from, the server's port, and the sidecar's state. Open log folder opens the log folder in the platform's file manager.
+About shows the version, the git commit the shell was built from, the server's port, and the sidecar's state. Open log folder opens the log folder in the platform's file manager.
 
 The page handles Ctrl+O, Ctrl+S, and Ctrl+Shift+S as well; a command asked for twice within 400 ms, by the menu and the page, runs once (`fileCommand` in `host/web/app.js`).
+
+## Problem reports
+
+`host/web/report.js` serves the Help menu's Report a problem and Copy diagnostics. The shell gives its part of the diagnostics (`lensed_diagnostics` in `app/src-tauri/src/report.rs`), the page adds its own, and `host/web/io/diagnostics.js` formats the text.
+
+| Command (`app/src-tauri/src/report.rs`) | Does |
+|---|---|
+| `lensed_diagnostics` | Returns the shell's lines, the end of `lensed.log`, the last run, and the user names the page removes. |
+| `lensed_last_run` | Returns whether the last run exited cleanly and its crash note. |
+| `lensed_open_issue` | Opens a new issue URL of the repository in the default browser with the platform's opener (`explorer`, `xdg-open`, `open`); refuses any other URL. |
+| `lensed_copy_text` | Puts text on the clipboard: the Windows clipboard, `pbcopy` on macOS, `wl-copy`, `xclip`, or `xsel` on Linux, else the page's clipboard. |
+
+| Item | Does |
+|---|---|
+| Copy diagnostics | Copies the diagnostics text to the clipboard; the status bar confirms. |
+| Report a problem | Copies the diagnostics text and opens `https://github.com/sethgjosephson/lensed/issues/new?template=bug_report.yml` in the default browser, with the version, operating system, GPU, and diagnostics filled in. |
+
+| Line | Value | From |
+|---|---|---|
+| Lensed | Version, build (debug or release), and git commit | shell |
+| OS | Operating system name, version, and architecture | shell |
+| GPU, Driver, Backend | The native engine's adapter, its driver, and its backend (Vulkan, Dx12, Metal); "Native engine: not started" before the engine starts | shell |
+| Viewport | `native` or `WebGPU` | page |
+| WebGPU adapter | Vendor, architecture, and description of the page's WebGPU adapter, while the viewport draws with WebGPU | page |
+| Last native message | The last status bar error about the native engine | page |
+| Last error | The last status bar error, when it differs | page |
+| Window | Window size in CSS pixels and the device pixel ratio | page |
+| Plate | The plate's extension and size, or `none` | page |
+| Lens | The rig's name | page |
+| Sections on | The count and the row keys of the rig's effect switches that are on (`ROW_SWITCHES` in `core/switches.js`) | page |
+| Python helper | `idle`, `running`, or `failed`, with the start error when it failed | shell |
+| Python last error | The last line of `sidecar.log` that names an error, traceback, or exception | shell |
+| Last run, Crash note | "closed unexpectedly" when the last run did not exit cleanly, and its crash note | shell |
+| Log | The last 20 lines of `lensed.log` | shell |
+
+- Every path is reduced to its file name, a home folder to `~`, and the account name and the home folder's name are replaced with `<user>`.
+- The text holds no rig contents and no plate name.
+- The link fills the form's fields by their ids (`where`, `version`, `os`, `gpu`, `diagnostics`). A link longer than 2000 characters drops lines from the end of the diagnostics and ends them with a line that says so; the clipboard holds the full text.
+- When the last run did not exit cleanly, the page shows "Lensed closed unexpectedly last time." above the status bar, with Report (Report a problem, its crash note in the diagnostics) and Dismiss. The notice blocks nothing, and nothing is sent without the user submitting the form.
+- The issue form is `.github/ISSUE_TEMPLATE/bug_report.yml`; blank issues stay enabled (`.github/ISSUE_TEMPLATE/config.yml`).
 
 ## Page bridge
 
@@ -227,16 +281,16 @@ Files, as the browser path writes them:
 | File | Holds |
 |---|---|
 | One multi layer EXR per frame | beauty as bare R, G, B, then the requested layers in layered EXR order; float16 or float32; zip with one scanline per block; the `lensed:` header attributes plus `lensed:engine` |
-| PNG, optional | the beauty frame, 8 bit sRGB, at `render.exposure` |
+| PNG, optional | the beauty frame, 8 bit sRGB, at `render.exposure`; with the sensor response on, the response of a second read with every layer at `2^render.exposure` (`docs/schema/sensor.md`) |
 | STMaps | mono and chromatic (`kernels/stmap.wgsl` on the engine's device, zip) |
 
 - Ghost resolution layers are upsampled bilinearly to the sensor size.
-- Relative output paths resolve against the repository root, as serve.py resolves them.
+- Relative output paths resolve against the output root (User folders), as serve.py resolves them.
 
 Refused plates:
 
 - The native plate reader refuses a format other than EXR, PNG, or JPEG, channels it cannot find, and a color space that needs OpenColorIO.
-- `lensed_render_frame` then rejects with `plateRefused` and the path `<repo>/project/plates/<name>.linear.exr`.
+- `lensed_render_frame` then rejects with `plateRefused` and the path `<project>/plates/<name>.linear.exr`.
 - The page rebuilds the plate from the previews of `/api/exr/preview` (`plateImage` in `host/web/gpu/plate.js`), has `/api/exr/write` write it there as a linear Rec. 709 EXR, says so in the progress, and renders the frame again from that copy.
 
 Permissions:
@@ -260,7 +314,8 @@ Inside the shell, `host/web/panes/viewport.js` draws its frames with the native 
 - When the engine cannot start, the browser engine keeps drawing and the status bar says why, and that depth of field is not drawn while the rig has it on.
 - The `native` button in the viewport header and View > Native viewport switch between the two engines at runtime.
 - The check item is set through `lensed_view_mode`, and the GPU indicator in the top bar reads `native` or `WebGPU`.
-- A frame that fails on the native engine switches the viewport to the browser engine with a message, which says that depth of field is not drawn while the rig has it on.
+- A frame that fails on the native engine is drawn again with the whole scene sent anew. When the second frame in a row fails, the viewport switches to the browser engine with a message, which says that depth of field is not drawn while the rig has it on (`host/web/panes/nativeFailure.js`).
+- An error of the depth of field stage keeps the native engine on and the last frame shown, with "Depth of field was not drawn: <error>" in the status bar. The next change draws again, and the error is cleared when a frame is drawn.
 - While a frame sequence is open, the browser engine's playback cache draws the frames (Sequence playback in `docs/RENDERING.md`). The native engine has no playback cache.
 
 ### Idle trim
@@ -295,6 +350,7 @@ A thread of the shell releases the engine's GPU memory while no renderer call ru
 - Ghost culling (`ghosts.minEnergy`) reads `render.exposure` when the scene is packed. Once the exposure has rested for 250 ms, the page sends the rig again and the scene is packed at the new exposure.
 - Two frames may be in flight: the page requests the next frame once the frame before the last one has been painted, or 250 ms after it requested the last one.
 - The peak readout reads the frame back 400 ms after a frame is painted, and not while a frame is in flight.
+- A depth layers read that fails leaves the viewport without depth layers, as with none set. Its error starts with `viewport depth layers:` (`DEPTH_ERROR` in `app/src-tauri/src/native/viewport.rs`) and fails one frame: the page shows it as "Depth layers: <error>" in the status bar and as the "no depth" notes, draws the next frame natively, and asks for the layers again after a frame change. It does not count toward the frames that switch the viewport to the browser engine.
 
 ### Incremental packing
 
@@ -444,7 +500,7 @@ With 512 emitters (a grid of 32 columns half a degree apart):
 - `lensed_view_plate` takes float32 RGB in the working space with headers `lensed-width` and `lensed-height`.
 - `view` is `{exposure, layerGains: {primary, ghost, plate: {on, gain}}, isolate, width, height, draft, display}`.
 - The viewport keeps its scene apart from the Render dialog's. A Render dialog frame sets its own scene on the shared engine, and the viewport sets its scene again on its next frame from its packing cache.
-- `app.fileBusy()` tells automated checks whether a file command or the open of a dropped scene is running.
+- `app.fileBusy()` tells automated checks whether a file command or the open of a scene file read in the page is running.
 - `app.viewportEngine` (set by the viewport) gives automated checks the engine in use (`mode`), `setMode(name)`, `nativeView`, the `view` a native frame is drawn with, `idle()`, which resolves once no frame is pending, the full quality frame that follows a draft frame included, `readback()`, the sum and peak of the linear composite at exposure 0 from the engine drawing now, and `progress`, the frame progress state with the frame text, its tooltip, and the bar as shown.
 
 ### Tests
@@ -480,6 +536,29 @@ It prints the times of an exposure scrub, an emitter drag, and a layer toggle wi
 - The browser canvas is read inside the browser engine's submit, before the frame is presented.
 - The GPU accumulates ghost cells in no fixed order.
 
+## User folders
+
+The app writes to a project folder and resolves relative output paths against an output root (`Folders` in `app/src-tauri/src/lib.rs`).
+
+| Run | Project folder | Output root |
+|---|---|---|
+| Packaged app | `project` in the user files folder | the user files folder |
+| Development build, `serve.py`, web version | `project/` in the repository | the repository root |
+
+| Platform | User files folder | App local data folder |
+|---|---|---|
+| Windows | `%USERPROFILE%\Lensed` | `%LOCALAPPDATA%\com.lensed.app` |
+| Linux | `~/.local/share/com.lensed.app` | `~/.local/share/com.lensed.app` |
+| macOS | `~/Library/Application Support/com.lensed.app` | `~/Library/Application Support/com.lensed.app` |
+
+- The project folder holds uploaded files and imported video (`plates/`), the startup scene, the linear copies of refused plates, and the gallery previews of lenses in linked folders (`lens-thumbs/`).
+- The Render dialog's default output folder `out/` is under the output root.
+- A packaged app reads the gallery previews it carries and writes new ones to the project folder.
+- The shell passes both folders to the sidecar as `--project` and `--output-root`; a packaged app's sidecar writes its Python byte code to `pycache` in the app's local data folder (`PYTHONPYCACHEPREFIX`).
+- A packaged app reads nothing from a `project` folder inside its install folder, and does not move or delete one.
+- The Windows uninstaller's Delete the application data removes the app local data folder and leaves the user files folder.
+- The Windows installer closes a running app, removes `repo/host/py/python` of an earlier install and the run markers in the log folder, and then copies the new files (`app/src-tauri/installer.nsh`).
+
 ## Routes
 
 `docs/ENGINE.md` is the contract the native engine under `engine/` implements.
@@ -501,6 +580,7 @@ The routes of `engine/lensed-session/src/api` answer these in the shell process:
 | `POST /api/exr/emitters` | for those files, in luminance mode, with a Rec. 709 working space and the lens's own focal length |
 | `POST /api/exr/write` | for a framed layers body, and for raw channels without a `part/` name |
 | `POST /api/depth/sample` | for the depth layers and a plate's depth channel, read with `lensed_pack::plate`; the last read is kept while its files and options hold |
+| `POST /api/depth/reading` | always, read with `lensed_pack::plate`; a layer whose file does not read answers its error |
 
 Every other request goes to the sidecar:
 
@@ -540,7 +620,7 @@ Every other request goes to the sidecar:
 
 1. Finds a Python interpreter under the repository root: the packaged one in `host/py/python`, else the interpreter of `host/py/.venv`, else the platform's fallback command (Platforms).
 2. Sends the page `sidecar:status` with state `starting` and the reason, such as "Starting Python: USD stages are read with usd-core".
-3. Picks a free loopback port and spawns `<python> serve.py <port>` with the repository root as the working directory, stdout and stderr written to the log.
+3. Picks a free loopback port and spawns `<python> serve.py <port> --project <project folder> --output-root <output root>` (User folders) with the repository root as the working directory, stdout and stderr written to the log.
 4. Polls `http://127.0.0.1:<port>/api/health` and reads the sidecar's versions, channel presets, and color spaces from its answer.
 5. Sends `sidecar:status` with state `running`, forwards the request, and answers with the sidecar's answer.
 
@@ -553,7 +633,7 @@ Every other request goes to the sidecar:
 
 - Later requests go to the same process. A sidecar that ended is started again by the next request.
 - Every sidecar is started from one thread that lives as long as the app.
-- The shell ends the sidecar when the shell process ends any way: through a job object on Windows, and through `PR_SET_PDEATHSIG` on Linux.
+- The shell ends the sidecar when the shell process ends any way: through a job object on Windows, through `PR_SET_PDEATHSIG` on Linux, and through `serve.py --end-with <pid>` (a kqueue exit event) on macOS.
 - A start that fails sends `sidecar:status` with state `failed`, and that request and the later ones answer 503 with its message, without another start.
 - A copy of the app without an interpreter answers "Python is not installed with this copy of Lensed. USD stages, video files, OpenColorIO color spaces, and image formats other than EXR and PNG need it."
 - When the sidecar cannot start, the Rust routes answer a JPEG and an EXR with unnamed header attributes themselves.
@@ -590,7 +670,7 @@ python tools/stage_python.py
 - It copies the installation of the Python that runs it to `app/src-tauri/pyenv-stage/python`, without its site packages, scripts, headers, documentation, tests, and Tk.
 - On macOS that Python is the relocatable build `uv python install 3.12` installs, since the copy runs from inside the app bundle.
 - It installs the packages of `host/py/uv.lock`, without the dev group, into the copy with `uv export` and `uv pip install`, run from `PATH`.
-- `--pyav-wheel <wheel>` installs that PyAV wheel in place of the locked one. `tools/build_pyav_lgpl.py` builds it on Windows from pinned sources: a minimal LGPL FFmpeg 9.1 with dav1d, and PyAV's source release linked against it, with the FFmpeg libraries in the wheel's `av.libs/` and their source named in `FFmpeg-SOURCE.txt`.
+- `--pyav-wheel <wheel>` installs that PyAV wheel in place of the locked one. `tools/build_pyav_lgpl.py` builds it on Windows x64 and macOS arm64 from pinned sources: a minimal LGPL FFmpeg 9.1 with dav1d, and PyAV's source release linked against it, with the FFmpeg libraries in the wheel's `av.libs/` (`av/.dylibs/` on macOS) and their source named in `FFmpeg-SOURCE.txt`.
 - It removes the console scripts the install writes and each package's `direct_url.json`, with their lines in the packages' `RECORD` files.
 - It imports every sidecar package with the copy, isolated from the environment and writing no bytecode, and removes every `__pycache__` folder of the copy.
 - It writes `app/src-tauri/pyenv-stage/THIRD_PARTY_NOTICES.txt` with `tools/notices.py`: the license files of the app's Rust crates, of the staged Python and its packages, and of the libraries the PyAV wheel bundles, each named with its license and the texts of `tools/licenses/` it needs.
@@ -617,10 +697,12 @@ python tools/stage_python.py
 | `lensed_<app version>_aarch64.dmg`, macOS only | `lensed.app`, in a disk image `hdiutil` makes | `npm run build -- --bundles app` in `app/` |
 | `lensed-<v>-openfx-<platform>.zip` | `lensed.ofx.bundle/` | `plugins/ofx/test.ps1` or `test.sh` |
 | `lensed-<v>-nuke-<platform>.zip`, Windows only | `lensed/`: the Nuke panel files of `plugins/nuke/` and `lensed.ofx.bundle/` | the same |
+| `lensed-<v>-aftereffects-<platform>.zip`, Windows only | `lensed/`: `lensed.aex` and `Resources/`, without gallery previews | `plugins/ae/build.ps1` |
 | `lensed-<v>-cli-<platform>.zip` | `lensed/`: `lensed.exe` or `lensed`, `kernels/`, and `lenses/` without gallery previews | `cargo build --release -p lensed-cli` |
 | `SHA256SUMS-<platform>.txt` | the SHA-256 of each file, as `sha256sum -c` reads it | |
 
 - `<platform>` is `windows-x64`, `linux-x64`, or `macos-arm64`.
+- On Linux the plugin binary `lensed.ofx` and the command line `lensed` are stripped (`strip --strip-unneeded`) as they are packaged.
 - `tools/package.py` refuses a working copy whose lens folder is not the public source set, and a build output whose lens folder holds a file the checkout's own `lenses/` does not. `--allow-private` packages anyway, for a build that is not released.
 - `tools/package.py` refuses an installer or disk image whose staged Python carries an FFmpeg build with GPL components (for example `--enable-libx264`) unless `--gpl-ffmpeg` is passed, and refuses one with nonfree components, with no readable configuration, whose libraries need a license text `tools/licenses/` lacks, that carries a library or an enabled external library `tools/notices.py` does not name, or whose PyAV wheel carries no `FFmpeg-SOURCE.txt` naming the FFmpeg source and configure line; `--allow-private` lifts only these last three.
 - `python tools/check_release_files.py <out dir>` reads the files written and checks the lens paths in each: the zips directly, the installer with 7-Zip where it is present, the disk image mounted with `hdiutil`, else through the app's resource folder. It reads the FFmpeg libraries the installer or disk image carries the same ways and fails one whose build carries GPL components unless `--gpl-ffmpeg` is passed, or nonfree components.
@@ -635,10 +717,9 @@ python tools/stage_python.py
 - Remote debugging is on in a debug build, and in a release build only when the `LENSED_REMOTE_DEBUG` environment variable is set. The variable may name the port.
 - Remote debugging is the DevTools Protocol of WebView2 on Windows and the WebKit inspector protocol on Linux. On macOS the page is inspected from Safari.
 - On Linux the sidecar's environment interpreter is a symbolic link to the base interpreter of the machine that made the environment.
-- The macOS app and its disk image build; the app has not been run.
+- The macOS app is checked on Apple silicon, run from its disk image: the native viewport, and the sidecar's USD, video, and EXR routes.
 - The macOS app is signed ad hoc and not notarized, so Gatekeeper refuses its first launch until it is allowed in System Settings, Privacy and Security.
 - A Developer ID signature and notarization of the macOS app also need the Python libraries in its resources signed.
-- The sidecar writes gallery previews and dropped plates under its `repo` folder, which macOS makes read only for an app it runs from a translocated path.
 - The packaged Python is built for the architecture of the packaging machine. Another Windows machine needs its own Visual C++ runtime for the native wheels (NumPy, SciPy, OpenImageIO, usd-core, PyAV, OpenColorIO) and, if it lacks WebView2, the Evergreen runtime installer alongside the NSIS installer.
 - The installer is unsigned. An unsigned NSIS installer shows an unverified publisher warning.
 - The development profile builds every dependency at `opt-level` 3 and the app crate at 1.

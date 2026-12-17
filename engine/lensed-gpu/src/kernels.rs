@@ -1,5 +1,5 @@
 // The WGSL kernels, read at run time from the repository's kernels/ folder so the browser and the native engine run one source.
-// The folder is the one given in EngineOptions, else the LENSED_KERNELS environment variable, else a kernels/ folder holding trace.wgsl beside the running executable, else the first such folder found from the working directory upward, else the one next to this crate in the repository.
+// The folder is the one given in EngineOptions, else the LENSED_KERNELS environment variable, else a kernels/ folder holding trace.wgsl beside the running executable, else the first such folder found from the working directory upward, else the first found from the executable's folder upward, else, in a debug build, the one next to this crate in the repository.
 
 use crate::Error;
 use std::collections::HashMap;
@@ -87,17 +87,43 @@ pub fn default_dir() -> Option<PathBuf> {
             return Some(k);
         }
     }
-    if let Ok(mut d) = std::env::current_dir() {
-        loop {
-            let k = d.join("kernels");
-            if k.join("trace.wgsl").is_file() {
-                return Some(k);
-            }
-            if !d.pop() {
-                break;
-            }
+    if let Some(k) = std::env::current_dir().ok().and_then(|d| kernels_above(&d)) {
+        return Some(k);
+    }
+    if let Some(k) = std::env::current_exe().ok().and_then(|e| e.parent().and_then(kernels_above)) {
+        return Some(k);
+    }
+    // A release build carries no path of the machine it was built on.
+    #[cfg(debug_assertions)]
+    {
+        let k = Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..").join("kernels");
+        if k.join("trace.wgsl").is_file() {
+            return Some(k);
         }
     }
-    let k = Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..").join("kernels");
-    k.join("trace.wgsl").is_file().then_some(k)
+    None
+}
+
+// The first kernels/ folder holding trace.wgsl in `start` or a folder above it.
+fn kernels_above(start: &Path) -> Option<PathBuf> {
+    start.ancestors().map(|d| d.join("kernels")).find(|k| k.join("trace.wgsl").is_file())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::kernels_above;
+
+    #[test]
+    fn kernels_are_found_from_a_folder_below_the_repository() {
+        let dir = std::env::temp_dir().join(format!("lensed-kernels-above-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let exe_dir = dir.join("repo/engine/target/release");
+        std::fs::create_dir_all(&exe_dir).unwrap();
+        std::fs::create_dir_all(dir.join("repo/kernels")).unwrap();
+        assert_eq!(kernels_above(&exe_dir), None);
+        std::fs::write(dir.join("repo/kernels/trace.wgsl"), "").unwrap();
+        assert_eq!(kernels_above(&exe_dir), Some(dir.join("repo/kernels")));
+        assert_eq!(kernels_above(&dir), None);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 }

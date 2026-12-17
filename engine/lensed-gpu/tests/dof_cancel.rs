@@ -2,6 +2,7 @@
 // The plate is 480 by 270 pixels at luminance 8, every pixel over exactThreshold, and exactBlurPx is 0, so a full mode frame traces every pixel one by one for many seconds.
 // While it runs, another thread reads the exact step's finished chunks rising, then records a change; the render returns the CANCELED error within CANCEL_BOUND.
 // A host's own cancel check (with_cancel_check) stops a frame the same way.
+// A frame canceled during its setup stops before its kernel reaches are traced, and a frame whose blur fits no transform fails before them.
 // Runs on the first backend with an adapter.
 
 use std::path::PathBuf;
@@ -120,4 +121,32 @@ fn a_change_cancels_a_full_frame_and_the_next_frame_is_right() {
     assert!(t.elapsed() < CANCEL_BOUND);
     let again = r.render(&gpu, &section("draft"), &plate, [W, H]).expect("draft after the check");
     same(&again, &cold, "the draft frame after the check against the cold draft frame");
+}
+
+#[test]
+fn the_setup_stops_for_a_cancel_and_before_tracing_a_blur_that_fits_no_transform() {
+    let backend = lensed_gpu::gpu::available_backends().expect("backends").into_iter().next().expect("an adapter");
+    let gpu = Gpu::on_backends(&DeviceOptions::default(), Some(backend)).expect("gpu");
+    let g = DofGeometry { out: [W, H], plate: [W, H], overscan: 0.0 };
+    let mut raw = rig("draft");
+    raw.depth_of_field.band_px = 4.0;
+    let section = dof_frame(&raw, &dof_shot(&raw).unwrap(), &g).expect("section");
+
+    // The reaches of a canceled setup are not kept, so a frame canceled in its setup holds none.
+    let mut r = renderer(&gpu);
+    let stopped = with_cancel_check(&|| true, || r.render(&gpu, &section, &plate(), [W, H]));
+    assert_eq!(stopped.expect_err("canceled in the setup").to_string(), CANCELED);
+    assert_eq!(r.reach_counts(), [0, 0], "the setup went on after the cancel");
+
+    // Half the plate 1 mm from the camera: its blur is wider than any transform holds at the smallest conv scale.
+    // The cancel check would stop the first reach traced, so the margin's error shows that none was.
+    let mut near = plate();
+    near.id = 2;
+    for (i, q) in near.inv_z.iter_mut().enumerate() {
+        if i % W as usize >= W as usize / 2 {
+            *q = 1000.0;
+        }
+    }
+    let wide = with_cancel_check(&|| true, || r.render(&gpu, &section, &near, [W, H])).expect_err("the blur fits no transform").to_string();
+    assert!(wide.starts_with("depthOfField: ") && wide.contains("does not fit a transform"), "{wide}");
 }

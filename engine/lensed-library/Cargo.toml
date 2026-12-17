@@ -1,6 +1,6 @@
 [package]
 name = "lensed-library"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Lens library of Lensed: the built in, studio, and user lens folders, lens references, lens packs, and their install, verify, and remove."
 license = "Apache-2.0"

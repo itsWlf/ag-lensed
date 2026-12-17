@@ -424,14 +424,23 @@ function figureRig(base) {
   return rig;
 }
 
-// Rig whose air to glass surfaces (one side air, the other glass, the stop excluded) carry the presets of STACK_PRESETS in turn.
+// A measured reflectance table for the coating check: a broadband curve with a rise to the blue and the red, its ends held outside 400 to 700 nm.
+const TABLE_COATING = { type: 'table', wavelengthsNm: [400, 450, 500, 550, 600, 650, 700], reflectance: [0.025, 0.006, 0.003, 0.002, 0.003, 0.008, 0.03], source: 'parity check' };
+
+// Rig whose first air to glass surface (one side air, the other glass, the stop excluded) and every cemented surface (glass on both sides) carry TABLE_COATING, and whose other air to glass surfaces carry the presets of STACK_PRESETS in turn.
 function stackRig(base) {
   const rig = structuredClone(base);
   const surfaces = rig.lens.surfaces;
   let p = 0;
+  let table = false;
   surfaces.forEach((s, k) => {
     const before = k === 0 ? 'air' : surfaces[k - 1].glass;
-    if (s.type !== 'stop' && isAir(before) !== isAir(s.glass)) s.coating = { type: 'preset', name: STACK_PRESETS[p++ % STACK_PRESETS.length] };
+    if (s.type === 'stop') return;
+    if (!isAir(before) && !isAir(s.glass)) s.coating = structuredClone(TABLE_COATING);
+    else if (isAir(before) !== isAir(s.glass) && !table) {
+      s.coating = structuredClone(TABLE_COATING);
+      table = true;
+    } else if (isAir(before) !== isAir(s.glass)) s.coating = { type: 'preset', name: STACK_PRESETS[p++ % STACK_PRESETS.length] };
   });
   rig.name = `${base.name || 'unnamed'} with multilayer coatings`;
   if (rig.ghosts) rig.ghosts.overrides = {};
@@ -464,14 +473,14 @@ fn parityCoating(@builtin(global_invocation_id) gid: vec3u) {
 }
 `;
 
-// Evaluates fresnelR of trace.wgsl for every stack coated surface of a rig and compares it with fresnel of core/trace.js at the same float32 inputs.
+// Evaluates fresnelR of trace.wgsl for every stack or table coated surface of a rig and compares it with fresnel of core/trace.js at the same float32 inputs.
 async function coatingCheck(device, traceSource, rawRig) {
   const rig = normalizeRig(rawRig);
   const lens = rig.lens;
   const lambdas = wavelengthSamples(WAVELENGTHS);
   const cases = [];
   lens.surfaces.forEach((s, k) => {
-    if (s.coating.type !== 'stack') return;
+    if (s.coating.type !== 'stack' && s.coating.type !== 'table') return;
     lambdas.forEach((lambda, w) => {
       const n = mediumIndices(lens, lambda);
       for (const forward of [true, false]) {
@@ -545,7 +554,7 @@ async function coatingCheck(device, traceSource, rawRig) {
     }
     if (c.want > 1e-4) maxRel = Math.max(maxRel, d / c.want);
   });
-  const presets = [...new Set(lens.surfaces.filter((s) => s.coating.type === 'stack').map((s) => s.coating.preset))];
+  const presets = [...new Set(lens.surfaces.filter((s) => s.coating.type === 'stack' || s.coating.type === 'table').map((s) => (s.coating.type === 'table' ? 'table' : s.coating.preset)))];
   print(`coating check: ${cases.length} cases on ${presets.join(', ')}, max reflectance error ${maxAbs.toExponential(3)} absolute, ${maxRel.toExponential(3)} relative where R > 1e-4`);
   if (worst) print(`coating check: worst at surface ${worst.k}, ${worst.a} deg, ${worst.lambda} nm, ${worst.forward ? 'forward' : 'backward'}, R ${worst.want.toExponential(4)}`);
   print('');

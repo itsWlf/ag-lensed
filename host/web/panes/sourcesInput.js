@@ -4,7 +4,7 @@ import { h, iconButton, fmt, prefs, setOptions, select } from '../ui/dom.js';
 import { scrub } from '../ui/scrub.js';
 import { group, props } from '../ui/layout.js';
 import { SOURCE_MODES } from '../../../core/rig.js';
-import { pickFile, extension, cleanPath } from '../io/files.js';
+import { pickFiles, pickPath, extension, cleanPath } from '../io/files.js';
 import { decodeBitmap, decodeHdrFile, blobToCanvas } from '../io/image.js';
 import { sidecar } from '../io/sidecar.js';
 import { transport } from '../io/transport.js';
@@ -22,6 +22,8 @@ export const SIDECAR_IMAGE_TYPES = ['tif', 'tiff', 'dpx', 'webp', 'bmp', 'tga', 
 const UPLOADED_IMAGE_TYPES = [...EXR_TYPES, ...SIDECAR_IMAGE_TYPES];
 export const USD_TYPES = ['usd', 'usda', 'usdc', 'usdz'];
 export const VIDEO_TYPES = ['mp4', 'mov', 'mxf', 'mkv', 'webm'];
+// Every type the Open button opens.
+export const OPEN_TYPES = [...EXR_TYPES, ...BROWSER_TYPES, ...SIDECAR_IMAGE_TYPES, ...VIDEO_TYPES, ...USD_TYPES];
 const AUTO = '';
 
 // Builds channel triplet options from EXR channel names: groups sharing a part and layer with x y z or r g b components.
@@ -309,14 +311,28 @@ export function installInput(pane, app) {
     return true;
   }
 
+  // Opens a file the user chooses: by its path from the shell's dialog, or as a File from the browser's picker.
+  // The web view of macOS converts an EXR chosen in its picker to a PNG, so the shell does not use the picker.
   async function openPicked() {
     if (refuseInHost('')) return;
-    const file = await pickFile('.png,.jpg,.jpeg,.hdr,.pic,.exr,.tif,.tiff,.dpx,.webp,.bmp,.tga,.gif,.usd,.usda,.usdc,.usdz,.mp4,.mov,.mxf,.mkv,.webm,image/png,image/jpeg');
-    if (file) await openFile(file);
+    if (transport.kind === 'native') {
+      try {
+        app.status('Waiting for the file dialog');
+        const path = await pickPath('Images, video, and USD', OPEN_TYPES);
+        if (!path) app.status('No file chosen');
+        else if (USD_TYPES.includes(extension(path))) await chooseUsd(path);
+        else await loadSource(path);
+      } catch (err) {
+        app.status(err?.message || String(err), true);
+      }
+      return;
+    }
+    const files = await pickFiles('.png,.jpg,.jpeg,.hdr,.pic,.exr,.tif,.tiff,.dpx,.webp,.bmp,.tga,.gif,.usd,.usda,.usdc,.usdz,.mp4,.mov,.mxf,.mkv,.webm,image/png,image/jpeg');
+    if (files.length) await openFiles(files);
   }
 
-  // Opens dropped files: EXR and the other images of SIDECAR_IMAGE_TYPES, USD, and video files are uploaded to the sidecar and opened from there, numbered browser images form a sequence, and a single image opens as a plate.
-  // A USD stage dropped with EXR frames opens over them.
+  // Opens chosen files: EXR and the other images of SIDECAR_IMAGE_TYPES, USD, and video files are uploaded to the sidecar and opened from there, numbered browser images form a sequence, and a single image opens as a plate.
+  // A USD stage chosen with EXR frames opens over them.
   async function openFiles(files) {
     if (refuseInHost(files[0]?.name || '')) return;
     const exrs = files.filter((f) => UPLOADED_IMAGE_TYPES.includes(extension(f.name)));
@@ -325,7 +341,7 @@ export function installInput(pane, app) {
     const images = files.filter((f) => BROWSER_TYPES.includes(extension(f.name)));
     if (exrs.length) {
       await uploadExrs(exrs);
-      // A stage dropped with the frames opens over them.
+      // A stage chosen with the frames opens over them.
       if (usds.length) await uploadUsd(usds[0]);
       return;
     }
@@ -342,7 +358,7 @@ export function installInput(pane, app) {
     if (sequences.length) {
       pane.openBrowserSequence(sequences[0]);
       const ignored = images.length - sequences[0].frames.length;
-      if (ignored) note(`Opened the sequence ${sequences[0].name}; ${ignored} other dropped files were not opened.`);
+      if (ignored) note(`Opened the sequence ${sequences[0].name}; ${ignored} other files were not opened.`);
       return;
     }
     await openFile(singles[singles.length - 1]);
@@ -382,7 +398,7 @@ export function installInput(pane, app) {
     return false;
   }
 
-  // Uploads dropped EXR files, or images of SIDECAR_IMAGE_TYPES, to the sidecar's plates folder and opens the first; several numbered frames open as a sequence.
+  // Uploads EXR files, or images of SIDECAR_IMAGE_TYPES, to the sidecar's plates folder and opens the first; several numbered frames open as a sequence.
   async function uploadExrs(files) {
     if (!requireSidecar(extension(files[0].name).toUpperCase())) return;
     const sorted = [...files].sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
@@ -422,6 +438,18 @@ export function installInput(pane, app) {
   async function loadSource(path) {
     if (!path) return;
     await openExr(path);
+  }
+
+  // Puts a USD stage in the USD row and reads it when Sources reads a stage.
+  async function chooseUsd(path) {
+    usdPath.value = path;
+    usdRow.classList.remove('hidden');
+    if (readsStage()) {
+      await extractUsd();
+      return;
+    }
+    app.status(`Chose ${path}`);
+    note(`Set Sources to 3D or Plate + 3D to read ${path}.`);
   }
 
   // Opens the server's file dialog: kind "source" for the source row (images and videos), "usd" for the USD row.

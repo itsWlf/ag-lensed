@@ -22,7 +22,7 @@ import { createLibrary, requiredTypes } from './panes/library.js';
 import { keepSwitches, firstLook } from './switches.js';
 import { FIRST_LOOK } from '../../core/switches.js';
 import { splitter, collapsible } from './ui/layout.js';
-import { pickFile, downloadText, installDropZone, extension, stem, lensFileAccept } from './io/files.js';
+import { pickFile, downloadText, extension, stem, lensFileAccept } from './io/files.js';
 import { onAction, closeWindow, isNative, saveDialog, openDialog, writeFile, setDocumentState, askUnsaved, onCloseRequested } from './io/native.js';
 import {
   SCENE_EXTENSION, PRESET_EXTENSION, withFileTable, resolveFiles, splitInputs, mergeHeld, lensPreset, isLensPreset, applyLensPreset, fileStem, baseName,
@@ -33,6 +33,7 @@ import { h, prefs, icon, ICONS } from './ui/dom.js';
 import { createStatus } from './ui/status.js';
 import { installExportMenu } from './export/menu.js';
 import { installWebNote, webVersionGaps } from './webNote.js';
+import { installReport, noteStatus } from './report.js';
 import { applyDocs } from './docs/index.js';
 import { openDocs, docsOpen } from './docs/view.js';
 
@@ -52,6 +53,7 @@ const status = createStatus((message, isError) => {
   el.textContent = message;
   el.classList.toggle('error', isError);
   el.title = message;
+  noteStatus(message, isError);
 });
 
 export const app = {
@@ -71,6 +73,8 @@ export const app = {
   plate: null,
   // The layered plate of the depth of field stage as a scene's inputs.depth (docs/SCENE.md), or null: up to three EXR layers by path, nearest first (panes/sourcesDepth.js).
   depth: null,
+  // The error of the native viewport's last depth layers read, or null (setDepthError).
+  depthError: null,
   // The loaded frame sequence, or null: {kind: 'browser' or 'exr', name, frames (ascending frame numbers), files (browser: Map frame to File), pattern (exr)}.
   sequence: null,
   // The current frame number of the sequence, one of sequence.frames, or null.
@@ -193,6 +197,13 @@ export const app = {
   setDepth(spec) {
     app.depth = spec || null;
     notify('depth');
+  },
+
+  // Sets the error of the native viewport's last depth layers read, null when it read (panes/viewport.js); the depth notes show it.
+  setDepthError(message) {
+    if ((message || null) === app.depthError) return;
+    app.depthError = message || null;
+    notify('depthRead');
   },
 
   // Sets the frame sequence and moves to frame `at`, or to its first frame; null clears it.
@@ -446,7 +457,7 @@ function loadRigText(name, text, file = null) {
     return;
   }
   if (json?.kind === 'scene') {
-    openDroppedScene(name, json);
+    openSceneText(name, json);
     return;
   }
   if (isLensPreset(json)) {
@@ -700,7 +711,7 @@ let sourcesPane = null;
 // Scene files and lens presets (docs/SCENE.md, Scene files and Lens presets; docs/APP.md, Scene files).
 // The desktop app reads and writes them through the shell's dialogs and commands (io/native.js); a browser opens them with a file input and saves them as downloads.
 
-// The open scene file: its path (null for a scene that is untitled, or that a browser or a drop opened without one), its file name, and the state key it was opened or saved at (stateKey), null until the session has started.
+// The open scene file: its path (null for a scene that is untitled, or that a browser opened without one), its file name, and the state key it was opened or saved at (stateKey), null until the session has started.
 const docFile = { path: null, name: null, savedKey: null };
 // The lens preset file the lens was opened from or saved to, {path, name}, which Save Lens writes again; loading another lens clears it.
 let presetFile = null;
@@ -859,7 +870,7 @@ async function newScene() {
 }
 
 // Opens a scene document read from a file: asks about unsaved changes, finds its footage from the file table (the path from the scene file's folder first, then the absolute path), opens what is there, and lists what is not.
-// path is the scene file's path, or null when the page has none (a browser's file input, a drop); name is its file name.
+// path is the scene file's path, or null when the page has none (a browser's file input); name is its file name.
 async function openSceneFile(name, path, json) {
   try {
     normalizeScene(json);
@@ -892,9 +903,9 @@ async function openSceneFile(name, path, json) {
   return true;
 }
 
-// Opens a dropped scene once the file command or open before it has ended, as one file command, so an open that ends later does not replace the newer scene's file or footage.
+// Opens a scene file read in the page once the file command or open before it has ended, as one file command, so an open that ends later does not replace the newer scene's file or footage.
 let dropQueue = Promise.resolve();
-function openDroppedScene(name, json) {
+function openSceneText(name, json) {
   dropQueue = dropQueue.then(async () => {
     while (busy) await new Promise((resolve) => setTimeout(resolve, 20));
     busy = true;
@@ -1228,7 +1239,7 @@ function boot() {
   const buttons = { 'new-scene': 'cmd-new', open: 'cmd-open', save: 'cmd-save', 'save-as': 'cmd-save-as', 'open-lens': 'cmd-open-lens', 'save-lens': 'cmd-save-lens', 'save-lens-as': 'cmd-save-lens-as' };
   for (const [name, id] of Object.entries(buttons)) document.getElementById(id)?.addEventListener('click', () => commands[name]());
   app.commands = commands;
-  // Whether a file command or a dropped scene's open is running, for automated checks.
+  // Whether a file command or the open of a scene file read in the page is running, for automated checks.
   app.fileBusy = () => busy;
   installExportMenu(document.getElementById('cmd-render'), app);
   document.getElementById('cmd-undo').addEventListener('click', undo);
@@ -1247,6 +1258,8 @@ function boot() {
   // The shell's File menu (app/src-tauri/src/lib.rs build_menu) drives the same commands as the top bar buttons.
   for (const name of Object.keys(commands)) onAction(name, () => commands[name]());
   onAction('render', () => document.getElementById('cmd-render').click());
+  // The Help menu's Report a problem and Copy diagnostics, and the notice after a run that ended unexpectedly (docs/APP.md, Problem reports).
+  installReport(app, status);
   // The shell asks before the window closes or the app quits with unsaved changes (app/src-tauri/src/files.rs); the page answers by closing it or not.
   onCloseRequested(async () => {
     if (closing) return;
@@ -1321,7 +1334,6 @@ function boot() {
     else app.stepFrame(delta);
   });
 
-  installDropZone(document.body, openFiles);
   app.on((kinds) => {
     if (kinds.has('rig') || kinds.has('emitters') || kinds.has('frame')) updateChrome();
     if (kinds.has('scene') || kinds.has('plate') || kinds.has('depth') || kinds.has('frame')) documentChanged();
@@ -1333,6 +1345,8 @@ function boot() {
   // The link opens once the sidecar probe has answered, since its plate is read through the sidecar; without a link the project's startup scene opens.
   // The state once the link or the startup scene has opened is the saved state of the untitled scene.
   initLensLibrary().finally(() => openLink().then(openStartupScene).finally(() => settle().then(markSaved)));
+  // Opens File objects for automated checks (tools/uicheck.mjs), as the app opens a chosen file.
+  app.openFiles = openFiles;
   // The app object on the page, for automation and debugging: the host link tests (plugins/nuke/tests) read and change the app through it.
   window.lensed = app;
   status('Ready');
@@ -1372,7 +1386,10 @@ async function openStartupScene() {
 async function openStartLens() {
   const rig = await readStartLens();
   if (!rig) return;
-  app.replaceDoc(startDoc(rig));
+  const doc = startDoc(rig);
+  // A plate opened before the start lens was read keeps its frame.
+  keepPlateFrame(doc);
+  app.replaceDoc(doc);
   undoStack.length = 0;
   redoStack.length = 0;
   notify('rig');

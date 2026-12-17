@@ -11,8 +11,9 @@ use lensed_core::scene_lights::{emitters_from_scene_lights, SceneLights};
 use lensed_core::sources::{from_entrance_pupil, merge_scene_sources};
 use lensed_core::track::{backward_extras, rotate, track_emitters, TrackState, TrackedEmitter};
 use lensed_core::{emitters_from_luminance, Emitter, ImageView, Rig, WorkingSpace};
+use lensed_gpu::gpu::{allowed_backends, parse_backends};
 use lensed_gpu::registry::{self, Role};
-use lensed_gpu::{ghost_layer_name, DisplayFrame, Engine, EngineOptions, Image, LayerRequest, LayerSet, PackedScene, PerGhost, Stats, View};
+use lensed_gpu::{ghost_layer_name, DisplayFrame, Engine, EngineOptions, Gains, Image, LayerRequest, LayerSet, PackedScene, PerGhost, Stats, View};
 use lensed_pack::draft::{drafted, DraftSettings};
 use lensed_pack::plate::{read_plate, PlateOptions};
 use lensed_pack::{pack_incremental, PackCache, PlateImage, SceneInput};
@@ -22,6 +23,71 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 
 pub type Result<T> = std::result::Result<T, String>;
+
+// The backends tried in turn when neither LENSED_BACKEND nor WGPU_BACKEND is set: Vulkan (Metal on macOS) alone, and DirectX 12 where no adapter has it.
+// A wgpu instance starts every backend it is made with, not only the one it draws on, and each starts in the host's process.
+// DirectX 12 shares one device per adapter with the host: in After Effects, starting it beside the host's own interface crashed the host.
+// OpenGL opens a hidden window and a context, and leaves the calling thread with no current context, which a plugin host may be using.
+const DEFAULT_BACKENDS: &[&str] = if cfg!(windows) { &["vulkan", "dx12"] } else { &["vulkan,metal"] };
+
+// The start of the error of lensed_gpu::gpu::Gpu::create when no adapter has one of the backends.
+const NO_ADAPTER: &str = "no GPU adapter";
+
+// What `open` gives for the first of `lists` a GPU adapter has, or the error of the last one.
+// Any other error ends the search, since the adapter is there.
+fn on_first_backend<T>(lists: &[&str], mut open: impl FnMut(&str) -> Result<T>) -> Result<T> {
+    let mut last = Err(format!("{NO_ADAPTER}: no backend named"));
+    for list in lists {
+        last = open(list);
+        if !matches!(&last, Err(e) if e.contains(NO_ADAPTER)) {
+            return last;
+        }
+    }
+    last
+}
+
+// An engine on the backends LENSED_BACKEND or WGPU_BACKEND names, and on the first of DEFAULT_BACKENDS the machine has when neither is set.
+fn new_engine(options: EngineOptions) -> Result<Engine> {
+    let allowed = allowed_backends().map_err(|e| e.to_string())?;
+    if !allowed.is_all() {
+        return Engine::on_backends(options, Some(allowed)).map_err(|e| e.to_string());
+    }
+    on_first_backend(DEFAULT_BACKENDS, |list| {
+        let backends = parse_backends(list).map_err(|e| e.to_string())?;
+        Engine::on_backends(options.clone(), Some(backends)).map_err(|e| e.to_string())
+    })
+}
+
+#[cfg(test)]
+mod backend_tests {
+    use super::*;
+
+    #[test]
+    fn the_second_backend_opens_only_without_an_adapter_for_the_first() {
+        let run = |answers: &[Result<u32>]| {
+            let mut tried = Vec::new();
+            let got = on_first_backend(&["vulkan", "dx12"], |list| {
+                tried.push(list.to_string());
+                answers[tried.len() - 1].clone()
+            });
+            (got, tried)
+        };
+        let none = || Err("no GPU adapter on Backends(VULKAN): not found".to_string());
+        assert_eq!(run(&[Ok(1)]), (Ok(1), vec!["vulkan".into()]));
+        assert_eq!(run(&[none(), Ok(2)]), (Ok(2), vec!["vulkan".into(), "dx12".into()]));
+        let failed = Err("GPU device request failed: out of memory".to_string());
+        assert_eq!(run(std::slice::from_ref(&failed)), (failed, vec!["vulkan".into()]));
+        assert_eq!(run(&[none(), none()]).1.len(), 2);
+    }
+
+    #[test]
+    fn every_default_names_backends_and_none_opens_opengl() {
+        let gl = parse_backends("gl").unwrap();
+        for list in DEFAULT_BACKENDS {
+            assert!(!parse_backends(list).unwrap().intersects(gl));
+        }
+    }
+}
 
 // The tracker's state after one frame, and the key of the plate it was tracked on.
 struct TrackedFrame {
@@ -89,8 +155,20 @@ impl ViewSettings {
         self.gains.get(name).copied().unwrap_or(1.0)
     }
 
-    // The engine's request for the layers asked for: a registry layer by its request key, and the composite by the request keys of every layer it sums with a nonzero gain.
-    fn request(&self) -> LayerRequest {
+    // The engine's request for the layers asked for at `exposure` stops: a registry layer by its request key, and the composite by the request keys of every layer it sums with a nonzero gain.
+    fn request(&self, exposure: f64) -> LayerRequest {
+        let mut request = self.request_layers();
+        request.response_gains = Some(self.response_gains(exposure));
+        request
+    }
+
+    // The gains of the sensor response sum at `exposure` stops: the plate at its gain, and the primary, ghost, and pattern layers at 2^exposure, as the composite adds them.
+    fn response_gains(&self, exposure: f64) -> Gains {
+        let e = 2f64.powf(exposure) as f32;
+        Gains { plate: self.gain("plate"), primary: e, ghost: e }
+    }
+
+    fn request_layers(&self) -> LayerRequest {
         let Some(names) = &self.layers else { return LayerRequest::all() };
         let mut keys: Vec<String> = Vec::new();
         let mut add = |key: &str| {
@@ -773,7 +851,7 @@ impl Session {
             slot.epoch = next_epoch();
         }
         if slot.engine.is_none() {
-            let engine = Engine::new(slot.options.clone()).map_err(|e| e.to_string())?;
+            let engine = new_engine(slot.options.clone())?;
             let s = engine.stats();
             slot.info = format!("{} ({}, {})", s.adapter, s.backend, s.layer_format);
             slot.engine = Some(engine);
@@ -1679,7 +1757,7 @@ impl Session {
             Ok((scene.relensed(), scene.render.exposure))
         })?;
         let exposure = view.exposure.unwrap_or(scene_exposure);
-        let mut request = view.request();
+        let mut request = view.request(exposure);
         request.per_ghost = if view.per_ghost { PerGhost::All } else { PerGhost::None };
         let span = profile::span("render.readLayers");
         let release_readback = self.memory.release_readback;
@@ -2147,5 +2225,60 @@ mod tests {
         let names = registry_layers();
         assert!(names.contains(&"primary") && names.contains(&"dust") && names.contains(&"grain"));
         assert!(!names.contains(&"ghost"));
+    }
+
+    #[test]
+    fn the_request_carries_the_response_gains_of_the_exposure() {
+        let mut view = ViewSettings::default();
+        for exposure in [-4.0, -1.5, 0.0, 2.0, 4.0] {
+            let g = view.request(exposure).response_gains.expect("response gains");
+            let e = 2f64.powf(exposure) as f32;
+            assert_eq!((g.plate, g.primary, g.ghost), (1.0, e, e), "exposure {exposure}");
+        }
+        view.gains.insert("plate".into(), 0.0);
+        view.layers = Some(vec![COMPOSITE.into()]);
+        let g = view.request(-2.0).response_gains.expect("response gains");
+        assert_eq!((g.plate, g.primary, g.ghost), (0.0, 0.25, 0.25));
+    }
+
+    // A sensor response that clips at a full well of `well`, applied to the sum of the plate, primary, and ghost layers at `g` as kernels/response.wgsl sums them, returned as its difference layer.
+    fn clipped_response(plate: &[f32], primary: &[f32], ghosts: &[f32], g: Gains, well: f32) -> Vec<f32> {
+        (0..plate.len())
+            .map(|i| {
+                let sum = g.plate * plate[i] + g.primary * primary[i] + g.ghost * ghosts[i];
+                sum.min(well) - sum
+            })
+            .collect()
+    }
+
+    #[test]
+    fn the_composite_is_the_response_of_its_own_sum_at_every_exposure() {
+        let n = 30 * ROW;
+        let ramp = |k: f32| (0..n).map(|i| (i as f32 * k).fract() * 40.0).collect::<Vec<f32>>();
+        let (plate, primary, ghosts) = (ramp(0.013), ramp(0.031), ramp(0.007));
+        let image = |name: &str, data: &[f32]| LayerImage { name: name.into(), data: data.to_vec(), empty: false };
+        let identity = [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0];
+        let well = 30.0;
+        let view = ViewSettings::default();
+        for exposure in [-4.0, -2.0, 0.0, 2.0, 4.0] {
+            let g = view.request(exposure).response_gains.expect("response gains");
+            let layers = [
+                image("primary", &primary),
+                image("ghosts", &ghosts),
+                image("plate", &plate),
+                image("response", &clipped_response(&plate, &primary, &ghosts, g, well)),
+            ];
+            let out = composite(&layers, &view, exposure, false, identity, n, ROW);
+            let e = 2f64.powf(exposure) as f32;
+            for (i, v) in out.iter().enumerate() {
+                let recorded = (plate[i] + e * (primary[i] + ghosts[i])).min(well);
+                assert!((v - recorded).abs() <= 1e-5 * well.max(recorded), "exposure {exposure}, value {i}: {v} against {recorded}");
+                assert!(*v >= 0.0, "exposure {exposure}, value {i}: {v}");
+            }
+        }
+        // The response of the unit sum added to a composite at -4 stops takes away more light than the composite holds.
+        let unit = clipped_response(&plate, &primary, &ghosts, Gains::UNIT, well);
+        let layers = [image("primary", &primary), image("ghosts", &ghosts), image("plate", &plate), image("response", &unit)];
+        assert!(composite(&layers, &view, -4.0, false, identity, n, ROW).iter().any(|v| *v < 0.0));
     }
 }

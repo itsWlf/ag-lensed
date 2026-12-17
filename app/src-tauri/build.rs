@@ -56,6 +56,10 @@ fn main() {
         "lensed_close_window",
         "lensed_confirm",
         "lensed_show_packs_folder",
+        "lensed_diagnostics",
+        "lensed_open_issue",
+        "lensed_copy_text",
+        "lensed_last_run",
     ]);
     tauri_build::try_build(tauri_build::Attributes::new().app_manifest(commands)).expect("tauri build step failed");
 }

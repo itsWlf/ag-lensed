@@ -7,7 +7,7 @@ API:
 
 - GET /api/health: Python and library versions, and whether the sidecar imported.
 - GET /api/lenses?thumbs=v: files under lenses/, each with its title, meta (a stub built from the header comments for pbrt files), and `hash`, the first 16 hex digits of the SHA-1 of its bytes; with `thumbs`, also `thumb`, whether a gallery preview of preview version `v` is stored.
-- GET /api/lenses/thumb?hash=&v=: the library gallery's WebP preview of the lens file of that hash, rendered by the app at preview version `v`, from `lenses/.thumbs/<v>/<hash>.webp`, or from `project/lens-thumbs/<v>/<hash>.webp` for a lens in a linked folder; 404 when none is stored.
+- GET /api/lenses/thumb?hash=&v=: the library gallery's WebP preview of the lens file of that hash, rendered by the app at preview version `v`, from `lenses/.thumbs/<v>/<hash>.webp`, or from `<project>/lens-thumbs/<v>/<hash>.webp` for a lens in a linked folder; 404 when none is stored.
 - POST /api/lenses/thumb {hash, v, webp}: stores a preview, `webp` the base64 WebP bytes, at most THUMB_MAX_BYTES, in the folder of the lens file of that hash, and in `project/lens-thumbs/` when no lens file has it.
   The lenses of installed lens packs and the user's own lenses (`lensed_host.lenslib`, docs/PACKS.md) follow those of lenses/ in the listing, each with `ref`, `root`, `rootPath`, and `pack`; their previews are read from the pack or the user folder's `thumbs/`, where a preview stored for one of them goes.
 - GET /api/lenses/file?ref=: the lens file a lens reference names, read only from inside a lens folder.
@@ -22,6 +22,7 @@ API:
   `kind` is `layers` with `depth`, a scene's inputs.depth; `plate` with `path`, `layer`, `depthChannel`, `depthUnit`, and `depthInverse`; or `position` with `path`, `channels` (three position channels), `cameraToWorld`, and `sceneUnitToMm`.
   The answer is `{kind, x, y, width, height, layer, covered, depthMm, samples}`, `depthMm` null for a depth at infinity or a pixel no layer covers.
   Relative depth layer paths resolve against the repository root.
+- POST /api/depth/reading {depth, frame}: the evidence of each depth layer's reading for the Depth layers readout (docs/SCENE.md, Depth from), `{layers: [{attributes, channel, stats} or {error}]}` (`lensed_host.depth.evidence`).
 - POST /api/usd/emitters {path, rig, cameraPrim, lights, includeDome, time, occlusion, occlusionIgnore}: emitters from the stage lights, seen from the camera; distances use the stage's authored metersPerUnit, else the rig's camera.sceneUnitToMm.
   `occlusion` (default false) skips a light the stage's meshes hide, and places and sizes a partly hidden one by the part the camera sees; `occlusionIgnore` lists prim path patterns (fnmatch, separated by commas or spaces) of meshes that do not block.
   `lights` is an optional {lightPath: {enabled, gain}} selection; a light left out is enabled at gain 1. `includeDome` (default false) includes dome lights as a placeholder emitter. `skipped` in the response lists lights that produced no emitter and why.
@@ -55,7 +56,7 @@ A `path` that names a video file reads the frame of that index, 0 based, as an i
 Paths are cleaned first: surrounding whitespace, one pair of surrounding quotes, and a file:// prefix are removed.
 Input paths that are relative resolve against the repository root, then against `<project>/plates/`; one found in neither is an error that names both places.
 The project folder defaults to `project/` beside this file and is set with `--project`.
-Output paths (`/api/exr/write`) that are relative resolve against the repository root.
+Output paths (`/api/exr/write`) that are relative resolve against the output root, the repository root unless set with `--output-root`.
 `channels` for emitters is `{"color": [r, g, b], "position": [x, y, z]}`, and missing entries are guessed with the `preset` (default generic).
 `cameraToWorld` defaults to the EXR camera metadata, `eflMm` defaults to the paraxial efl of `rig.lens`, and `eflXMm`, the x z section focal length of an anamorphic lens, defaults to `eflMm`.
 `imageScaleMm` is the image scale [across, down] in mm of `imageScale(rig, rig.sources.assumedDistanceMm)` in core/sources.js, the pinhole that maps plate pixels to directions; it defaults to [`eflXMm`, `eflMm`], and radiance is the plate value times across down over `eflXMm` `eflMm` (`lensed_host.sources`).
@@ -193,13 +194,19 @@ def clean_path(text):
     return path
 
 
-def resolve_path(text):
+def output_root(handler):
+    """Return the folder relative output paths resolve against, the server's `output_root` or the repository root."""
+    return Path(getattr(handler.server, "output_root", REPO_ROOT))
+
+
+def resolve_path(handler, text):
+    """Return an output path: a relative one resolves against the output root."""
     text = clean_path(text)
     if not text:
         raise ApiError(HTTPStatus.BAD_REQUEST, "path is required")
     path = Path(text).expanduser()
     if not path.is_absolute():
-        path = REPO_ROOT / path
+        path = output_root(handler) / path
     return path.resolve()
 
 
@@ -580,7 +587,7 @@ def _lenses_dir(handler):
 
 
 def _thumb_path(handler, hash_, version, write=False):
-    """The file of one gallery preview, `lenses/.thumbs/<v>/<hash>.webp` (or the server's `thumbs_dir`), or `project/lens-thumbs/<v>/<hash>.webp` for a lens in a linked folder; hash and version are short lowercase words, so no path can leave the folder.
+    """The file of one gallery preview, `lenses/.thumbs/<v>/<hash>.webp` (or the server's `thumbs_dir`), or `<project>/lens-thumbs/<v>/<hash>.webp` for a lens in a linked folder; hash and version are short lowercase words, so no path can leave the folder.
     The folder is decided by the lens file of that hash; with `write`, a hash not yet seen has the lens files read again, and one no lens file has goes to the project folder.
     The previews sit beside the lenses, so every user of one install shares them and an app build carries them; the lens listing skips the dot folder."""
     hash_, version = str(hash_ or ""), str(version or "")
@@ -588,7 +595,8 @@ def _thumb_path(handler, hash_, version, write=False):
         raise ApiError(HTTPStatus.BAD_REQUEST, "hash and v must be 1 to 32 lowercase letters or digits")
     shared = Path(getattr(handler.server, "thumbs_dir", REPO_ROOT / "lenses" / ".thumbs")) / version / (hash_ + ".webp")
     # A lens in a linked folder keeps its preview in the project folder, which is not part of the repository or of an app build.
-    local = Path(getattr(handler.server, "local_thumbs_dir", REPO_ROOT / "project" / "lens-thumbs")) / version / (hash_ + ".webp")
+    project = Path(getattr(handler.server, "project_dir", DEFAULT_PROJECT))
+    local = Path(getattr(handler.server, "local_thumbs_dir", project / "lens-thumbs")) / version / (hash_ + ".webp")
     root = _lenses_dir(handler)
     linked, stored = _LENS_HASHES.get(root, (set(), set()))
     if write and hash_ not in linked and hash_ not in stored:
@@ -735,6 +743,11 @@ def _depth_layer(text, frame):
 def api_depth_sample(handler, query, body):
     sidecar = _require_sidecar()
     return sidecar["depth"].sample(body, lambda text, frame: resolve_input(handler, text, frame), _depth_layer)
+
+
+def api_depth_reading(handler, query, body):
+    sidecar = _require_sidecar()
+    return sidecar["depth"].evidence(body, _depth_layer)
 
 
 def _stack(planes):
@@ -901,7 +914,7 @@ def _check_metadata(value, label):
     return value
 
 
-def _write_layers(sidecar, path, body):
+def _write_layers(handler, sidecar, path, body):
     """Write a framed layers body (`lensed_host.exr.parse_layers_body`): every layer upsampled to the image size, float16 or float32, plus the optional PNG preview of the bare R, G, B layer."""
     exr = sidecar["exr"]
     try:
@@ -913,7 +926,7 @@ def _write_layers(sidecar, path, body):
     png = header.get("png")
     png_path = None
     if png:
-        png_path = resolve_path(png.get("path", ""))
+        png_path = resolve_path(handler, png.get("path", ""))
         if png_path.suffix.lower() != ".png":
             raise ApiError(HTTPStatus.BAD_REQUEST, "png.path must end in .png")
     names = [name for name, *_ in layers]
@@ -936,11 +949,11 @@ def api_exr_write(handler, query, body):
     sidecar = _require_sidecar()
     import numpy
 
-    path = resolve_path(query.get("path", [""])[0])
+    path = resolve_path(handler, query.get("path", [""])[0])
     if path.suffix.lower() != ".exr":
         raise ApiError(HTTPStatus.BAD_REQUEST, "path must end in .exr")
     if handler.headers.get("Content-Type", "").split(";")[0].strip() == sidecar["exr"].LAYERS_CONTENT_TYPE:
-        return _write_layers(sidecar, path, body)
+        return _write_layers(handler, sidecar, path, body)
     try:
         width = int(handler.headers.get("X-Width", ""))
         height = int(handler.headers.get("X-Height", ""))
@@ -1069,8 +1082,8 @@ def api_browse(handler, query, body):
         raise ApiError(HTTPStatus.CONFLICT, "a file dialog is already open on the server machine")
     try:
         if kind == "folder":
-            out = REPO_ROOT / "out"
-            initial = _BROWSE_STATE.get("folder") or str(out if out.is_dir() else REPO_ROOT)
+            out = output_root(handler) / "out"
+            initial = _BROWSE_STATE.get("folder") or str(out if out.is_dir() else output_root(handler))
             path = _ask_open_file("Choose an output folder", None, initial)
         else:
             plates = plates_dir(handler)
@@ -1089,7 +1102,7 @@ def api_browse(handler, query, body):
 
 def api_reveal(handler, query, body):
     """Open a folder in the file manager of the machine running this server; a file path opens its folder."""
-    path = resolve_path(body.get("path", ""))
+    path = resolve_path(handler, body.get("path", ""))
     folder = path if path.is_dir() else path.parent
     if not folder.is_dir():
         raise ApiError(HTTPStatus.NOT_FOUND, f"{folder} is not a folder")
@@ -1107,7 +1120,7 @@ def api_video_info(handler, query, body):
 def api_video_release(handler, query, body):
     """Close the sidecar's open reader of a video file, for a server in another process that is about to replace the file (`Api::upload` of the desktop app)."""
     sidecar = _require_sidecar()
-    path = resolve_path(body.get("path", ""))
+    path = resolve_path(handler, body.get("path", ""))
     sidecar["video"].release(path)
     return {"ok": True, "path": str(path)}
 
@@ -1202,9 +1215,9 @@ LINK_SUFFIX = ".lensedlink.json"
 RETURN_SUFFIX = ".lensedreturn.json"
 
 
-def _link_path(text):
+def _link_path(handler, text):
     """A host link file: it must exist and end in .lensedlink.json, so the return path derived from it can only be its sibling."""
-    path = resolve_path(text)
+    path = resolve_path(handler, text)
     if not path.name.endswith(LINK_SUFFIX):
         raise ApiError(HTTPStatus.BAD_REQUEST, f"{path.name} is not a link file (*{LINK_SUFFIX})")
     if not path.is_file():
@@ -1255,7 +1268,7 @@ def api_startup(handler, query, body):
 
 
 def api_link_read(handler, query, body):
-    path = _link_path(query.get("path", [""])[0])
+    path = _link_path(handler, query.get("path", [""])[0])
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except ValueError as err:
@@ -1264,7 +1277,7 @@ def api_link_read(handler, query, body):
 
 def api_link_view(handler, query, body):
     """The viewer transform a link file names (link.view: {config, colorspace, display, view, size, shaperMinStops, shaperRangeStops}), built from the host's OCIO config (lensed_host.color.display_view_lut)."""
-    path = _link_path(query.get("path", [""])[0])
+    path = _link_path(handler, query.get("path", [""])[0])
     try:
         view = (json.loads(path.read_text(encoding="utf-8")).get("link") or {}).get("view") or {}
     except ValueError as err:
@@ -1285,7 +1298,7 @@ def api_link_view(handler, query, body):
 
 def api_link_write(handler, query, body):
     """Writes the scene beside the link file, through a temporary file and a rename, so the host never reads half a file."""
-    path = _link_path(body.get("path", ""))
+    path = _link_path(handler, body.get("path", ""))
     scene = body.get("scene")
     if not isinstance(scene, dict):
         raise ApiError(HTTPStatus.BAD_REQUEST, "scene must be an object")
@@ -1316,6 +1329,7 @@ POST_ROUTES = {
     "/api/exr/preview": api_exr_preview,
     "/api/exr/emitters": api_exr_emitters,
     "/api/depth/sample": api_depth_sample,
+    "/api/depth/reading": api_depth_reading,
     "/api/usd/emitters": api_usd_emitters,
     "/api/usd/camera": api_usd_camera,
     "/api/usd/inventory": api_usd_inventory,
@@ -1493,16 +1507,18 @@ class Server(ThreadingHTTPServer):
     request_queue_size = socket.SOMAXCONN
 
 
-def make_server(port=DEFAULT_PORT, quiet=False, project=None):
+def make_server(port=DEFAULT_PORT, quiet=False, project=None, output_root=None):
     """Create a threaded server on 127.0.0.1 serving the repository root, without starting it.
 
     `project` is the project folder, whose `plates/` holds uploaded files; it defaults to `project/` beside this file.
+    `output_root` is the folder relative output paths resolve against; it defaults to the repository root.
     """
     handler = functools.partial(Handler, directory=str(REPO_ROOT))
     server = Server((BIND_ADDRESS, port), handler)
     server.daemon_threads = True
     server.quiet = quiet
     server.project_dir = Path(project).resolve() if project else DEFAULT_PROJECT
+    server.output_root = Path(output_root).resolve() if output_root else REPO_ROOT
     return server
 
 
@@ -1522,12 +1538,39 @@ def _reexec_under_venv():
             continue
 
 
-def main():
+def parse_args(argv=None):
+    """The command line of serve.py: the port, the project folder, the output root, and --write-lens-index."""
     parser = argparse.ArgumentParser(description="Lensed dev server and sidecar")
     parser.add_argument("port", nargs="?", type=int, default=DEFAULT_PORT)
     parser.add_argument("--project", default=str(DEFAULT_PROJECT), help="project folder; dropped files are stored in its plates folder")
+    parser.add_argument("--output-root", default=str(REPO_ROOT), help="folder relative output paths resolve against")
     parser.add_argument("--write-lens-index", metavar="VERSION", help="write lenses/.thumbs/index.json for gallery preview version VERSION (v3, as host/web/panes/lensPreview.js PREVIEW_VERSION) and exit")
-    args = parser.parse_args()
+    parser.add_argument("--end-with", metavar="PID", type=int, help="end when process PID ends (macOS)")
+    return parser.parse_args(argv)
+
+
+def end_with(pid):
+    """Ends this process when process pid ends, however it ends, through the kernel's exit event (kqueue, macOS)."""
+    import select
+
+    queue = select.kqueue()
+    event = select.kevent(pid, filter=select.KQ_FILTER_PROC, flags=select.KQ_EV_ADD | select.KQ_EV_ONESHOT, fflags=select.KQ_NOTE_EXIT)
+    try:
+        queue.control([event], 0)
+    except ProcessLookupError:
+        os._exit(0)
+
+    def wait():
+        queue.control(None, 1)
+        os._exit(0)
+
+    threading.Thread(target=wait, daemon=True).start()
+
+
+def main():
+    args = parse_args()
+    if args.end_with:
+        end_with(args.end_with)
     if args.write_lens_index:
         count = write_lens_index(args.write_lens_index)
         print(f"lensed: wrote {LENS_INDEX} with {count} lenses", flush=True)
@@ -1543,7 +1586,7 @@ def main():
             reason = f"sidecar failed to import under {sys.executable} ({SIDECAR_ERROR})"
         print(f"lensed: {reason}; serving static files only, /api routes answer 503.", flush=True)
 
-    server = make_server(args.port, project=args.project)
+    server = make_server(args.port, project=args.project, output_root=args.output_root)
     print(f"lensed: serving {REPO_ROOT} at http://{BIND_ADDRESS}:{args.port}/", flush=True)
     try:
         server.serve_forever()

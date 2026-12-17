@@ -7,10 +7,11 @@ On macOS that Python is a relocatable build, such as the one `uv python install 
 It then installs the packages of host/py/uv.lock without the dev group into the copy with uv (uv export, then uv pip install).
 `--pyav-wheel` installs the PyAV wheel given (tools/build_pyav_lgpl.py) in place of the locked PyAV, whose FFmpeg build carries GPL components that tools/package.py refuses.
 The copy runs from any folder: python.exe finds its standard library beside itself, and no file names the source installation.
+On macOS the copy's _sysconfigdata files name the build prefix /install in place of the source installation's folder, and libpython's install name is @rpath/libpython3.12.dylib, re-signed ad hoc (relocate_macos).
 After installing, it removes the scripts the install wrote, each package's direct_url.json, and their lines in the packages' RECORD files.
 The script then imports every sidecar package with the copy, isolated from the environment and writing no bytecode, and removes every __pycache__ folder of the copy.
 It writes the app's third party notices to THIRD_PARTY_NOTICES.txt beside the copy (tools/notices.py), which the installer carries.
-It ends by failing when a file of the copy or the notices holds the path of the copy or of the PyAV wheel, as text or as UTF-16, with either slash direction, in any letter case.
+It ends by failing when a file of the copy or the notices holds the path of the copy, of the source installation, or of the PyAV wheel, as text or as UTF-16, with either slash direction, in any letter case.
 """
 
 import argparse
@@ -34,6 +35,8 @@ SKIP_LIB = {"site-packages", "test", "idlelib", "tkinter", "turtledemo", "ensure
 SKIP_FILES = {"pyvenv.cfg", "externally-managed", "_tkinter.pyd", "tcl86t.dll", "tk86t.dll", "pythonw.exe"}
 # Folders under lib of a macOS or Linux installation that hold Tcl and Tk, by name prefix.
 SKIP_UNIX_LIB = ("tcl", "tk", "itcl", "thread", "tdbc", "sqlite3.")
+# The prefix python-build-standalone builds with, which the copy's _sysconfigdata files name in place of the source installation's folder.
+BUILD_PREFIX = "/install"
 # The packages the sidecar imports, by import name.
 IMPORTS = ["numpy", "scipy", "OpenImageIO", "pxr.Usd", "av", "PyOpenColorIO"]
 
@@ -115,6 +118,21 @@ def path_leaks(files, paths):
     return leaks
 
 
+def relocate_macos(dest, base):
+    """Replaces the source installation's folder in the copy's _sysconfigdata files with BUILD_PREFIX, and sets libpython's install name to @rpath with an ad hoc signature."""
+    base = str(Path(base).resolve())
+    for data in sorted(stdlib(dest).glob("_sysconfigdata_*.py")):
+        text = data.read_text(encoding="utf-8")
+        if base in text:
+            data.write_text(text.replace(base, BUILD_PREFIX), encoding="utf-8", newline="\n")
+            print(f"replaced {base} with {BUILD_PREFIX} in {data.name}", flush=True)
+    for lib in sorted((Path(dest) / "lib").glob("libpython*.dylib")):
+        if lib.is_symlink():
+            continue
+        run(["install_name_tool", "-id", f"@rpath/{lib.name}", str(lib)])
+        run(["codesign", "--force", "--sign", "-", str(lib)])
+
+
 def run(args, **kw):
     print("+ " + " ".join(str(a) for a in args), flush=True)
     return subprocess.run(args, check=True, **kw)
@@ -136,6 +154,8 @@ def main():
     print(f"copying {sys.base_prefix} to {dest}", flush=True)
     shutil.copytree(sys.base_prefix, dest, ignore=ignore)
     (stdlib(dest) / "site-packages").mkdir(parents=True, exist_ok=True)
+    if sys.platform == "darwin":
+        relocate_macos(dest, sys.base_prefix)
 
     exe = dest / ("python.exe" if os.name == "nt" else "bin/python3")
     scripts = scripts_folder(dest)
@@ -170,12 +190,12 @@ def main():
     notices.write_text(app_notices(dest, host_target()), encoding="utf-8", newline="\n")
     print(f"wrote {notices}")
 
-    paths = [dest] + ([wheel] if wheel is not None else [])
+    paths = [dest, Path(sys.base_prefix).resolve()] + ([wheel] if wheel is not None else [])
     leaks = path_leaks([f for f in dest.rglob("*") if f.is_file()] + [notices], paths)
     if leaks:
         names = "\n  ".join(str(f) for f in leaks[:10])
         sys.exit(f"{len(leaks)} staged files hold the path of {' or '.join(str(p) for p in paths)}, among them:\n  {names}")
-    print("no staged file holds the path of the copy or the wheel")
+    print("no staged file holds the path of the copy, the source installation, or the wheel")
 
 
 if __name__ == "__main__":

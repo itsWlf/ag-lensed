@@ -5,7 +5,7 @@ use lensed_core::coatings::{self, MaterialFormula};
 use serde_json::{json, Value};
 use wasm_bindgen::prelude::*;
 
-/// The constants core/coatings.js exports, as JSON text, for the test that compares the two: the layer limit, each material's formula in order, and the preset names with their layers.
+/// The constants core/coatings.js exports, as JSON text, for the test that compares the two: the layer limit, the table reflectance limit, each material's formula in order, and the preset names with their layers.
 #[wasm_bindgen]
 pub fn coatings_constants() -> String {
     let materials: Vec<Value> = coatings::MATERIALS
@@ -16,7 +16,7 @@ pub fn coatings_constants() -> String {
         })
         .collect();
     let presets: Vec<Value> = coatings::COATING_PRESET_NAMES.iter().map(|name| json!({ "name": name, "layers": coatings::preset_layers(name) })).collect();
-    json!({ "MAX_COATING_LAYERS": coatings::MAX_COATING_LAYERS, "MATERIALS": materials, "COATING_PRESETS": presets }).to_string()
+    json!({ "MAX_COATING_LAYERS": coatings::MAX_COATING_LAYERS, "MAX_TABLE_REFLECTANCE": coatings::MAX_TABLE_REFLECTANCE, "MATERIALS": materials, "COATING_PRESETS": presets }).to_string()
 }
 
 /// The index of the material at place `code` of MATERIALS at a wavelength in nanometers, NaN for a place past the end.
@@ -42,4 +42,11 @@ pub fn coatings_preset_layers(name: &str) -> Result<String, JsError> {
 pub fn coatings_errors(coating_json: &str) -> String {
     let value: Option<Value> = if coating_json == "undefined" { None } else { serde_json::from_str(coating_json).ok() };
     json!(coatings::coating_errors(value.as_ref())).to_string()
+}
+
+/// The equivalent quarter wave layer of a `{type: "table"}` coating at a wavelength on a substrate of index ns, as [index, thickness in nanometers].
+#[wasm_bindgen]
+pub fn coatings_table_layer(wavelengths_nm: &[f64], reflectance: &[f64], ns: f64, lambda_nm: f64) -> Vec<f64> {
+    let layer = coatings::equivalent_layer(coatings::table_reflectance(wavelengths_nm, reflectance, lambda_nm), ns, lambda_nm);
+    vec![layer.n.unwrap_or(f64::NAN), layer.thickness_nm]
 }

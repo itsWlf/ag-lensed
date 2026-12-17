@@ -26,6 +26,7 @@ pub use budget::{Budget, BudgetSetting, HostKind};
 pub use engine::{ghost_layer_name, Engine, EngineOptions, Image, Layer, LayerGains, LayerRequest, LayerSet, MemoryReport, PerGhost, Stats, Trim, View};
 pub use playback::{CacheSlot, CacheSlots, Captured, PresentFrame};
 pub use scene::PackedScene;
+pub use stages::Gains;
 
 // An error of the engine, with a message for the user.
 #[derive(Debug, Clone)]

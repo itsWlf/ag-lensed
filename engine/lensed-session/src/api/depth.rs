@@ -16,6 +16,9 @@ use super::{shown, Api, ApiError, Routed, Stop};
 // The layers read last: the files with their modification times and the reading options as text, and the plate read from them.
 pub type DepthCache = Option<(String, Arc<DepthPlateImage>)>;
 
+// The fields of inputs.depth that set how a channel is read beside depthUnit and depthInverse (docs/SCENE.md, Depth from).
+const DEPTH_READING_FIELDS: [&str; 5] = ["depthFrom", "depthNormalized", "depthNear", "depthFar", "depthWhiteNear"];
+
 // A fraction of the plate from the body, an error when absent or not a number.
 fn fraction(body: &Value, key: &str) -> Result<f64, ApiError> {
     body.get(key).and_then(Value::as_f64).ok_or_else(|| ApiError::bad(format!("{key} must be a number")))
@@ -94,11 +97,17 @@ pub(crate) fn sample_route(api: &Api, body: &Value) -> Routed<Value> {
         }
         "plate" => {
             let path = api.resolve_input(body.get("path").and_then(Value::as_str).unwrap_or(""), frame.map(|f| f as u64))?;
-            let spec = json!({
+            let mut spec = json!({
                 "layers": [{ "path": shown(&path), "layer": body.get("layer").cloned().unwrap_or(Value::Null), "depthChannel": body.get("depthChannel").cloned().unwrap_or(Value::Null) }],
                 "depthUnit": body.get("depthUnit").cloned().unwrap_or(json!("m")),
                 "depthInverse": body.get("depthInverse").cloned().unwrap_or(json!(false)),
             });
+            // The reading fields of Depth from pass through as given.
+            for key in DEPTH_READING_FIELDS {
+                if let Some(v) = body.get(key) {
+                    spec[key] = v.clone();
+                }
+            }
             (spec, vec![path], false)
         }
         "position" => return Err(Stop::Python("a position pass is read with numpy".into())),
@@ -117,4 +126,25 @@ pub(crate) fn sample_route(api: &Api, body: &Value) -> Routed<Value> {
         "depthMm": if s.depth_mm.is_finite() { json!(s.depth_mm) } else { Value::Null },
         "samples": s.samples,
     }))
+}
+
+// POST /api/depth/reading {depth, frame}: the evidence the Depth layers readout resolves each layer's reading from (docs/SCENE.md, Depth from), as serve.py answers it with lensed_host.depth.evidence.
+// Each layer answers {attributes, channel, stats} (attributes as name to text, stats {finite, min, max} or null), or {error} when its file does not read.
+pub(crate) fn reading_route(api: &Api, body: &Value) -> Routed<Value> {
+    let depth = body.get("depth").filter(|d| d.is_object()).ok_or_else(|| ApiError::bad("depth must be an object"))?;
+    let frame = frame_number(body.get("frame"))?.map(|f| f as i64);
+    let base = api.root.clone();
+    let (files, options) = lensed_pack::document::depth_files(depth, &base, frame).map_err(|e| ApiError::bad(e.to_string()))?;
+    let layers: Vec<Value> = files
+        .iter()
+        .map(|f| match lensed_pack::plate::depth_layer_evidence(f, &options) {
+            Ok(e) => json!({
+                "attributes": e.attributes.iter().map(|(n, v)| (n.clone(), json!(v))).collect::<serde_json::Map<String, Value>>(),
+                "channel": e.channel,
+                "stats": e.stats.map(|s| json!({ "finite": s.finite, "min": s.min, "max": s.max })),
+            }),
+            Err(e) => json!({ "error": e.to_string() }),
+        })
+        .collect();
+    Ok(json!({ "layers": layers }))
 }

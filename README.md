@@ -40,7 +40,7 @@ A video walkthrough of the app is on YouTube: [Lensed walkthrough](https://youtu
 | Host | Folder | What it does | Checked on |
 |---|---|---|---|
 | Browser app | `index.html`, `host/web/`, `serve.py` | Designs a rig, loads inputs, previews every layer, and renders EXRs on WebGPU, with a Python sidecar for EXR, USD, video, and OpenColorIO. | Chrome and Edge, Windows |
-| Desktop app | `app/` | Runs the browser app in a Tauri 2 window and renders frames and the viewport with the native engine. | Windows |
+| Desktop app | `app/` | Runs the browser app in a Tauri 2 window and renders frames and the viewport with the native engine. | Windows, macOS arm64 |
 | Command line | `engine/lensed-cli/` | Renders, packs, and times scene documents, and prints rim loss (`lensed render`, `pack`, `bench`, `rimloss`). | Windows (DirectX 12, Vulkan), macOS (Metal) |
 | OpenFX plugin | `plugins/ofx/` | Draws the native engine in one filter effect, `org.lensed.lens`. | Nuke 17.1 and Natron 2.5 on Windows, Alchemist's host on macOS arm64 |
 | Nuke panel | `plugins/nuke/` | Wraps the plugin in a Group with the app's quick panel controls and an Open in Lensed button that hands the frame to the app and takes the result back. | Nuke 17.1, Windows |
@@ -117,7 +117,7 @@ Rendering needs a GPU adapter: WebGPU in the browser app, and DirectX 12, Vulkan
 |---|---|
 | NVIDIA RTX A6000, NVIDIA GeForce RTX 3090 | the Nuke plugin, Windows |
 | NVIDIA GeForce RTX 4080 SUPER | the desktop app, the command line, and the OpenFX and After Effects plugins outside Nuke, Windows |
-| Apple silicon (Metal) | the command line and the OpenFX bundle in Alchemist's host, macOS |
+| Apple silicon (Metal) | the desktop app, the command line, and the OpenFX bundle in Alchemist's host and DaVinci Resolve, macOS |
 
 AMD and Intel GPUs have not been checked. `docs/RENDERING.md` lists measured frame times. The sidecar's Python packages are listed in `host/py/pyproject.toml`.
 
@@ -211,6 +211,7 @@ Installing a build:
 | `docs/TESTING.md` | Test suites and gates. |
 
 Bug reports and questions go to the [issues page](https://github.com/sethgjosephson/lensed/issues). `CONTRIBUTING.md` lists what an issue holds.
+In the desktop app, Help > Report a problem opens a new issue with the version, GPU, and diagnostics filled in. Installers are on the [Releases page](https://github.com/sethgjosephson/lensed/releases).
 
 ## License
 

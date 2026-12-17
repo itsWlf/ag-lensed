@@ -7,7 +7,7 @@ import {
 import { normalizeRig, validateRig, defaultRig } from '../core/rig.js';
 import { layoutSurfaces } from '../core/prescription.js';
 import { paraxialTrace, focusZ } from '../core/sensor.js';
-import { packSurfaces, SURFACE_BYTES, FIGURE_NOISE_RMS } from '../host/web/gpu/lensBuffers.js';
+import { packSurfaces, packCoatings, SURFACE_BYTES, FIGURE_NOISE_RMS } from '../host/web/gpu/lensBuffers.js';
 import { near } from './fixtures/helpers.js';
 
 function asphere(radius, conic, coefficients = [0, 0, 0, 0], vertexZ = 0, semiDiameter = 40) {
@@ -574,5 +574,39 @@ test('a ray through a lens with odd term, A2, and plano base aspheres matches an
     near(r.dir[1], m.dy, 1e-8, `dy, ray ${y0} ${slope}`);
     near(r.dir[2], m.dz, 1e-8, `dz, ray ${y0} ${slope}`);
     assert.equal(r.pos[0], 0);
+  }
+});
+
+test('packSurfaces and packCoatings lay out a table coating as one equivalent layer per wave, as engine/lensed-pack/tests/table_coating.rs', () => {
+  const table = { type: 'table', wavelengthsNm: [400, 550, 700], reflectance: [0.02, 0.004, 0.03] };
+  const lens = { surfaces: layoutSurfaces([
+    { type: 'sphere', radius: 40, thickness: 5, glass: 'N-BK7', semiDiameter: 12, coating: { type: 'preset', name: 'v-coat' } },
+    { type: 'sphere', radius: -30, thickness: 2, glass: 'N-SF5', semiDiameter: 12, coating: table },
+    { type: 'sphere', radius: -90, thickness: 40, glass: 'air', semiDiameter: 12, coating: table },
+  ]) };
+  const u = new Uint32Array(packSurfaces(lens));
+  assert.deepEqual([u[5], u[40 + 5], u[80 + 5]], [2, 3, 3]);
+  assert.deepEqual([u[22], u[40 + 22], u[80 + 22]], [0, 1, 2]);
+  const lambdas = [450, 550, 650];
+  const waves = lambdas.length;
+  const f = packCoatings(lens, lambdas);
+  const stackSize = 2 + 2 * (1 + waves);
+  const tableSize = waves * (1 + 3 + waves);
+  assert.equal(f.length, 3 + stackSize + 2 * tableSize);
+  assert.deepEqual([...f.slice(0, 3)], [3, 3 + stackSize, 3 + stackSize + tableSize]);
+  const interp = (l) => (l <= 550 ? 0.02 + ((l - 400) / 150) * (0.004 - 0.02) : 0.004 + ((l - 550) / 150) * (0.03 - 0.004));
+  for (const [c, surface, flag] of [[1, 1, 1], [2, 2, 0]]) {
+    const o = f[c];
+    lambdas.forEach((lambda, w) => {
+      const sub = f[o + w];
+      assert.equal(sub, o + waves + w * (3 + waves));
+      const media = mediumIndices(lens, lambda);
+      const ns = flag ? media[surface + 1] : media[surface];
+      const rho = Math.sqrt(interp(lambda));
+      const n = Math.sqrt((ns * (1 + rho)) / (1 - rho));
+      assert.deepEqual([f[sub], f[sub + 1]], [1, flag]);
+      near(f[sub + 2], Math.fround(lambda / (4 * n)), 1e-5, 'thickness');
+      for (let slot = 0; slot < waves; slot++) near(f[sub + 3 + slot], Math.fround(n), 2.5e-7, 'index');
+    });
   }
 });

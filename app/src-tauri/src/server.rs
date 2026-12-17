@@ -35,7 +35,16 @@ pub struct Shell {
 
 impl Shell {
     pub fn new(base: PathBuf, log_path: PathBuf) -> Shell {
-        Shell { api: Api::new(base.clone(), None), python: Python::new(base.clone(), log_path), base }
+        let folders = crate::Folders::of_repo(&base);
+        Shell::with_folders(base, log_path, folders)
+    }
+
+    // The shell of an app at `base` whose project folder and output root are those of `folders`; a packaged app only reads the shared gallery previews.
+    pub fn with_folders(base: PathBuf, log_path: PathBuf, folders: crate::Folders) -> Shell {
+        let mut api = Api::new(base.clone(), Some(folders.project.clone()));
+        api.output_root = folders.output_root.clone();
+        api.shared_thumbs_read_only = folders.packaged;
+        Shell { api, python: Python::with_folders(base.clone(), log_path, folders), base }
     }
 
     // The answer of GET /api/health: the shell's own lists, replaced by the sidecar's once it runs, and `sidecar`, its state.

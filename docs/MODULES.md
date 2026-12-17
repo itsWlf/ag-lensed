@@ -38,9 +38,11 @@ All functions are pure. Vectors are `[x, y, z]` arrays or `Float64Array(3)`. A `
 - `irisScale(rig)`, `hullArea(points)`, `levelRadius(hits, center, hullRadius, level)`, and `sourceSamples(dir, radius)`; options `energy: false` and `sourceRadiusDeg`.
 
 `coatings.js`: holds the coating materials, presets, and checks.
-- `MAX_COATING_LAYERS` (16), `MATERIALS`, `COATING_PRESETS`, and `COATING_PRESET_NAMES`.
+- `MAX_COATING_LAYERS` (16), `MAX_TABLE_REFLECTANCE` (0.99), `MATERIALS`, `COATING_PRESETS`, and `COATING_PRESET_NAMES`.
 - `materialIndex(name, lambdaNm)`, `layerIndex(layer, lambdaNm)`, and `quarterWaveNm(material or n, lambdaNm, qwot)`.
 - `resolveCoating(coating)` turns `{type: "preset"}` into its stack. `coatingErrors(coating)` lists problems with a coating value.
+- `tableLayer(coating, ns, lambdaNm)` returns the equivalent quarter wave layer `{n, thicknessNm}` of a `{type: "table"}` coating (`docs/schema/coatings.md`).
+- `parseReflectanceCsv(text)` reads a CSV file of reflectance against wavelength into `{wavelengthsNm, reflectance}`, or throws an error naming the row.
 - `ERA_PRESET` maps each `meta.tags.coatingEra` value to a preset name. `presetFor(rig, title)` returns the preset name for a rig, or undefined when its coating era is unknown.
 
 `glass.js`: holds the glass catalog and the index of refraction.
@@ -91,7 +93,7 @@ All functions are pure. Vectors are `[x, y, z]` arrays or `Float64Array(3)`. A `
 - `intersectSurface(surface, origin, dir, forward)` returns `t` or `-1`. For a sphere it returns the root whose hit point lies on the correct hemisphere, `(zHit - centerZ) * radius < 0`. A cylinder uses the same rule in the plane of its power direction. An asphere and a biconic use the Newton iterations under `lens.surfaces`.
 - `surfaceNormal(surface, point)`, `asphereSag(surface, rho)`, and `surfaceSagZ(surface, x, y)` (the surface z at a lens frame point, for drawing).
 - `refract(dir, normal, n1, n2)` and `reflect(dir, normal)`.
-- `fresnel(n1, n2, cosI, coating, lambdaNm, fromOuter)` returns `{R, T}` for unpolarized light, with R + T = 1: the exact Fresnel equations with no coating, the single thin layer model of Hullin 2011 with a quarter wave coating, and the characteristic matrix method with a stack.
+- `fresnel(n1, n2, cosI, coating, lambdaNm, fromOuter)` returns `{R, T}` for unpolarized light, with R + T = 1: the exact Fresnel equations with no coating, the single thin layer model of Hullin 2011 with a quarter wave coating, and the characteristic matrix method with a stack, or with the equivalent layer of a table.
 - `fromOuter` (default true) is false when the ray arrives from the substrate side, which reverses the layer order (`arrivesFromOuter(surface, forward)`). `stackReflectanceSP` returns Rs and Rp.
 
 `ghosts.js`: enumerates ghost paths and their ids.
@@ -207,7 +209,7 @@ All functions are pure. Vectors are `[x, y, z]` arrays or `Float64Array(3)`. A `
 - `trace.wgsl`: traces rays on the GPU with the math of `trace.js`: the hemisphere root rule, the asphere and biconic Newton iterations, the cylinder intersection, and Fresnel.
   - Products and sums on the way to a traced value are written with `fma` (`docs/ARCHITECTURE.md`, Kernel arithmetic).
   - The `Surface` struct is 144 bytes, packed by `packSurfaces` in `host/web/gpu/lensBuffers.js` (table below).
-  - The coatings table (`packCoatings`) follows the medium indices in the media buffer, at `waveCount * (surfaceCount + 1)`. Word c is the offset o of entry c. Entry c holds the layer count L, 1 when the substrate is the medium after the surface (else 0), the L thicknesses in nanometers, and the L layer indices at each spectral sample, evaluated on the CPU from `core/coatings.js`.
+  - The coatings table (`packCoatings`) follows the medium indices in the media buffer, at `waveCount * (surfaceCount + 1)`. Word c is the offset o of entry c. A stack's entry holds the layer count L, 1 when the substrate is the medium after the surface (else 0), the L thicknesses in nanometers, and the L layer indices at each spectral sample, evaluated on the CPU from `core/coatings.js`. A table's entry holds at o + w the offset of a one layer stack entry for spectral sample w (`tableLayer`), each with its index in all of its waveCount index words.
   - `COATING_MAX_LAYERS` in `trace.wgsl` equals `MAX_COATING_LAYERS`.
   - The `LensInfo` uniform is 96 bytes (table below). `sensorReflectanceAt` evaluates `sensorReflectance` of `trace.js` from it.
   - An encounter whose index equals the surface count is the sensor plane, as `encounterSurface` in `trace.js`.
@@ -242,14 +244,14 @@ All functions are pure. Vectors are `[x, y, z]` arrays or `Float64Array(3)`. A `
 | 2 | vertexZ |
 | 3 | thickness |
 | 4 | semiDiameter |
-| 5 | coating kind: 0 none, 1 quarter wave, 2 stack |
+| 5 | coating kind: 0 none, 1 quarter wave, 2 stack, 3 table |
 | 6 | coating n |
 | 7 | coating lambda |
 | 8 | conic (`conicX` of a biconic) |
 | 9, 10 | cos(axis), sin(axis) |
 | 11 | asphere rhoScale, 1 / semiDiameter^2 |
 | 12 to 21 | `terms0`, `terms1`, `terms2`: the normalized asphere terms B4 to B22, rounded to float32 from float64; `radiusY` and `conicY` of a biconic in words 12 and 13; the wall surface fields of a wall in words 12 to 15 |
-| 22 | the stack's entry in the coatings table; a wall's seed |
+| 22 | the stack's or table's entry in the coatings table; a wall's seed |
 | 23 | zero; a wall's cell count N |
 | 24 to 33 | `odd0`, `odd1`, `odd2`: the normalized odd asphere terms C3 to C21, rounded to float32 from float64 |
 | 34 | `a2`: the normalized asphere term B2, rounded to float32 from float64 |
@@ -322,7 +324,7 @@ All functions are pure. Vectors are `[x, y, z]` arrays or `Float64Array(3)`. A `
   - Number keys 1 to 9 switch the first nine rows when the viewport or the quick panel has focus.
   - The sensor dust row, soloed alone, sets `sensor.dust.display` to `map`.
 - `panes/rigPanel.js`: edits every rig field.
-  - Surfaces are a table, with a coating selector per surface (none, quarter wave, or a preset) and a coat air to glass action that gives every surface between air and glass, the stop excluded, the chosen coating. The surface detail shows a preset's notes and layers.
+  - Surfaces are a table, with a coating selector per surface (none, quarter wave, a preset, or measured) and a coat air to glass action that gives every surface between air and glass, the stop excluded, the chosen coating. Choosing measured, or the import button of the surface detail, reads a reflectance CSV file into a `table` coating; the surface detail shows a preset's notes and layers and a table's point count and wavelength range.
   - The ghost list has enable, gain, and tint, in collapsed groups from `ghostGroups` in `core/ghosts.js` (one per front surface i of `"i-j"` and `"i-jxn"`, and one for sensor ghosts), each with a checkbox for every ghost in it. A ghost picked in the lens view opens its group.
   - A Sensor artifacts group holds `sensor.reflectance`, `sensor.irCut`, `sensor.bloom`, and `sensor.halation`.
 - `panes/sourcesPane.js`: holds the left column's panel, with the Quick tab (the quick panel, `panes/quickbar.js`) and the Sources tab (the sources sections) over the full height of the panel (`ui/tabs.js`, the selected tab saved per viewer), the emission, and the source map (the plate with extracted emitters overlaid).
@@ -411,6 +413,7 @@ API:
 | `POST /api/exr/preview {path, frame, channels}` | Returns a PNG for display. |
 | `POST /api/exr/emitters {path, frame, rig, channels, preset, cameraToWorld, colorspace}` | Returns emitters. `colorspace` is `rec709` (default), `acescg`, or `aces2065-1`. The response reports the colorspace used and any hint read from the file. |
 | `POST /api/depth/sample {kind, u, v, frame, ...}` | Returns the depth under a plate point for the focus picker (`lensed_host/depth.py`, `docs/schema/depthoffield.md`, Focus picker). |
+| `POST /api/depth/reading {depth, frame}` | Returns each depth layer's header attributes, depth channel, and value statistics for the Depth from readout (`lensed_host/depth.py`, `docs/SCENE.md`, Depth from). |
 | `POST /api/usd/emitters {path, rig, cameraPrim, occlusion, occlusionIgnore}` | Returns emitters from the stage lights, with distances in the stage's authored `metersPerUnit` when it has one, and the lights the stage's meshes hide left out with `occlusion`. |
 | `POST /api/usd/camera {path, cameraPrim}` | Returns the stage camera. |
 | `POST /api/usd/inventory {path, sceneUnitToMm}` | Returns every camera and light of the stage. |
@@ -439,6 +442,7 @@ API:
 - With `frame`, the EXR routes read that frame of a pattern.
 - `preset` is a channel guessing preset listed by `/api/health` as `channelPresets`.
 - The project folder is `project/` beside `serve.py`, or the folder given with `--project`.
+- A relative output path (`/api/exr/write`, a PNG preview, `/api/reveal`, a link file) resolves against the repository root, or the folder given with `--output-root`.
 - The server listens with the largest backlog the system allows (`socket.SOMAXCONN`).
 - `/api/browse` and `/api/reveal` work when the browser and the server run on the same machine.
 - Paths are cleaned of surrounding quotes and a `file://` prefix. A relative input path resolves against the repository root, then the plates folder. One found in neither is a 404 that names both.
@@ -447,8 +451,9 @@ API:
 
 Gallery previews:
 
-- A preview is stored at `lenses/.thumbs/<v>/<hash>.webp`, or at `project/lens-thumbs/<v>/<hash>.webp` for a lens in a linked folder (`_thumb_path` in `serve.py`).
-- The folder is decided by the lens file that has the preview's hash. A preview stored for a hash no lens file under `lenses/` has goes to `project/lens-thumbs`.
+- A preview is stored at `lenses/.thumbs/<v>/<hash>.webp`, or at `<project>/lens-thumbs/<v>/<hash>.webp` for a lens in a linked folder (`_thumb_path` in `serve.py`).
+- The folder is decided by the lens file that has the preview's hash. A preview stored for a hash no lens file under `lenses/` has goes to `<project>/lens-thumbs`.
+- The packaged app stores every new preview in `<project>/lens-thumbs` and reads one from there when `lenses/.thumbs` lacks it (`docs/APP.md`, User folders).
 - The library's Gallery button shows the entries as cards with these previews (`host/web/panes/lensPreview.js`).
 - A preview is the file's lens, iris, and sensor width and z on the default rig, 384 by 256 pixels, with one source of radiance 20000 and radius 0.1 degrees whose image lands 80% across and 20% down the frame (`imageDirection`).
 - It is the beauty frame drawn by the browser engine on a renderer of its own, 3 stops over `render.exposure`, mapped by 1 - exp(-x) and the sRGB curve, WebP at quality 0.85 (about 10 KB).
@@ -556,7 +561,8 @@ Node tests are under `tests/`, run with `node --test tests/`. Python tests are u
 - `enumerateGhosts` returns N (N - 1) / 2 lens ghosts and N sensor reflection ghosts for a lens with N refractive surfaces and excludes the stop.
 - `tests/sensorstage.test.js`: every sensor reflection ghost of the double Gauss lands on the sensor, halation integrates over the sensor pixels to its documented energy within 1 percent, the bloom point spread function integrates to 1, and the bloom of a source integrates to gain times its excess within 1 percent and reaches further for a brighter source.
 - `normalizeRig(defaultRig())` round trips through JSON unchanged.
-- `tests/coatings.test.js`: a quarter wave stack at normal incidence gives `((n0 ns - n1^2) / (n0 ns + n1^2))^2`, a half wave layer is absent at its design wavelength, an empty stack equals bare Fresnel, the stack matches an independent complex implementation (which conserves R + T = 1) within 1e-12 including evanescent layers, Rp is 0 at Brewster incidence for bare glass and a substrate matched layer, R is the same from both sides, every preset meets its target, and the two reflection ghost of the amber presets is amber and of the magenta presets magenta in CIE 1931 xy.
+- `tests/coatings.test.js`: a quarter wave stack at normal incidence gives `((n0 ns - n1^2) / (n0 ns + n1^2))^2`, a half wave layer is absent at its design wavelength, an empty stack equals bare Fresnel, the stack matches an independent complex implementation (which conserves R + T = 1) within 1e-12 including evanescent layers, Rp is 0 at Brewster incidence for bare glass and a substrate matched layer, R is the same from both sides, every preset meets its target, the two reflection ghost of the amber presets is amber and of the magenta presets magenta in CIE 1931 xy, `parseReflectanceCsv` reads comma, semicolon, tab, and percent files and names a bad row, a table coating validates and round trips through `normalizeRig`, and its equivalent layer gives its reflectance at normal incidence within 1e-12 from both sides.
+- `engine/lensed-core/tests/coating_table.rs`: table interpolation and end hold, the validation messages, the equivalent layer's reflectance at normal incidence within 1e-12 from both sides, bare glass at every angle at the bare reflectance, continuity in R across the bare value between two glasses, R near 1 at grazing incidence, separate s and p off axis, reciprocity, a measured exact quarter wave of MgF2 giving its own layer within 1e-12 from 0 to 80 degrees, and the `single-mgf2` preset sampled every nanometer matching the preset within interpolation error over 400 to 700 nm and within its 0.01 nm thickness rounding from 0 to 80 degrees at 550 nm. `engine/lensed-pack/tests/table_coating.rs` and `tests/surfaces.test.js` check the table's words in the Surface array and the coatings table.
 - `emittersFromLuminance` on a synthetic image with two bright blobs returns two emitters with the expected directions.
 - `tests/switches.test.js`: every Mix row and rig panel header switches rows of `core/switches.js`, the start rig validates with the default rig's own effects and the sensor response on, the start scene has the Sources switch and the manual source on and the plate sources off, `switchRow` writes what `core/switches.js` lists, and a lens file loaded over a rig keeps that rig's switches and takes its lens from the file.
 - `tests/mixswitch.test.js`: a Mix row and its rig panel section switch set the same rig switch, a scene's layer rows that disagree with the rig open with the rig's switches, and Render to file reads the Mix gains.

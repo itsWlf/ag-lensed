@@ -1,6 +1,6 @@
 [package]
 name = "lensed-session"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Session layer of Lensed: the scene inputs of a host, packed and drawn on the native GPU engine, with the layers of the last render."
 license = "Apache-2.0"

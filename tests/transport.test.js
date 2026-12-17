@@ -6,6 +6,8 @@ import { keepGlobals } from './fakedom.js';
 
 const { transport, PYTHON_HEADER } = await import('../host/web/io/transport.js');
 const { sidecar } = await import('../host/web/io/sidecar.js');
+const { pickPath } = await import('../host/web/io/files.js');
+const { OPEN_TYPES } = await import('../host/web/panes/sourcesInput.js');
 
 function json(value, status = 200, headers = {}) {
   return new Response(JSON.stringify(value), { status, headers: { 'Content-Type': 'application/json', ...headers } });
@@ -20,6 +22,8 @@ async function inShell(answer, fn) {
       core: {
         invoke: async (name, args) => {
           if (name === 'plugin:dialog|open') {
+            // The shell's dialog refuses null in place of a list of filters.
+            assert.notEqual(args.options.filters, null);
             calls.dialog.push(args.options);
             return 'D:/plates/shot.0001.exr';
           }
@@ -122,10 +126,13 @@ test('the sidecar client reads its lists again once the shell has started Python
     await sidecar.sequence('D:/clips/a.mov');
     assert.equal(await sidecar.browse('source'), 'D:/plates/shot.0001.exr');
     assert.equal(await sidecar.browse('exr'), 'D:/plates/shot.0001.exr');
+    assert.equal(await pickPath('Images, video, and USD', OPEN_TYPES), 'D:/plates/shot.0001.exr');
   });
   // The lists are asked for once per start of Python.
   assert.deepEqual(calls.command.map((c) => c.target), ['/api/sequence?path=D%3A%2Fclips%2Fa.mov', '/api/health', '/api/sequence?path=D%3A%2Fclips%2Fa.mov']);
-  assert.equal(calls.dialog.length, 2);
+  assert.equal(calls.dialog.length, 3);
+  // The Open button's dialog lists plates, videos, and USD stages.
+  for (const type of ['exr', 'png', 'dpx', 'mov', 'usda']) assert.ok(calls.dialog[2].filters[0].extensions.includes(type), type);
   assert.equal(calls.dialog[0].defaultPath, undefined);
   assert.equal(calls.dialog[1].defaultPath, 'D:/plates');
 });

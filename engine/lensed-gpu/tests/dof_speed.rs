@@ -24,7 +24,7 @@ fn dof_speed() {
     let rig0 = lensed_core::Rig::from_value(&raw).expect("rig");
     let files: Vec<DepthLayerFile> = env("DEPTH").expect("DEPTH").split(';').map(|p| DepthLayerFile { path: PathBuf::from(p), layer: None, depth_channel: None, depth: None }).collect();
     let unit = env("UNIT").unwrap_or("m".into());
-    let options = DepthPlateOptions { colorspace: None, unit_mm: depth_unit_mm(&unit).unwrap(), inverse: false };
+    let options = DepthPlateOptions { colorspace: None, unit_mm: depth_unit_mm(&unit).unwrap(), inverse: false, ..Default::default() };
     let dp = std::sync::Arc::new(read_depth_plate(&files, &options, rig0.working_space()).expect("depth plate"));
     let backend = lensed_gpu::gpu::available_backends().expect("backends").into_iter().next().expect("an adapter");
     let t = std::time::Instant::now();

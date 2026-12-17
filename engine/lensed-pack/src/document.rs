@@ -114,8 +114,24 @@ pub fn depth_files(depth: &Value, base: &Path, frame: Option<i64>) -> Result<(Ve
         colorspace: depth["colorspace"].as_str().map(String::from),
         unit_mm: depth_unit_mm(unit).ok_or_else(|| Error::new(format!("inputs.depth.depthUnit: unknown unit {unit}")))?,
         inverse: depth["depthInverse"].as_bool().unwrap_or(false),
+        from: depth_from(depth),
+        normalized: depth["depthNormalized"].as_bool().unwrap_or(false),
+        near: depth["depthNear"].as_f64(),
+        far: depth["depthFar"].as_f64(),
+        white_near: depth["depthWhiteNear"].as_bool().unwrap_or(false),
     };
     Ok((files, options))
+}
+
+// The depth convention of a scene's inputs.depth (docs/SCENE.md, Depth from): depthFrom when set; without it "custom" when depthUnit is set to another unit than m, depthInverse or depthNormalized is true, or a layer names a depthChannel, else "auto".
+pub fn depth_from(depth: &Value) -> String {
+    if let Some(from) = depth["depthFrom"].as_str() {
+        return from.to_string();
+    }
+    let unit = depth["depthUnit"].as_str().is_some_and(|u| u != "m");
+    let switched = depth["depthInverse"].as_bool() == Some(true) || depth["depthNormalized"].as_bool() == Some(true);
+    let named = depth["layers"].as_array().is_some_and(|a| a.iter().any(|l| l["depthChannel"].as_str().is_some_and(|c| !c.is_empty())));
+    if unit || switched || named { "custom" } else { "auto" }.to_string()
 }
 
 // Reads a scene's inputs.depth at a frame into the working space (depth_files, crate::plate::read_depth_plate).

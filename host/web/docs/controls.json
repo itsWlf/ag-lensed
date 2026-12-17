@@ -793,6 +793,24 @@
   "pane": "pane-sources",
   "group": "src.depth"
  },
+ "src.depth.from": {
+  "label": "depth from",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.depth",
+  "options": [
+   "Auto",
+   "Blender",
+   "Arnold",
+   "Karma",
+   "Redshift",
+   "V-Ray",
+   "Unreal",
+   "Nuke",
+   "Custom"
+  ]
+ },
  "src.depth.unit": {
   "label": "depth unit",
   "kind": "menu",
@@ -814,9 +832,37 @@
   "pane": "pane-sources",
   "group": "src.depth"
  },
+ "src.depth.normalized": {
+  "label": "normalized depth",
+  "kind": "switch",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.depth"
+ },
  "src.depth.channel": {
   "label": "depth channel",
+  "kind": "menu",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.depth"
+ },
+ "src.depth.near": {
+  "label": "near",
   "kind": "text",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.depth"
+ },
+ "src.depth.far": {
+  "label": "far",
+  "kind": "text",
+  "scope": "main",
+  "pane": "pane-sources",
+  "group": "src.depth"
+ },
+ "src.depth.whiteNear": {
+  "label": "white near",
+  "kind": "switch",
   "scope": "main",
   "pane": "pane-sources",
   "group": "src.depth"
@@ -1429,7 +1475,8 @@
    "vintage-amber-double",
    "vintage-magenta-single",
    "vintage-magenta-double",
-   "nanostructure-graded"
+   "nanostructure-graded",
+   "measured"
   ]
  },
  "rig.coatAll.apply": {
@@ -4356,6 +4403,13 @@
    "inked",
    "anodized"
   ]
+ },
+ "rig.surfaces.importCoating": {
+  "label": "import",
+  "kind": "button",
+  "scope": "rig",
+  "pane": "pane-rig",
+  "group": "lens"
  },
  "rig.surfaces.rimLoss": {
   "label": "read",

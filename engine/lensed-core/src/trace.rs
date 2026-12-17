@@ -1,7 +1,7 @@
 //! CPU reference ray tracer through a lens, for the direct path and ghost paths (core/trace.js).
 //! kernels/trace.wgsl implements the same mechanism.
 
-use crate::coatings::{resolve_coating_typed, Coating, CoatingLayer};
+use crate::coatings::{equivalent_layer, resolve_coating_typed, table_reflectance, Coating, CoatingLayer};
 use crate::glass::{index_at, GlassError};
 use crate::lens::{Lens, SensorPlane, Surface, SurfaceType, Wall};
 use crate::util::{hypot3, js_sign};
@@ -704,6 +704,7 @@ pub struct Fresnel {
 /// Uncoated: the exact Fresnel equations; past the critical angle both are 1.
 /// Quarter wave: the two beam model of Hullin et al. 2011 section 4.2, falling back to uncoated when the angle in the layer is past its critical angle.
 /// Stack: the characteristic matrix result, with `from_outer` false when the ray arrives from the substrate side.
+/// Table: the stack result of the equivalent layer of the measured reflectance at lambda_nm, derived in air against the substrate (n2 from the outer side, else n1) and placed between n1 and n2.
 pub fn fresnel_sp(n1: f64, n2: f64, cos_i: f64, coating: &Coating, lambda_nm: f64, from_outer: bool) -> (f64, f64) {
     if let Coating::Preset { .. } = coating {
         return fresnel_sp(n1, n2, cos_i, &resolve_coating_typed(coating), lambda_nm, from_outer);
@@ -718,6 +719,12 @@ pub fn fresnel_sp(n1: f64, n2: f64, cos_i: f64, coating: &Coating, lambda_nm: f6
     match coating {
         Coating::Stack { layers, .. } => {
             let (rs, rp) = stack_reflectance_sp(n1, n2, ci, ct, sin2_i, layers, lambda_nm, from_outer);
+            return (rs.clamp(0.0, 1.0), rp.clamp(0.0, 1.0));
+        }
+        Coating::Table { wavelengths_nm, reflectance, .. } => {
+            let ns = if from_outer { n2 } else { n1 };
+            let layer = equivalent_layer(table_reflectance(wavelengths_nm, reflectance, lambda_nm), ns, lambda_nm);
+            let (rs, rp) = stack_reflectance_sp(n1, n2, ci, ct, sin2_i, std::slice::from_ref(&layer), lambda_nm, from_outer);
             return (rs.clamp(0.0, 1.0), rp.clamp(0.0, 1.0));
         }
         Coating::Quarterwave { n: nc, lambda, .. } if n1 != n2 => {

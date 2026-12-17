@@ -208,7 +208,7 @@ pub struct DofRenderer {
     // The kernel extent table of the last full mode render, None when it traced every bright pixel or had none.
     pub extents: Option<DofExtents>,
     // The handle each render reports its steps to: setup, bands (kernel batches finished), exact (chunks finished), and resolve.
-    // A render asks it between its units of GPU work (each wait, each kernel batch, each exact chunk) whether the frame is canceled, and returns an error with the message lensed_core::progress::CANCELED when it is.
+    // A render asks it between its units of GPU work (each wait, each group of kernel reaches, each kernel batch, each exact chunk) whether the frame is canceled, and returns an error with the message lensed_core::progress::CANCELED when it is.
     pub progress: Progress,
     // The kernel reaches and pupil windows of the last render (ReachCache).
     reach_cache: std::sync::Mutex<Option<ReachCache>>,
@@ -800,6 +800,13 @@ const CONV_SIDES: [usize; 4] = [128, 256, 512, 1024];
 const MIN_BLOCK: usize = 32;
 // Conv pixels kept free past the kernel margin on each side of a block's transform.
 const BLOCK_SLACK: usize = 8;
+// Log2 of the smallest conv scale of a band.
+const MIN_CONV_SCALE: f64 = -3.0;
+
+// The error of a band whose kernel margin of rc conv pixels no transform of CONV_SIDES holds.
+fn margin_error(rc: usize) -> Error {
+    Error::new(format!("depthOfField: a band's kernel margin of {rc} conv pixels does not fit a transform; lower depthOfField.maxConvRadiusPx"))
+}
 
 struct Run<'a> {
     gpu: &'a Gpu,
@@ -1074,6 +1081,7 @@ impl Run<'_> {
                 self.pass(&mut enc, "kernelReach", &h.g1k, &g, [count as u32, 1, 1]);
                 self.gpu.queue_submit([enc.finish()]);
                 self.wait();
+                self.go_on()?;
             }
             let raw: Vec<f32> = self.read_u32(&h.kernel_acc, base * (1 + 4 * n_waves))?.into_iter().map(f32::from_bits).collect();
             for k in 0..base {
@@ -1170,7 +1178,7 @@ impl Run<'_> {
             let qb = qlo + b as f64 * dq;
             let ro = radius(qb) * 1.25 + 6.0;
             let fit = ((rc_fit - 2.0) / reach.max(1e-9)).log2() - 0.25;
-            let lv = (conv_rmax / ro).min(1.0).log2().min(fit).max(-3.0);
+            let lv = (conv_rmax / ro).min(1.0).log2().min(fit).max(MIN_CONV_SCALE);
             let base = lv.floor();
             let fl = lv - base;
             let mk = |s: f32, wgt: f32| {
@@ -1260,6 +1268,13 @@ impl Run<'_> {
         }
         if total as usize > 2 * h.lit_sources.max(1) {
             return Err(Error::new("depthOfField: band list overflow"));
+        }
+        // A band whose thin lens margin does not fit a transform at the smallest conv scale fails the frame here, before its reaches are traced.
+        for b in (0..=bands).filter(|&b| ranges[b].1 != 0) {
+            let rc = ((radius(qlo + b as f64 * dq) * 1.25 + 6.0) * MIN_CONV_SCALE.exp2()).ceil() + 2.0;
+            if rc > rc_fit {
+                return Err(margin_error(rc as usize));
+            }
         }
         gpu.write(&h.band_work, ((bands + 1) * 4) as u64, &words(&starts));
         self.run("bandFill", zero, plate_groups);
@@ -1533,7 +1548,7 @@ impl Run<'_> {
                 }
             }
             let Some((_, n, block)) = best else {
-                return Err(Error::new(format!("depthOfField: a band's kernel margin of {rc} conv pixels does not fit a transform; lower depthOfField.maxConvRadiusPx")));
+                return Err(margin_error(rc));
             };
             let nodes: Vec<PassNode> = active
                 .iter()

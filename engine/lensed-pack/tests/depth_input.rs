@@ -57,7 +57,7 @@ fn layers_read_with_units_inverse_alpha_and_edge_fill() {
     // A single layer is the last one, whose pixels without depth lie at infinity.
     assert!(p.depth_mm[2 * W + 1].is_infinite());
 
-    let inverse = DepthPlateOptions { colorspace: None, unit_mm: 1000.0, inverse: true };
+    let inverse = DepthPlateOptions { colorspace: None, unit_mm: 1000.0, inverse: true, ..Default::default() };
     let both = read_depth_plate(&[files[0].clone(), DepthLayerFile { path: far.clone(), layer: None, depth_channel: None, depth: None }], &inverse, WorkingSpace::Rec709).unwrap();
     assert_eq!(both.layers, 2);
     let plane = W * H;
@@ -91,7 +91,7 @@ fn a_layer_with_a_depth_of_its_own_needs_no_depth_channel() {
     let flat = temp("flat2d.exr");
     write_layer(&flat, |i| [i as f32, 0.5, 0.25, 1.0], false, "Y", |_| 0.0);
     // The depth is in the plate's unit and is never read as an inverse.
-    let inverse_cm = DepthPlateOptions { colorspace: None, unit_mm: 10.0, inverse: true };
+    let inverse_cm = DepthPlateOptions { colorspace: None, unit_mm: 10.0, inverse: true, ..Default::default() };
     let p = read_depth_plate(&[DepthLayerFile { path: flat.clone(), layer: None, depth_channel: None, depth: Some(250.0) }], &inverse_cm, WorkingSpace::Rec709).unwrap();
     assert!(p.depth_mm.iter().all(|&d| d == 2500.0));
     assert_eq!(&p.rgba[4 * 5..4 * 6], &[5.0, 0.5, 0.25, 1.0]);

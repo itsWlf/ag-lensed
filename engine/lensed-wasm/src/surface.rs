@@ -98,4 +98,12 @@ mod tests {
         assert_eq!(a.glass, Glass::index(1.5, None));
         assert_eq!(coating_from_value(Some(&json!("none"))), Coating::None);
     }
+
+    #[test]
+    fn a_table_coating_reads_as_a_table() {
+        let c = coating_from_value(Some(&json!({ "type": "table", "wavelengthsNm": [400, 700], "reflectance": [0.01, 0.02], "source": "measured" })));
+        assert!(matches!(c, Coating::Table { ref wavelengths_nm, .. } if wavelengths_nm == &[400.0, 700.0]), "{c:?}");
+        let s = surface_from_value(&json!({ "type": "sphere", "radius": 30, "thickness": 2, "glass": "N-BK7", "semiDiameter": 10, "coating": { "type": "table", "wavelengthsNm": [550], "reflectance": [0.01] } }));
+        assert!(matches!(s.coating, Coating::Table { .. }), "{:?}", s.coating);
+    }
 }

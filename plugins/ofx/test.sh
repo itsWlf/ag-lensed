@@ -56,7 +56,7 @@ bundle="$cmake_dir/lensed.ofx.bundle"
 # The bundle ships the lens files of the repository alone, never those of a collection folder a working copy links to.
 lenses="$bundle/Contents/Resources/lenses"
 tracked="$build/tracked_lenses.txt"
-(cd "$repo" && git ls-files lenses 2>/dev/null) | sort > "$tracked"
+(cd "$repo" && git ls-files lenses 2>/dev/null || true) | sort > "$tracked"
 # A copy of the repository that git does not track, such as an export, is checked against the lens files it holds.
 if [ ! -s "$tracked" ]; then
   (cd "$repo/lenses" && find . -type f | sed 's|^\./|lenses/|') | sort > "$tracked"

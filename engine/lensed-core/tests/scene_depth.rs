@@ -47,3 +47,27 @@ fn an_unknown_depth_field_is_a_warning() {
     assert!(v.warnings.iter().any(|w| w.contains("inputs.depth.zoom")), "{:?}", v.warnings);
     assert!(v.warnings.iter().any(|w| w.contains("inputs.depth.layers[0].gamma")), "{:?}", v.warnings);
 }
+
+#[test]
+fn depth_from_and_its_fields_are_checked() {
+    let layers = json!([{ "path": "a.exr" }]);
+    for from in lensed_core::scene::DEPTH_FROM {
+        let v = validate_scene(&scene(json!({ "depth": { "layers": layers, "depthFrom": from, "depthNormalized": true, "depthNear": 0, "depthFar": 12.5, "depthWhiteNear": false } })));
+        assert!(v.ok && v.warnings.is_empty(), "{from}: {:?} {:?}", v.errors, v.warnings);
+    }
+    let cases = [
+        (json!({ "depthFrom": "maya" }), "inputs.depth.depthFrom: must be one of auto, blender, arnold, karma, redshift, vray, unreal, nuke, custom"),
+        (json!({ "depthNormalized": 1 }), "inputs.depth.depthNormalized: must be a boolean"),
+        (json!({ "depthWhiteNear": "yes" }), "inputs.depth.depthWhiteNear: must be a boolean"),
+        (json!({ "depthNear": -1 }), "inputs.depth.depthNear: must be a number >= 0 or null"),
+        (json!({ "depthFar": "far" }), "inputs.depth.depthFar: must be a number >= 0 or null"),
+    ];
+    for (fields, want) in cases {
+        let mut depth = json!({ "layers": layers });
+        for (k, v) in fields.as_object().unwrap() {
+            depth[k] = v.clone();
+        }
+        let v = validate_scene(&scene(json!({ "depth": depth })));
+        assert!(v.errors.iter().any(|e| e == want), "{fields}: {:?}", v.errors);
+    }
+}

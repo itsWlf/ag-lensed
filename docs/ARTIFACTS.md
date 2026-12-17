@@ -42,7 +42,7 @@ Distortion and chromatic aberration export as STMaps (`core/stmap.js`). Sensor d
 | Barrel and mount reflections | Non sequential reflection from the inside of the barrel | Coaxial cylinder walls between elements and behind the last surface (`lens.barrel`, `lens.walls`), one reflection off a wall per wall path; `barrel` layer | Built | |
 | Filter and protector ghosts | Reflections between a flat filter and the front element | Flat surfaces in the rig's prescription | Available by prescription | |
 | Focus breathing | Change of field of view with focus distance | Sensor z from `sensor.focusDistanceMm` | Built in the rig model | per frame focus from a USD stage (`docs/INPUTS.md`, Known limits (USD)) |
-| Multilayer coatings | Interference in multilayer stacks | Characteristic matrix (transfer matrix) method per polarization, angle, and wavelength, with dispersive layer materials and era presets from uncoated to graded index nanostructures (`core/coatings.js`) | Built | absorbing layers |
+| Multilayer coatings | Interference in multilayer stacks | Characteristic matrix (transfer matrix) method per polarization, angle, and wavelength, with dispersive layer materials and era presets from uncoated to graded index nanostructures (`core/coatings.js`); measured reflectance tables as an equivalent quarter wave layer per wavelength | Built | absorbing layers |
 
 ## Layers
 

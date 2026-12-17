@@ -209,7 +209,28 @@ long long clipLastFrame(OfxImageEffectHandle effect, const char *clipName, long 
     return clipRangeEnd(effect, clipName, 1, fallback);
 }
 
-// The source frames a render may read: this frame, and while tracking the plate's sources, every frame from the first of the source, since a frame missing from the tracker's history is tracked from the frames before it, and with Backward every frame to the last (render).
+// Frames read past Carry frames on each side of the rendered frame, so a source at its last carried frame has frames to measure its motion from.
+constexpr long long kTrackMargin = 10;
+
+// The source frames tracking reads for one frame: those before it from `first`, and with Backward those after it up to `last`, where the backward pass starts.
+// A source is carried at most Carry frames (sources.track.maxCarryFrames), so frames farther away than that and the margin do not reach the rendered frame.
+// A host may report a frame range far longer than the clip, as DaVinci Resolve does for a still (0 to 1440000), so the range alone does not bound what is read.
+struct TrackSpan {
+    long long first, last;
+};
+
+TrackSpan trackSpan(OfxImageEffectHandle effect, OfxTime time, long long frame) {
+    int carry = 240;
+    gParam->paramGetValueAtTime(param(effect, "trackCarryFrames"), time, &carry);
+    const long long reach = std::max(0, carry) + kTrackMargin;
+    const long long clipFirst = std::min(frame, clipFirstFrame(effect, kOfxImageEffectSimpleSourceClipName, frame));
+    const long long clipLast = std::max(frame, clipLastFrame(effect, kOfxImageEffectSimpleSourceClipName, frame));
+    // The backward pass is held for one last frame, so the frames of a block of `reach` frames, counted from the start of the clip, share one, at least `reach` frames after each of them.
+    const long long blockLast = clipFirst + ((frame - clipFirst) / reach + 2) * reach - 1;
+    return {std::max(clipFirst, frame - reach), std::min(clipLast, blockLast)};
+}
+
+// The source frames a render may read: this frame, and while tracking the plate's sources, the frames before it and with Backward those after it (trackSpan).
 // The host is asked for an earlier frame only when the render reads it.
 OfxStatus framesNeeded(OfxImageEffectHandle effect, OfxPropertySetHandle inArgs, OfxPropertySetHandle outArgs) {
     OfxTime time = 0;
@@ -220,10 +241,11 @@ OfxStatus framesNeeded(OfxImageEffectHandle effect, OfxPropertySetHandle inArgs,
     double range[2] = {time, time};
     if (track && readsPlate(sources)) {
         const long long frame = (long long)std::floor(time + 0.5);
-        range[0] = std::min(time, (double)clipFirstFrame(effect, kOfxImageEffectSimpleSourceClipName, frame));
+        const TrackSpan span = trackSpan(effect, time, frame);
+        range[0] = std::min(time, (double)span.first);
         int backward = 1;
         gParam->paramGetValueAtTime(param(effect, "trackBackward"), time, &backward);
-        if (backward) range[1] = std::max(time, (double)clipLastFrame(effect, kOfxImageEffectSimpleSourceClipName, frame));
+        if (backward) range[1] = std::max(time, (double)span.last);
     }
     gProp->propSetDoubleN(outArgs, "OfxImageClipPropFrameRange_Source", 2, range);
     return kOfxStatOK;
@@ -790,12 +812,16 @@ OfxStatus render(OfxImageEffectHandle effect, OfxPropertySetHandle inArgs) {
         if ((st = lensed_scene_set_emitters(e, nullptr, 0)) != LENSED_OK) return engineFail(st, "manual source");
     }
     // The tracker keeps the state of every frame it tracked (lensed_scene_track_latest_before), so a frame tracks from the frame before it whatever order the host renders in.
-    // When the frames between the latest one it holds (or the first frame of the source) and this one are missing, the source is read at each of them and tracked first; an abort stops there, and the frames tracked so far are kept.
+    // When the frames between the latest one it holds (or the first of trackSpan, when that is later) and this one are missing, the source is read at each of them and tracked first; an abort stops there, and the frames tracked so far are kept.
     const bool tracking = readsPlate(sources) && track;
     if (tracking) {
         int64_t latest = -1;
         if ((st = lensed_scene_track_latest_before(e, threshold, (uint32_t)frameNumber, &latest)) != LENSED_OK) return engineFail(st, "tracking");
-        const long long start = latest >= 0 ? latest + 1 : std::min(frameNumber, clipFirstFrame(effect, kOfxImageEffectSimpleSourceClipName, frameNumber));
+        const TrackSpan span = trackSpan(effect, time, frameNumber);
+        const long long start = latest >= 0 ? std::max((long long)latest + 1, span.first) : span.first;
+        // The pixel rows of the frame set as the plate last, empty when there is none.
+        // A frame with the same pixels, such as each frame of a still, keeps that plate and what was extracted from it.
+        std::vector<float> held;
         // Sets the source at frame t as the plate and frame, or returns false for a frame of another size or format, which is not tracked, so tracking starts again after it.
         auto setEarlier = [&](long long t, bool &fetched) {
             fetched = true;
@@ -805,8 +831,15 @@ OfxStatus render(OfxImageEffectHandle effect, OfxPropertySetHandle inArgs) {
                 return false;
             }
             if (other.depth != kOfxBitDepthFloat || !other.channels() || other.bounds.x2 - other.bounds.x1 != w || other.bounds.y2 - other.bounds.y1 != h) return false;
-            copyPlate(other, inst->earlier, transfer);
-            if ((st = lensed_scene_set_plate(e, (uint32_t)w, (uint32_t)h, 3, inst->earlier.data(), colorspace)) != LENSED_OK) return false;
+            const size_t rowFloats = (size_t)w * other.channels(), rowSize = rowFloats * sizeof(float);
+            bool same = held.size() == rowFloats * h;
+            for (int y = 0; y < h && same; y++) same = std::memcmp(&held[y * rowFloats], other.row(other.bounds.y1 + y), rowSize) == 0;
+            if (!same) {
+                held.resize(rowFloats * h);
+                for (int y = 0; y < h; y++) std::memcpy(&held[y * rowFloats], other.row(other.bounds.y1 + y), rowSize);
+                copyPlate(other, inst->earlier, transfer);
+                if ((st = lensed_scene_set_plate(e, (uint32_t)w, (uint32_t)h, 3, inst->earlier.data(), colorspace)) != LENSED_OK) return false;
+            }
             return (st = lensed_scene_set_frame(e, (uint32_t)t)) == LENSED_OK;
         };
         debugLog("track frame %lld: tracker holds up to %lld, source range %lld to %lld, reads %lld to %lld", frameNumber, (long long)latest, clipFirstFrame(effect, kOfxImageEffectSimpleSourceClipName, -1), clipLastFrame(effect, kOfxImageEffectSimpleSourceClipName, -1), start, frameNumber - 1);
@@ -822,11 +855,11 @@ OfxStatus render(OfxImageEffectHandle effect, OfxPropertySetHandle inArgs) {
             }
             if ((st = extract(1)) != LENSED_OK) return engineFail(st, "source extraction");
         }
-        // The backward pass (Backward, sources.track.backward) runs from the last frame of the source down, so a frame also needs the frames after it: those from the one before the earliest the pass holds (or the last frame) down to this one are read and stepped first.
+        // The backward pass (Backward, sources.track.backward) runs from the last frame of trackSpan down, so a frame also needs the frames after it: those from the one before the earliest the pass holds (or the last frame) down to this one are read and stepped first.
         int backward = 1;
         gParam->paramGetValueAtTime(param(effect, "trackBackward"), time, &backward);
         if (backward) {
-            const long long last = std::max(frameNumber, clipLastFrame(effect, kOfxImageEffectSimpleSourceClipName, frameNumber));
+            const long long last = span.last;
             int64_t earliest = -1;
             if ((st = lensed_scene_track_backward_earliest_after(e, threshold, (uint32_t)frameNumber, (uint32_t)last, &earliest)) != LENSED_OK) return engineFail(st, "tracking");
             const long long top = earliest >= 0 ? earliest - 1 : last;
@@ -950,9 +983,11 @@ OfxStatus render(OfxImageEffectHandle effect, OfxPropertySetHandle inArgs) {
     }
 
     // Only the output layer is read back from the GPU; the composite reads the layers it sums.
-    // Beauty and a layer alone are the engine's composite with the other gains at zero, so the gain and exposure apply by the engine's own rule.
+    // Beauty, the plate, and a light layer alone are the engine's composite with the other gains at zero, so the gain and exposure apply by the engine's own rule.
+    // Response, noise, and grain come from the sum the composite adds them to, plate included, so each is read as it is with the composite's gains and takes its own gain here.
     // A mask layer (the dust map) and a layer the composite does not take are read as they are.
     const char *layer = outputMode == 0 ? "composite" : outputMode == 1 ? "composite" : gLayers[(size_t)outputMode - 2].c_str();
+    float layerGain = 1.0f;
     if (outputMode == 1) {
         for (size_t i = 0; i < gLayers.size(); i++) {
             if (gLayerMix[i] == "plate") gains[i].gain = 0.0f;
@@ -963,8 +998,12 @@ OfxStatus render(OfxImageEffectHandle effect, OfxPropertySetHandle inArgs) {
         if (mix == "light" || mix == "difference" || mix == "plate") {
             double gain = 1.0;
             gParam->paramGetValueAtTime(param(effect, (gLayers[k] + "Gain").c_str()), time, &gain);
-            for (size_t i = 0; i < gLayers.size(); i++) gains[i].gain = i == k ? (float)gain : 0.0f;
-            layer = "composite";
+            if (mix == "difference") {
+                layerGain = (float)gain;
+            } else {
+                for (size_t i = 0; i < gLayers.size(); i++) gains[i].gain = i == k ? (float)gain : 0.0f;
+                layer = "composite";
+            }
         }
     }
     const char *const layers[] = {layer};
@@ -989,6 +1028,9 @@ OfxStatus render(OfxImageEffectHandle effect, OfxPropertySetHandle inArgs) {
         if (st != LENSED_OK) return engineFail(st, layer);
         pixels.resize((size_t)lw * lh * lc);
         if ((st = lensed_layer_get(e, layer, &lw, &lh, &lc, pixels.data(), pixels.size())) != LENSED_OK) return engineFail(st, layer);
+        if (layerGain != 1.0f) {
+            for (float &v : pixels) v *= layerGain;
+        }
     }
     if ((int)lw != w || (int)lh != h) return failWith(effect, "the layer size differs from the source.");
     tRead = sinceStart();

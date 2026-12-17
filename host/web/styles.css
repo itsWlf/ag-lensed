@@ -92,6 +92,20 @@ button, input, select { font: inherit; color: inherit; }
 .missing-files .missing-head { font-weight: 600; }
 .missing-files .missing-file { color: var(--text-dim); white-space: nowrap; }
 .missing-files .grow { flex: 1; }
+/* The notice after a run that ended unexpectedly, above the status bar (report.js showNotice). */
+.last-run-notice {
+  position: fixed;
+  right: 8px;
+  bottom: 32px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border: 1px solid var(--accent-dim);
+  background: var(--accent-bg);
+  color: var(--text-hi);
+}
 
 .indicator {
   display: inline-flex;
@@ -568,21 +582,6 @@ table.grid .tint { display: grid; grid-template-columns: 14px repeat(3, minmax(0
 .sources-rows .row select { max-width: 160px; }
 .sources-rows .row .scrub { width: 72px; }
 .hidden { display: none !important; }
-
-.drop-target::after {
-  content: "Drop a rig, prescription, or plate";
-  position: fixed;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid var(--accent);
-  background: rgba(22, 22, 22, 0.75);
-  color: var(--accent);
-  font-size: 14px;
-  pointer-events: none;
-  z-index: 100;
-}
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: var(--bg1); }

@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 # The version of this build of Lensed and the rig schema version it reads (core/version.js LENSED_VERSION, core/rig.js RIG_VERSION).
-LENSED_VERSION = "0.1.0"
+LENSED_VERSION = "0.1.1"
 RIG_VERSION = 1
 
 # The environment variable that lists the studio lens folders, separated by ";" on Windows and ":" elsewhere.

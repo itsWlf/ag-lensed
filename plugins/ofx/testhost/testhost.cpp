@@ -5,6 +5,7 @@
 // plugins/ofx/test.ps1 writes the inputs and the reference.
 // lensed_ofx_testhost --many <bundle dir> <instances> <width> <height> <rig files> <out dir> renders many instances, one plate each, and records times and memory (many).
 // lensed_ofx_testhost --job <bundle dir> <job file> runs the directives of a job file on one instance: the source, the depth layer clips, parameters, and renders written to raw files (job).
+// lensed_ofx_testhost --placement <bundle dir> checks the placement of the default positions without rendering (placement).
 
 #include <algorithm>
 #include <array>
@@ -377,6 +378,9 @@ struct Clip {
     std::vector<std::unique_ptr<ImageRec>> live;
     // The last frame the clip hands out, for a host whose reported frame range runs past the frames it has.
     double deliverLast = std::numeric_limits<double>::infinity();
+    // The number of images handed out, and the first and last time one was asked for at.
+    int fetches = 0;
+    double firstAsked = std::numeric_limits<double>::infinity(), lastAsked = -std::numeric_limits<double>::infinity();
 };
 
 struct Effect {
@@ -424,6 +428,9 @@ OfxStatus clipGetPropertySet(OfxImageClipHandle clip, OfxPropertySetHandle *prop
 
 OfxStatus clipGetImage(OfxImageClipHandle h, OfxTime time, const OfxRectD *, OfxPropertySetHandle *image) {
     Clip *c = reinterpret_cast<Clip *>(h);
+    c->fetches++;
+    c->firstAsked = std::min(c->firstAsked, time);
+    c->lastAsked = std::max(c->lastAsked, time);
     if (c->pixels.empty() || time > c->deliverLast) return kOfxStatFailed;
     auto rec = std::make_unique<ImageRec>();
     PropSet &p = rec->props;
@@ -672,6 +679,133 @@ long processId() {
 #else
     return (long)getpid();
 #endif
+}
+
+// Checks the placement of the default fractions of the manual source and Focus point (placeFractionDefaults) on instances it never renders.
+// The hosts: one that hands the defaults over at float precision, two with no frame size at create instance that give one later, one with the source clip's region of definition alone, and one with a position of its own.
+void placementChecks(Plugin &plugin, Effect &desc) {
+    const double W = 1920.0, H = 1080.0;
+    const double kManual[2] = {kFirstLookManualFrame[0], kFirstLookManualFrame[1]}, kFocus[2] = {0.5, 0.5};
+    // Sends instance changed for a parameter; true when the plugin handles it or replies default.
+    auto changed = [&](Effect &e, const char *name) {
+        PropSet in;
+        in.at(kOfxPropType, Prop::String).s = {kOfxTypeParameter};
+        in.at(kOfxPropName, Prop::String).s = {name};
+        in.at(kOfxPropChangeReason, Prop::String).s = {kOfxChangePluginEdited};
+        in.at(kOfxPropTime, Prop::Double).d = {0.0};
+        in.at(kOfxImageEffectPropRenderScale, Prop::Double).d = {1.0, 1.0};
+        const OfxStatus s = plugin.call(kOfxActionInstanceChanged, &e, &in);
+        return s == kOfxStatOK || s == kOfxStatReplyDefault;
+    };
+    auto closeTo = [](double a, double b) { return std::fabs(a - b) <= 1e-9 * std::max(1.0, std::fabs(b)); };
+    // Whether the manual source and Focus point sit at their fractions of the rectangle at (ox, oy) of w by h.
+    auto placedIn = [&](Effect &e, double ox, double oy, double w, double h) {
+        const Param *pos = paramOf(e, "lightPosition"), *point = paramOf(e, "focusPoint");
+        return closeTo(pos->d, ox + kManual[0] * w) && closeTo(pos->d2, oy + kManual[1] * h) && closeTo(point->d, ox + kFocus[0] * w) && closeTo(point->d2, oy + kFocus[1] * h);
+    };
+    auto marker = [&](Effect &e) { return paramOf(e, "fractionsPlaced")->i; };
+    auto project = [&](Effect &e, double ox, double oy) {
+        e.props.at(kOfxImageEffectPropProjectSize, Prop::Double).d = {W, H};
+        e.props.at(kOfxImageEffectPropProjectOffset, Prop::Double).d = {ox, oy};
+    };
+    Effect *previous = gInstance;
+    {
+        const Prop *secret = paramOf(desc, "fractionsPlaced") ? paramOf(desc, "fractionsPlaced")->props.find(kOfxParamPropSecret) : nullptr;
+        expect(secret && secret->i[0] == 1, "Fractions placed is hidden");
+    }
+    // A host that holds the normalised defaults at float precision, as 0.68f, 0.62f, still gets them placed.
+    {
+        Effect e;
+        gInstance = &e;
+        instantiate(desc, e);
+        project(e, 0.0, 0.0);
+        Param *pos = paramOf(e, "lightPosition");
+        pos->d = (double)(float)kManual[0];
+        pos->d2 = (double)(float)kManual[1];
+        std::printf("     float host hands the manual source over as %.17g, %.17g\n", pos->d, pos->d2);
+        expect(plugin.call(kOfxActionCreateInstance, &e) == kOfxStatOK, "create an instance on a float host");
+        std::printf("     float host manual source at %.17g, %.17g px\n", pos->d, pos->d2);
+        expect(placedIn(e, 0.0, 0.0, W, H), "a host that holds the defaults as floats gets them placed in pixels of the project");
+        expect(marker(e) == 1, "the float host's placement sets Fractions placed");
+        expect(plugin.call(kOfxActionDestroyInstance, &e) == kOfxStatOK, "destroy the float host's instance");
+    }
+    // A host with no project size and no source at create instance: the defaults wait, then a later instance changed or sync private data places them in the project it reports.
+    for (int bySync = 0; bySync < 2; bySync++) {
+        const char *by = bySync ? "sync private data" : "instance changed";
+        Effect e;
+        gInstance = &e;
+        instantiate(desc, e);
+        expect(plugin.call(kOfxActionCreateInstance, &e) == kOfxStatOK, "create an instance with no frame size");
+        const Param *pos = paramOf(e, "lightPosition");
+        expect(pos->d == kManual[0] && pos->d2 == kManual[1] && marker(e) == 0, "without a frame size the defaults stay and Fractions placed stays off");
+        expect(plugin.call(kOfxActionSyncPrivateData, &e) == kOfxStatOK && pos->d == kManual[0] && marker(e) == 0, "a sync with no frame size still places nothing");
+        project(e, 10.0, 20.0);
+        expect(bySync ? plugin.call(kOfxActionSyncPrivateData, &e) == kOfxStatOK : changed(e, "exposure"), std::string(by) + " once the host reports a project");
+        std::printf("     late project (%s): manual source at %.17g, %.17g px\n", by, pos->d, pos->d2);
+        expect(placedIn(e, 10.0, 20.0, W, H) && marker(e) == 1, std::string(by) + " places the defaults in the project reported after create instance");
+        // A position set to the fractions after the placement is the user's and stays.
+        paramOf(e, "lightPosition")->d = kManual[0];
+        paramOf(e, "lightPosition")->d2 = kManual[1];
+        expect(changed(e, "lightPosition") && pos->d == kManual[0] && pos->d2 == kManual[1], "a placed instance keeps the fractions typed later");
+        expect(plugin.call(kOfxActionDestroyInstance, &e) == kOfxStatOK, "destroy the late project's instance");
+    }
+    // A host with no project size places the defaults in the source clip's region of definition.
+    {
+        Effect e;
+        gInstance = &e;
+        instantiate(desc, e);
+        Clip &source = *e.clips[kOfxImageEffectSimpleSourceClipName];
+        source.width = 1280;
+        source.height = 720;
+        expect(plugin.call(kOfxActionCreateInstance, &e) == kOfxStatOK, "create an instance with a source and no project size");
+        expect(placedIn(e, 0.0, 0.0, 1280.0, 720.0) && marker(e) == 1, "with no project size the defaults are placed in the source's region of definition");
+        expect(plugin.call(kOfxActionDestroyInstance, &e) == kOfxStatOK, "destroy the source's instance");
+    }
+    // A position other than the fraction (a host that converts the default, or a user's) stays, and Fractions placed is set.
+    {
+        Effect e;
+        gInstance = &e;
+        instantiate(desc, e);
+        project(e, 0.0, 0.0);
+        Param *pos = paramOf(e, "lightPosition");
+        pos->d = 100.0;
+        pos->d2 = 200.0;
+        expect(plugin.call(kOfxActionCreateInstance, &e) == kOfxStatOK, "create an instance with a position of its own");
+        expect(pos->d == 100.0 && pos->d2 == 200.0 && marker(e) == 1, "a position other than the fraction stays and Fractions placed is set");
+        expect(plugin.call(kOfxActionDestroyInstance, &e) == kOfxStatOK, "destroy the instance with a position of its own");
+    }
+    gInstance = previous;
+}
+
+// Placement mode: lensed_ofx_testhost --placement <bundle dir>
+// Loads and describes the plugin and runs placementChecks; it renders nothing.
+int placement(const std::vector<std::string> &argv) {
+    if (argv.size() < 3) {
+        std::fprintf(stderr, "usage: lensed_ofx_testhost --placement <bundle dir>\n");
+        return 2;
+    }
+    std::string binary = argv[2] + "/Contents/" + kArchDir + "/lensed.ofx";
+    Module module = openModule(binary);
+    if (!module) return 1;
+    auto getPlugin = reinterpret_cast<OfxPlugin *(*)(int)>(symbol(module, "OfxGetPlugin"));
+    if (!getPlugin) return 1;
+    Plugin plugin{getPlugin(0)};
+    gHostProps.at(kOfxPropName, Prop::String).s = {"org.lensed.testhost"};
+    gHostProps.at(kOfxPropLabel, Prop::String).s = {"lensed test host"};
+    gHostProps.at(kOfxImageEffectHostPropIsBackground, Prop::Int).i = {1};
+    plugin.p->setHost(&gHost);
+    Effect desc;
+    PropSet ctx;
+    ctx.at(kOfxImageEffectPropContext, Prop::String).s = {kOfxImageEffectContextFilter};
+    if (plugin.call(kOfxActionLoad, nullptr) != kOfxStatOK || plugin.call(kOfxActionDescribe, &desc) != kOfxStatOK ||
+        plugin.call(kOfxImageEffectActionDescribeInContext, &desc, &ctx) != kOfxStatOK) {
+        std::fprintf(stderr, "the plugin did not load\n");
+        return 1;
+    }
+    placementChecks(plugin, desc);
+    plugin.call(kOfxActionUnload, nullptr);
+    std::printf(gFailures ? "test host: %d failures\n" : "test host: ok\n", gFailures);
+    return gFailures ? 1 : 0;
 }
 
 // Many instances mode: lensed_ofx_testhost --many <bundle dir> <instances> <width> <height> <rig files, comma separated> <out dir>
@@ -1100,6 +1234,7 @@ bool logHas(const std::string &line) {
 int run(int argc, const std::vector<std::string> &argv) {
     if (argc > 1 && argv[1] == "--many") return many(argv);
     if (argc > 1 && argv[1] == "--job") return job(argv);
+    if (argc > 1 && argv[1] == "--placement") return placement(argv);
     if (argc < 7) {
         std::fprintf(stderr, "usage: lensed_ofx_testhost <bundle dir> <discs.raw> <rig.json> <threshold> <frame> <reference beauty sum>\n");
         return 2;
@@ -1349,6 +1484,33 @@ int run(int argc, const std::vector<std::string> &argv) {
         expect(liveImages(inst) == 0, "images are released after a frame the host does not deliver");
         paramOf(inst, "track")->i = 0;
         src.deliverLast = std::numeric_limits<double>::infinity();
+        src.props.props.erase(kOfxImageEffectPropFrameRange);
+    }
+
+    // A still whose host reports 1440001 frames and renders it at its time on the timeline, as Resolve does: the frames read stay within Carry frames and the margin, the frames needed name the same ones, and the next frame reads only itself.
+    {
+        const double at = 86400.0;
+        const int reach = 240 + 10;
+        src.props.at(kOfxImageEffectPropFrameRange, Prop::Double).d = {0.0, 1440000.0};
+        paramOf(inst, "track")->i = 1;
+        auto ask = [&](double time) {
+            src.fetches = 0;
+            src.firstAsked = std::numeric_limits<double>::infinity();
+            src.lastAsked = -std::numeric_limits<double>::infinity();
+            expect(renderFrame(plugin, inst, time) == kOfxStatOK, "a tracked frame of a still renders");
+        };
+        const auto started = std::chrono::steady_clock::now();
+        ask(at);
+        std::printf("     still at %.0f: %d images from %.0f to %.0f in %.1f s\n", at, src.fetches, src.firstAsked, src.lastAsked, std::chrono::duration<double>(std::chrono::steady_clock::now() - started).count());
+        expect(src.fetches <= 3 * reach + 1 && src.firstAsked == at - reach && src.lastAsked >= at + reach && src.lastAsked < at + 2 * reach, "tracking a still reads the frames within Carry frames and the margin");
+        PropSet needIn, needOut;
+        needIn.at(kOfxPropTime, Prop::Double).d = {at};
+        expect(plugin.call(kOfxImageEffectActionGetFramesNeeded, &inst, &needIn, &needOut) == kOfxStatOK, "frames needed");
+        const Prop *need = needOut.find("OfxImageClipPropFrameRange_Source");
+        expect(need && need->d.size() == 2 && need->d[0] == src.firstAsked && need->d[1] == src.lastAsked, "the frames needed are the frames read");
+        ask(at + 1);
+        expect(src.fetches == 1, "the next frame of a still reads only itself");
+        paramOf(inst, "track")->i = 0;
         src.props.props.erase(kOfxImageEffectPropFrameRange);
     }
 
@@ -1642,6 +1804,7 @@ int run(int argc, const std::vector<std::string> &argv) {
             gInstance = &inst;
         }
         expect(plugin.call(kOfxActionDestroyInstance, &fresh) == kOfxStatOK, "destroy the fresh instance");
+        expect(paramOf(fresh, "fractionsPlaced")->i == 1, "a fresh instance's placement sets Fractions placed");
         // A host that converts the default (Nuke) and a saved project keep their positions.
         for (int saved = 0; saved < 2; saved++) {
             Effect other;
@@ -1650,8 +1813,9 @@ int run(int argc, const std::vector<std::string> &argv) {
             other.props.at(kOfxImageEffectPropProjectOffset, Prop::Double).d = {0.0, 0.0};
             Param *pos = paramOf(other, "lightPosition");
             if (saved) {
-                // A saved project whose rows were converted holds the fractions as the position the user left.
+                // A saved project whose rows were converted and whose defaults were placed holds the fractions as the position the user left.
                 paramOf(other, "rowsVersion")->i = 1;
+                paramOf(other, "fractionsPlaced")->i = 1;
             } else {
                 pos->d = kFirstLookManualFrame[0] * w;
                 pos->d2 = kFirstLookManualFrame[1] * h;
@@ -1663,6 +1827,7 @@ int run(int argc, const std::vector<std::string> &argv) {
             expect(plugin.call(kOfxActionDestroyInstance, &other) == kOfxStatOK, "destroy the instance");
             gInstance = &inst;
         }
+        placementChecks(plugin, desc);
     }
     // A saved project the host did not let convert renders its rows as the conversion sets them, and the conversion, run by the next change, renders the same.
     for (int sections = 0; sections < 2; sections++) {

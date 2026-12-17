@@ -429,9 +429,10 @@ pub fn setup(params: &mut ae::Parameters<Pk>, _in_data: InData) -> Result<(), Er
         }
         Ok(())
     })?;
-    // A machine setting, added after every other parameter so the parameters of saved projects keep their places.
+    // After Effects finds the parameters of a saved project by their places, so a parameter added later goes after every other.
     let (lo, hi) = (MEMORY_SHARE_MIN, MEMORY_SHARE_MAX);
     params.add_with_flags(P_MEMORY_SHARE, "GPU memory share", float_def(MEMORY_SHARE_DEFAULT, lo, hi, lo, hi, precision_of(lo, hi)), ParamFlag::CANNOT_TIME_VARY, ParamUIFlags::empty())?;
+    add_check(params, P_DEPTH_RAW, "Raw depth", false, ParamFlag::CANNOT_TIME_VARY)?;
 
     Ok(())
 }

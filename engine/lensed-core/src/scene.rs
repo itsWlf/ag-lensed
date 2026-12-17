@@ -93,6 +93,9 @@ fn int_of(v: Option<&Value>) -> Option<f64> {
 /// Values of inputs.depth.depthUnit.
 pub const DEPTH_UNITS: &[&str] = &["mm", "cm", "m", "in", "ft"];
 
+/// Values of inputs.depth.depthFrom: auto, the ids of DEPTH_CONVENTIONS in lensed_pack::plate, and custom.
+pub const DEPTH_FROM: &[&str] = &["auto", "blender", "arnold", "karma", "redshift", "vray", "unreal", "nuke", "custom"];
+
 // The layered plate of the depth of field stage (docs/SCENE.md, inputs.depth).
 fn check_depth(d: &Value, errors: &mut Vec<String>) {
     let d = Some(d);
@@ -140,6 +143,19 @@ fn check_depth(d: &Value, errors: &mut Vec<String>) {
     }
     if get(d, "colorspace").is_some_and(|v| !v.is_string()) {
         errors.push("inputs.depth.colorspace: must be a string".into());
+    }
+    if get(d, "depthFrom").is_some_and(|v| !as_str(Some(v)).is_some_and(|f| DEPTH_FROM.contains(&f))) {
+        errors.push(format!("inputs.depth.depthFrom: must be one of {}", DEPTH_FROM.join(", ")));
+    }
+    for key in ["depthNormalized", "depthWhiteNear"] {
+        if get(d, key).is_some_and(|v| !v.is_boolean()) {
+            errors.push(format!("inputs.depth.{key}: must be a boolean"));
+        }
+    }
+    for key in ["depthNear", "depthFar"] {
+        if get(d, key).is_some_and(|v| !v.is_null() && !v.as_f64().is_some_and(|x| x.is_finite() && x >= 0.0)) {
+            errors.push(format!("inputs.depth.{key}: must be a number >= 0 or null"));
+        }
     }
 }
 
@@ -348,7 +364,7 @@ fn check_scene(s: &Value) -> Vec<String> {
 // The rig is checked by validate_rig; meta, link, emitters.track, and view.layers are not inspected.
 fn scene_shape() -> Shape {
     let mut shape = Shape::named(&["lensed", "kind", "name", "rig", "frame", "meta", "link", "output"]);
-    let mut depth = Shape::named(&["first", "last", "depthUnit", "depthInverse", "colorspace"]);
+    let mut depth = Shape::named(&["first", "last", "depthUnit", "depthInverse", "colorspace", "depthFrom", "depthNormalized", "depthNear", "depthFar", "depthWhiteNear"]);
     depth.set("layers", Shape::Items(Box::new(Shape::named(&["path", "layer", "depthChannel", "depth"]))));
     shape.set(
         "inputs",

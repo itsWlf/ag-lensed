@@ -430,6 +430,40 @@ def test_startup_scene_from_the_project_folder(server, tmp_path):
         instance.server_close()
 
 
+def test_arguments_default_to_the_repository():
+    args = serve.parse_args([])
+    assert (args.port, Path(args.project), Path(args.output_root)) == (serve.DEFAULT_PORT, serve.DEFAULT_PROJECT, serve.REPO_ROOT)
+    assert args.write_lens_index is None
+
+
+def test_arguments_name_the_project_folder_and_the_output_root(tmp_path):
+    args = serve.parse_args(["8300", "--project", str(tmp_path / "project"), "--output-root", str(tmp_path)])
+    assert (args.port, Path(args.project), Path(args.output_root)) == (8300, tmp_path / "project", tmp_path)
+    instance = serve.make_server(0, quiet=True, project=args.project, output_root=args.output_root)
+    try:
+        assert instance.project_dir == (tmp_path / "project").resolve()
+        assert instance.output_root == tmp_path.resolve()
+    finally:
+        instance.server_close()
+
+
+def test_relative_output_paths_resolve_against_the_output_root(tmp_path):
+    instance = serve.make_server(0, quiet=True, project=tmp_path / "project", output_root=tmp_path)
+    thread = threading.Thread(target=instance.serve_forever, daemon=True)
+    thread.start()
+    try:
+        port = instance.server_address[1]
+        pixels = np.zeros((HEIGHT, WIDTH, 3), dtype=np.float32)
+        headers = {"X-Width": str(WIDTH), "X-Height": str(HEIGHT), "X-Channels": "R,G,B", "Content-Type": "application/octet-stream"}
+        status, _, data = request(port, "POST", "/api/exr/write?path=out/relative.exr", body=pixels.astype("<f4").tobytes(), headers=headers)
+        assert status == 200, data
+        assert json.loads(data)["path"] == str((tmp_path / "out" / "relative.exr").resolve())
+        assert not (serve.REPO_ROOT / "out" / "relative.exr").exists()
+    finally:
+        instance.shutdown()
+        instance.server_close()
+
+
 def test_files_exist_as_files_or_as_frames_of_a_pattern(project_server):
     port, root = project_server
     shots = root / "shots"

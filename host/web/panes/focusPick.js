@@ -52,16 +52,207 @@ export function readerLayer(channels) {
   return null;
 }
 
-// The depth channel a plate's readers find among its channels: `named` when given and present, else the first of `<prefix>.Z`, `Z`, `depth.Z`, and `depth`; null when it has none.
-export function plateDepthChannel(channels, layer, named) {
-  const names = new Set((channels || []).map(bare));
-  if (named) return names.has(named) ? named : null;
-  const prefix = layer ? bare(layer) : '';
-  return [prefix ? `${prefix}.Z` : 'Z', 'Z', 'depth.Z', 'depth'].find((n) => names.has(n)) || null;
+// The depth channel rule (docs/SCENE.md, Depth channel), DEPTH_CHANNEL_NAMES, DEPTH_LAYER_CHANNELS, and NOT_DEPTH_LAYERS of engine/lensed-pack/src/plate.rs.
+export const DEPTH_CHANNEL_NAMES = ['Z', 'depth.Z', 'depth', 'Depth.Z', 'Pz', 'z'];
+export const DEPTH_LAYER_CHANNELS = ['z', 'y', 'r'];
+export const NOT_DEPTH_LAYERS = ['p', 'n', 'pworld', 'pref', 'wp', 'worldp', 'vector', 'motion', 'velocity', 'mist'];
+
+// A name component lowercased with `_`, `-`, and spaces removed.
+const word = (name) => name.replace(/[_\- ]/g, '').toLowerCase();
+// True for z, pz, or a word ending in depth (Depth, zDepth, Z-depth, WorldDepth).
+const isDepthWord = (name) => ['z', 'pz'].includes(word(name)) || word(name).endsWith('depth');
+// True for a layer name of a position, normal, motion, or mist pass.
+const isNotDepthLayer = (name) => NOT_DEPTH_LAYERS.includes(word(name)) || word(name).includes('position') || word(name).includes('normal');
+
+// [rank, parent layer] of a channel the general pattern accepts, else null, as depth_pattern of plate.rs.
+function depthPattern(name) {
+  const parts = name.split('.');
+  if (parts.length === 1) return isDepthWord(name) ? [0, ''] : null;
+  const rank = DEPTH_LAYER_CHANNELS.indexOf(parts[parts.length - 1].toLowerCase());
+  if (rank < 0 || !isDepthWord(parts[parts.length - 2])) return null;
+  return [rank, parts.slice(0, -2).join('.')];
 }
 
+// [index into parts, channel name] of the depth channel by the rule of find_depth_channel in engine/lensed-pack/src/plate.rs, or null.
+// parts lists the channel names of each part, the part of the RGB first; prefix is the RGB layer's prefix ('' for bare R, G, B); named is the depth channel field.
+export function findDepthChannel(parts, prefix, named = null) {
+  const exact = (w) => {
+    const i = parts.findIndex((names) => names.includes(w));
+    return i < 0 ? null : [i, w];
+  };
+  if (named) return exact(named);
+  const own = new Set(prefix ? ['R', 'G', 'B', 'A', 'Y'].map((c) => `${prefix}.${c}`) : []);
+  const allowed = (n) => !own.has(n) && !n.split('.').slice(0, -1).some(isNotDepthLayer);
+  const wanted = [...(prefix ? [`${prefix}.Z`] : []), ...DEPTH_CHANNEL_NAMES];
+  for (const w of wanted) {
+    const found = allowed(w) ? exact(w) : null;
+    if (found) return found;
+  }
+  const matches = [];
+  parts.forEach((names, i) => {
+    for (const n of names) {
+      const m = allowed(n) ? depthPattern(n) : null;
+      if (m) matches.push([i, m[0], n, m[1]]);
+    }
+  });
+  matches.sort((a, b) => a[0] - b[0] || a[1] - b[1] || (a[2] < b[2] ? -1 : a[2] > b[2] ? 1 : 0));
+  const cut = prefix.lastIndexOf('.');
+  const parent = cut < 0 ? '' : prefix.slice(0, cut);
+  const chosen = (prefix && matches.find((m) => m[3] === parent)) || matches[0];
+  return chosen ? [chosen[0], chosen[2]] : null;
+}
+
+// The renderer conventions of Depth from (docs/SCENE.md), DEPTH_CONVENTIONS of engine/lensed-pack/src/plate.rs, in the order Auto looks for their stamps and marks.
+// software: the start of a software attribute's value, any case; attribute: the start of an attribute name; marks: lowercase text of a channel name; channels: names looked for first when chosen by name; unit: the unit Auto reads in and choosing it sets, null for the depth unit.
+export const DEPTH_CONVENTIONS = [
+  { id: 'blender', label: 'Blender', software: 'blender', attribute: '', marks: [], channels: [], encoding: 'distance', whiteNear: false, unit: 'm' },
+  { id: 'arnold', label: 'Arnold', software: '', attribute: 'arnold/', marks: [], channels: ['Z'], encoding: 'distance', whiteNear: false, unit: null },
+  { id: 'karma', label: 'Karma', software: '', attribute: '', marks: [], channels: ['depth'], encoding: 'distance', whiteNear: false, unit: null },
+  { id: 'redshift', label: 'Redshift', software: '', attribute: 'rs/', marks: [], channels: [], encoding: 'distance', whiteNear: false, unit: null },
+  { id: 'vray', label: 'V-Ray', software: '', attribute: '', marks: ['vrayzdepth'], channels: [], encoding: 'normalized', whiteNear: false, unit: null },
+  { id: 'unreal', label: 'Unreal', software: '', attribute: 'unreal/', marks: ['movierenderqueue_worlddepth'], channels: [], encoding: 'distance', whiteNear: false, unit: 'cm' },
+  { id: 'nuke', label: 'Nuke', software: '', attribute: '', marks: [], channels: ['depth.Z'], encoding: 'inverse', whiteNear: false, unit: null },
+];
+// Millimeters per unit of inputs.depth.depthUnit, DEPTH_UNITS of engine/lensed-pack/src/plate.rs.
+export const DEPTH_UNIT_MM = { mm: 1, cm: 10, m: 1000, in: 25.4, ft: 304.8 };
+
+// The convention of a depthFrom id, null for auto, custom, and an unknown id.
+export const depthConvention = (id) => DEPTH_CONVENTIONS.find((c) => c.id === id) || null;
+
+// The depth convention of a scene's inputs.depth, depth_from of engine/lensed-pack/src/document.rs: depthFrom, else custom for any explicit reading of an older scene, else auto.
+export function depthFromOf(depth) {
+  if (typeof depth?.depthFrom === 'string') return depth.depthFrom;
+  const unit = typeof depth?.depthUnit === 'string' && depth.depthUnit !== 'm';
+  const switched = depth?.depthInverse === true || depth?.depthNormalized === true;
+  const named = Array.isArray(depth?.layers) && depth.layers.some((l) => typeof l?.depthChannel === 'string' && l.depthChannel !== '');
+  return unit || switched || named ? 'custom' : 'auto';
+}
+
+// The reading options of a scene's inputs.depth, as depth_files of engine/lensed-pack/src/document.rs makes them.
+export function depthOptionsOf(depth) {
+  const num = (v) => (typeof v === 'number' ? v : null);
+  return {
+    from: depthFromOf(depth),
+    unitMm: DEPTH_UNIT_MM[depth?.depthUnit || 'm'] ?? 1000,
+    inverse: depth?.depthInverse === true,
+    normalized: depth?.depthNormalized === true,
+    near: num(depth?.depthNear),
+    far: num(depth?.depthFar),
+    whiteNear: depth?.depthWhiteNear === true,
+  };
+}
+
+// The name of a depth unit by its millimeters, depth_unit_name of engine/lensed-pack/src/plate.rs.
+export const depthUnitName = (mm) => Object.keys(DEPTH_UNIT_MM).find((n) => DEPTH_UNIT_MM[n] === mm) ?? `${mm} mm`;
+
+// False for a normalized reading without a near and a far that are finite, not negative, and different, DepthReading::ready of plate.rs.
+export function readingReady(r) {
+  const ok = (x) => typeof x === 'number' && Number.isFinite(x) && x >= 0;
+  return r.encoding !== 'normalized' || (ok(r.near) && ok(r.far) && r.near !== r.far);
+}
+
+// True when a channel's statistics agree with an encoding, depth_stats_agree of plate.rs.
+function statsAgree(encoding, stats) {
+  if (!stats) return true;
+  if (encoding === 'distance') return stats.max > 1;
+  if (encoding === 'normalized') return stats.min >= 0 && stats.max <= 1;
+  return true;
+}
+
+// How a layer's depth channel is read, depth_reading of engine/lensed-pack/src/plate.rs: {convention, encoding, whiteNear, unitMm, near, far, confident, readout}.
+// options is depthOptionsOf's; attributes the header's [name, text] pairs or a name to text object; channel the depth channel found or null; stats {finite, min, max} or null.
+export function depthReading(options, attributes, channel, stats) {
+  const pairs = Array.isArray(attributes) ? attributes : Object.entries(attributes || {});
+  const named = depthConvention(options.from);
+  const auto = !named && options.from !== 'custom';
+  let conv = named;
+  let confident = true;
+  if (auto) {
+    const stamped = DEPTH_CONVENTIONS.find((c) => pairs.some(([n, v]) =>
+      (c.software && n.toLowerCase() === 'software' && String(v).toLowerCase().startsWith(c.software)) || (c.attribute && n.startsWith(c.attribute)))) || null;
+    const lower = (channel || '').toLowerCase();
+    const marked = DEPTH_CONVENTIONS.find((c) => c.marks.some((m) => lower.includes(m))) || null;
+    const found = stamped && marked && stamped.id !== marked.id ? null : stamped || marked;
+    confident = !!found && statsAgree(found.encoding, stats);
+    conv = confident ? found : null;
+  }
+  let encoding = 'distance';
+  let whiteNear = false;
+  if (conv) [encoding, whiteNear] = [conv.encoding, conv.whiteNear];
+  else if (options.from === 'custom' && options.normalized) [encoding, whiteNear] = ['normalized', options.whiteNear];
+  else if (options.from === 'custom' && options.inverse) encoding = 'inverse';
+  const unitMm = auto && conv?.unit ? DEPTH_UNIT_MM[conv.unit] : options.unitMm;
+  const r = { convention: conv ? conv.id : null, encoding, whiteNear, unitMm, near: options.near, far: options.far, confident };
+  const unit = depthUnitName(unitMm);
+  const body = readingReady(r) ? `${encoding}, ${unit}` : 'normalized: enter near and far';
+  const text = conv && encoding === 'distance' ? `${conv.label}, ${unit}` : conv ? `${conv.label}, ${body}` : body;
+  r.readout = `${auto ? 'Auto: ' : ''}${text}${confident ? '' : ' (unconfirmed)'}`;
+  return r;
+}
+
+// The depth in mm of a channel value by a reading, infinity where it is not finite or not positive, DepthReading::depth_mm of plate.rs.
+export function readingDepthMm(r, v) {
+  let d;
+  if (r.encoding === 'inverse') d = r.unitMm / v;
+  else if (r.encoding === 'normalized') {
+    const t = r.whiteNear ? 1 - v : v;
+    d = ((r.near ?? NaN) + t * ((r.far ?? NaN) - (r.near ?? NaN))) * r.unitMm;
+  } else d = v * r.unitMm;
+  return Number.isFinite(d) && d > 0 ? d : Infinity;
+}
+
+// [index into parts, channel name] of a layer's depth channel, find_layer_channel of plate.rs: the named one, else a convention's channels chosen by name, else findDepthChannel.
+export function findLayerChannel(parts, prefix, named, from) {
+  if (named == null) {
+    for (const w of depthConvention(from)?.channels || []) {
+      const i = parts.findIndex((names) => names.includes(w));
+      if (i >= 0) return [i, w];
+    }
+  }
+  return findDepthChannel(parts, prefix, named);
+}
+
+// The statistics of a depth channel's finite values, {finite, min, max}, or null when none is finite, depth_stats of plate.rs.
+export function depthStats(values) {
+  let [finite, min, max] = [0, Infinity, -Infinity];
+  for (const v of values) {
+    if (!Number.isFinite(v)) continue;
+    finite += 1;
+    min = Math.min(min, v);
+    max = Math.max(max, v);
+  }
+  return finite ? { finite, min, max } : null;
+}
+
+// The depth channel a plate's readers find among its channels (docs/SCENE.md, Depth channel), without its part qualifier; null when it has none.
+// Channels qualified `part/` are grouped by part in list order, the part holding the color layer's R or Y first; a layer that names a part (`rgba` of `rgba/R`) reads the part's bare channels.
+export function plateDepthChannel(channels, layer, named, from = 'auto') {
+  const groups = new Map();
+  for (const c of channels || []) {
+    const cut = c.lastIndexOf('/');
+    const part = cut < 0 ? '' : c.slice(0, cut);
+    if (!groups.has(part)) groups.set(part, []);
+    groups.get(part).push(bare(c));
+  }
+  const holds = (names, p) => names.includes(p ? `${p}.R` : 'R') || names.includes(p ? `${p}.Y` : 'Y');
+  let prefix = layer ? bare(layer) : '';
+  const parts = [...groups.values()];
+  let rgb = parts.findIndex((names) => holds(names, prefix));
+  if (rgb < 0 && layer && groups.has(layer)) {
+    prefix = '';
+    rgb = parts.indexOf(groups.get(layer));
+  }
+  if (rgb > 0) parts.unshift(...parts.splice(rgb, 1));
+  const found = findLayerChannel(parts, prefix, named || null, from);
+  return found ? found[1] : null;
+}
+
+// The fields of Depth from that reading sets, DEPTH_READING_FIELDS of engine/lensed-session/src/api/depth.rs, without those it leaves out.
+export const DEPTH_READING_FIELDS = ['depthFrom', 'depthNormalized', 'depthNear', 'depthFar', 'depthWhiteNear'];
+const readingFields = (reading) => Object.fromEntries(DEPTH_READING_FIELDS.filter((k) => reading[k] !== undefined).map((k) => [k, reading[k]]));
+
 // The depth source of a session, or null: {kind, body}, where body is the request of POST /api/depth/sample without u, v, and frame.
-// depth is app.depth; plate is the loaded EXR's {path, info, color, position} or null; reading is the Depth layers section's {depthUnit, depthInverse, depthChannel}; camera is the position pass's camera to world matrix or null.
+// depth is app.depth; plate is the loaded EXR's {path, info, color, position} or null; reading is the Depth layers section's {depthUnit, depthInverse, depthChannel} and the fields of DEPTH_READING_FIELDS it sets; camera is the position pass's camera to world matrix or null.
 export function depthSourceOf({ depth, plate, reading = {}, camera = null, sceneUnitToMm = 10 }) {
   if (depth?.layers?.length) return { kind: 'layers', body: { kind: 'layers', depth } };
   if (!plate?.path || !plate.info) return null;
@@ -70,7 +261,7 @@ export function depthSourceOf({ depth, plate, reading = {}, camera = null, scene
   if (channel) {
     return {
       kind: 'plate',
-      body: { kind: 'plate', path: plate.path, layer, depthChannel: reading.depthChannel || null, depthUnit: reading.depthUnit || 'm', depthInverse: !!reading.depthInverse },
+      body: { kind: 'plate', path: plate.path, layer, depthChannel: reading.depthChannel || null, depthUnit: reading.depthUnit || 'm', depthInverse: !!reading.depthInverse, ...readingFields(reading) },
     };
   }
   if (Array.isArray(plate.position) && plate.position.length === 3 && Array.isArray(camera) && camera.length === 16) {

@@ -4,6 +4,7 @@
 
 import { CATALOG, indexAt, ndVd, isAir } from '../../../core/glass.js';
 import { COATING_PRESETS, COATING_PRESET_NAMES } from '../../../core/coatings.js';
+import { coatingFromFile, describeTable } from '../io/coatingFile.js';
 import {
   SURFACE_TYPES as SUPPORTED_SURFACE_TYPES, ASPHERE_MAX_COEFFICIENTS, ASPHERE_MAX_ODD_COEFFICIENTS, RESPONSE_MAX_OLPF_PX,
   LENS_BLUR_MAX_FIELD_SAMPLES, LENS_BLUR_MIN_PUPIL_SAMPLES, LENS_BLUR_MAX_PUPIL_SAMPLES, LENS_BLUR_MAX_RADIUS_PX, LENS_BLUR_EDGES, WALL_DEFAULTS,
@@ -26,7 +27,7 @@ import { CONTAMINATION_PRESETS, contaminationPresetOf, withContaminationPreset }
 import { conditionControls } from './condition.js';
 import { rowSwitch } from '../switches.js';
 import { presetEntries, presetOf, presetMatches, applyPreset } from '../../../core/sensorpresets.js';
-import { depthMissing, NO_DEPTH_NOTE, NO_DEPTH_NOTE_TIP } from './sourcesDepth.js';
+import { depthMissing, depthNoteTip, NO_DEPTH_NOTE } from './sourcesDepth.js';
 
 // The sensor noise and film grain presets, read once from core/sensorpresets.json; null when the file cannot be read.
 const SENSOR_PRESETS = fetch(new URL('../../../core/sensorpresets.json', import.meta.url)).then((r) => (r.ok ? r.json() : null)).catch(() => null);
@@ -54,9 +55,9 @@ const GHOST_SCALES = [['1', '1'], ['0.5', '1/2'], ['0.25', '1/4'], ['0.125', '1/
 // Output scales of render.flareOutput and render.plateEffectsOutput (OUTPUT_SCALES of core/rig.js), as [value, label].
 const OUTPUT_SCALE_CHOICES = [['1', 'Full'], ['0.5', '1/2'], ['0.25', '1/4'], ['0.125', '1/8']];
 const UNIT_PRESETS = [['1', 'millimeters'], ['10', 'centimeters'], ['1000', 'meters'], ['25.4', 'inches']];
-// Coating choices per surface: none, the single quarter wave model, and every preset of core/coatings.js; "stack" stands for an embedded stack that names no preset.
+// Coating choices per surface: none, the single quarter wave model, every preset of core/coatings.js, and a measured reflectance table; "stack" stands for an embedded stack that names no preset.
 const PRESET_PREFIX = 'preset:';
-const COATING_CHOICES = [['none', 'none'], ['quarterwave', 'QW'], ...COATING_PRESET_NAMES.map((n) => [PRESET_PREFIX + n, n])];
+const COATING_CHOICES = [['none', 'none'], ['quarterwave', 'QW'], ...COATING_PRESET_NAMES.map((n) => [PRESET_PREFIX + n, n]), ['table', 'measured']];
 // What the coat air to glass dropdown shows when the air to glass surfaces carry different coatings.
 const MIXED_COATINGS = 'mixed';
 
@@ -513,7 +514,13 @@ export function createRigPanel(root, app) {
 
     const choice = coatingChoice(s.coating);
     const choices = COATING_CHOICES.some(([v]) => v === choice) ? COATING_CHOICES : [...COATING_CHOICES, [choice, choice]];
-    const coatSel = select(choices, choice, (v) => setCoating(k, v), { doc: 'lens.surfaces[].coating' });
+    const coatSel = select(choices, choice, (v) => {
+      // Choosing measured on a surface without a table opens a reflectance file; the menu shows the current coating until one is read.
+      if (v === 'table' && doc().lens.surfaces[k].coating?.type !== 'table') {
+        coatSel.value = choice;
+        importTable(k);
+      } else setCoating(k, v);
+    }, { doc: 'lens.surfaces[].coating' });
 
     const tr = h('tr', { class: s.type === 'stop' ? 'stop' : '' },
       h('td', { class: 'idx' }, String(k)),
@@ -599,6 +606,16 @@ export function createRigPanel(root, app) {
     if (preset) {
       rows.push(['coating', h('span', { class: 'readout', title: preset.source }, `${preset.label}, ${preset.era}`)]);
       rows.push(['', h('span', { class: 'dim' }, preset.notes)]);
+    }
+    if (s.type !== 'stop') {
+      const readout = c?.type === 'table'
+        ? `${c.wavelengthsNm.length} points, ${fmt(c.wavelengthsNm[0], 1)} to ${fmt(c.wavelengthsNm[c.wavelengthsNm.length - 1], 1)} nm`
+        : 'none';
+      rows.push(['measured coating', h('div', { class: 'toolbar' },
+        h('span', { class: 'readout', title: c?.type === 'table' ? c.source || '' : '' }, readout),
+        h('span', { class: 'grow' }),
+        button('import', () => importTable(k), { class: 'btn', doc: 'rig.surfaces.importCoating' }),
+      )]);
     }
     if (s.type !== 'stop') rows.push([costLabel('edge finish', 'lens.edgeFinish'), finishChoice(`${p}.edgeFinish`, 'lens default', '', 'lens.surfaces[].edgeFinish')]);
     const layers = c?.type === 'stack' ? c.layers : (preset ? preset.layers : null);
@@ -805,11 +822,41 @@ export function createRigPanel(root, app) {
   }
 
   function setCoatingAll(choice) {
+    if (choice === 'table') {
+      importTable(-1);
+      return;
+    }
     app.edit((d) => {
       d.lens.surfaces.forEach((s, k) => {
         if (airToGlass(d.lens.surfaces, k)) s.coating = coatingFor(choice, s.coating);
       });
     });
+  }
+
+  // Opens a CSV file of reflectance against wavelength (host/web/io/coatingFile.js) and sets it as the coating of surface k, or of every air to glass surface when k is -1.
+  function importTable(k) {
+    const input = h('input', { type: 'file', accept: '.csv,.tsv,.txt,text/csv,text/plain', class: 'hidden', doc: 'rig.surfaces.importCoating' });
+    input.addEventListener('cancel', () => input.remove());
+    input.addEventListener('change', async () => {
+      const file = input.files?.[0];
+      input.remove();
+      if (!file) return;
+      let coating;
+      try {
+        coating = coatingFromFile(await file.text(), file.name);
+      } catch (err) {
+        app.status(`Coating not imported: ${err.message}`, true);
+        return;
+      }
+      app.edit((d) => {
+        d.lens.surfaces.forEach((s, j) => {
+          if (k >= 0 ? j === k : airToGlass(d.lens.surfaces, j)) s.coating = structuredClone(coating);
+        });
+      });
+      app.status(`Coating imported: ${describeTable(coating)}`);
+    });
+    document.body.append(input);
+    input.click();
   }
 
   // Carries the ghost overrides of a document across an edit of its surface or wall list (remapGhostOverrides): ids follow the moved indices, and ids of removed surfaces or walls, or of ghosts the edited lens no longer has, are dropped.
@@ -1586,11 +1633,11 @@ export function createRigPanel(root, app) {
   function depthOfFieldGroup() {
     const sw = sectionSwitch(['depthOfField']);
     const g = group('depthOfField', 'Depth of field', { ...RIG_GROUP, onSwitch: (on) => sw.set(on) });
-    // The header says so while the stage reads depth and no depth layer is set (panes/sourcesDepth.js depthMissing).
+    // The header says so while the stage reads depth and no depth layer is set or read (panes/sourcesDepth.js depthMissing).
     bind(() => {
       g.setSwitch(sw.on());
-      const missing = depthMissing(app.doc, app.depth);
-      g.setCount(missing ? NO_DEPTH_NOTE : '', missing ? NO_DEPTH_NOTE_TIP : '');
+      const missing = depthMissing(app.doc, app.depth, app.depthError);
+      g.setCount(missing ? NO_DEPTH_NOTE : '', missing ? depthNoteTip(app.depthError) : '');
     });
     // The quality menu sets mode and the sample fields to a rung (core/rig.js DEPTH_OF_FIELD_RUNGS); a field edited by hand after it makes the quality custom.
     const custom = (d) => { d.depthOfField.quality = 'custom'; };
@@ -1761,7 +1808,7 @@ export function createRigPanel(root, app) {
     if (sig !== signature) {
       signature = sig;
       rebuild();
-    } else if (kinds.has('rig') || kinds.has('frame') || kinds.has('depth')) {
+    } else if (kinds.has('rig') || kinds.has('frame') || kinds.has('depth') || kinds.has('depthRead')) {
       refresh();
     } else if (kinds.has('view')) {
       for (const fn of bindings) fn();

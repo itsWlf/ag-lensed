@@ -1,6 +1,6 @@
 [package]
 name = "lensed-pack"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Packs a Lensed scene into the GPU tables of one frame: lens tables, paths, emitters, meshes, and the stage tables, with plate input from EXR, PNG, and JPEG."
 license = "Apache-2.0"
@@ -50,6 +50,14 @@ required-features = ["files"]
 
 [[test]]
 name = "plate_input"
+required-features = ["files"]
+
+[[test]]
+name = "depth_channel"
+required-features = ["files"]
+
+[[test]]
+name = "depth_convention"
 required-features = ["files"]
 
 [[test]]

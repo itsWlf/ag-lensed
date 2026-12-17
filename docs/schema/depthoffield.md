@@ -127,8 +127,8 @@ The fill of the timing plate of `dof_fill.rs` (a disc, a bar, and thin lines ove
 | Host | Takes the layers from |
 |---|---|
 | Scene document | `inputs.depth` (`docs/SCENE.md`): EXR files read by `read_depth_plate` in `engine/lensed-pack/src/plate.rs`. |
-| `lensed render` | `--depth-layer <file.exr>` once per layer, nearest first, with `--depth-channel`, `--depth`, `--depth-unit`, and `--depth-inverse`. |
-| Desktop app | The Depth layers section of the sources pane, read by the shell's native engine; the browser engine does not render the stage. An EXR plate with a depth channel fills the FG layer (Plate with depth). |
+| `lensed render` | `--depth-layer <file.exr>` once per layer, nearest first, with `--depth-channel`, `--depth`, `--depth-unit`, and `--depth-inverse`, read as Depth from `custom`. |
+| Desktop app | The Depth layers section of the sources pane with its Depth from dropdown (`docs/SCENE.md`, Depth from), read by the shell's native engine; the browser engine does not render the stage. An EXR plate with a depth channel fills the FG layer (Plate with depth). |
 | C ABI | `lensed_scene_set_depth_plate` (`docs/PLUGINS.md`). |
 | OpenFX plugin | The FG, MG, and BG clips with the FG depth, MG depth, and BG depth clips, whose first channel holds the depth, and the Depth unit and Inverse depth parameters. |
 | After Effects plugin | The layer it is applied to, with the Depth channel of the Depth layer as its depth, and the Depth unit and Inverse depth parameters (`docs/PLUGINS.md`, Depth layer). |
@@ -136,16 +136,45 @@ The fill of the timing plate of `dof_fill.rs` (a disc, a bar, and thin lines ove
 
 With `useDepth` false a host that gives no layered plate has its plate imaged as one flat layer (Flat plate): the Source clip of the OpenFX plugin and the Nuke node, the layer of the After Effects plugin, the desktop app's plate or footage, and a scene document's `inputs.plate`.
 
-With `enabled` and `useDepth` on and no layered plate the stage images nothing. The desktop app then shows "no depth" in the quick panel's Depth of field row, the rig panel's Depth of field group header, and a note in the Depth layers section (`depthMissing` in `host/web/panes/sourcesDepth.js`).
+With `enabled` and `useDepth` on and no layered plate the stage images nothing. The desktop app then shows "no depth" in the quick panel's Depth of field row, the rig panel's Depth of field group header, and a note in the Depth layers section (`depthMissing` in `host/web/panes/sourcesDepth.js`). Depth layers whose read failed in the native viewport show the same notes with the error (`docs/APP.md`, Frame request).
 
 ### Plate with depth
 
 `host/web/panes/sourcesDepth.js` fills the FG layer from an EXR plate or sequence that has a depth channel.
 
-- The channel is found by the lookup of the layers (`<layer>.Z`, `Z`, `depth.Z`, `depth`), `<layer>` being the plate's color layer, else the first layer with R, G, and B when the file has no bare color channels.
-- The layer is filled only while no layer is set. It holds the plate's path (its frame pattern for a sequence), its color layer, the channel found, and the section's depth unit and inverse depth.
+- The channel is found as the layers find it (`docs/SCENE.md`, Depth channel and Depth from), `<layer>` being the plate's color layer, else the first layer with R, G, and B when the file has no bare color channels.
+- The layer is filled while no layer is set: when the plate or the frame changes, and when a depth channel is chosen. A chosen channel is the only channel looked for.
+- The layer holds the plate's path (its frame pattern for a sequence), its color layer, the channel chosen (under Custom, else the channel found), and the section's Depth from, depth unit, inverse depth, and normalized depth fields.
 - A replaced or closed plate replaces or removes the layer it filled while the layers are as it filled them. Layers the user set or edited stay.
 - The fill is not an undo step, as no change of the layers is.
+
+The depth channel rule takes, in order: the named channel, `<layer>.Z`, the first of `Z`, `depth.Z`, `depth`, `Depth.Z`, `Pz`, and `z`, a depth layer channel beside the color layer, then one anywhere. It never takes a color, position, normal, motion, or mist channel. It finds these renderers' depth channels (sources in `docs/SCENE.md`, Depth channel):
+
+| Renderer | Depth channel |
+|---|---|
+| Blender (Cycles, Eevee), multilayer EXR | `<view layer>.Depth.Z` |
+| Nuke | `depth.Z` |
+| Arnold | `Z` |
+| Houdini Karma (CPU and XPU) | `depth`, `depth.z` |
+| Houdini Mantra | `Pz` |
+| RenderMan | `__depth.r` |
+| V-Ray | `VRayZDepth.R` |
+| Octane | `Z-depth.Y` |
+| Unreal Movie Render Queue | `FinalImageMovieRenderQueue_WorldDepth.R` |
+
+The rule finds a channel by name only. Depth from (`docs/SCENE.md`) sets how it is read: Auto reads the renderer's convention from the EXR header, the channel name, and the channel's values, and shows what it chose beside the dropdown.
+
+| Renderer | Header stamp | Depth channel | Encoding | Unit | Lensed reads under Auto |
+|---|---|---|---|---|---|
+| Blender | `Software` starting `Blender` | `<view layer>.Depth.Z` | distance | m | Blender, m |
+| Arnold | `arnold/...` | `Z` | distance | scene unit | Arnold, `depthUnit` |
+| Houdini Karma | none | `depth` | distance | scene unit | an unconfirmed distance |
+| Redshift | `rs/...` | the Depth AOV | distance (Depth Mode Z) | scene unit | Redshift, `depthUnit` |
+| V-Ray | none | `VRayZDepth.R` | normalized between zdepth min and max | near and far | V-Ray, normalized, after near and far are entered |
+| Unreal Movie Render Queue | `unreal/...` | `FinalImageMovieRenderQueue_WorldDepth.R` | distance | cm | Unreal, cm |
+| Nuke | none | `depth.Z` | inverse | scene unit | an unconfirmed distance |
+
+Sources and the full rule are in `docs/SCENE.md`, Depth from.
 - The fill leaves `enabled` as it is. The section holds `enabled`, `plateFocalMm`, and `sensor.width`, the fields the rig panel edits.
 - When the loaded EXR's header gives a focal length, the section offers `plateFocalMm`, the plate camera's horizontal focal length, as that focal length times `sensor.width` times (1 + 2 `plateOverscan`) over the header's horizontal aperture, or the focal length alone without an aperture. The button applies it. A plate the user opens while `plateFocalMm` is 0 applies it as well when `FIRST_LOOK.fitToPlate` (`core/switches.js`) is true; a plate a scene file, a startup scene, or a host link opens does not.
 
@@ -164,7 +193,7 @@ A button beside the focus distance of the quick panel and of the rig panel's Dep
 | Depth source, first available | Read from |
 |---|---|
 | The depth layers (`inputs.depth`) | the nearest layer whose alpha is above 0 at the pixel, read as the stage reads it (`read_depth_plate`) |
-| A depth channel of the loaded EXR plate | the channel lookup of the layers, in the Depth layers section's depth unit and inverse depth, alpha not consulted |
+| A depth channel of the loaded EXR plate | the channel lookup of the layers, with the Depth layers section's Depth from, depth unit, inverse depth, and normalized depth, alpha not consulted |
 | A position pass of the loaded EXR with a camera to world matrix | the distance along the camera's view axis, the matrix of the camera row or the EXR header |
 
 - Without a source the button is dimmed, and a click on it shows in the status line what the picker needs. A USD stage is not a source.

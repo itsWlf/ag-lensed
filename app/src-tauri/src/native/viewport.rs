@@ -167,7 +167,12 @@ pub struct Viewport {
     // The scene's inputs.depth with absolute paths (docs/SCENE.md), read at the viewport's frame into the session's depth plate.
     depth_spec: Option<serde_json::Value>,
     depth: super::render::DepthInput,
+    // The frame and working space of the last depth read that failed, which a scene change does not read again.
+    depth_failed: Option<(u32, lensed_core::WorkingSpace)>,
 }
+
+// The start of the message of a depth layers read that failed, which the page (host/web/panes/viewport.js depthReadError) tells from an engine failure.
+pub const DEPTH_ERROR: &str = "viewport depth layers: ";
 
 impl Default for Viewport {
     // A viewport on an engine of its own, which is made when a frame is first drawn.
@@ -184,7 +189,7 @@ impl Viewport {
 
     fn on(mut scene: Session) -> Viewport {
         scene.set_source(json!({ "generator": "lensed viewport" }));
-        Viewport { scene, dirty: false, generation: 0, last_readback: None, session: None, versions: [0; 4], depth_spec: None, depth: Default::default() }
+        Viewport { scene, dirty: false, generation: 0, last_readback: None, session: None, versions: [0; 4], depth_spec: None, depth: Default::default(), depth_failed: None }
     }
 
     // The engine drew another scene (a Render dialog frame), so the next frame sets the viewport's scene again; the packing cache still holds its parts.
@@ -198,6 +203,7 @@ impl Viewport {
     }
 
     // Applies a scene change: the rig is normalized here (lensed_core normalize_scene), and the emitters are parsed as the Render path parses them.
+    // A depth layers read that fails (read_depth) returns its error after the whole change is applied, and the next frame draws without the layers.
     pub fn set_scene(&mut self, patch: &ScenePatch) -> Result<(), RenderError> {
         if patch.session.is_some() && patch.session != self.session {
             self.session = patch.session.clone();
@@ -249,8 +255,10 @@ impl Viewport {
     }
 
     // Sets or clears the depth layers: a scene's inputs.depth with absolute paths, read now at the viewport's frame and again whenever the frame or the rig changes.
+    // A read that fails is returned and leaves the viewport without depth layers, as with none set.
     pub fn set_depth(&mut self, spec: Option<serde_json::Value>) -> Result<(), RenderError> {
         self.depth_spec = spec;
+        self.depth_failed = None;
         if self.depth_spec.is_none() {
             self.depth.clear();
         }
@@ -258,6 +266,8 @@ impl Viewport {
     }
 
     // Reads the depth layers of the frame into the session; a read that finds the same files changed nothing keeps the plate held.
+    // A read that fails clears the plate, so the frames draw without the layers, and its error starts with DEPTH_ERROR.
+    // The frame and working space of a failed read are not read again until set_depth is called or either changes, so the error fails one frame only.
     fn read_depth(&mut self) -> Result<(), RenderError> {
         let Some(spec) = &self.depth_spec else {
             if self.scene.depth_plate().is_some() {
@@ -270,12 +280,25 @@ impl Viewport {
             return Ok(());
         }
         let working = self.scene.working_space();
+        let tried = (self.scene.frame(), working);
+        if self.depth_failed == Some(tried) {
+            return Ok(());
+        }
         // A read of new files is reported as the loading phase of the frame drawn now.
         let progress = self.scene.progress();
-        let plate = self
-            .depth
-            .read(spec, std::path::Path::new(""), i64::from(self.scene.frame()), working, &mut |_| progress.phase(lensed_core::progress::LOADING, "depth"))
-            .map_err(|e| RenderError::new(format!("viewport {e}")))?;
+        let read = self.depth.read(spec, std::path::Path::new(""), i64::from(self.scene.frame()), working, &mut |_| progress.phase(lensed_core::progress::LOADING, "depth"));
+        let plate = match read {
+            Ok(plate) => plate,
+            Err(e) => {
+                if self.scene.depth_plate().is_some() {
+                    self.scene.set_depth_plate(None);
+                    self.dirty = true;
+                }
+                self.depth_failed = Some(tried);
+                return Err(RenderError::new(format!("{DEPTH_ERROR}{e}")));
+            }
+        };
+        self.depth_failed = None;
         if !self.scene.depth_plate().is_some_and(|held| std::ptr::eq(held, plate.as_ref())) {
             self.scene.set_shared_depth_plate(Some(plate));
             self.dirty = true;
@@ -489,6 +512,28 @@ mod tests {
         assert_eq!((r.frame, r.seq, r.phase), (1, Some(3), lensed_core::progress::PACKING));
         progress.end();
         assert_eq!(vp.progress().report().phase, lensed_core::progress::IDLE);
+    }
+
+    // A depth layers read that fails is reported once per frame with DEPTH_ERROR, and the scene changes after it apply without the layers.
+    #[test]
+    fn a_failed_depth_read_fails_one_scene_change_and_leaves_no_depth() {
+        let (rig, emitters, _) = draft_scene();
+        let mut vp = Viewport::default();
+        let patch = |v: Value| serde_json::from_value::<ScenePatch>(v).unwrap();
+        vp.set_scene(&patch(json!({ "rig": rig, "emitters": emitters, "frame": 1 }))).unwrap();
+        let missing = std::env::temp_dir().join(format!("lensed-viewport-no-depth-{}.exr", std::process::id()));
+        let err = vp.set_depth(Some(json!({ "layers": [{ "path": missing.to_string_lossy() }] }))).unwrap_err();
+        assert!(err.message.starts_with(DEPTH_ERROR), "{}", err.message);
+        assert!(vp.scene.depth_plate().is_none());
+        // The same frame is not read again, so a rig change applies.
+        vp.set_scene(&patch(json!({ "rig": rig }))).unwrap();
+        vp.set_scene(&patch(json!({ "emitters": emitters }))).unwrap();
+        // Another frame is read again and fails once.
+        let err = vp.set_scene(&patch(json!({ "frame": 2 }))).unwrap_err();
+        assert!(err.message.starts_with(DEPTH_ERROR), "{}", err.message);
+        vp.set_scene(&patch(json!({ "rig": rig }))).unwrap();
+        assert!(vp.scene.depth_plate().is_none());
+        vp.pack().unwrap();
     }
 
     #[test]

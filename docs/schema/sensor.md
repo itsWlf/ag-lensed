@@ -180,7 +180,7 @@ Adds film halation: light that passes the emulsion, reflects at the back of the 
 
 `sensor.photosite`, `olpf`, `mosaic`, `noise`, `grain`, and `highlights` set how the camera records the light that reaches the sensor.
 
-- The stage reads the sum of the plate, primary (with bloom and halation), ghost, and pattern layers at sensor resolution, each at the gain the composite shows it with: the plate at its view gain only, the primary layer at its view gain, and the ghost and pattern layers at the ghost view gain, each of these three times `2^render.exposure`. Exports sum at unit gains.
+- The stage reads the sum of the plate, primary (with bloom and halation), ghost, and pattern layers at sensor resolution, each at the gain the composite shows it with: the plate at its view gain only, the primary layer at its view gain, and the ghost and pattern layers at the ghost view gain, each of these three times `2^render.exposure`. A layered export sums at unit gains; a plugin render sums the plate at its composite gain and the primary, ghost, and pattern layers at `2^e` of the view exposure (`docs/PLUGINS.md`, composite); the app's PNG preview sums every layer at `2^render.exposure` (`docs/APP.md`, Native render).
 - Order: low pass filter, color filter array, photosite noise, full well clip, demosaic, highlight desaturation, grain, shoulder, and a clip at 0.
 - The stage is off unless one of `olpf`, `mosaic`, `noise`, `grain`, or `highlights` is enabled.
 - Each frame is a pure function of the rig, the seeds, and the frame number.

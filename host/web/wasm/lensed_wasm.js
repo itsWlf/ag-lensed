@@ -913,7 +913,7 @@ export function barrels_with_preset(barrel_json, name) {
 }
 
 /**
- * The constants core/coatings.js exports, as JSON text, for the test that compares the two: the layer limit, each material's formula in order, and the preset names with their layers.
+ * The constants core/coatings.js exports, as JSON text, for the test that compares the two: the layer limit, the table reflectance limit, each material's formula in order, and the preset names with their layers.
  * @returns {string}
  */
 export function coatings_constants() {
@@ -996,6 +996,25 @@ export function coatings_preset_layers(name) {
 export function coatings_quarter_wave_nm(n, lambda_nm, qwot) {
     const ret = wasm.coatings_quarter_wave_nm(n, lambda_nm, qwot);
     return ret;
+}
+
+/**
+ * The equivalent quarter wave layer of a `{type: "table"}` coating at a wavelength on a substrate of index ns, as [index, thickness in nanometers].
+ * @param {Float64Array} wavelengths_nm
+ * @param {Float64Array} reflectance
+ * @param {number} ns
+ * @param {number} lambda_nm
+ * @returns {Float64Array}
+ */
+export function coatings_table_layer(wavelengths_nm, reflectance, ns, lambda_nm) {
+    const ptr0 = passArrayF64ToWasm0(wavelengths_nm, wasm.__wbindgen_malloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ptr1 = passArrayF64ToWasm0(reflectance, wasm.__wbindgen_malloc);
+    const len1 = WASM_VECTOR_LEN;
+    const ret = wasm.coatings_table_layer(ptr0, len0, ptr1, len1, ns, lambda_nm);
+    var v3 = getArrayF64FromWasm0(ret[0], ret[1]).slice();
+    wasm.__wbindgen_free(ret[0], ret[1] * 8, 8);
+    return v3;
 }
 
 /**

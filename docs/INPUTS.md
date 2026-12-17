@@ -434,7 +434,7 @@ The `space` selector of the sources pane's video row lists these spaces.
 - Radiance mantissas are decoded as `(m + 0.5) * 2^(e - 136)` in the browser (Radiance `colr_color`) and as `m * 2^(e - 136)` by OpenImageIO, a difference under half a code value.
 - JPEG decodes through the browser at 8 bits per channel. Exif orientation is applied by the browser and not by the sidecar.
 - A PNG or JPEG holds values up to 1.0, and the extraction threshold has to be at or below 1.0 for such plates.
-- The browser hides the path of a dropped file. EXR and USD files reach the sidecar by path on disk or by upload.
+- The browser hides the path of a chosen file. EXR and USD files reach the sidecar by path on disk or by upload.
 - Emitter distances from a position pass are scaled by the rig's `camera.sceneUnitToMm`.
 - A video's frame count is the container's count when it reports one, else the duration times the frame rate, rounded. With neither, the file lists one frame, and an import is not range checked ahead of decoding.
 - A video whose frame times do not match its frame rate (a variable frame rate) is read from its first frame in decode order.

@@ -47,6 +47,7 @@ test('the constants of core/spectra.js are those of the Rust core', () => {
 test('the constants of core/coatings.js are those of the Rust core', () => {
   const rust = JSON.parse(wasm().coatings_constants());
   assert.equal(coatings.MAX_COATING_LAYERS, rust.MAX_COATING_LAYERS);
+  assert.equal(coatings.MAX_TABLE_REFLECTANCE, rust.MAX_TABLE_REFLECTANCE);
   // The order of the materials is the number each crosses to the module as.
   assert.deepEqual(Object.keys(coatings.MATERIALS), rust.MATERIALS.map((m) => m.name));
   for (const { name, ...formula } of rust.MATERIALS) {

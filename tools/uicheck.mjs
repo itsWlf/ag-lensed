@@ -11,7 +11,7 @@
 // The lens pack steps run in a third tab on a serve.py whose user lens folder is a temporary one (APPDATA, HOME, and XDG_DATA_HOME point into a temporary folder): they install the fixture pack (PACK_ZIP) through the library's Install button, open its lens, open a saved scene after the pack is removed, and refuse a zip that is not a pack; without the lensed command line (engine/target/release/lensed) they print skip.
 // The Lens packs panel steps follow on the same page: they open the panel, install the fixture pack with the panel's Install button through the file chooser the click opens, read its row, license line, and readme, filter the library by the pack, and remove it, answering the question Remove asks first with Cancel and then with Remove.
 // With LENSED_UICHECK_SHOTS naming a folder, the panel steps save packs-panel-empty.png and packs-panel-installed.png there.
-// The scene file steps save through the page's downloads into a temporary folder and open the saved files by dropping them on the page, as a browser does (docs/SCENE.md, Scene files); the page's dialogs (the unsaved changes question) are answered as each step sets.
+// The scene file steps save through the page's downloads into a temporary folder and open the saved files through lensed.openFiles (docs/SCENE.md, Scene files); the page's dialogs (the unsaved changes question) are answered as each step sets.
 // Prints one line per step, ok, FAIL with the reason, or skip with the reason, and exits 0 when every step passed, 1 otherwise.
 
 import { readFile, readdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
@@ -591,9 +591,9 @@ async function runChecks(page, problems) {
     return page.eval('window.lensed.viewportEngine.readback()', true);
   };
 
-  // Drops a lens file on the page, as a file dragged from the desktop, and waits for its frame.
+  // Opens a lens file on the page and waits for its frame.
   // A sensor of more pixels than MAX_COLS by MAX_ROWS is scaled to fit inside them, keeping its aspect ratio, so no frame of the check is larger.
-  const dropLens = async (path) => {
+  const openLens = async (path) => {
     const want = JSON.parse(await readFile(join(ROOT, path), 'utf8'));
     const n = await page.frames();
     await page.eval(`(async () => {
@@ -601,9 +601,7 @@ async function runChecks(page, problems) {
       const s = rig.sensor || {};
       const fit = Math.min(1, ${MAX_COLS} / (s.cols || 1), ${MAX_ROWS} / (s.rows || 1));
       if (fit < 1) rig.sensor = { ...s, cols: Math.floor(s.cols * fit), rows: Math.floor(s.rows * fit) };
-      const dt = new DataTransfer();
-      dt.items.add(new File([JSON.stringify(rig)], 'uicheck-lens.json', { type: 'application/json' }));
-      document.body.dispatchEvent(new DragEvent('drop', { dataTransfer: dt, bubbles: true, cancelable: true }));
+      await lensed.openFiles([new File([JSON.stringify(rig)], 'uicheck-lens.json', { type: 'application/json' })]);
       return true;
     })()`, true);
     await page.waitFor(`lensed.doc.name === ${JSON.stringify(want.name)}`, `${path} to open`);
@@ -642,7 +640,7 @@ async function runChecks(page, problems) {
   await step('quick panel zoom solves the Zoom-Nikkor to a focal length', async () => {
     const quick = 'input[data-doc="quick.zoom"]';
     expect(!(await page.isShown(quick)), 'the zoom row shows for a lens without lens.zoom');
-    await dropLens(ZOOM_LENS);
+    await openLens(ZOOM_LENS);
     expect(await page.isShown(quick), 'the zoom row is hidden for the Zoom-Nikkor');
     const before = await page.eval('({ p: lensed.doc.lens.zoom.position, efl: Math.abs(lensed.paraxial.efl) })');
     const off = await readFull();
@@ -660,7 +658,7 @@ async function runChecks(page, problems) {
     expect(Math.abs(Number(shown) - after.p) < 1e-3, `the rig panel zoom position shows ${shown}, the rig holds ${after.p}`);
     expect(Math.abs(on.sum - off.sum) > 1e-4 * off.sum, `the zoom did not change the frame (sum ${off.sum} at ${before.efl} mm, ${on.sum} at ${after.efl} mm)`);
     console.log(`     ${before.efl.toFixed(2)} mm (position ${before.p}) to ${after.efl.toFixed(2)} mm (position ${after.p.toFixed(4)})`);
-    await dropLens(PATENT_ZOOM_LENS);
+    await openLens(PATENT_ZOOM_LENS);
     expect(await page.isShown(quick), `the zoom row is hidden for ${PATENT_ZOOM_LENS}`);
     const n2 = await page.frames();
     await page.typeInto(quick, String(PATENT_TYPED_FOCAL));
@@ -669,7 +667,7 @@ async function runChecks(page, problems) {
     const pat = await page.eval('({ p: lensed.doc.lens.zoom.position, efl: Math.abs(lensed.paraxial.efl) })');
     expect(Math.abs(pat.efl - PATENT_TYPED_FOCAL) < 0.01, `${PATENT_ZOOM_LENS} has a focal length of ${pat.efl} mm after typing ${PATENT_TYPED_FOCAL}`);
     console.log(`     ${PATENT_ZOOM_LENS}: ${PATENT_TYPED_FOCAL} mm at position ${pat.p.toFixed(4)}`);
-    await dropLens(LIBRARY_LENS);
+    await openLens(LIBRARY_LENS);
   });
 
   await step('Condition build and wear set three groups, and the seed rerolls them', async () => {
@@ -1044,7 +1042,7 @@ async function runChecks(page, problems) {
     expect(FRAME_LABEL.test(last.label) && / full/.test(last.label), `the label ends as "${last.label}"`);
   });
 
-  sequenceOpen = await step('dropped PNG frames open as a sequence', async () => {
+  sequenceOpen = await step('PNG frames open as a sequence', async () => {
     const n = await page.frames();
     await page.eval(`(async () => {
       const files = [];
@@ -1062,9 +1060,7 @@ async function runChecks(page, problems) {
         const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
         files.push(new File([blob], 'uicheck.' + String(i).padStart(4, '0') + '.png', { type: 'image/png' }));
       }
-      const dt = new DataTransfer();
-      for (const f of files) dt.items.add(f);
-      for (const type of ['dragenter', 'dragover', 'drop']) document.body.dispatchEvent(new DragEvent(type, { dataTransfer: dt, bubbles: true, cancelable: true }));
+      await lensed.openFiles(files);
       return true;
     })()`, true);
     await page.waitFor(`lensed.sequence && lensed.sequence.frames.length === ${SEQ_FRAMES}`, `a sequence of ${SEQ_FRAMES} frames`);
@@ -1131,7 +1127,8 @@ async function runChecks(page, problems) {
       await page.eval(`lensed.playback.set({ fill: 'off', precision: ${JSON.stringify(precision === 'half' ? 'float' : 'half')} })`);
       await page.eval('window.__progress.start()');
       await page.eval("lensed.playback.set({ fill: 'full' })");
-      await page.waitFor(`(() => { const f = lensed.viewportEngine.progress.fill; return !!f && f.total === ${SEQ_FRAMES} && f.ready === f.total; })()`, 'the fill to cache every frame', FRAME_TIMEOUT_MS);
+      // The count leaves the bar once the fill is done (fillCount in host/web/panes/viewport.js).
+      await page.waitFor('lensed.playback.fillDone', 'the fill to cache every frame', FRAME_TIMEOUT_MS);
       await sleep(2 * PROGRESS_SAMPLE_MS);
       const samples = await page.eval('window.__progress.stop()');
       const counted = samples.filter((x) => x.fill && x.fill.ready < x.fill.total);
@@ -1142,48 +1139,46 @@ async function runChecks(page, problems) {
       }
       expect(counted.length > 0, 'no sample showed the fill with frames left to cache');
       const last = samples[samples.length - 1];
-      expect(last.fill && last.fill.ready === SEQ_FRAMES, `the fill ends at ${JSON.stringify(last.fill)}`);
+      const states = await page.eval('lensed.playback.range.map((f) => lensed.playback.frameState(f))');
+      expect(last.fill === null, `the fill ends at ${JSON.stringify(last.fill)}`);
+      expect(states.length === SEQ_FRAMES && states.every((x) => x.rank === 2 && !x.stale), `frames not cached at full quality: ${JSON.stringify(states)}`);
       expect(!/\d+\/\d+ cached/.test(last.label) && FRAME_LABEL.test(last.label), `the label ends as "${last.label}"`);
       await page.eval(`lensed.playback.set({ precision: ${JSON.stringify(precision)} })`);
       console.log(`     the fill showed ${counted.length} counted samples: ${[...new Set(counted.map((x) => x.label.split('  ').pop()))].join(', ')}`);
     });
 
-    await step('a rig dropped over a plate keeps the plate frame', async () => {
+    await step('a rig opened over a plate keeps the plate frame', async () => {
       await page.eval(`(async () => {
         const rig = await (await fetch('/lenses/dgauss.50mm.json')).json();
         rig.sensor = { ...(rig.sensor || {}), cols: 2400, rows: 1000 };
-        const dt = new DataTransfer();
-        dt.items.add(new File([JSON.stringify(rig)], 'uicheck-rig.json', { type: 'application/json' }));
-        document.body.dispatchEvent(new DragEvent('drop', { dataTransfer: dt, bubbles: true, cancelable: true }));
+        await lensed.openFiles([new File([JSON.stringify(rig)], 'uicheck-rig.json', { type: 'application/json' })]);
         return true;
       })()`, true);
-      await page.waitFor("lensed.doc.name === 'Double Gauss 50mm'", 'the dropped rig to open');
+      await page.waitFor("lensed.doc.name === 'Double Gauss 50mm'", 'the rig to open');
       const s = await page.eval('({ cols: lensed.doc.sensor.cols, rows: lensed.doc.sensor.rows })');
-      expect(s.cols === SEQ_W && s.rows === SEQ_H, `the frame is ${s.cols} x ${s.rows} after the drop, the plates ${SEQ_W} x ${SEQ_H}`);
+      expect(s.cols === SEQ_W && s.rows === SEQ_H, `the frame is ${s.cols} x ${s.rows} after the open, the plates ${SEQ_W} x ${SEQ_H}`);
     });
   }
 
   await step('an opened lens file keeps the switches, and a rig with its writer opens as written', async () => {
-    // Drops the library lens as a rig named `name`, with meta.writtenBy set to `writer` when it is given.
-    const drop = (name, writer) => page.eval(`(async () => {
+    // Opens the library lens as a rig named `name`, with meta.writtenBy set to `writer` when it is given.
+    const open = (name, writer) => page.eval(`(async () => {
       const rig = await (await fetch('/${LIBRARY_LENS}')).json();
       rig.name = ${JSON.stringify(name)};
       if (${JSON.stringify(writer)}) rig.meta = { ...(rig.meta || {}), writtenBy: ${JSON.stringify(writer)} };
-      const dt = new DataTransfer();
-      dt.items.add(new File([JSON.stringify(rig)], 'uicheck-open.json', { type: 'application/json' }));
-      document.body.dispatchEvent(new DragEvent('drop', { dataTransfer: dt, bubbles: true, cancelable: true }));
+      await lensed.openFiles([new File([JSON.stringify(rig)], 'uicheck-open.json', { type: 'application/json' })]);
       return true;
     })()`, true);
     if (await page.eval('lensed.playback?.playing')) await page.eval('lensed.playback.pause()');
     // The starburst and the glare are off here, and the lens file has both on: its starburst by its own field, its glare by the default of the section it leaves out.
     await page.eval("lensed.edit((d) => { d.starburst.enabled = false; d.glare.enabled = false; d.edgeScatter.enabled = true; }, 'glare.enabled')");
     const switches = await page.eval(SWITCHES, true);
-    await drop('uicheck lens file', null);
-    await page.waitFor("lensed.doc.name === 'uicheck lens file'", 'the dropped lens file to open');
+    await open('uicheck lens file', null);
+    await page.waitFor("lensed.doc.name === 'uicheck lens file'", 'the lens file to open');
     const moved = Object.entries(await page.eval(SWITCHES, true)).filter(([p, v]) => v !== switches[p]).map(([p, v]) => `${p} ${v}`);
     expect(!moved.length, `opening the lens file changed the switches ${moved.join(', ')}`);
-    await drop('uicheck written rig', 'lensed-nuke');
-    await page.waitFor("lensed.doc.name === 'uicheck written rig'", 'the dropped rig with its writer to open');
+    await open('uicheck written rig', 'lensed-nuke');
+    await page.waitFor("lensed.doc.name === 'uicheck written rig'", 'the rig with its writer to open');
     const s = await page.eval('({ starburst: lensed.doc.starburst.enabled, glare: lensed.doc.glare.enabled })');
     expect(s.starburst === true && s.glare === true, `the rig with its writer opened with starburst ${s.starburst} and glare ${s.glare}`);
   });
@@ -1335,12 +1330,10 @@ async function nextDownload(page, seen) {
   }
 }
 
-// Drops a file holding `text` on the page under `name`, as a person drags a scene or a lens preset onto the window.
-function dropText(page, name, text) {
-  return page.eval(`(() => {
-    const dt = new DataTransfer();
-    dt.items.add(new File([${JSON.stringify(text)}], ${JSON.stringify(name)}, { type: 'application/json' }));
-    for (const type of ['dragenter', 'dragover', 'drop']) document.body.dispatchEvent(new DragEvent(type, { dataTransfer: dt, bubbles: true, cancelable: true }));
+// Opens a file holding `text` on the page under `name`.
+function openText(page, name, text) {
+  return page.eval(`(async () => {
+    await lensed.openFiles([new File([${JSON.stringify(text)}], ${JSON.stringify(name)}, { type: 'application/json' })]);
     return true;
   })()`);
 }
@@ -1353,7 +1346,7 @@ function sceneOpened(page, name) {
 // A page function that gives a rig document as JSON text without the writer a save records (and without a meta it leaves empty), for comparing a saved rig with the session's.
 const DOC_TEXT = '((d) => { const c = structuredClone(d); if (c.meta) delete c.meta.writtenBy; if (c.meta && !Object.keys(c.meta).length) delete c.meta; return JSON.stringify(c); })';
 
-// The scene file steps on the page without the sidecar: the unsaved mark, Save and Save As as downloads, a dropped scene that opens after the unsaved changes question with the same rig and the same frame, the question answered no, lens presets, and the refusal of a newer or truncated scene file.
+// The scene file steps on the page without the sidecar: the unsaved mark, Save and Save As as downloads, a scene file that opens after the unsaved changes question with the same rig and the same frame, the question answered no, lens presets, and the refusal of a newer or truncated scene file.
 async function runSceneFileChecks(page, problems) {
   const results = [];
   const step = stepper(problems, results);
@@ -1380,7 +1373,7 @@ async function runSceneFileChecks(page, problems) {
     const again = await nextDownload(page, before);
     expect(again.json.kind === 'scene', 'the second download is not a scene');
   });
-  await step('a dropped scene opens after the unsaved changes question with the saved rig, manual sources, and frame', async () => {
+  await step('a scene file opens after the unsaved changes question with the saved rig, manual sources, and frame', async () => {
     expect(saved, 'no saved scene');
     const before = await page.eval('lensed.viewportEngine.readback()', true);
     await page.eval("lensed.edit((d) => { d.render.exposure = 2.5; d.sensor.focusDistanceMm = 777; }, 'uicheck scene file 2')");
@@ -1389,8 +1382,8 @@ async function runSceneFileChecks(page, problems) {
     const asked = page.dialogs.list.length;
     page.dialogs.accept = true;
     const n = await page.frames();
-    await dropText(page, saved.name, saved.text);
-    await page.waitFor(`${docName} === ${JSON.stringify(saved.name)}`, 'the dropped scene to open', FRAME_TIMEOUT_MS);
+    await openText(page, saved.name, saved.text);
+    await page.waitFor(`${docName} === ${JSON.stringify(saved.name)}`, 'the scene to open', FRAME_TIMEOUT_MS);
     await sceneOpened(page, saved.name);
     expect(page.dialogs.list.length === asked + 1 && page.dialogs.list.at(-1).type === 'confirm', 'the unsaved changes question was not asked');
     await page.frameAfter(n);
@@ -1424,13 +1417,13 @@ async function runSceneFileChecks(page, problems) {
     for (const key of ['sensor', 'camera', 'sources', 'render', 'depthOfField']) expect(preset.json[key] === undefined, `the preset holds ${key}`);
     expect(preset.json.lens && preset.json.iris && preset.json.ghosts, 'the preset lacks the lens, the iris, or the ghost edits');
   });
-  await step('a dropped lens preset puts in its lens and iris and keeps the focus, the exposure, and the section switches', async () => {
+  await step('a lens preset file puts in its lens and iris and keeps the focus, the exposure, and the section switches', async () => {
     expect(preset, 'no saved preset');
-    // The starburst and glare switches are set opposite to the preset's, and its starburst gain is changed, so the drop shows which come from the preset.
+    // The starburst and glare switches are set opposite to the preset's, and its starburst gain is changed, so the open shows which come from the preset.
     const sb = !preset.json.starburst.enabled;
     const gl = !preset.json.glare.enabled;
     await page.eval(`lensed.edit((d) => { d.iris.fNumber = 11; d.sensor.focusDistanceMm = 4321; d.render.exposure = -1; d.starburst.enabled = ${sb}; d.starburst.gain = ${preset.json.starburst.gain * 2}; d.glare.enabled = ${gl}; }, 'uicheck preset')`);
-    await dropText(page, preset.name, preset.text);
+    await openText(page, preset.name, preset.text);
     await page.waitFor(`lensed.doc.iris.fNumber === ${preset.json.iris.fNumber}`, 'the preset iris', 5000);
     const s = await page.eval('({ focus: lensed.doc.sensor.focusDistanceMm, exposure: lensed.doc.render.exposure, lens: JSON.stringify(lensed.doc.lens), file: lensed.doc.meta.file, sb: lensed.doc.starburst.enabled, gain: lensed.doc.starburst.gain, gl: lensed.doc.glare.enabled })');
     expect(s.focus === 4321 && s.exposure === -1, `the preset changed the focus (${s.focus}) or the exposure (${s.exposure})`);
@@ -1446,9 +1439,9 @@ async function runSceneFileChecks(page, problems) {
     const asked = page.dialogs.list.length;
     const msg = "document.getElementById('status-msg')";
     const newer = { ...saved.json, lensed: 99 };
-    await dropText(page, 'newer.lensedscene.json', JSON.stringify(newer));
+    await openText(page, 'newer.lensedscene.json', JSON.stringify(newer));
     await page.waitFor(`${msg}.textContent.startsWith('newer.lensedscene.json: ') && ${msg}.textContent.includes('schema version 99 is newer than this build supports')`, 'the newer version message', 5000);
-    await dropText(page, 'cut.lensedscene.json', saved.text.slice(0, Math.floor(saved.text.length / 2)));
+    await openText(page, 'cut.lensedscene.json', saved.text.slice(0, Math.floor(saved.text.length / 2)));
     await page.waitFor(`${msg}.textContent.startsWith('cut.lensedscene.json: not valid JSON')`, 'the invalid JSON message', 5000);
     expect(await page.eval(`${msg}.classList.contains('error')`), 'the message is not shown as an error');
     const s1 = await page.eval(state);
@@ -1564,7 +1557,7 @@ async function runFocusChecks(page, problems, dir) {
     await page.eval(PROGRESS_SAMPLER);
     await page.eval('window.__progress.start()');
     await openPlate(file('plate'));
-    await page.waitFor("lensed.depth?.layers?.length === 1 && lensed.depth.layers[0].depthChannel === 'Z'", 'the FG layer to fill from channel Z', FRAME_TIMEOUT_MS);
+    await page.waitFor("lensed.depth?.layers?.length === 1 && document.querySelector('select[data-doc=\"src.depth.channel\"]').selectedOptions[0].textContent === 'Auto: Z'", 'the FG layer to fill with channel Z found', FRAME_TIMEOUT_MS);
     await page.waitFor('!lensed.viewportEngine.progress.busy', 'the plate and its frame', FRAME_TIMEOUT_MS);
     await sleep(2 * PROGRESS_SAMPLE_MS);
     const samples = await page.eval('window.__progress.stop()');
@@ -1694,7 +1687,7 @@ async function runFocusChecks(page, problems, dir) {
     page.dialogs.accept = true;
     await page.click('#cmd-new');
     await page.waitFor('!lensed.plate && !lensed.depth', 'New to close the plate and the layers', FRAME_TIMEOUT_MS);
-    await dropText(page, footage.name, footage.text);
+    await openText(page, footage.name, footage.text);
     await page.waitFor("lensed.plate?.kind === 'exr'", 'the plate to open again', FRAME_TIMEOUT_MS);
     await sceneOpened(page, footage.name);
     const same = await page.eval(`JSON.stringify(lensed.depth) === JSON.stringify(${footage.text}.inputs.depth) && ${DOC_TEXT}(lensed.doc) === ${DOC_TEXT}(${footage.text}.rig)`);
@@ -1707,7 +1700,7 @@ async function runFocusChecks(page, problems, dir) {
     moved.inputs.plate.path = gone;
     for (const f of moved.files) if (f.field === '/inputs/plate/path') Object.assign(f, { path: gone, relative: null });
     await page.eval("lensed.edit((d) => { d.render.exposure = 0.25; }, 'uicheck moved')");
-    await dropText(page, 'moved.lensedscene.json', JSON.stringify(moved));
+    await openText(page, 'moved.lensedscene.json', JSON.stringify(moved));
     await page.waitFor("!document.getElementById('missing-files').classList.contains('hidden')", 'the missing files bar', FRAME_TIMEOUT_MS);
     await sceneOpened(page, 'moved.lensedscene.json');
     const s = await page.eval(`({ text: document.getElementById('missing-files').textContent, locate: document.querySelectorAll('#missing-files button[data-doc="top.locate"]').length, plate: lensed.plate, layers: lensed.depth?.layers?.length || 0, status: document.getElementById('status-msg').textContent })`);
@@ -1922,7 +1915,7 @@ async function runPackChecks(page, problems, user) {
 
   await step('a scene whose lens pack is not installed opens from its inline rig and names the pack', async () => {
     expect(saved, 'no saved scene');
-    await dropText(page, 'packed.lensedscene.json', saved.text);
+    await openText(page, 'packed.lensedscene.json', saved.text);
     await sceneOpened(page, 'packed.lensedscene.json');
     const s = await page.eval(`({ status: ${statusText}, file: lensed.doc.meta?.file })`);
     expect(s.status.endsWith('Lens from Lensed Test Fixture 1.0.0, which is not installed.'), `the status reads "${s.status}"`);

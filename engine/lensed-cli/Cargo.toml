@@ -1,6 +1,6 @@
 [package]
 name = "lensed-cli"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Command line renderer of Lensed: scene documents packed in Rust and drawn on the native GPU engine."
 license = "Apache-2.0"

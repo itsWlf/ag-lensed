@@ -77,9 +77,9 @@ pub struct NativeState {
 }
 
 impl NativeState {
-    // The state of an app whose repository (or packaged resources) is at `base`.
-    pub fn new(base: PathBuf) -> NativeState {
-        let renderer = Renderer::new(base);
+    // The state of an app whose repository (or packaged resources) is at `base` and that writes to `folders`.
+    pub fn new(base: PathBuf, folders: crate::Folders) -> NativeState {
+        let renderer = Renderer::with_folders(base, folders);
         let view_progress = renderer.viewport.progress();
         let renderer = Arc::new(Mutex::new(renderer));
         start_idle_trim(renderer.clone());
@@ -118,6 +118,7 @@ fn panic_message(p: &(dyn std::any::Any + Send)) -> String {
 pub(crate) fn with_renderer<T>(renderer: &Mutex<Renderer>, f: impl FnOnce(&mut Renderer) -> Result<T, RenderError>) -> Result<T, RenderError> {
     let mut r = renderer.lock().unwrap_or_else(|p| p.into_inner());
     let out = catch_unwind(AssertUnwindSafe(|| f(&mut r)));
+    crate::report::note_engine(r.info());
     // Every renderer call counts as activity for the idle trim.
     LAST_USE_MS.store(now_ms(), Ordering::Relaxed);
     TRIMMED.store(0, Ordering::Relaxed);

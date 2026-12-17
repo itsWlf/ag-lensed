@@ -2,7 +2,7 @@
 // A listing entry holds the file's name under lenses/, its path from the root, kind, size, title, meta, and `hash`, the first 16 hex digits of the SHA-1 of its bytes (FIPS 180-4).
 // A lens of a collection folder is left out when a file of the same name is stored in a public patent folder.
 // A lens of a linked folder or a collection folder is left out when a lens stored elsewhere has the same meta.source and name.
-// Previews are WebP files at `lenses/.thumbs/<v>/<hash>.webp`, or `project/lens-thumbs/<v>/<hash>.webp` for a lens in a linked folder.
+// Previews are WebP files at `lenses/.thumbs/<v>/<hash>.webp`, or `<project>/lens-thumbs/<v>/<hash>.webp` for a lens in a linked folder and for every new preview when the shared folder is only read.
 // The folder of a preview is decided by the lens file of its hash; a preview stored for a hash no lens file has goes to the project folder.
 // The lenses of installed packs and the user's own lenses (lensed-library) follow those of lenses/, each with `ref`, its reference, which GET /api/lenses/file serves.
 // Their previews are read from the pack, else from the user folder's `thumbs/<v>/`, where a preview rendered on this machine is stored.
@@ -329,7 +329,7 @@ fn thumb_path(api: &Api, hash: &str, version: &str, write: bool) -> Result<PathB
     }
     let file = format!("{hash}.webp");
     let shared = api.thumbs.clone().unwrap_or_else(|| api.root.join("lenses").join(".thumbs")).join(version).join(&file);
-    let local = api.local_thumbs.clone().unwrap_or_else(|| api.root.join("project").join("lens-thumbs")).join(version).join(&file);
+    let local = api.local_thumbs.clone().unwrap_or_else(|| api.project.join("lens-thumbs")).join(version).join(&file);
     // Whether the lens file of the hash is in a linked folder, or None when no lens file seen has it.
     let decide = |known: &(HashSet<String>, HashSet<String>)| {
         if known.0.contains(hash) {
@@ -346,6 +346,7 @@ fn thumb_path(api: &Api, hash: &str, version: &str, write: bool) -> Result<PathB
     }
     Ok(match is_linked {
         Some(true) => local,
+        Some(false) if api.shared_thumbs_read_only && (write || !shared.is_file()) => local,
         Some(false) => shared,
         None if write || (local.is_file() && !shared.is_file()) => local,
         None => shared,
@@ -492,6 +493,32 @@ mod tests {
         let entry = listed["lenses"].as_array().unwrap().iter().find(|e| e["hash"] == private.as_str()).unwrap().clone();
         assert_eq!((entry["linked"].clone(), entry["thumb"].clone()), (json!(true), json!(true)));
         std::fs::remove_dir(&link).unwrap();
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    // With the shared folder only read, a stored lens's preview is written to the local folder and read from the shared one first.
+    #[test]
+    fn a_read_only_shared_folder_sends_new_previews_to_the_project() {
+        let dir = std::env::temp_dir().join(format!("lensed-read-only-thumbs-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(dir.join("root/lenses")).unwrap();
+        std::fs::write(dir.join("root/lenses/one.json"), r#"{"name":"One"}"#).unwrap();
+        std::fs::write(dir.join("root/lenses/two.json"), r#"{"name":"Two"}"#).unwrap();
+        let mut api = Api::new(dir.join("root"), Some(dir.join("user/project")));
+        api.thumbs = Some(dir.join("shared"));
+        api.shared_thumbs_read_only = true;
+        let one = sha1_hex(br#"{"name":"One"}"#)[..16].to_string();
+        let two = sha1_hex(br#"{"name":"Two"}"#)[..16].to_string();
+        let mut webp = b"RIFF\x10\0\0\0WEBPVP8 ".to_vec();
+        webp.extend([0u8; 8]);
+        std::fs::create_dir_all(dir.join("shared/v1")).unwrap();
+        std::fs::write(dir.join(format!("shared/v1/{one}.webp")), &webp).unwrap();
+        let encoded = base64::engine::general_purpose::STANDARD.encode(&webp);
+        store_thumb(&api, &json!({ "hash": two, "v": "v1", "webp": encoded })).unwrap();
+        assert!(dir.join(format!("user/project/lens-thumbs/v1/{two}.webp")).is_file());
+        assert!(!dir.join(format!("shared/v1/{two}.webp")).exists());
+        assert_eq!(thumb(&api, &one, "v1").unwrap().body, webp);
+        assert_eq!(thumb(&api, &two, "v1").unwrap().body, webp);
         let _ = std::fs::remove_dir_all(&dir);
     }
 

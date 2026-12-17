@@ -1,8 +1,8 @@
 // Sources pane: shows the plate with the extracted emitters overlaid, and the extraction controls.
 // PNG, JPG, and HDR decode in the browser and are extracted with core/sources.js.
-// EXR and USD are read by the sidecar from a path on disk: a dropped file is uploaded to the sidecar's plates folder first, and Browse opens a file dialog on the server machine.
+// EXR and USD are read by the sidecar from a path on disk: a file chosen in a browser is uploaded to the sidecar's plates folder first, and Browse opens a file dialog on the server machine.
 // The Input section's source row takes the path of an image, an image sequence, or a video, and the sidecar reads it.
-// A dropped, browsed, or typed mp4, mov, mxf, mkv, or webm video (a dropped one is uploaded first) opens as a sequence of its frames, which the sidecar decodes as they are asked for (video.py); the video row shows its format and sets the color space it is encoded in (color.py).
+// A browsed or typed mp4, mov, mxf, mkv, or webm video (one chosen in a browser is uploaded first) opens as a sequence of its frames, which the sidecar decodes as they are asked for (video.py); the video row shows its format and sets the color space it is encoded in (color.py).
 // With no plate loaded, clicking or dragging places a single test emitter, inside the frame or in the overscan border around it (sources.overscan).
 // Emitters off the frame are drawn dashed, and those beyond the border as a marker on the border pointing toward them.
 // Frame sequences (several numbered browser images, or an EXR whose name has a frame number) get frame controls, and with sources.track.enabled the emitters of each frame go through core/track.js.

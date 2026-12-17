@@ -8,6 +8,7 @@
 pub mod files;
 pub mod native;
 pub mod python;
+pub mod report;
 pub mod server;
 
 use std::net::TcpListener;
@@ -38,22 +39,77 @@ struct ShellState {
 // A release build (tauri build) prefers the packaged resources.
 // Either way the other location is tried as a fallback.
 fn find_base(app: &tauri::App) -> Result<PathBuf, String> {
-    // This crate lives at <repo>/app/src-tauri, so the repo root is two levels up.
-    let dev_candidate = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..").join("..");
-    let dev_candidate = dev_candidate.canonicalize().unwrap_or(dev_candidate);
+    let dev_candidate = dev_repo();
     let resource_candidate = app.path().resource_dir().ok().map(|dir| dir.join("repo"));
 
     let order: Vec<&PathBuf> = if cfg!(debug_assertions) {
-        [Some(&dev_candidate), resource_candidate.as_ref()].into_iter().flatten().collect()
+        [dev_candidate.as_ref(), resource_candidate.as_ref()].into_iter().flatten().collect()
     } else {
-        [resource_candidate.as_ref(), Some(&dev_candidate)].into_iter().flatten().collect()
+        [resource_candidate.as_ref(), dev_candidate.as_ref()].into_iter().flatten().collect()
     };
     for candidate in &order {
         if candidate.join("serve.py").is_file() {
             return Ok((*candidate).clone());
         }
     }
-    Err(format!("Cannot find serve.py under the development repo ({}) or the app resources", dev_candidate.display()))
+    Err("Cannot find serve.py in the development repository or the app resources".into())
+}
+
+// The development repository: in a debug build the folder two levels above this crate (<repo>/app/src-tauri), else the first folder holding serve.py from the executable's folder upward.
+// A release build carries no path of the machine it was built on.
+fn dev_repo() -> Option<PathBuf> {
+    #[cfg(debug_assertions)]
+    {
+        let repo = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..").join("..");
+        Some(repo.canonicalize().unwrap_or(repo))
+    }
+    #[cfg(not(debug_assertions))]
+    {
+        std::env::current_exe().ok().and_then(|exe| exe.parent().and_then(serve_py_above))
+    }
+}
+
+// The first folder holding serve.py in `start` or a folder above it.
+#[cfg_attr(debug_assertions, allow(dead_code))]
+fn serve_py_above(start: &Path) -> Option<PathBuf> {
+    start.ancestors().find(|d| d.join("serve.py").is_file()).map(Path::to_path_buf)
+}
+
+// The folders the app writes to (docs/APP.md, User folders).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Folders {
+    // The project folder: uploaded plates, imported video, the startup scene, and gallery previews the app stores.
+    pub project: PathBuf,
+    // The folder a relative output path resolves against.
+    pub output_root: PathBuf,
+    // The folder of files the app can write again, such as the sidecar's byte code.
+    pub cache: PathBuf,
+    // Whether the app runs from its packaged resources, which it only reads.
+    pub packaged: bool,
+}
+
+impl Folders {
+    // The folders of a run from a repository at `base`: `project/` in it, and relative outputs under it.
+    pub fn of_repo(base: &Path) -> Folders {
+        Folders { project: base.join("project"), output_root: base.to_path_buf(), cache: base.to_path_buf(), packaged: false }
+    }
+
+    // The folders of an app whose page and serve.py are at `base`.
+    // When `base` is the "repo" folder of the packaged resources and the user's folders are known, the project folder and relative outputs go to `files` and the cache to `data`; otherwise they stay in the repository.
+    pub fn choose(base: &Path, resources: Option<&Path>, files: Option<&Path>, data: Option<&Path>) -> Folders {
+        match (resources, files, data) {
+            (Some(resources), Some(files), Some(data)) if base == resources.join("repo") => {
+                Folders { project: files.join("project"), output_root: files.to_path_buf(), cache: data.to_path_buf(), packaged: true }
+            }
+            _ => Folders::of_repo(base),
+        }
+    }
+}
+
+// The folder of the user's files in a packaged app: "Lensed" in the home folder on Windows, the app's local data folder elsewhere.
+// The Windows uninstaller's "Delete the application data" removes the local data folder, so no render or plate goes there.
+fn user_files(app: &tauri::App) -> Option<PathBuf> {
+    if cfg!(windows) { app.path().home_dir().ok().map(|home| home.join("Lensed")) } else { app.path().app_local_data_dir().ok() }
 }
 
 // The interpreter of the sidecar's environment, relative to host/py/.venv: Scripts/python.exe on Windows, bin/python elsewhere.
@@ -75,6 +131,9 @@ const FILE_MANAGER: &str = "explorer";
 const FILE_MANAGER: &str = "open";
 #[cfg(all(unix, not(target_os = "macos")))]
 const FILE_MANAGER: &str = "xdg-open";
+
+// The command Help > Report a problem starts on the new issue URL, which opens it in the default browser.
+const URL_OPENER: &str = FILE_MANAGER;
 
 // The path of the environment's interpreter under base.
 pub(crate) fn venv_python(base: &Path) -> PathBuf {
@@ -112,9 +171,17 @@ pub(crate) fn log_tail(path: &Path, lines: usize) -> String {
     all[all.len().saturating_sub(lines)..].join("\n")
 }
 
-// Spawns serve.py against base on port, with stdout and stderr appended to log_path.
-// cwd is base, so serve.py's own relative paths (host/py, lenses, project) resolve exactly as in development.
-pub(crate) fn spawn_sidecar(base: &Path, port: u16, log_path: &Path) -> Result<Child, String> {
+// The arguments of serve.py after its file name: the port, the project folder, and the output root.
+pub(crate) fn sidecar_args(port: u16, folders: &Folders) -> Vec<std::ffi::OsString> {
+    let mut args: Vec<std::ffi::OsString> = vec![port.to_string().into(), "--project".into(), folders.project.clone().into_os_string()];
+    args.extend(["--output-root".into(), folders.output_root.clone().into_os_string()]);
+    args
+}
+
+// Spawns serve.py against base on port, with stdout and stderr appended to log_path, and the project folder and output root of `folders`.
+// cwd is base, so serve.py's own relative paths (host/py, lenses) resolve exactly as in development.
+// A packaged app's sidecar writes its Python byte code to `pycache` in the per user data folder, since the packaged resources are only read.
+pub(crate) fn spawn_sidecar(base: &Path, port: u16, log_path: &Path, folders: &Folders) -> Result<Child, String> {
     if let Some(dir) = log_path.parent() {
         std::fs::create_dir_all(dir).map_err(|e| format!("Cannot create the log folder {}: {e}", dir.display()))?;
     }
@@ -123,7 +190,10 @@ pub(crate) fn spawn_sidecar(base: &Path, port: u16, log_path: &Path) -> Result<C
 
     let mut command = Command::new(find_python(base));
     // serve.py has no --host flag: it always binds 127.0.0.1 (BIND_ADDRESS in serve.py), so only the port is passed.
-    command.arg("serve.py").arg(port.to_string()).current_dir(base).stdout(Stdio::from(log_file)).stderr(Stdio::from(log_file_err));
+    command.arg("serve.py").args(sidecar_args(port, folders)).current_dir(base).stdout(Stdio::from(log_file)).stderr(Stdio::from(log_file_err));
+    if folders.packaged {
+        command.env("PYTHONPYCACHEPREFIX", folders.cache.join("pycache"));
+    }
 
     #[cfg(windows)]
     {
@@ -135,6 +205,9 @@ pub(crate) fn spawn_sidecar(base: &Path, port: u16, log_path: &Path) -> Result<C
     }
     #[cfg(target_os = "linux")]
     end_with_parent(&mut command);
+    // macOS has no signal for a parent's end, so serve.py watches for the end of this process.
+    #[cfg(target_os = "macos")]
+    command.args(["--end-with", &std::process::id().to_string()]);
 
     let child = command.spawn().map_err(|e| format!("Cannot start the sidecar ({}): {e}", log_path.display()))?;
     #[cfg(windows)]
@@ -352,17 +425,32 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .setup(|app| {
+            // The log file lensed.log in the app log folder (docs/APP.md, Log): warnings and errors in a release build, and this crate's own messages, which add standard output in a debug build.
+            let mut log_builder = tauri_plugin_log::Builder::default()
+                .clear_targets()
+                .target(tauri_plugin_log::Target::new(tauri_plugin_log::TargetKind::LogDir { file_name: Some(report::LOG_NAME.into()) }))
+                .max_file_size(report::LOG_MAX_BYTES)
+                .rotation_strategy(tauri_plugin_log::RotationStrategy::KeepSome(report::LOG_KEEP))
+                .level(if cfg!(debug_assertions) { log::LevelFilter::Info } else { log::LevelFilter::Warn })
+                .level_for("app_lib", log::LevelFilter::Info);
             if cfg!(debug_assertions) {
-                app.handle().plugin(tauri_plugin_log::Builder::default().level(log::LevelFilter::Info).build())?;
+                log_builder = log_builder.target(tauri_plugin_log::Target::new(tauri_plugin_log::TargetKind::Stdout));
             }
+            app.handle().plugin(log_builder.build())?;
+            // The crash note of a panic and the marker of a run in progress (report.rs), which tell the page whether the last run ended unexpectedly.
+            report::start(&report::log_dir(app.handle()), &app.package_info().version.to_string());
+            log::info!("Lensed {} started", report::version_text(&app.package_info().version.to_string()));
 
             let base = find_base(app).inspect_err(|e| fatal_dialog(app, e))?;
-            app.manage(native::NativeState::new(base.clone()));
+            let resources = app.path().resource_dir().ok();
+            let data = app.path().app_local_data_dir().ok();
+            let folders = Folders::choose(&base, resources.as_deref(), user_files(app).as_deref(), data.as_deref());
+            app.manage(native::NativeState::new(base.clone(), folders.clone()));
             app.manage(files::FilesState::default());
 
             let log_path = app.path().app_log_dir().unwrap_or_else(|_| std::env::temp_dir().join("lensed")).join("sidecar.log");
 
-            let shell = Arc::new(server::Shell::new(base, log_path));
+            let shell = Arc::new(server::Shell::with_folders(base, log_path, folders));
             let handle = app.handle().clone();
             shell.python.on_status(move |status| {
                 let _ = handle.emit(SIDECAR_EVENT, status);
@@ -419,7 +507,11 @@ pub fn run() {
             files::lensed_ask_unsaved,
             files::lensed_close_window,
             files::lensed_confirm,
-            lensed_show_packs_folder
+            lensed_show_packs_folder,
+            report::lensed_diagnostics,
+            report::lensed_open_issue,
+            report::lensed_copy_text,
+            report::lensed_last_run
         ])
         .on_menu_event(|app_handle, event| handle_menu_event(app_handle, event.id().as_ref()))
         // Closing the main window with unsaved changes asks the page first (files::hold_and_ask).
@@ -446,6 +538,7 @@ pub fn run() {
                     state.stop(std::time::Duration::from_secs(5));
                 }
                 kill_sidecar(app_handle);
+                report::finish(&report::log_dir(app_handle));
             }
             _ => {}
         });
@@ -523,6 +616,8 @@ fn build_menu(app: &tauri::App) -> tauri::Result<()> {
         .build()?;
 
     let help_menu = SubmenuBuilder::new(app, "Help")
+        .item(&MenuItemBuilder::with_id("report-problem", "Report a problem").build(app)?)
+        .item(&MenuItemBuilder::with_id("copy-diagnostics", "Copy diagnostics").build(app)?)
         .item(&MenuItemBuilder::with_id("open-log-folder", "Open log folder").build(app)?)
         .item(&MenuItemBuilder::with_id("about", "About").build(app)?)
         .build()?;
@@ -556,8 +651,8 @@ fn build_menu(app: &tauri::App) -> tauri::Result<()> {
     Ok(())
 }
 
-// File > New, Open, Save, Save As, Open Lens, Save Lens, Save Lens As, Install Lens Pack, Render and View > Fit, Actual size, Native viewport act on the page, so these emit the event native.js's onAction picks up.
-// The viewport listens for Native viewport (and sets the item's check mark through lensed_view_mode), Fit, and Actual size; app.js listens for the File items.
+// File > New, Open, Save, Save As, Open Lens, Save Lens, Save Lens As, Install Lens Pack, Render, View > Fit, Actual size, Native viewport, and Help > Report a problem, Copy diagnostics act on the page, so these emit the event native.js's onAction picks up.
+// The viewport listens for Native viewport (and sets the item's check mark through lensed_view_mode), Fit, and Actual size; app.js listens for the File items; host/web/report.js listens for the Help items, which need the page's part of the diagnostics.
 // Everything else (reload, devtools, the log folder, about, quit) is shell level and handled here directly; Quit asks the page first while it has unsaved changes (RunEvent::ExitRequested in run).
 fn handle_menu_event(app_handle: &tauri::AppHandle, id: &str) {
     match id {
@@ -580,12 +675,12 @@ fn handle_menu_event(app_handle: &tauri::AppHandle, id: &str) {
         }
         "about" => {
             if let Some(state) = app_handle.try_state::<ShellState>() {
-                let message = format!("Lensed\nCopyright 2026 Seth Josephson, Enrique De la Garza, and Jeff Hodges\nApache-2.0, see NOTICE\n\nCommit: {GIT_COMMIT}\nPort: {}\n{}", state.port, state.shell.python.summary().0.message);
+                let message = format!("Lensed {}\nCopyright 2026 Seth Josephson, Enrique De la Garza, and Jeff Hodges\nApache-2.0, see NOTICE\n\nCommit: {GIT_COMMIT}\nPort: {}\n{}", env!("CARGO_PKG_VERSION"), state.port, state.shell.python.summary().0.message);
                 app_handle.dialog().message(message).title("About Lensed").blocking_show();
             }
         }
         "quit" => app_handle.exit(0),
-        "new-scene" | "open" | "save" | "save-as" | "open-lens" | "save-lens" | "save-lens-as" | "install-pack" | "render" | "fit" | "actual-size" | native::VIEW_MENU_ID => {
+        "new-scene" | "open" | "save" | "save-as" | "open-lens" | "save-lens" | "save-lens-as" | "install-pack" | "render" | "fit" | "actual-size" | "report-problem" | "copy-diagnostics" | native::VIEW_MENU_ID => {
             let _ = app_handle.emit("native:action", id);
         }
         _ => {}
@@ -594,8 +689,43 @@ fn handle_menu_event(app_handle: &tauri::AppHandle, id: &str) {
 
 #[cfg(test)]
 mod tests {
-    use super::{FALLBACK_PYTHON, find_python, percent_encode, venv_python};
+    use super::{FALLBACK_PYTHON, Folders, find_python, percent_encode, serve_py_above, sidecar_args, venv_python};
     use std::path::{Path, PathBuf};
+
+    #[test]
+    fn the_repository_is_found_above_the_executable() {
+        let dir = std::env::temp_dir().join(format!("lensed-serve-above-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let exe_dir = dir.join("repo/app/src-tauri/target/release");
+        std::fs::create_dir_all(&exe_dir).unwrap();
+        assert_eq!(serve_py_above(&exe_dir), None);
+        std::fs::write(dir.join("repo/serve.py"), "").unwrap();
+        assert_eq!(serve_py_above(&exe_dir), Some(dir.join("repo")));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_packaged_app_writes_to_the_user_folders() {
+        let resources = Path::new("install/Lensed");
+        let data = Path::new("appdata/com.lensed.app");
+        let files = Path::new("home/Lensed");
+        let packaged = Folders::choose(&resources.join("repo"), Some(resources), Some(files), Some(data));
+        assert_eq!(packaged, Folders { project: files.join("project"), output_root: files.to_path_buf(), cache: data.to_path_buf(), packaged: true });
+        let repo = Path::new("checkout/lensed");
+        let dev = Folders { project: repo.join("project"), output_root: repo.to_path_buf(), cache: repo.to_path_buf(), packaged: false };
+        assert_eq!(Folders::choose(repo, Some(resources), Some(files), Some(data)), dev);
+        assert_eq!(Folders::choose(repo, None, Some(files), Some(data)), dev);
+        assert_eq!(Folders::choose(&resources.join("repo"), Some(resources), None, Some(data)), Folders::of_repo(&resources.join("repo")));
+    }
+
+    #[test]
+    fn the_sidecar_is_given_its_folders() {
+        let data = Path::new("appdata/com.lensed.app");
+        let folders = Folders { project: data.join("project"), output_root: data.to_path_buf(), cache: data.to_path_buf(), packaged: true };
+        let args: Vec<String> = sidecar_args(8190, &folders).iter().map(|a| a.to_string_lossy().into_owned()).collect();
+        let expected = ["8190".to_string(), "--project".into(), data.join("project").to_string_lossy().into_owned(), "--output-root".into(), data.to_string_lossy().into_owned()];
+        assert_eq!(args, expected);
+    }
 
     #[test]
     fn python_is_the_environment_interpreter_or_the_fallback() {

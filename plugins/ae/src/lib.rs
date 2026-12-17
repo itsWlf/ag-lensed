@@ -86,6 +86,8 @@ pub const P_DEPTH_LAYER: Pk = Pk("depthLayer");
 pub const P_DEPTH_CHANNEL: Pk = Pk("depthChannel");
 pub const P_DEPTH_UNIT: Pk = Pk("depthUnit");
 pub const P_DEPTH_INVERSE: Pk = Pk("depthInverse");
+// Whether the depth channel is taken as After Effects hands it over, without the curve of Colorspace undone; the last parameter.
+pub const P_DEPTH_RAW: Pk = Pk("depthRaw");
 pub const P_FOCUS_FROM: Pk = Pk("focusFrom");
 pub const P_FOCUS_DISTANCE: Pk = Pk("focusDistance");
 pub const P_FOCUS_DEPTH: Pk = Pk("focusDepth");
@@ -107,7 +109,7 @@ pub const FOCUS_DEPTH: i32 = 2;
 pub const FOCUS_POINT: i32 = 3;
 // The largest focus distance the focus controls hold, which stands for infinity.
 pub const FOCUS_INFINITY_MM: f64 = 1e9;
-// The share of GPU memory the engine may use (lensed_engine_set_memory_share), last among the parameters, with the default and range of the OpenFX plugin's (kMemoryShareDefault).
+// The share of GPU memory the engine may use (lensed_engine_set_memory_share), added after every parameter of its time, with the default and range of the OpenFX plugin's (kMemoryShareDefault).
 pub const P_MEMORY_SHARE: Pk = Pk("memoryShare");
 pub const MEMORY_SHARE_DEFAULT: f64 = 0.7;
 pub const MEMORY_SHARE_MIN: f64 = 0.2;

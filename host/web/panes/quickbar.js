@@ -25,7 +25,7 @@ import { costTag } from '../ui/costs.js';
 import { layerKey } from './layers.js';
 import { tip } from '../docs/index.js';
 import { conditionControls } from './condition.js';
-import { depthMissing, NO_DEPTH_NOTE, NO_DEPTH_NOTE_TIP } from './sourcesDepth.js';
+import { depthMissing, depthNoteTip, NO_DEPTH_NOTE } from './sourcesDepth.js';
 
 const COLLAPSE_KEY = 'quickbar.collapsed';
 
@@ -536,12 +536,12 @@ export function createQuickbar(dock, overlay, app, layers) {
         if (document.activeElement !== r.input) r.input.value = String(stopsToSlider(state.gain, gainRange(def.key)));
         r.field.set(2 ** state.gain);
       }
-      // The depth of field row says so while the stage reads depth and no depth layer is set (panes/sourcesDepth.js depthMissing).
+      // The depth of field row says so while the stage reads depth and no depth layer is set or read (panes/sourcesDepth.js depthMissing).
       if (def.key === 'depthOfField' && r.note) {
-        const missing = depthMissing(app.doc, app.depth);
+        const missing = depthMissing(app.doc, app.depth, app.depthError);
         r.note.textContent = missing ? NO_DEPTH_NOTE : 'on or off';
         r.note.classList.toggle('warn', missing);
-        r.note.title = missing ? NO_DEPTH_NOTE_TIP : '';
+        r.note.title = missing ? depthNoteTip(app.depthError) : '';
       }
       if (def.kind === 'group') {
         const on = app.ghosts.filter((g) => g.enabled).length;
@@ -553,7 +553,7 @@ export function createQuickbar(dock, overlay, app, layers) {
   }
 
   app.on((kinds) => {
-    if (kinds.has('rig') || kinds.has('scene') || kinds.has('emitters') || kinds.has('plate') || kinds.has('depth')) refresh();
+    if (kinds.has('rig') || kinds.has('scene') || kinds.has('emitters') || kinds.has('plate') || kinds.has('depth') || kinds.has('depthRead')) refresh();
   });
   refresh();
   return { el, refresh, setFloating };

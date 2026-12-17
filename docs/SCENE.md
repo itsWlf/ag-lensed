@@ -44,11 +44,15 @@ A rig document (`docs/ARCHITECTURE.md`) holds none of that state.
 | `inputs.depth.layers` | | 1 to 3 objects, nearest first | Lists the layers of the depth of field stage (`docs/schema/depthoffield.md`). |
 | `inputs.depth.layers[n].path` | | nonempty string | Names an EXR with RGB, an optional A, and a depth channel unless `depth` is set; a frame token (`%04d`, `####`) takes the frame. |
 | `inputs.depth.layers[n].layer` | absent | string or null | Names the EXR part or layer the RGBA is read from, as a plate's. |
-| `inputs.depth.layers[n].depthChannel` | absent | string or null | Names the depth channel; absent takes the first of `<layer>.Z`, `Z`, `depth.Z`, and `depth`. |
+| `inputs.depth.layers[n].depthChannel` | absent | string or null | Names the depth channel; absent takes the channel the depth channel rule finds (Depth channel). |
 | `inputs.depth.layers[n].depth` | absent | number > 0 or null | Sets every pixel of the layer to this depth in `depthUnit` in place of a depth channel; `depthInverse` does not apply to it. |
 | `inputs.depth.first`, `inputs.depth.last` | absent | integers or null, `last` >= `first` | Set the frames the layers exist for; a frame outside them is an error. |
-| `inputs.depth.depthUnit` | `"m"` | `mm`, `cm`, `m`, `in`, or `ft` | Sets the unit of the depth channel and of a layer's `depth`. |
-| `inputs.depth.depthInverse` | `false` | boolean | Reads the depth channel as 1 / depth, 0 at infinity. |
+| `inputs.depth.depthUnit` | `"m"` | `mm`, `cm`, `m`, `in`, or `ft` | Sets the unit of the depth channel and of a layer's `depth`; Auto reads a convention that names a unit in that unit (Depth from). |
+| `inputs.depth.depthFrom` | `"auto"`, or `"custom"` for an older scene (Depth from) | `auto`, `blender`, `arnold`, `karma`, `redshift`, `vray`, `unreal`, `nuke`, or `custom` | Sets how the depth channel is read (Depth from). |
+| `inputs.depth.depthInverse` | `false` | boolean | Reads the depth channel as 1 / depth, 0 at infinity, under `custom`. |
+| `inputs.depth.depthNormalized` | `false` | boolean | Reads the depth channel as 0 at `depthNear` and 1 at `depthFar` under `custom`, in place of `depthInverse`. |
+| `inputs.depth.depthNear`, `inputs.depth.depthFar` | absent | number >= 0 or null | Set the depths in `depthUnit` where a normalized channel holds 0 and 1. |
+| `inputs.depth.depthWhiteNear` | `false` | boolean | Reads a normalized channel as 1 at `depthNear` and 0 at `depthFar` under `custom`. |
 | `inputs.depth.colorspace` | absent | `rec709`, `acescg`, or `aces2065-1` | Names the primaries of every layer's RGB, read in place of the hint in the EXR header. |
 | `emitters.mode` | `"manual"` | `"manual"` or `"extracted"` | Records which kind of emitter the scene showed when it was saved. |
 | `emitters.enabled` | `true` | boolean | Emits sources; `false` emits none, and the sensor sections still apply to the plate. |
@@ -88,6 +92,84 @@ A rig document (`docs/ARCHITECTURE.md`) holds none of that state.
 - `view.layers` is read for `solo` and `gain`, and `visible` for the plate row only. An effect row is on while the rig has its section on (`core/switches.js`), whatever its `visible` says.
 - A save writes each effect row's `visible` as its section switch, and the plate row's as its view switch.
 
+### Depth channel
+
+A depth layer without `depthChannel` or `depth` reads the first channel this rule finds (`find_depth_channel` in `engine/lensed-pack/src/plate.rs`, `host/py/lensed_host/depth.py`, and `host/web/panes/focusPick.js`). `<layer>` is the prefix of the layer's color channels, empty for bare `R`, `G`, `B`.
+
+| Step | Takes |
+|---|---|
+| 1 | `depthChannel`, exactly, when it is set |
+| 2 | `<layer>.Z` |
+| 3 | the first of `Z`, `depth.Z`, `depth`, `Depth.Z`, `Pz`, and `z` |
+| 4 | a depth layer channel beside the color layer: one whose parent layer is that of `<layer>` (`ViewLayer` for `ViewLayer.Combined`) |
+| 5 | a depth layer channel anywhere in the file |
+
+- Steps 1 to 3 match names exactly, with case. Each name is looked for in the part of the color channels first, then in every other part in file order.
+- A depth layer channel is a bare channel named like depth, or a channel whose last component is `Z`, `Y`, or `R` in a layer named like depth. A name is like depth when it is `z`, `pz`, or ends in `depth`, compared without case and without `_`, `-`, and spaces (`Z-depth`, `zDepth`, `__depth`, `WorldDepth`).
+- Within step 4 and step 5 the channels are ordered by part, then by last component (`Z`, `Y`, `R`, with a bare channel counted as `Z`), then by name in byte order.
+- Steps 2 to 5 never take a channel of the color layer, or a channel under a layer named `P`, `N`, `Pworld`, `Pref`, `WP`, `WorldP`, `Vector`, `Motion`, `Velocity`, or `Mist`, or under a layer whose name contains `position` or `normal`.
+- The rule finds a channel by name only. Depth from sets how the channel it finds is read, as for a named channel.
+- A layer without a depth channel or a `depth` is an error that lists `<layer>.Z`, `Z`, `depth.Z`, `depth`, and a depth layer such as `Depth.Z`.
+
+The depth channels of these renderers' EXR files are found:
+
+| Renderer | Depth channel | Step | Source |
+|---|---|---|---|
+| Blender (Cycles, Eevee), multilayer EXR | `<view layer>.Depth.Z` | 4 | [Blender manual, Passes](https://docs.blender.org/manual/en/latest/render/layers/passes.html) |
+| Nuke | `depth.Z` | 3 | [Foundry, ZDefocus](https://learn.foundry.com/nuke/content/reference_guide/filter_nodes/zdefocus.html) |
+| Arnold | `Z` | 3 | [Arnold for Maya, AOVs](https://help.autodesk.com/cloudhelp/2025/ENU/AR-Maya/files/am-Arnold_for_Maya_User_Guide/render-settings/arnold_for_maya_render_settings_aovs_html.html) |
+| Houdini Karma (CPU and XPU) | `depth` (Depth (Camera Space) render var), `depth.z` | 3, 5 | [SideFX, Karma Render Settings](https://www.sidefx.com/docs/houdini/nodes/lop/karmarendersettings.html), [SideFX, Karma XPU](https://www.sidefx.com/docs/houdini/solaris/karma_xpu.html) |
+| Houdini Mantra | `Pz` | 3 | [SideFX, Mantra properties](https://www.sidefx.com/docs/houdini/props/mantra.html) |
+| RenderMan | `__depth.r` of the `__depth` AOV | 5 | [RenderMan, AOVs](https://rmanwiki.pixar.com/x/SHEGC) |
+| V-Ray | `VRayZDepth.R` of the VRayZDepth element | 5 | [V-Ray, VRayZDepth](https://vmax-doc-next.vercel.app/VRayZDepth.html) |
+| Octane | `Z-depth.Y` | 5 | [Octane for Cinema 4D, info channels](https://docs.otoy.com/cinema4d/InfoChannels.html) |
+| Unreal Movie Render Queue | `FinalImageMovieRenderQueue_WorldDepth.R` | 4 | [Epic, Cinematic render passes](https://dev.epicgames.com/documentation/en-us/unreal-engine/cinematic-render-passes-in-unreal-engine) |
+
+### Depth from
+
+`inputs.depth.depthFrom` sets how the depth channel of every layer is read (`depth_reading` in `engine/lensed-pack/src/plate.rs`, `host/py/lensed_host/depth.py`, and `host/web/panes/focusPick.js`, with the cases of `tests/fixtures/depth_conventions.json`).
+
+| `depthFrom` | Channel | Reads |
+|---|---|---|
+| `auto` | `depthChannel`, else the depth channel rule | the convention Auto finds, else a distance in `depthUnit` |
+| a convention | `depthChannel`, else the first of the convention's channels the file has, else the depth channel rule | the convention's encoding in `depthUnit` |
+| `custom` | `depthChannel`, else the depth channel rule | `depthNormalized`, else `depthInverse`, else a distance, in `depthUnit` |
+
+| Encoding | Depth of a channel value v |
+|---|---|
+| distance | v times the unit |
+| inverse | the unit over v |
+| normalized | (near + t (far - near)) times the unit, t = v, or 1 - v with white near |
+
+- A depth that is not finite or not positive lies at infinity. A layer's own `depth` is read in `depthUnit`, never as an inverse.
+- A normalized reading needs a near and a far depth, both >= 0 and different. Without them the layer does not read, and its error is the readout ("V-Ray, normalized: enter near and far"), which the Depth layers notes show.
+- Auto looks for each convention's stamp in the EXR header: a software attribute (any case of the name) whose value starts with the convention's software text, or an attribute whose name starts with its attribute text. It takes the first convention with a stamp, in the order of the table below, else the first whose mark the depth channel's name holds, compared in lowercase. A stamp and a mark of two conventions find none.
+- The statistics are the count, the least, and the greatest of the depth channel's finite values over the display window. A distance agrees with them when the greatest is above 1, a normalized depth when every value lies within 0 to 1, and no finite value agrees with any encoding.
+- When the convention found agrees with the statistics, Auto reads with its encoding, in its unit when it names one and in `depthUnit` otherwise. Otherwise Auto reads a distance in `depthUnit` and marks the reading unconfirmed.
+- A compositor's stamp is no convention's: a file written from Nuke (`nuke/version`) holds the values of the renderer before it, and reads as unconfirmed unless it carries that renderer's stamp or mark.
+- The Depth layers section shows the reading beside the dropdown: "Auto: Blender, m", "Auto: distance, m (unconfirmed)", "Nuke, inverse, m", "inverse, cm". Layers that read differently show each one after its row label.
+- POST `/api/depth/reading` answers the header attributes, the channel found, and the statistics of each layer, from which the page resolves the readout (`depth_layer_evidence` in `engine/lensed-pack/src/plate.rs`, `evidence` in `host/py/lensed_host/depth.py`).
+- Lensed reads every distance as the depth along the optical axis (`docs/schema/depthoffield.md`, Plate).
+- Choosing a convention in the app sets `depthUnit` to the convention's unit when it names one. Custom edits the depth channel, inverse depth, normalized depth, and white near; the other choices show the values in effect, read only. Near and far show while the reading in effect is normalized.
+
+| Renderer | `depthFrom` | Header stamp | Depth channel | Encoding | Unit | Sources |
+|---|---|---|---|---|---|---|
+| Blender (Cycles) | `blender` | `Software` starting `Blender` | `<view layer>.Depth.Z` | distance along the camera's view axis; from the camera point for a panoramic camera | m | [Cycles, camera_z_depth](https://github.com/blender/cycles/blob/main/src/kernel/camera/camera.h) |
+| Arnold | `arnold` | attributes starting `arnold/` | `Z` | distance: the depth of the shading points as seen from the camera | `depthUnit` | [Arnold, AOVs](https://help.autodesk.com/cloudhelp/ENU/AR-Core/files/ac-output-aovs/arnold_user_guide_ac_output_aovs_ac_aovs_html.html), [Arnold Answers, EXR metadata](https://answers.arnoldrenderer.com/questions/31464/export-arnold-exr-metadata-to-csv.html) |
+| Houdini Karma | `karma` | none | `depth` | distance from the camera origin | `depthUnit` | [SideFX, Karma Render Settings](https://www.sidefx.com/docs/houdini/nodes/lop/karmarendersettings.html) |
+| Redshift | `redshift` | attributes starting `rs/` (`rs/version`) | the Depth AOV | distance in world units (Depth Mode Z); the normalized modes read under `custom` | `depthUnit` | [Redshift, EXR Metadata](https://help.maxon.net/r3d/houdini/en-us/Content/html/EXR+Metadata.html), [Redshift, AOV passes](https://help.maxon.net/zbr/en-us/Content/html/user-guide/materials-lights-rendering/rendering/redshift/redshift-aov-passes.html) |
+| V-Ray | `vray` | none; mark `vrayzdepth` | `VRayZDepth.R` | normalized: 0 at zdepth min, 1 at zdepth max | `depthUnit`, with near and far | [V-Ray, VRayZDepth](https://vmax-doc-next.vercel.app/VRayZDepth.html) |
+| Unreal Movie Render Queue | `unreal` | attributes starting `unreal/`; mark `movierenderqueue_worlddepth` | `FinalImageMovieRenderQueue_WorldDepth.R` | distance in world units | cm | [Epic, Cinematic render passes](https://dev.epicgames.com/documentation/en-us/unreal-engine/cinematic-render-passes-in-unreal-engine), [Epic, Units of measurement](https://dev.epicgames.com/documentation/en-us/unreal-engine/units-of-measurement-in-unreal-engine) |
+| Nuke | `nuke` | none (`nuke/version` is a compositor's) | `depth.Z` | inverse: 1 / distance | `depthUnit` | [Foundry, ZDefocus](https://learn.foundry.com/nuke/content/reference_guide/filter_nodes/zdefocus.html) |
+
+- Karma and Nuke have no stamp or mark: Auto reads their files as unconfirmed distances, and choosing them by name reads them with their encoding.
+- Mantra, RenderMan, and Octane have no convention. Their depth channels are found by the depth channel rule and read as unconfirmed distances under Auto, or as set under `custom`.
+
+### Older scenes
+
+A scene without `depthFrom` reads `custom` when `depthUnit` is set to a unit other than `m`, `depthInverse` or `depthNormalized` is true, or a layer names a nonempty `depthChannel`, and `auto` otherwise (`depth_from` in `engine/lensed-pack/src/document.rs`, `host/py/lensed_host/depth.py`, and `host/web/panes/focusPick.js`).
+Under `custom` the channel, the unit, and the inverse read as in a build without `depthFrom`.
+
 ### Emitters on the command line
 
 `lensed render` (`engine/lensed-pack/src/document.rs` `scene_input`) emits the sources the app's sources pane emits for the scene (`host/web/panes/hostSources.js` `emittedSources`).
@@ -106,7 +188,7 @@ A rig document (`docs/ARCHITECTURE.md`) holds none of that state.
 ## Migration
 
 `core/scene.js` has no migration step: every scene is version 1.
-The fields `files`, `output`, `view.display`, `view.desqueeze`, and the reading settings of `inputs.plate` and `inputs.sequence` are optional; a build that does not know them reports them as unknown fields.
+The fields `files`, `output`, `view.display`, `view.desqueeze`, the reading settings of `inputs.plate` and `inputs.sequence`, and `depthFrom`, `depthNormalized`, `depthNear`, `depthFar`, and `depthWhiteNear` of `inputs.depth` are optional; a build that does not know them reports them as unknown fields.
 A scene of a newer version than the build is refused with the message `lensed: schema version N is newer than this build supports (up to 1)`.
 The schema version rule and the unknown field warnings of `validateScene` are those of a rig (`docs/ARCHITECTURE.md`, Schema version).
 
@@ -143,7 +225,7 @@ A scene file is a scene document saved as `<name>.lensedscene.json`. It holds ev
 |---|---|
 | The rig: lens, edits, coatings, iris, focus, sensor, sources settings, depth of field, output scales, animation | `rig`, inline; the lens is held in full, and `rig.meta.file` names the file it came from, or its reference for a lens of a lens pack or the user lens folder (`docs/PACKS.md`) |
 | The plate, image sequence, or video, and its color space and reading settings | `inputs.plate` or `inputs.sequence`, by path |
-| The depth layers: files, channels, depth unit, inverse, frames | `inputs.depth`, by path |
+| The depth layers: files, channels, Depth from, depth unit, inverse, normalized depth, frames | `inputs.depth`, by path |
 | The USD stage, camera, and lights | `rig.sources.usd`, the stage by path |
 | The manual sources | `emitters.manual` |
 | The frame | `frame` |

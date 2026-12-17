@@ -535,10 +535,26 @@ fn strings(v: &Value) -> Vec<String> {
 }
 
 // The schema version rule: unknown fields are warnings in the JavaScript's words and order, and a written document records its writer.
+// The version the fixture's writtenBy stamps were recorded at.
+const FIXTURE_VERSION: &str = "0.1.0";
+
+// A fixture document with its parity-host stamps moved from the recorded version to this build's version.
+fn at_this_version(doc: &serde_json::Value) -> serde_json::Value {
+    let recorded = format!("parity-host {FIXTURE_VERSION}");
+    match doc {
+        serde_json::Value::String(s) if *s == recorded => serde_json::Value::String(format!("parity-host {LENSED_VERSION}")),
+        serde_json::Value::Array(a) => serde_json::Value::Array(a.iter().map(at_this_version).collect()),
+        serde_json::Value::Object(o) => serde_json::Value::Object(o.iter().map(|(k, v)| (k.clone(), at_this_version(v))).collect()),
+        other => other.clone(),
+    }
+}
+
 #[test]
 fn unknown_fields_and_written_by_match() {
     let cases = &fixture()["unknownFields"];
-    assert_eq!(cases["version"].as_str(), Some(LENSED_VERSION), "core/version.js and the lensed-core crate state different versions");
+    assert_eq!(cases["version"].as_str(), Some(FIXTURE_VERSION), "the fixture was recorded at another version");
+    let version_js = include_str!("../../../core/version.js");
+    assert!(version_js.contains(&format!("'{LENSED_VERSION}'")), "core/version.js and the lensed-core crate state different versions");
     for (k, case) in cases["rigs"].as_array().unwrap().iter().enumerate() {
         let v = validate_rig(&case["rig"]);
         assert_eq!(v.ok, case["validation"]["ok"].as_bool().unwrap(), "rig {k}: ok");
@@ -552,7 +568,7 @@ fn unknown_fields_and_written_by_match() {
         assert_eq!(v.warnings, strings(&case["validation"]["warnings"]), "scene {k}: warnings");
     }
     for (k, case) in cases["writtenBy"].as_array().unwrap().iter().enumerate() {
-        assert_same(&with_written_by(&case["doc"], "parity-host"), &case["written"], 0.0, &format!("writtenBy {k}"));
+        assert_same(&with_written_by(&case["doc"], "parity-host"), &at_this_version(&case["written"]), 0.0, &format!("writtenBy {k}"));
     }
     // An unknown field passes through normalization.
     let n = normalize_rig_value(&cases["rigs"][0]["rig"]).unwrap();

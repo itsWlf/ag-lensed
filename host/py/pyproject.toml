@@ -1,6 +1,6 @@
 [project]
 name = "lensed-host"
-version = "0.1.0"
+version = "0.1.1"
 description = "Python sidecar for Lensed: EXR and USD I/O, source extraction, exports."
 requires-python = ">=3.12,<3.13"
 license = "Apache-2.0"
@@ -9,7 +9,7 @@ dependencies = [
     "scipy",
     "OpenImageIO",
     "usd-core",
-    "av>=19.0.1",
+    "av>=19.0.2",
     "opencolorio>=2.6.0",
 ]
 

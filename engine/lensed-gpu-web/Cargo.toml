@@ -1,6 +1,6 @@
 [package]
 name = "lensed-gpu-web"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "WebAssembly module of the Lensed GPU engine for the browser app: lensed-gpu on wgpu's WebGPU backend, with the packer, behind wasm-bindgen."
 license = "Apache-2.0"

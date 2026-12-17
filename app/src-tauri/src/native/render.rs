@@ -10,7 +10,7 @@ use std::time::{Instant, SystemTime};
 use lensed_core::scene::normalize_scene;
 use lensed_core::{Emitter, Rig};
 use lensed_gpu::registry::{self, Role};
-use lensed_gpu::{LayerRequest, PerGhost};
+use lensed_gpu::{Gains, LayerRequest, PerGhost};
 use lensed_pack::document::{depth_files, frame_path, scene_manual_emitters};
 use lensed_pack::plate::{PlateOptions, flatten_depth_plate, read_depth_plate, read_plate};
 use lensed_pack::{DepthPlateImage, PlateImage};
@@ -196,7 +196,17 @@ pub fn render_path(output_dir: &str, pattern: &str, rig_name: &str, frame: i64) 
     join_path(output_dir, &replace_hashes(&replace_percent(&p, &n), &n))
 }
 
-// An absolute path from a path the page gives: relative paths are taken from the repository root, as serve.py resolve_path does, and . and .. are folded.
+// The request of the PNG preview's own read of a frame at `exposure` stops, or None when the beauty frame of the EXR scaled by 2^exposure is the preview.
+// With the sensor response on and a nonzero exposure, the response reads the plate, primary, and ghost layers each at 2^exposure, the light the preview shows, and the beauty frame is the preview as it is.
+fn preview_request(response_on: bool, exposure: f64, frame: Option<u32>) -> Option<LayerRequest> {
+    if !response_on || exposure == 0.0 || !exposure.is_finite() {
+        return None;
+    }
+    let e = 2f64.powf(exposure) as f32;
+    Some(LayerRequest { beauty: true, frame, per_ghost: PerGhost::None, response_gains: Some(Gains { plate: e, primary: e, ghost: e }), ..Default::default() })
+}
+
+// An absolute path from a path the page gives: relative paths are taken from `base`, as serve.py resolve_path does, and . and .. are folded.
 pub fn resolve(base: &Path, text: &str) -> PathBuf {
     let text = text.trim().trim_matches('"');
     let p = Path::new(text);
@@ -286,6 +296,8 @@ fn path_text(p: &Path) -> String {
 // The native renderer of the app: one engine, created on the first render and reused, and the plates it has read.
 pub struct Renderer {
     base: PathBuf,
+    // The project folder and the folder relative output paths resolve against.
+    folders: crate::Folders,
     // The scene of the Render dialog's frame, on the engine the viewport's session shares; it packs every frame from nothing.
     session: Session,
     info: String,
@@ -337,13 +349,19 @@ impl DepthInput {
 impl Renderer {
     // A renderer for the repository (or packaged resources) at `base`, which holds kernels/ and against which relative paths resolve.
     pub fn new(base: PathBuf) -> Renderer {
+        let folders = crate::Folders::of_repo(&plain(&base));
+        Renderer::with_folders(base, folders)
+    }
+
+    // A renderer for the resources at `base` that writes its frames, STMaps, and plate copies to `folders`.
+    pub fn with_folders(base: PathBuf, folders: crate::Folders) -> Renderer {
         let base = plain(&base);
         let mut session = Session::deferred(Some(base.join("kernels")), false);
         session.set_pack_cache(false);
         // Texture paths of a rig resolve against the folder the page's files are served from, as the page fetches them.
         session.set_texture_root(Some(base.clone()));
         let viewport = super::viewport::Viewport::sharing(&session);
-        Renderer { base, session, info: String::new(), plate: None, page_plates: Vec::new(), depth: DepthInput::default(), viewport }
+        Renderer { base, folders, session, info: String::new(), plate: None, page_plates: Vec::new(), depth: DepthInput::default(), viewport }
     }
 
     // The adapter, backend, and layer format of the engine, or "" before the first render.
@@ -471,7 +489,7 @@ impl Renderer {
             }
             Err(e) if o.plate_path.is_none() => {
                 let stem = path.file_stem().map_or_else(|| "plate".into(), |s| s.to_string_lossy().into_owned());
-                let copy = self.base.join("project").join("plates").join(format!("{stem}.linear.exr"));
+                let copy = self.folders.project.join("plates").join(format!("{stem}.linear.exr"));
                 Err(RenderError { code: "plateRefused", message: e.to_string(), copy_path: Some(path_text(&copy)) })
             }
             Err(e) => Err(err(e)),
@@ -612,11 +630,18 @@ impl Renderer {
         report("render", 0, 0, format!("native: {label}: rendering {emitter_count} emitters"));
         let tr = Instant::now();
         // The engine asks `canceled` between its units of GPU work, so a long depth of field frame stops at the next one.
-        let set = lensed_core::progress::with_cancel_check(canceled, || -> Result<_, RenderError> {
+        // The PNG preview of a frame with the sensor response on reads the response of the light at the preview's exposure in a second read.
+        let preview_request = if o.png { preview_request(lensed_pack::pack::response_active(&p.rig), p.rig.render.exposure, request.frame) } else { None };
+        let sets = lensed_core::progress::with_cancel_check(canceled, || -> Result<_, RenderError> {
             self.session.set_scene(packed).map_err(err)?;
-            self.session.read_layers(&request).map_err(err)
+            let set = self.session.read_layers(&request).map_err(err)?;
+            let preview = match &preview_request {
+                Some(r) => Some(self.session.read_layers(r).map_err(err)?),
+                None => None,
+            };
+            Ok((set, preview))
         });
-        let set = match set {
+        let (set, preview_set) = match sets {
             Err(e) if e.code == "canceled" || canceled() => return Err(RenderError::canceled()),
             other => other?,
         };
@@ -644,15 +669,21 @@ impl Renderer {
             engine: &self.info,
         };
         let metadata = frame_attributes(&attributes, &set);
-        let path = resolve(&self.base, &render_path(&o.output_dir, &o.pattern, &rig_name(&p.doc), number));
+        let path = resolve(&self.folders.output_root, &render_path(&o.output_dir, &o.pattern, &rig_name(&p.doc), number));
         report("write", 0, layers.len(), format!("native: {label}: writing {} ({} layers)", path.display(), layers.len()));
         let bytes = exr_out::write_layers(&path, w, h, &layers, &LayerFile { half, upsample: Upsample::Lit }, &metadata).map_err(RenderError::new)?;
         let mut png = None;
         if o.png {
             let png_path = path.with_extension("png");
-            let beauty = layers.iter().find(|l| l.name.is_empty()).ok_or_else(|| RenderError::new("png needs the beauty frame"))?;
+            // The preview's own read is already at the exposure; the EXR's beauty frame is at unit gains and is scaled by it.
+            let preview_out = preview_set.as_ref().map(|s| out_layers(s, BlackLayers::Zeros));
+            let (preview_layers, preview_exposure) = match &preview_out {
+                Some(l) => (l, 0.0),
+                None => (&layers, p.rig.render.exposure),
+            };
+            let beauty = preview_layers.iter().find(|l| l.name.is_empty()).ok_or_else(|| RenderError::new("png needs the beauty frame"))?;
             let rgb = beauty.data.as_ref().map(|d| exr_out::upsample(d, beauty.width, beauty.height, w, h)).unwrap_or_else(|| vec![0.0; w * h * 3]);
-            exr_out::write_preview(&png_path, &rgb, w, h, p.rig.render.exposure).map_err(RenderError::new)?;
+            exr_out::write_preview(&png_path, &rgb, w, h, preview_exposure).map_err(RenderError::new)?;
             png = Some(path_text(&png_path));
         }
         let write_ms = tw.elapsed().as_secs_f64() * 1e3;
@@ -708,7 +739,7 @@ impl Renderer {
         for m in notes.drain(..) {
             report(m);
         }
-        let base = &self.base;
+        let base = &self.folders.output_root;
         // The maps are drawn on the engine's device; the inner result carries the run's own errors through the session's call.
         self.session.with_engine(|engine| Ok(Self::stmap_files(engine, base, &p, &rig, setup.efl, &stem, o, canceled, &mut report))).map_err(err)?
     }
@@ -782,6 +813,22 @@ pub fn plate_from_bytes(width: u32, height: u32, bytes: &[u8]) -> Result<PlateIm
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn the_preview_reads_the_response_at_its_exposure() {
+        use super::preview_request;
+        for exposure in [-4.0, -1.5, 2.0, 4.0] {
+            let r = preview_request(true, exposure, Some(7)).expect("a preview read");
+            let e = 2f64.powf(exposure) as f32;
+            let g = r.response_gains.expect("response gains");
+            assert_eq!((g.plate, g.primary, g.ghost), (e, e, e), "exposure {exposure}");
+            assert!(r.beauty && r.flags.is_empty() && matches!(r.per_ghost, lensed_gpu::PerGhost::None) && !r.half);
+            assert_eq!(r.frame, Some(7));
+        }
+        assert!(preview_request(true, 0.0, None).is_none());
+        assert!(preview_request(false, 2.0, None).is_none());
+        assert!(preview_request(true, f64::NAN, None).is_none());
+    }
+
     use super::*;
 
     #[test]

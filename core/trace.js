@@ -200,10 +200,12 @@ export function reflect(dir, normal) {
 
 const coatingEntries = new WeakMap();
 
-// A number that changes when a coating's own values change: its type, index, wavelength, and the thickness, index, and material of each layer.
+// A number that changes when a coating's own values change: its type, index, wavelength, the thickness, index, and material of each layer, and the wavelengths and reflectances of a table.
 function coatingStamp(c) {
   let stamp = `${c.type}|${c.n}|${c.lambda}|${c.name}`;
   if (Array.isArray(c.layers)) for (const l of c.layers) stamp += `|${l && l.material}|${l && l.n}|${l && l.thicknessNm}`;
+  if (Array.isArray(c.wavelengthsNm)) stamp += `|${c.wavelengthsNm.join(',')}`;
+  if (Array.isArray(c.reflectance)) stamp += `|${c.reflectance.join(',')}`;
   return stamp;
 }
 
@@ -231,7 +233,7 @@ export function stackReflectanceSP(n1, n2, ci, ct, sin2I, coating, lambdaNm, fro
 }
 
 // Returns [Rs, Rp], the Fresnel reflectances of the s and p polarizations at an interface from index n1 into n2 at incidence cosine cosI.
-// `coatingIn` is the surface's coating: none, {type: "quarterwave", n, lambda} (one layer of optical thickness lambda / 4, Hullin et al. 2011, section 4.2), {type: "stack", layers}, or {type: "preset", name}, which stands for its stack.
+// `coatingIn` is the surface's coating: none, {type: "quarterwave", n, lambda} (one layer of optical thickness lambda / 4, Hullin et al. 2011, section 4.2), {type: "stack", layers}, {type: "preset", name}, which stands for its stack, or {type: "table", wavelengthsNm, reflectance}, traced as its equivalent layer (tableLayer in core/coatings.js).
 // Both are 1 beyond the critical angle.
 // fromOuter says whether the light arrives from the coating's outer side (arrivesFromOuter).
 export function fresnelSP(n1, n2, cosI, coatingIn, lambdaNm, fromOuter = true) {

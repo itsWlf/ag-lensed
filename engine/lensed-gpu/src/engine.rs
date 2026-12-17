@@ -85,7 +85,7 @@ pub enum PerGhost {
     Ids(Vec<String>),
 }
 
-// The request of read_layers: a flag per request key, the beauty frame, the ghosts to break out, float16 output, and the frame number of the noise and grain.
+// The request of read_layers: a flag per request key, the beauty frame, the ghosts to break out, float16 output, the frame number of the noise and grain, and the layer gains of the sensor response sum.
 #[derive(Clone, Debug, Default)]
 pub struct LayerRequest {
     pub beauty: bool,
@@ -93,6 +93,8 @@ pub struct LayerRequest {
     pub per_ghost: PerGhost,
     pub half: bool,
     pub frame: Option<u32>,
+    // Gains of the plate, primary, and ghost layers in the sum the sensor response reads (Gains::UNIT when None), as the composite the layers are summed into applies them.
+    pub response_gains: Option<Gains>,
 }
 
 impl LayerRequest {
@@ -102,7 +104,7 @@ impl LayerRequest {
             .iter()
             .map(|s| s.to_string())
             .collect();
-        LayerRequest { beauty: true, flags, per_ghost: PerGhost::All, half: false, frame: None }
+        LayerRequest { beauty: true, flags, per_ghost: PerGhost::All, half: false, frame: None, response_gains: None }
     }
 
     // Only the layers named, from the request keys and "beauty"; "ghost" or "perGhost" breaks out every ghost, "ghost:<id>" one ghost.
@@ -1962,6 +1964,7 @@ impl Engine {
         let (ghost_drawn, pattern_drawn) = (scene.ghost_drawn_size(), scene.pattern_drawn_size());
         let ghost_scale = 1.0 / self.gpu.ghost_pre_scale;
         let frame = request.frame.unwrap_or(scene.frame);
+        let gains = request.response_gains.unwrap_or(Gains::UNIT);
         let per_ghost: Vec<String> = match &request.per_ghost {
             PerGhost::None => Vec::new(),
             PerGhost::All => scene.paths.ghosts.iter().filter(|g| g.enabled).map(|g| g.id.clone()).collect(),
@@ -2029,16 +2032,17 @@ impl Engine {
         if let Some(t) = &self.timer {
             t.start(&mut encoder);
         }
-        let o = Encode { mode: Mode::Export, exports: Some(&ex), capture: None, isolate: None, frame, gains: Gains::UNIT, radiance_cap: true };
+        let o = Encode { mode: Mode::Export, exports: Some(&ex), capture: None, isolate: None, frame, gains, radiance_cap: true };
         self.last_chunks = self.encode_layers(&mut encoder, &o)?;
 
         // (key, id, texture, scale) in output order.
         let mut jobs: Vec<(String, Option<String>, wgpu::Texture, f32)> = Vec::new();
         if request.beauty {
+            // With the sensor response on the beauty frame is the response image of the request's gains.
             if let Some(out) = self.response.outputs() {
                 jobs.push((BEAUTY.into(), None, out.image.clone(), 1.0));
             } else {
-                // The beauty frame never depends on the view: full gain on the primary and ghost layers, and the plate excluded.
+                // Without it the beauty frame never depends on the view: full gain on the primary and ghost layers, and the plate excluded.
                 self.encode_composite(&mut encoder, 1.0, 1.0, 0.0);
                 if let Some(t) = &self.timer {
                     t.mark(&mut encoder, "composite");
@@ -2093,7 +2097,7 @@ impl Engine {
                     outputs.push(out);
                     only.per_ghost.push((id.clone(), t));
                 }
-                let o = Encode { mode: Mode::Export, exports: Some(&only), capture: None, isolate: None, frame, gains: Gains::UNIT, radiance_cap: true };
+                let o = Encode { mode: Mode::Export, exports: Some(&only), capture: None, isolate: None, frame, gains, radiance_cap: true };
                 self.encode_layers(&mut encoder, &o)?;
                 jobs = only.per_ghost.iter().zip(outputs).map(|((id, _), t)| ("ghost".to_string(), Some(id.clone()), t, ghost_scale)).collect();
             }

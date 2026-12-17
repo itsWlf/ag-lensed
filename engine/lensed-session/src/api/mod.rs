@@ -214,14 +214,18 @@ fn resolved(path: &Path) -> PathBuf {
     PathBuf::from(shown(&path.canonicalize().unwrap_or_else(|_| absolute(path))))
 }
 
-// The routes' folders: the repository root or the packaged resources, and the project folder.
+// The routes' folders: the repository root or the packaged resources, the project folder, and the folder relative output paths resolve against.
 pub struct Api {
     pub root: PathBuf,
     pub project: PathBuf,
+    // The folder a relative output path resolves against, the root unless set.
+    pub output_root: PathBuf,
     // The folder of the shared gallery previews, `lenses/.thumbs` under the root when None.
     pub thumbs: Option<PathBuf>,
-    // The folder of the previews of lenses in linked folders, `project/lens-thumbs` under the root when None.
+    // The folder of the previews of lenses in linked folders, `lens-thumbs` in the project folder when None.
     pub local_thumbs: Option<PathBuf>,
+    // Whether the shared gallery previews are only read: a preview stored for any lens then goes to the local folder, and one read falls back to it.
+    pub shared_thumbs_read_only: bool,
     // Hashes of the lens files under lenses/: (linked, stored), those under linked folders and the others; the lens listing fills them, and a preview stored for a hash in neither has them read again.
     lens_hashes: Mutex<(HashSet<String>, HashSet<String>)>,
     // The depth layers or plate POST /api/depth/sample read last, kept while its files and options hold.
@@ -249,21 +253,22 @@ impl Api {
     pub fn new(root: PathBuf, project: Option<PathBuf>) -> Api {
         let project = project.unwrap_or_else(|| root.join("project"));
         let library = lensed_library::Library::from_env(Some(root.join("lenses")));
-        Api { root, project, thumbs: None, local_thumbs: None, lens_hashes: Mutex::new((HashSet::new(), HashSet::new())), depth_cache: Mutex::new(None), library }
+        let output_root = root.clone();
+        Api { root, project, output_root, thumbs: None, local_thumbs: None, shared_thumbs_read_only: false, lens_hashes: Mutex::new((HashSet::new(), HashSet::new())), depth_cache: Mutex::new(None), library }
     }
 
     pub fn plates_dir(&self) -> PathBuf {
         self.project.join("plates")
     }
 
-    // An output path: a relative one resolves against the root, resolve_path in serve.py.
+    // An output path: a relative one resolves against the output root, resolve_path in serve.py.
     pub fn resolve_path(&self, text: &str) -> Result<PathBuf, ApiError> {
         let text = clean_path(text);
         if text.is_empty() {
             return Err(ApiError::bad("path is required"));
         }
         let path = expand_user(&text);
-        Ok(absolute(&if path.is_absolute() { path } else { self.root.join(path) }))
+        Ok(absolute(&if path.is_absolute() { path } else { self.output_root.join(path) }))
     }
 
     // The places a path is looked up: itself when absolute, else the root and the plates folder.
@@ -348,6 +353,7 @@ impl Api {
             ("POST", "/api/exr/emitters") => ok(footage::emitters_route(self, r, &json_body()?)?),
             ("POST", "/api/exr/write") => ok(footage::write_route(self, r)?),
             ("POST", "/api/depth/sample") => ok(depth::sample_route(self, &json_body()?)?),
+            ("POST", "/api/depth/reading") => ok(depth::reading_route(self, &json_body()?)?),
             ("GET", "/api/link/view") => Err(Stop::Python("the viewer transform of a host link is built with OpenColorIO".into())),
             ("POST", "/api/usd/emitters" | "/api/usd/camera" | "/api/usd/inventory") => Err(Stop::Python("USD stages are read with usd-core".into())),
             ("GET", "/api/video/info" | "/api/video/frame" | "/api/video/progress") | ("POST", "/api/video/import") => {
@@ -518,6 +524,18 @@ mod tests {
         assert_eq!(r.query("frame"), Some("3"));
         assert_eq!(percent_decode("a%2", true), "a%2");
         assert_eq!(percent_decode("100%", true), "100%");
+    }
+
+    #[test]
+    fn relative_output_paths_resolve_against_the_output_root() {
+        let root = std::env::temp_dir().join("lensed-root");
+        let mut api = Api::new(root.clone(), None);
+        assert_eq!(api.resolve_path("out/a.exr").unwrap(), absolute(&root.join("out/a.exr")));
+        let user = std::env::temp_dir().join("lensed-user");
+        api.output_root = user.clone();
+        assert_eq!(api.resolve_path("out/a.exr").unwrap(), absolute(&user.join("out/a.exr")));
+        let given = std::env::temp_dir().join("elsewhere").join("b.exr");
+        assert_eq!(api.resolve_path(&given.to_string_lossy()).unwrap(), absolute(&given));
     }
 
     #[test]

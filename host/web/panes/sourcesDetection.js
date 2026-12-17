@@ -128,12 +128,18 @@ export function installDetection(pane, app) {
         app.status('Extracting emitters through the sidecar', false, 'extract');
         const res = await exrEmitters(null);
         if (seq !== extractSeq) return;
+        // The sources of a plate closed or replaced meanwhile are not this session's.
+        if (app.plate !== plate) {
+          pane.extractSig = '';
+          return;
+        }
         pane.setInputEmitters(res.emitters || []);
         app.status(`Extracted ${(res.emitters || []).length} emitters (${res.mode}, ${res.colorspace})`, false, 'extract');
         if (!pane.exr.used || !app.plate.display) pane.loadExrPreview();
       } catch (err) {
         if (seq !== extractSeq) return;
         pane.extractSig = '';
+        if (app.plate !== plate) return;
         app.status(err.message, true, 'extract');
         if (/cameraToWorld/.test(err.message)) pane.note('This EXR has no camera matrix. Paste the camera to world matrix in the camera row, or read it from a USD stage with the camera button.');
       }

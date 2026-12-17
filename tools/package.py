@@ -5,12 +5,14 @@ Usage: python tools/package.py <out dir> [--platform windows-x64|linux-x64|macos
 Reads, when present:
   plugins/ofx/build/cmake/lensed.ofx.bundle         (plugins/ofx/test.ps1 or test.sh, or the CMake build)
   engine/target/release/lensed[.exe]                (cargo build --release -p lensed-cli)
-  app/src-tauri/target/release/bundle/nsis/*.exe    (npm run build in app/)
+  plugins/ae/build/lensed/                          (plugins/ae/build.ps1, Windows only)
+  app/src-tauri/target/release/bundle/nsis/lensed_<app version>_x64-setup.exe  (npm run build in app/)
   app/src-tauri/target/release/bundle/macos/lensed.app  (npm run build -- --bundles app in app/, on macOS)
 
-Writes into <out dir>, with <v> the version of engine/lensed-cli/Cargo.toml:
+Writes into <out dir>, with <v> the version of engine/lensed-cli/Cargo.toml (on Linux the plugin binary and the command line stripped with strip --strip-unneeded):
   lensed-<v>-openfx-<platform>.zip    lensed.ofx.bundle/, LICENSE, NOTICE, THIRD_PARTY_NOTICES.txt
   lensed-<v>-nuke-<platform>.zip      lensed/ holding the Nuke panel files of plugins/nuke and lensed.ofx.bundle/, LICENSE, NOTICE, THIRD_PARTY_NOTICES.txt (Windows only)
+  lensed-<v>-aftereffects-<platform>.zip  lensed/ without gallery previews, LICENSE, NOTICE, THIRD_PARTY_NOTICES.txt (Windows only)
   lensed-<v>-cli-<platform>.zip       lensed/ holding lensed[.exe], kernels/, lenses/ without gallery previews, LICENSE, NOTICE, THIRD_PARTY_NOTICES.txt
   lensed_<app version>_x64-setup.exe  the NSIS installer, copied, which installs LICENSE, NOTICE, and THIRD_PARTY_NOTICES.txt beside the app
   lensed_<app version>_aarch64.dmg    a disk image of the macOS app bundle, made with hdiutil
@@ -23,6 +25,7 @@ It is also refused when the OpenFX bundle or the app's resource folder holds a l
 A lens file that carries `meta.pack` (a lens of a separately licensed lens pack) in lenses/, the OpenFX bundle, or the app's resource folder refuses the run, with or without `--allow-private`.
 `--allow-private` packages anyway, for a build that is not released.
 
+A refused installer or disk image leaves the other release files written, and the script exits nonzero.
 An installer or disk image is refused when the FFmpeg build of the Python it carries (PyAV's bundled libraries) carries GPL components, unless `--gpl-ffmpeg` states that the release is knowingly distributed under GPL terms.
 It is refused, with or without that flag, when that build carries nonfree components or reports no configuration, when tools/licenses lacks a license text the bundled libraries need, and when tools/notices.py does not name a bundled library or an enabled external library, and when the PyAV wheel carries no FFmpeg-SOURCE.txt (tools/build_pyav_lgpl.py); `--allow-private` lifts only these last three.
 """
@@ -36,6 +39,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import zipfile
 from pathlib import Path
 
@@ -44,6 +48,7 @@ sys.path.insert(0, str(REPO / "tools"))
 from notices import ffmpeg_problems, ffmpeg_source_note, missing_texts, pyav_entries, pyav_libs, rust_notices as notices, site_packages, unnamed_options  # noqa: E402
 ENGINE = REPO / "engine"
 BUNDLE = REPO / "plugins" / "ofx" / "build" / "cmake" / "lensed.ofx.bundle"
+AFTER_EFFECTS = REPO / "plugins" / "ae" / "build" / "lensed"
 NSIS = REPO / "app" / "src-tauri" / "target" / "release" / "bundle" / "nsis"
 NUKE_FILES = ["lensed_nuke.py", "lensed_nuke_build.py", "lensed_nuke_lights.py", "lensed_nuke_tabs.py", "lensed_nuke_condition.py", "lensed_nuke_focus.py", "lensed_condition.py", "lensed_depth_split.py", "lensed_rig.py", "lensed_link.py", "lensed_rig_data.json", "menu.py", "lensed.png"]
 STAMP = (1980, 1, 1, 0, 0, 0)
@@ -161,7 +166,7 @@ def add_bytes(archive, name, data, mode=0o644):
     archive.writestr(info, data)
 
 
-def add_tree(archive, root, prefix, skip=()):
+def add_tree(archive, root, prefix, skip=(), read=Path.read_bytes):
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames[:] = sorted(d for d in dirnames if d not in skip)
         for name in sorted(filenames):
@@ -169,7 +174,23 @@ def add_tree(archive, root, prefix, skip=()):
                 continue
             path = Path(dirpath) / name
             # Executable bits survive extraction on macOS and Linux.
-            add_bytes(archive, prefix + "/" + path.relative_to(root).as_posix(), path.read_bytes(), path.stat().st_mode & 0o777 or 0o644)
+            add_bytes(archive, prefix + "/" + path.relative_to(root).as_posix(), read(path), path.stat().st_mode & 0o777 or 0o644)
+
+
+def stripped(path):
+    """The bytes of an ELF binary after strip --strip-unneeded, which removes its symbol table and debug sections and keeps its exported symbols."""
+    with tempfile.TemporaryDirectory(prefix="lensed-strip-") as folder:
+        copy = Path(folder) / path.name
+        shutil.copyfile(path, copy)
+        subprocess.run(["strip", "--strip-unneeded", str(copy)], check=True)
+        return copy.read_bytes()
+
+
+def release_bytes(plat):
+    """The reader of a release file's bytes: on Linux the plugin binary and the command line are stripped, other files are read as they are."""
+    if not plat.startswith("linux"):
+        return Path.read_bytes
+    return lambda path: stripped(path) if path.suffix == ".ofx" or path.name == "lensed" else path.read_bytes()
 
 
 def add_legal(archive, prefix, third_party):
@@ -205,7 +226,7 @@ def main():
         )
 
     # No release file carries a lens of a lens pack (meta.pack), which is licensed separately; --allow-private does not lift this.
-    for label, folder in [("lenses/", REPO / "lenses"), ("the OpenFX bundle", BUNDLE / "Contents" / "Resources" / "lenses"), ("the app's resources", APP_RESOURCES / "lenses")]:
+    for label, folder in [("lenses/", REPO / "lenses"), ("the OpenFX bundle", BUNDLE / "Contents" / "Resources" / "lenses"), ("the app's resources", APP_RESOURCES / "lenses"), ("the After Effects plugin", AFTER_EFFECTS / "Resources" / "lenses")]:
         packed = pack_lenses(folder)
         if packed:
             sys.exit(f"{label} holds {len(packed)} lens files of a lens pack (meta.pack), the first {packed[0]}; lens packs are never packaged")
@@ -214,15 +235,20 @@ def main():
     reference = lens_files(REPO / "lenses")
     check_lenses("the OpenFX bundle", BUNDLE / "Contents" / "Resources" / "lenses", reference)
     check_lenses("the app's resources", APP_RESOURCES / "lenses", reference)
+    check_lenses("the After Effects plugin", AFTER_EFFECTS / "Resources" / "lenses", reference)
     check_lenses("the macOS app bundle", MAC_APP / "Contents" / "Resources" / "repo" / "lenses", reference)
     plat = args.platform
     # An installer or disk image carries the staged Python, whose FFmpeg build and license texts are checked before anything is written.
-    installers = sorted(NSIS.glob("*-setup.exe")) if NSIS.is_dir() else []
-    if installers or (MAC_APP.is_dir() and plat.startswith("macos")):
-        problems = installer_problems(APP_PYTHONS, args.gpl_ffmpeg, args.allow_private)
-        if problems:
-            sys.exit("the installer is not packaged:\n  " + "\n  ".join(problems))
-        if args.gpl_ffmpeg:
+    # The bundle folder keeps the installers of earlier versions, which are not packaged.
+    installers = sorted(NSIS.glob(f"lensed_{app_version()}_*-setup.exe")) if NSIS.is_dir() else []
+    disk_image = MAC_APP.is_dir() and plat.startswith("macos")
+    refused = []
+    if installers or disk_image:
+        refused = installer_problems(APP_PYTHONS, args.gpl_ffmpeg, args.allow_private)
+        if refused:
+            # The other release files carry no Python, so they are still written; the run ends nonzero.
+            installers, disk_image = [], False
+        elif args.gpl_ffmpeg:
             print("note: --gpl-ffmpeg: the installer's FFmpeg build carries GPL components")
     version = cargo_version(ENGINE / "lensed-cli" / "Cargo.toml")
     args.out.mkdir(parents=True, exist_ok=True)
@@ -230,11 +256,12 @@ def main():
     openfx_license = REPO / "plugins" / "ofx" / "third_party" / "openfx" / "LICENSE"
     openfx_section = "OpenFX headers (plugins/ofx/third_party/openfx), BSD 3-Clause\n\n" + openfx_license.read_text(encoding="utf-8").strip()
 
+    read = release_bytes(plat)
     if BUNDLE.is_dir():
         ffi_notices = notices("lensed-ffi", "the Lensed OpenFX plugin", target, [openfx_section])
         path = args.out / f"lensed-{version}-openfx-{plat}.zip"
         with zipfile.ZipFile(path, "w") as z:
-            add_tree(z, BUNDLE, "lensed.ofx.bundle")
+            add_tree(z, BUNDLE, "lensed.ofx.bundle", read=read)
             add_legal(z, "", ffi_notices)
         written.append(path)
         if plat.startswith("windows"):
@@ -242,7 +269,7 @@ def main():
             with zipfile.ZipFile(path, "w") as z:
                 for name in NUKE_FILES:
                     add_bytes(z, "lensed/" + name, (REPO / "plugins" / "nuke" / name).read_bytes())
-                add_tree(z, BUNDLE, "lensed/lensed.ofx.bundle")
+                add_tree(z, BUNDLE, "lensed/lensed.ofx.bundle", read=read)
                 add_legal(z, "lensed/", ffi_notices)
             written.append(path)
     else:
@@ -252,7 +279,7 @@ def main():
     if exe.is_file():
         path = args.out / f"lensed-{version}-cli-{plat}.zip"
         with zipfile.ZipFile(path, "w") as z:
-            add_bytes(z, "lensed/" + exe.name, exe.read_bytes(), 0o755)
+            add_bytes(z, "lensed/" + exe.name, read(exe), 0o755)
             add_tree(z, REPO / "kernels", "lensed/kernels")
             add_tree(z, REPO / "lenses", "lensed/lenses", skip={".thumbs", *COLLECTIONS})
             add_legal(z, "lensed/", notices("lensed-cli", "the Lensed command line", target))
@@ -260,11 +287,21 @@ def main():
     else:
         print(f"note: no command line at {exe}")
 
+    if plat.startswith("windows"):
+        if AFTER_EFFECTS.is_dir():
+            path = args.out / f"lensed-{version}-aftereffects-{plat}.zip"
+            with zipfile.ZipFile(path, "w") as z:
+                add_tree(z, AFTER_EFFECTS, "lensed", skip={".thumbs"})
+                add_legal(z, "", notices("lensed-ae", "the Lensed After Effects plugin", target, cwd=REPO / "plugins" / "ae"))
+            written.append(path)
+        else:
+            print(f"note: no After Effects plugin at {AFTER_EFFECTS}")
+
     for installer in installers:
         dest = args.out / installer.name
         shutil.copyfile(installer, dest)
         written.append(dest)
-    if MAC_APP.is_dir() and plat.startswith("macos"):
+    if disk_image:
         # hdiutil makes the disk image from the app bundle, without the Finder scripting of the bundler's own dmg step.
         dest = args.out / f"lensed_{app_version()}_{'aarch64' if plat.endswith('arm64') else 'x64'}.dmg"
         dest.unlink(missing_ok=True)
@@ -278,17 +315,20 @@ def main():
         dest = args.out / f"lensed-{version}-desktop-THIRD_PARTY_NOTICES.txt"
         shutil.copyfile(app_notices, dest)
         written.append(dest)
-    if plat.startswith("windows") and not installers:
-        print(f"note: no NSIS installer under {NSIS}")
+    if plat.startswith("windows") and not installers and not refused:
+        print(f"note: no NSIS installer of version {app_version()} under {NSIS}")
 
+    refusal = "the installer is not packaged:\n  " + "\n  ".join(refused)
     if not written:
-        sys.exit("nothing to package")
+        sys.exit(refusal if refused else "nothing to package")
     sums = args.out / f"SHA256SUMS-{plat}.txt"
     lines = [f"{sha256(p)}  {p.name}" for p in written]
     sums.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     for p, line in zip(written, lines):
         print(f"{p.stat().st_size:>12}  {line}")
     print(f"wrote {sums}")
+    if refused:
+        sys.exit(refusal)
 
 
 if __name__ == "__main__":
