@@ -4,6 +4,8 @@
 
 ![The Lensed app with a manual light source on a night photo](docs/media/app.jpg)
 
+[Download Lensed](https://github.com/sethgjosephson/lensed/releases): the desktop app, the command line, and the OpenFX, Nuke, and After Effects plugins, ready to install.
+
 As a compositor, Lensed is the application I've wanted for years. We spend so much time setting up heavy scripts with stacking convolves, transforms, grades, and blink just to mimic one lens, or we rely on sprites that need workarounds for luminance drive and tweaks every time the camera or animation changes. Even if you do make the perfect lens replication and store it as a gizmo, you need to create your own luminance sources if the plate's sources move off screen to capture proper edge flares and off camera effects. 3D lights work great in Optical Flares, but what if the source of your flare is a reflection, or a grid of lights, not a single source? I started working on the original version a few years ago, but took a long break after realizing I built the feature set before the physics were settled.
 
 There are some other great projects out there that are based on [Hullin et al. 2011](https://doi.org/10.1145/2010324.1965003), but they are either limited to Nuke or not free. Lensed uses that paper as the base for ghost and starburst rendering, but has all of the features I wanted as someone who is curious about lens design, and as a visual effects artist. Features like: luminance-based light sources, USD scene support, barrel physics, and automatic source tracking to provide accurate off-camera lighting effects. There are many other features listed below. I am really looking forward to getting feedback from the community, and opening the floor to folks who want to build off of this repo.
